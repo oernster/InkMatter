@@ -11,7 +11,7 @@ import (
 
 // Figures is the page About these figures for the subject showing (FR-004): its
 // sources, what they leave out and the conditions the figures hold for. The
-// front page has both subjects'.
+// front page has every subject's.
 func (d *Desk) Figures() story.View {
 	v := story.View{Title: FiguresName}
 	of := []Subject{d.page.Subject}
@@ -19,9 +19,17 @@ func (d *Desk) Figures() story.View {
 		of = Subjects
 	}
 	for _, s := range of {
-		heading, words := "Elements: measured, unless a word beside the figure says otherwise", d.aboutElements()
-		if s == Nuclides {
+		var heading string
+		var words []string
+		switch s {
+		case Elements:
+			heading, words = "Elements: measured, unless a word beside the figure says otherwise", d.aboutElements()
+		case Nuclides:
 			heading, words = "Nuclides: evaluated, the choice of experts among measurements", d.aboutNuclides()
+		case Phases:
+			heading, words = "Phases: worked out by each substance's published equation of state", d.aboutPhases()
+		case Materials:
+			heading, words = "Materials: measured", d.aboutMaterials()
 		}
 		v.Body = append(v.Body, story.Block{Text: heading, Heading: true})
 		for _, w := range append(words, notFor) {

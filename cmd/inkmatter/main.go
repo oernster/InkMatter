@@ -13,6 +13,7 @@ import (
 
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/launch"
+	"remarkablepro-common/infrastructure/notebooks"
 	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/infrastructure/statefile"
 	"remarkablepro-common/ui/canvas"
@@ -29,6 +30,7 @@ import (
 const (
 	appName   = "inkmatter"
 	stateFile = "state.json"
+	notesDir  = "notes"
 	// stateFormat versions the state file.
 	stateFormat = 1
 )
@@ -68,7 +70,8 @@ func run() int {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	app.New(app.Deps{
-		Desk:  application.Open(data.Sources(), statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat), log),
+		Desk: application.Open(data.Sources(), statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat),
+			notebooks.In(filepath.Join(session.Config, notesDir), log), log),
 		Stock: shelf.Open(session.Cache, inkmatter.Agent(), log),
 		Has:   paint.Has(fonts),
 		Log:   log,

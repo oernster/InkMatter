@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"remarkablepro-common/infrastructure/qtfb"
+	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -32,13 +33,13 @@ func BenchmarkPages(b *testing.B) {
 	if err != nil {
 		b.Fatal(err)
 	}
-	d := application.Open(testkit.Sources(), &testkit.Kept{}, log.Default())
+	d := application.Open(testkit.Sources(), &testkit.Kept{}, &commonkit.Notebooks[string]{}, log.Default())
 	pages := []struct {
 		name string
 		to   func()
 		draw func(*paint.Painter) paint.Drawn
 	}{
-		{"front", func() {}, func(p *paint.Painter) paint.Drawn { return p.Front(d.TheTowers()) }},
+		{"front", func() {}, func(p *paint.Painter) paint.Drawn { return p.Front(d.TheFront()) }},
 		{"table", func() { d.Show(application.Elements) }, func(p *paint.Painter) paint.Drawn { return p.Table(d.Head(), d.TheTable()) }},
 		{"element", func() { d.OpenElement(carbon) }, func(p *paint.Painter) paint.Drawn { return p.Element(d.Head(), d.TheElement(), "") }},
 		{"compare", func() { d.Beside(1, heavy) }, func(p *paint.Painter) paint.Drawn { return p.Compared(d.Head(), d.Compared()) }},
@@ -47,6 +48,13 @@ func BenchmarkPages(b *testing.B) {
 		{"chart", func() { d.Whole() }, func(p *paint.Painter) paint.Drawn { return p.Chart(d.Head(), d.TheChart()) }},
 		{"region", func() { d.Near(carbon, heavy) }, func(p *paint.Painter) paint.Drawn { return p.Region(d.Head(), d.Region()) }},
 		{"nuclide", func() { d.OpenNuclide() }, func(p *paint.Painter) paint.Drawn { return p.Nuclide(d.Head(), d.TheNuclide(), "") }},
+		{"phases", func() { d.Show(application.Phases) }, func(p *paint.Painter) paint.Drawn { return p.Substances(d.Head(), d.Substances()) }},
+		{"substance", func() { d.OpenSubstance(0) }, func(p *paint.Painter) paint.Drawn { return p.Substance(d.Head(), d.TheSubstance(), "") }},
+		{"path", func() { d.Path(false) }, func(p *paint.Painter) paint.Drawn { return p.Path(d.Head(), d.ThePath(), "") }},
+		{"isotherm", func() { d.Path(true) }, func(p *paint.Painter) paint.Drawn { return p.Path(d.Head(), d.ThePath(), "") }},
+		{"materials", func() { d.Show(application.Materials) }, func(p *paint.Painter) paint.Drawn { return p.Shelves(d.Head(), d.Shelves()) }},
+		{"material", func() { d.OpenMaterial(0) }, func(p *paint.Painter) paint.Drawn { return p.Material(d.Head(), d.TheMaterial(), "") }},
+		{"solids", func() { d.BesideMaterial(1, 1) }, func(p *paint.Painter) paint.Drawn { return p.Solids(d.Head(), d.MaterialsCompared()) }},
 		{"find", func() {}, func(p *paint.Painter) paint.Drawn { return p.Find(d.Find("14"), 0) }},
 	}
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)

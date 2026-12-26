@@ -73,12 +73,34 @@ func (d Decimal) Power() int { return d.Count() - 1 - d.Places }
 // with no nought behind its point that d does not have.
 func (d Decimal) Times(n, m int64) Decimal {
 	const least = 2
-	out := Near(d.Float()*float64(n)/float64(m), max(least, d.Count()))
-	for out.Places > max(0, d.Places) && out.Digits%ten == 0 {
-		out = Decimal{Digits: out.Digits / ten, Places: out.Places - 1}
-	}
-	return out
+	return Near(d.Float()*float64(n)/float64(m), max(least, d.Count())).bare(d.Places)
 }
+
+// bare is d with no nought at its end past so many places behind the point.
+func (d Decimal) bare(places int) Decimal {
+	for d.Places > max(0, places) && d.Digits%ten == 0 {
+		d = Decimal{Digits: d.Digits / ten, Places: d.Places - 1}
+	}
+	return d
+}
+
+// Plain is v to at most so many digits with no nought at the end of a fraction,
+// as a source writes a round figure.
+func Plain(v float64, digits int) Decimal { return Near(v, digits).bare(0) }
+
+// Plus is the sum of two, to the last place of either.
+func (d Decimal) Plus(e Decimal) Decimal {
+	for d.Places < e.Places {
+		d = Decimal{Digits: d.Digits * ten, Places: d.Places + 1}
+	}
+	for e.Places < d.Places {
+		e = Decimal{Digits: e.Digits * ten, Places: e.Places + 1}
+	}
+	return Decimal{Digits: d.Digits + e.Digits, Places: d.Places}
+}
+
+// Less is d with e taken off.
+func (d Decimal) Less(e Decimal) Decimal { return d.Plus(Decimal{Digits: -e.Digits, Places: e.Places}) }
 
 // Near is v to so many digits.
 func Near(v float64, digits int) Decimal {
@@ -146,6 +168,16 @@ func Raise(s string) string {
 // Lowered is s with its raised figures and signs back on the line.
 func Lowered(s string) string {
 	return strings.Map(func(r rune) rune { r, _ = Standing(r); return r }, s)
+}
+
+// OnLine is s with its lowered figures, as of a formula, on the line.
+func OnLine(s string) string {
+	return strings.Map(func(r rune) rune {
+		if r >= '₀' && r <= '₉' {
+			return '0' + r - '₀'
+		}
+		return r
+	}, s)
 }
 
 // Standing is the rune a raised one stands for; false for one not raised.

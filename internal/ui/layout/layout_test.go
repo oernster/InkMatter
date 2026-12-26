@@ -66,7 +66,7 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		apart(t, name+" table", page, table...)
 
 		e := g.Element
-		apart(t, name+" element", page, g.Icon, e.Drawing, e.Earlier, e.Later, e.Nuclides, e.Compare, e.Read)
+		apart(t, name+" element", page, g.Icon, e.Drawing, e.Strip.Earlier, e.Strip.Later, e.Strip.Buttons[0], e.Strip.Buttons[1], e.Strip.Buttons[2])
 		apart(t, name+" compared", page, append(slices.Clone(g.Compare.Buttons), g.Icon)...)
 		apart(t, name+" towers", page, g.Icon, g.Towers.Whole, g.Towers.Pick)
 		apart(t, name+" chart", page, g.Icon, g.Chart.Box, g.Chart.Pick)
@@ -94,6 +94,25 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		apart(t, name+" bookmarks", body, slices.Concat([]image.Rectangle{g.Lists.Action}, g.Lists.Rows, bar)...)
 		apart(t, name+" find", body, slices.Concat([]image.Rectangle{g.Lists.Typed}, g.Lists.Found, boxes(g.Lists.Keys), bar)...)
 		apart(t, name+" show", body, append(slices.Clone(g.Lists.Shades), g.Reader.StoryBack)...)
+		strips := func(s Strip) []image.Rectangle {
+			return append([]image.Rectangle{g.Icon, s.Earlier, s.Later}, s.Buttons...)
+		}
+		apart(t, name+" phases", page, append(slices.Clone(g.Phases.Tiles), g.Icon)...)
+		apart(t, name+" substance", page, append(strips(g.Substance.Strip), g.Substance.Plot, g.Substance.Band)...)
+		p := g.Path
+		apart(t, name+" path", page, append(append(strips(p.Strip), p.Plot, p.Cold, p.Warm), p.Figures...)...)
+		for _, signed := range []bool{false, true} {
+			units, then := g.Setting.Units.Halves(), g.Setting.Then.Halves()
+			set := slices.Concat([]image.Rectangle{g.Icon, g.Setting.Typed, g.Setting.Leave, g.Setting.Set}, units[:], then[:], boxes(g.Setting.Keys(signed)))
+			apart(t, name+" setting", page, set...)
+		}
+		apart(t, name+" shelves", page, append(slices.Concat(g.Shelves.Tiles...), g.Icon)...)
+		apart(t, name+" material", page, append(strips(g.Material.Strip), g.Material.Views[:]...)...)
+		apart(t, name+" solids", page, append(slices.Clone(g.Solids.Buttons), g.Icon)...)
+		apart(t, name+" notes", page, append(slices.Clone(g.Notes.Rows), g.Icon, g.Notes.Earlier, g.Notes.Later)...)
+		if len(g.Phases.Tiles) != 6 || len(slices.Concat(g.Shelves.Tiles...)) != 16 {
+			t.Errorf("%s: %d substances and %d materials have a tile", name, len(g.Phases.Tiles), len(slices.Concat(g.Shelves.Tiles...)))
+		}
 		if len(g.Lists.Shades) != int(elements.Properties) {
 			t.Errorf("%s: %d buttons for %d properties", name, len(g.Lists.Shades), elements.Properties)
 		}

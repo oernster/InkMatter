@@ -9,8 +9,14 @@ The others are [one element](cmd/screenshot/testdata/inkmatter-element-landscape
 [the towers of nuclides](cmd/screenshot/testdata/inkmatter-towers-landscape.png),
 [one tower](cmd/screenshot/testdata/inkmatter-tower-landscape.png),
 [the whole chart](cmd/screenshot/testdata/inkmatter-chart-landscape.png),
-[a closer look](cmd/screenshot/testdata/inkmatter-region-landscape.png) and
-[one nuclide](cmd/screenshot/testdata/inkmatter-nuclide-landscape.png).*
+[a closer look](cmd/screenshot/testdata/inkmatter-region-landscape.png),
+[one nuclide](cmd/screenshot/testdata/inkmatter-nuclide-landscape.png),
+[six substances](cmd/screenshot/testdata/inkmatter-phases-landscape.png),
+[one of them](cmd/screenshot/testdata/inkmatter-substance-landscape.png),
+[its density as it boils](cmd/screenshot/testdata/inkmatter-path-landscape.png),
+[the materials](cmd/screenshot/testdata/inkmatter-materials-landscape.png),
+[one material](cmd/screenshot/testdata/inkmatter-material-landscape.png) and
+[a page of notes](cmd/screenshot/testdata/inkmatter-notes-landscape.png).*
 
 Explore the fundamental properties of matter: an atlas for the reMarkable Paper
 Pro. Its figures are built in, so it needs no network.
@@ -31,6 +37,7 @@ likes to wander through chemistry and physics.
 
 - An unmodified tablet.
 - Anyone who needs a figure for engineering, laboratory safety or medical use.
+- Anyone who wants handwriting turned into typed text: notes stay as ink.
 
 ## What it does
 
@@ -44,7 +51,16 @@ likes to wander through chemistry and physics.
   element.
 - **One nuclide:** its half-life, how it decays and what that leaves, with a curve of how
   much is left as time passes.
-- **Find** an element or a nuclide by name, symbol or number: "iron", "Fe", "26",
+- **Phases:** water, nitrogen, oxygen, argon, carbon dioxide and helium-4, each drawn by
+  temperature and pressure. Set any two of temperature, pressure and volume: the app works
+  out the third with the phase, density, enthalpy, entropy and heat capacities. Follow a
+  figure as the substance is heated or squeezed.
+- **Materials:** 16 solids, from diamond and graphene to copper, quartz and ice, each with
+  its atoms drawn from two sides and its figures with the conditions they hold under. Two
+  can stand side by side.
+- **Notes by hand:** write with the marker about any element, nuclide, substance or
+  material: nine pens, a highlighter's colours, layers, undo and a selection to move or copy.
+- **Find** an element, nuclide, substance or material by name, symbol or number: "iron", "Fe", "26",
   "carbon-14" or "14C".
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.
@@ -59,7 +75,8 @@ It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
 this page, as Wikipedia asks.
 
-More subjects are planned: phases, materials and handwritten notes next, then six more.
+Six more subjects are planned: superconductivity, spectroscopy, crystals, electronic and
+magnetic materials, advanced phases and molecules.
 [REQUIREMENTS.md](REQUIREMENTS.md) lists them.
 
 ## Built with
@@ -70,6 +87,8 @@ More subjects are planned: phases, materials and handwritten notes next, then si
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
 | Elements | the data boxes of [Wikipedia](https://en.wikipedia.org), each at a recorded revision |
 | Nuclides | the International Atomic Energy Agency's [LiveChart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) |
+| Phases | the published equation of state of each substance, with [CoolProp](https://github.com/CoolProp/CoolProp)'s coefficients; IAPWS's borders of ice |
+| Materials | Wikipedia's articles and data boxes; three structures from the [Crystallography Open Database](https://www.crystallography.net/cod/) |
 | Words and articles | Wikipedia's own sentences; its MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 

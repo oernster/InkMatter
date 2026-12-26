@@ -10,22 +10,36 @@ import (
 	"remarkablepro-common/domain/letters"
 
 	"inkmatter/internal/domain/elements"
+	"inkmatter/internal/domain/figures"
 )
 
 // also are other spellings of an element's name that find it.
 var also = map[string]string{"Al": "Aluminum", "Cs": "Cesium", "S": "Sulphur"}
 
-// namesOf are the names a search reads, folded, with whose each is; the neutron,
-// which is no element, counts as having no proton.
-func namesOf(t *elements.Table) (names []string, of []int) {
-	for _, e := range t.All {
+// namesOf are the names a search reads, folded, with the row each leads to; the
+// neutron, which is no element, counts as having no proton. A substance or a
+// material is found by its formula too.
+func namesOf(from Sources) (names []string, of []int) {
+	for _, e := range from.Table.All {
 		for _, name := range []string{e.Name, also[e.Symbol]} {
 			if name != "" {
 				names, of = append(names, letters.Fold(name)), append(of, e.Z)
 			}
 		}
 	}
-	return append(names, letters.Fold(neutronName)), append(of, 0)
+	add := func(row int, words ...string) {
+		for _, name := range words {
+			names, of = append(names, letters.Fold(figures.OnLine(name))), append(of, row)
+		}
+	}
+	add(0, neutronName)
+	for i, s := range from.Fluids {
+		add(firstSubstance+i, s.Name, s.Formula)
+	}
+	for i, m := range from.Materials {
+		add(firstMaterial+i, m.Name, m.Formula)
+	}
+	return names, of
 }
 
 // Search is what a search shows: a row for each thing found; None is said in
@@ -37,12 +51,17 @@ type Search struct {
 }
 
 // firstNuclide is what a nuclide's place in the chart is counted from in a row,
-// so that it is no atomic number.
-const firstNuclide = elements.Count + 1
+// so that it is no atomic number; those of the substances and the materials are
+// under nothing.
+const (
+	firstNuclide   = elements.Count + 1
+	firstSubstance = -1000
+	firstMaterial  = -500
+)
 
 // Find lists the elements and nuclides that match what was typed (FR-014): a
 // name's word starting with it, a symbol, an atomic number, a nuclide as
-// carbon-14, C-14 or 14C.
+// carbon-14, C-14 or 14C; substances and materials by name or formula.
 func (d *Desk) Find(typed string) Search {
 	s := Search{Typed: typed}
 	word, number := parted(typed)
@@ -52,7 +71,9 @@ func (d *Desk) Find(typed string) Search {
 		return s
 	case number == "":
 		for _, z := range named {
-			if d.Table.Has(z) {
+			if z < 0 {
+				s.Rows = append(s.Rows, d.solidOrFluid(z))
+			} else if d.Table.Has(z) {
 				s.Rows = append(s.Rows, d.elementRow(z))
 			} else {
 				i, _ := d.Chart.At(0, 1)
@@ -63,10 +84,15 @@ func (d *Desk) Find(typed string) Search {
 		if z, _ := strconv.Atoi(number); word == "" && d.Table.Has(z) {
 			s.Rows = append(s.Rows, d.elementRow(z))
 		}
+		for _, i := range letters.Find(d.names, letters.Fold(typed)) {
+			if at := d.named[i]; at < 0 && !slices.ContainsFunc(s.Rows, func(l Listed) bool { return l.At == at }) {
+				s.Rows = append(s.Rows, d.solidOrFluid(at)) // a formula with figures in it
+			}
+		}
 		s.Rows = append(s.Rows, d.nuclideRows(word, named, number)...)
 	}
 	if len(s.Rows) == 0 {
-		s.None = "No element or nuclide is called " + strings.TrimSpace(typed) + "."
+		s.None = "Nothing here is called " + strings.TrimSpace(typed) + "."
 	}
 	return s
 }
@@ -135,9 +161,25 @@ func (d *Desk) elementRow(z int) Listed {
 	return Listed{At: z, Name: e.Name, Under: e.Symbol + ", element " + strconv.Itoa(z)}
 }
 
+func (d *Desk) solidOrFluid(at int) Listed {
+	if at >= firstMaterial {
+		m := &d.Materials[at-firstMaterial]
+		return Listed{At: at, Name: m.Name, Under: "Material, " + m.Formula}
+	}
+	s := &d.Fluids[at-firstSubstance]
+	return Listed{At: at, Name: s.Name, Under: "Phases of " + s.Formula}
+}
+
 // Look opens what a row of a search stands for.
 func (d *Desk) Look(at int) {
-	if at < firstNuclide {
+	switch {
+	case at >= firstMaterial && at < 0:
+		d.OpenMaterial(at - firstMaterial)
+		return
+	case at < 0:
+		d.OpenSubstance(at - firstSubstance)
+		return
+	case at < firstNuclide:
 		d.OpenElement(at)
 		return
 	}

@@ -16,14 +16,15 @@ var errFull = errors.New("the disk is full")
 
 type desk struct {
 	*Desk
-	kept *testkit.Kept
-	log  *commonkit.Log
+	kept  *testkit.Kept
+	books *commonkit.Notebooks[string]
+	log   *commonkit.Log
 }
 
 // opened is the desk over what is built in, with pages kept from before.
 func opened(marks ...Page) desk {
-	d := desk{kept: &testkit.Kept{State: State{Bookmarks: marks}}, log: &commonkit.Log{}}
-	d.Desk = Open(testkit.Sources(), d.kept, d.log)
+	d := desk{kept: &testkit.Kept{State: State{Bookmarks: marks}}, books: &commonkit.Notebooks[string]{}, log: &commonkit.Log{}}
+	d.Desk = Open(testkit.Sources(), d.kept, d.books, d.log)
 	return d
 }
 
@@ -66,11 +67,15 @@ func TestOpensOnTheFrontPage(t *testing.T) {
 	same(t, "the element after it", again.TheTable().Name, "Iron")
 }
 
-// FR-001: 1.0.0 has two subjects.
+// FR-001.
 func TestTheSubjects(t *testing.T) {
 	t.Parallel()
-	same(t, "subjects", len(Subjects), 2)
-	same(t, "their names", Subjects[0].String()+" "+Subjects[1].String(), "Elements Nuclides")
+	same(t, "subjects", len(Subjects), 4)
+	names := ""
+	for _, s := range Subjects {
+		names += s.String() + " "
+	}
+	same(t, "their names", names, "Elements Nuclides Phases Materials ")
 }
 
 // FR-006: bookmarks are listed the latest first, are there after a restart,
@@ -115,6 +120,32 @@ func TestBookmarks(t *testing.T) {
 	same(t, "a page can be kept", keeps, true)
 }
 
+// The pages of the substances and the materials are kept as they are.
+func TestBookmarksOfSubstancesAndMaterials(t *testing.T) {
+	t.Parallel()
+	d := opened()
+	d.Show(Phases)
+	d.Keep()
+	d.OpenSubstance(argon)
+	d.Keep()
+	d.Path(true)
+	d.Keep()
+	d.Path(false)
+	d.Keep()
+	d.Show(Materials)
+	d.Keep()
+	d.OpenMaterial(2)
+	d.Keep()
+	d.BesideMaterial(1, 3)
+	d.Keep()
+	after := opened(d.kept.State.Bookmarks...)
+	all, _ := after.Bookmarks()
+	same(t, "their names", labels(all, func(l Listed) string { return l.Name }),
+		"Graphene beside C₆₀ fullerene; Graphene; The materials; Argon at one pressure; Argon at one temperature; Argon at a state; The phase diagrams")
+	after.Return(4)
+	same(t, "the path kept", after.ThePath().Warm, true)
+}
+
 // FR-007: a bookmark that cannot be saved is said and logged; nothing changes.
 func TestABookmarkThatCannotBeSaved(t *testing.T) {
 	t.Parallel()
@@ -132,7 +163,7 @@ func TestABookmarkThatCannotBeSaved(t *testing.T) {
 func TestAStateThatCannotBeUsed(t *testing.T) {
 	t.Parallel()
 	log := &commonkit.Log{}
-	d := Open(testkit.Sources(), &testkit.Kept{Err: errFull}, log)
+	d := Open(testkit.Sources(), &testkit.Kept{Err: errFull}, &commonkit.Notebooks[string]{}, log)
 	if d.Page().Subject != Front || !log.Says("the bookmarks: "+errFull.Error()) {
 		t.Error("an unreadable state is not told")
 	}
@@ -166,6 +197,7 @@ func TestFind(t *testing.T) {
 	for typed, want := range map[string]string{
 		"14c": "Carbon-14", "C-14": "Carbon-14", "carbon 14": "Carbon-14", "sulph": "Sulfur", "sulf": "Sulfur", "fe": "Iron",
 		"aluminum": "Aluminium", "cesi": "Caesium", "26": "Iron", "u 23": "Uranium-230", "neutron": "Neutron", "294": "Livermorium-294",
+		"ice": "Ice", "h2o": "Water", "nacl": "Sodium chloride", "c60": "C₆₀ fullerene", "arg": "Argon", "graphi": "Graphite", "co2": "Carbon dioxide",
 	} {
 		s := d.Find(typed)
 		if len(s.Rows) == 0 || s.Rows[0].Name != want || s.None != "" {
@@ -174,15 +206,23 @@ func TestFind(t *testing.T) {
 		}
 		d.Look(s.Rows[0].At)
 		got := d.TheElement().Name
-		if d.Page().Subject == Nuclides {
+		switch d.Page().Subject {
+		case Nuclides:
 			got = d.TheNuclide().Name
+		case Phases:
+			got = d.TheSubstance().Name
+		case Materials:
+			got = d.TheMaterial().Name
 		}
 		same(t, "opening "+typed, got, want)
 	}
+	same(t, "what each is", labels(d.Find("silicon").Rows, func(l Listed) string { return l.Under }), "Si, element 14; Material, Si")
+	same(t, "a substance", labels(d.Find("he").Rows[:1], func(l Listed) string { return l.Name }), "Helium")
+	same(t, "a formula with figures", d.Find("h2o").Rows[0].Under, "Phases of H₂O")
 	if s := d.Find(""); len(s.Rows) != 0 || s.None != "" {
 		t.Errorf("nothing typed finds %v", s)
 	}
-	if s := d.Find("zzz"); s.None != "No element or nuclide is called zzz." || s.Typed != "zzz" {
+	if s := d.Find("zzz"); s.None != "Nothing here is called zzz." || s.Typed != "zzz" {
 		t.Errorf("zzz: %+v", s)
 	}
 	same(t, "typing", Entered("1", "4", false)+Entered("14", "", true), "141")
@@ -206,7 +246,11 @@ func TestAboutTheseFigures(t *testing.T) {
 	of := read()
 	d.Show(Nuclides)
 	nuclides := read()
-	same(t, "the front page has both", front, of+"\n"+nuclides)
+	d.Show(Phases)
+	phases := read()
+	d.Show(Materials)
+	materials := read()
+	same(t, "the front page has them all", front, strings.Join([]string{of, nuclides, phases, materials}, "\n"))
 	for _, want := range []string{"Wikipedia's data box", "CC BY-SA 4.0", "LiveChart of Nuclides", "11 melting points, 16 boiling points, 19 electronegativities, 9 electron affinities and 23 heats conducted", "not fit for"} {
 		if !strings.Contains(of, want) {
 			t.Errorf("the elements' page lacks %q", want)
@@ -217,6 +261,8 @@ func TestAboutTheseFigures(t *testing.T) {
 			t.Errorf("the nuclides' page lacks %q", want)
 		}
 	}
+	has(t, phases, "CoolProp", "MIT licence", "International Association for the Properties of Water and Steam", "Helium-4 from 2.1768 K", "No figures"[3:])
+	has(t, materials, "CC BY-SA 4.0", "Crystallography Open Database", "public domain", "142 pm")
 }
 
 // FR-002 and FR-003: each page's heading, kind of figure and credit.
@@ -226,7 +272,7 @@ func TestTheFrame(t *testing.T) {
 	check := func(title, kind string, credits ...string) {
 		t.Helper()
 		same(t, "the title", d.Title(), title)
-		same(t, "the head", d.Head(), Head{d.Page().Subject, title, kind, d.Credit(), d.Inner()})
+		same(t, "the head", d.Head(), Head{d.Page().Subject, title, kind, d.Credit(), d.Inner(), NotesTitle})
 		same(t, "the kind", d.Kind(), kind)
 		for _, c := range credits {
 			if !strings.Contains(d.Credit(), c) {
@@ -244,4 +290,15 @@ func TestTheFrame(t *testing.T) {
 	check("Nuclides", "Evaluated", "IAEA LiveChart of Nuclides")
 	d.OpenNuclide()
 	check("Nuclides", "Evaluated", "IAEA", "Wikipedia")
+	d.Show(Phases)
+	check("Phases", "Worked out", "CoolProp, MIT licence", "papers named on each page")
+	d.OpenSubstance(water)
+	check("Phases", "Worked out", "Wagner", "CoolProp")
+	same(t, "the article", d.Article(), "Water")
+	d.Show(Materials)
+	check("Materials", "Measured", "authors are named")
+	d.OpenMaterial(0)
+	check("Materials", "Measured", "Arblaster, 2018", "Wikipedia, CC BY-SA 4.0")
+	d.BesideMaterial(1, 1)
+	check("Two materials", "Measured", "Wikipedia")
 }

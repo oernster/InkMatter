@@ -27,7 +27,9 @@ const (
 	NavContents = iota
 	NavFirst
 	NavFind
+	NavNotes
 	NavBookmarks
+	NavBack // out of a question
 )
 
 // Margin is the empty edge at each side of a screen; Side that of a portrait
@@ -41,9 +43,9 @@ const (
 // LongPx or more; what is smaller labels a drawing, notes, counts or credits.
 const (
 	AppPx     = 120
-	TilePx    = 72
 	NamePx    = 68
 	TitlePx   = 64
+	TilePx    = 62
 	CountPx   = 60
 	ReadPx    = 52
 	KindPx    = 50
@@ -100,6 +102,15 @@ type Geometry struct {
 	Region  Region
 	Nuclide Nuclide
 	Lists   Lists
+
+	Phases    Phases
+	Substance Substance
+	Setting   Setting
+	Path      Path
+	Shelves   Shelves
+	Material  Material
+	Solids    Solids
+	Notes     Notes
 }
 
 // Wide reports whether g is the landscape layout.

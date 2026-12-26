@@ -1,7 +1,8 @@
 # Architecture
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
-are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
+of the elements and nuclides are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for
+each layout; those of the phases, the materials and the notes are golden images.
 
 ## 1. Invariants
 
@@ -12,7 +13,7 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 | I-3 | One home for colours, `internal/ui/theme`; pure hues, black, white and greys only | the same guard; `internal/ui/theme/theme_test.go` |
 | I-4 | No user-specific data in source, tests or docs | the same guard |
 | I-5 | No Go file over 400 lines; none in the 381 to 399 band | the same guard |
-| I-6 | The data is made only from the table whose SHA-256 is written in `cmd/packmatter` and from the page revisions in its `pages.json` | the shared `pinned` tests; `sources_test.go` (`TestPagesAtTheirRevisions`) |
+| I-6 | The data is made only from files whose SHA-256 is written in `cmd/packmatter` and from the page revisions in its `pages.json` and `materials.json` | the shared `pinned` tests; `sources_test.go` (`TestPagesAtTheirRevisions`) |
 | I-7 | A figure is written with the digits its source gives and no more | `figures_test.go` (`TestANumberKeepsItsDigits`) |
 | I-8 | Every built-in sentence is in its article's recorded revision word for word | `cmd/packmatter` refuses any other; `sources_test.go` (`TestSentencesAreHeldToTheirArticles`) |
 | I-9 | A figure its source does not have is "not known" or "?", never 0 | `internal/application/elements_test.go` (`TestAnElement`), `nuclides_test.go` (`TestEveryHalfLifeSaysWhatItsSourceDoes`) |
@@ -20,6 +21,9 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 | I-11 | An article that comes once the reader has moved on never takes the screen | `reading_test.go` (`TestAnArticleThatComesLate`) |
 | I-12 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `reading_test.go` (`TestReadingFaults`), `app_test.go` (`TestAFault`) |
 | I-13 | Every screen draws exactly as its golden image; no word is cut | `cmd/screenshot/main_test.go`, `tests/fit` |
+| I-14 | A state outside its equation's range has no figures, only the range | `phases_test.go` (`TestWhyThereAreNoFigures`) |
+| I-15 | A sheet's figures never stand beside a solid's as if alike | `materials_test.go` (`TestTwoMaterials`) |
+| I-16 | Ink that cannot be saved stays on the page and is said to be unsaved | the shared `ui/writing` tests (`TestInkThatCannotBeSaved`) |
 
 ## 2. Layers
 
@@ -30,10 +34,14 @@ internal/domain/
                             a property spread over seven bands
   nuclides                  the nuclides, their half-lives and bands, what a decay
                             leaves, how much is left after a time
+  fluids                    equations of state: a substance's phase and figures from two
+                            of temperature, pressure and volume; its borders and paths
+  materials                 a solid's figures with their conditions; its cell, sheet or
+                            molecule laid out as balls and joins
   passage                   sentences of an article with its revision
 internal/application        what the app does: Desk (the page of each subject, the
-                            bookmarks, saved at every change), the lists and every word a
-                            page shows
+                            bookmarks, saved at every change), what is written about each
+                            thing, the lists and every word a page shows
 internal/infrastructure/
   packed                    the data built in and the format it is written and read in
   sources                   the published pages and table made into that data
@@ -65,11 +73,19 @@ kept with it, as are the words predicted, calculated and extrapolated. The IAEA'
 of ground states is checked against its SHA-256; its limits, estimates and missing values
 are kept as they are. The sentences are read against the articles they name.
 
+The equations are CoolProp's files of one release, each checked by its SHA-256. A term this
+app does not know stops the command. The materials are written by hand in
+`cmd/packmatter/materials.json`, each figure with the source's own words, which the command
+looks for in the page before it takes the figure. Three crystals are read from files of the
+Crystallography Open Database, checked likewise.
+
 | File | Holds | Size |
 |---|---|---|
 | `elements.json` | 118 elements | 0.20 MB |
 | `nuclides.bin` | 3,386 nuclides with the day the table was taken | 0.08 MB |
 | `words.json` | 175 passages: 118 of elements, 57 of nuclides | 0.04 MB |
+| `fluids.json` | the equations of six substances | 0.03 MB |
+| `materials.json` | 16 materials with their words and the places of their atoms | 0.02 MB |
 
 `packed.Load` reads them at the start and trusts nothing in them: every count is
 capped before memory is set aside.
@@ -89,11 +105,13 @@ Asking for another gives the first up.
 
 | File | Holds |
 |---|---|
-| `~/.config/inkmatter/state.json` | the bookmarks |
+| `~/.config/inkmatter/state.json` | the bookmarks, the order of the notes, the pens as they were last left |
+| `~/.config/inkmatter/notes/` | one file for each thing written about |
 | `~/.cache/inkmatter/articles/` | one file an article, with an index |
 | `~/.cache/inkmatter/pictures/` | each picture as fetched |
 
-Every file is written whole or not at all. Nothing is ever removed to save space.
+Every file is written whole or not at all. Nothing is ever removed to save space. Notes that
+cannot be read are moved aside and kept.
 
 ## 4. What comes from the shared module
 
@@ -103,7 +121,9 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | `domain/letters`, `ui/keys` | finding by letters, the keys |
 | `infrastructure/packing`, `pinned`, `answers`, `wikipedia` | the data's format, its table by SHA-256, the pages' answers kept, checking the sentences |
 | `infrastructure/launch`, `statefile`, `awake`, `genicon` | the start, the state file, staying awake while fetching, the launcher icon |
-| `domain/surface`, `infrastructure/qtfb` | the screen: turns and taps |
+| `domain/ink`, `application/notebook`, `infrastructure/notebooks`, `ui/writing` | the notes: strokes, tools, undo, saving, the page written on and its loop |
+| `infrastructure/marker` | the pen's pressure and tilt |
+| `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `ui/canvas`, `ui/theme`, `ui/spots` | drawing, the pure hues, the places that answer a tap |
 | `ui/screens` | the menu, About, Licence, messages, the controls along the foot, the paged story that an article is |
 | `testkit`, `archtest` | golden images, the fake screen, the stand-in Wikipedia, the guards |
@@ -124,6 +144,11 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | A figure's digits | kept as text and as whole numbers with a power of ten | floating point alone | 12.0 and 12 are not the same measurement |
 | Very short half-lives | worked out from the width, with the width told | left out | the source gives the width alone |
 | Words | Wikipedia's sentences, unchanged | text written for the app | each can be checked against its article |
+| Fluids' figures | the published equations solved on the tablet | tables made beforehand | no error from reading between points; any state in range can be asked for |
+| The nearest digits to the critical point | said to be too near to tell | what the solver last reached | density changes there without end; a figure would look exact |
+| Paths and borders | worked out once and kept while the app runs | again at each page | a path of 2,000 states takes up to half a second on the tablet |
+| Atoms' balls | one size for all of a drawing | sizes by element | the drawing shows where atoms are; the page says so |
+| What is written about | a thing, by its key | a page | a note on water is there whatever state it is set to |
 | Kind of figure | a word on every page | one note in About | a measurement and an estimate look alike |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

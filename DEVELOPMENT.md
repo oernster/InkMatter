@@ -95,6 +95,7 @@ which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
 | Articles and pictures | `/home/root/.cache/inkmatter/` |
 | The log | `/home/root/.cache/inkmatter/inkmatter.log` |
 | The bookmarks | `/home/root/.config/inkmatter/state.json` |
+| The notes, one file for each thing written about | `/home/root/.config/inkmatter/notes/` |
 
 ```powershell
 ssh root@<tablet address> "tail -n 40 /home/root/.cache/inkmatter/inkmatter.log"
@@ -110,8 +111,9 @@ go run ./cmd/screenshot -out build
 
 `internal/infrastructure/packed/data` is made by a command, never by hand. It reads
 Wikipedia's pages at the revisions of `cmd/packmatter/pages.json`, downloads the IAEA's
-table of ground states, checks that against the SHA-256 written in the command, then
-checks every sentence of `words.json` against its article's revision:
+table of ground states, CoolProp's files of six fluids and three files of the
+Crystallography Open Database, checks each against the SHA-256 written down for it, then
+checks every sentence against its article's revision:
 
 ```powershell
 go run ./cmd/packmatter
@@ -136,7 +138,10 @@ It prints the new SHA-256. Write that and the day into `cmd/packmatter/main.go`.
 counts in the tests belong to the table they were made from, so they fail over another
 until they are brought up to date.
 
-One part can be made alone: `elements`, `nuclides` or `words`:
+The materials are written by hand in `cmd/packmatter/materials.json`, each figure with the
+words of its source. The command stops at one whose words are not in the page it names.
+
+One part can be made alone: `elements`, `nuclides`, `fluids`, `materials` or `words`:
 
 ```powershell
 go run ./cmd/packmatter -only elements
@@ -150,7 +155,7 @@ go run ./cmd/packmatter -tell "Iron" -revision 1392980686
 
 ## Removing it
 
-These delete the app, then everything it kept, bookmarks included. They cannot
+These delete the app, then everything it kept, bookmarks and notes included. They cannot
 be undone.
 
 ```powershell
@@ -169,6 +174,8 @@ ssh root@<tablet address> "rm -r /home/root/.config/inkmatter /home/root/.cache/
 | "Wikipedia is busy; try again later" | Wikipedia asked the app to wait | try again later; the rest of the atlas is not affected |
 | "Cannot reach <address> over SSH." | the tablet is asleep, off the network or the address changed | wake it, check its address |
 | "Copying the app failed" | the binary is in use | close InkMatter, deploy again |
+| "The old pages are unreadable; they are kept." | a file of notes is damaged | the old file is in `notes`, its name ending in `.unread` |
+| "Not saved yet. Done twice leaves it unsaved." | a file of notes could not be written | the log says why; it is tried again at each change |
 | A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |
 
 ## Versioning

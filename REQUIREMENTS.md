@@ -29,7 +29,6 @@ on the next one starts after it.
 
 Won't this time:
 
-- Handwritten notes in 1.0.0: they come in 1.1.0 (FR-100).
 - Nuclear isomers: phase 1 holds ground states only.
 - Mixtures, reactions, ionised gases and dissociation in the phase explorer.
 - Links to InkCosmos.
@@ -52,7 +51,7 @@ Out of scope (decided, not deferred):
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
 | Subject | One part of the atlas, with a tile of its own on the front page |
-| Kind | What stands behind a figure: Measured, Evaluated (experts' choice among measurements), Calculated (from a published equation), Estimated (from trends) or Schematic (a drawing that explains, not to scale) |
+| Kind | What stands behind a figure: Measured, Evaluated (experts' choice among measurements), Worked out (from a published equation), Estimated (from trends) or Schematic (a drawing that explains, not to scale) |
 | Element | All atoms with one number of protons, Z |
 | Nuclide | One sort of nucleus: Z protons and N neutrons in the ground state; A is Z + N |
 | Standard atomic weight | The mean mass of an element's atoms in ordinary materials beside a twelfth of carbon-12's; a range where materials differ |
@@ -70,13 +69,15 @@ Out of scope (decided, not deferred):
   <https://www-nds.iaea.org/relnsd/vcharthtml/api_v0_guide.html>
 - Wikipedia: <https://en.wikipedia.org>
 - CoolProp: <https://github.com/CoolProp/CoolProp>
+- IAPWS R14-08(2011), the melting and sublimation of ice: <https://www.iapws.org>
 - Crystallography Open Database: <https://www.crystallography.net/cod/>
 - InkCosmos: REQUIREMENTS.md, the nearest app in shape
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
 - WildFolio: REQUIREMENTS.md, its handwriting notebook
 - The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): `-FRONT`,
   `-TABLE`, `-PROPERTY`, `-ELEMENT`, `-COMPARE`, `-TOWERS`, `-TOWER-CARBON`,
-  `-TOWER-IRON`, `-TOWER-MERCURY`, `-CHART`, `-REGION`, `-NUCLIDE`
+  `-TOWER-IRON`, `-TOWER-MERCURY`, `-CHART`, `-REGION`, `-NUCLIDE`. Those of phase 2 were
+  approved from the app's own drawings, which are its golden images
 
 ## 2. Overall description
 
@@ -104,7 +105,9 @@ The sources, measured on a computer on 2026-12-26:
 | Conditions in them | Density is written with its temperature or its form ("graphite: 2.266"); carbon has a sublimation point and no melting point |
 | Wikipedia's other element tables | Electron configurations, electron affinities, oxidation states and standard atomic weights with their ranges, each a page of its own |
 | IAEA ground states | 3,386 rows in 0.9 MB: 244 stable, 179 with no half-life, 166 with a limit or an approximate half-life; 808 masses estimated from trends |
-| CoolProp's fluids | 139, each a file of published coefficients with its range; water's and nitrogen's hold a melting curve as well |
+| CoolProp's fluids | 139, each a file of published coefficients with its range; water's and nitrogen's hold a melting curve as well. In release 8.1.0 water's file has two figures of a melting pressure the wrong way round beside IAPWS's own |
+| Crystallography Open Database | Files of one sort say only that their contributors placed them in the public domain; others carry a narrower notice. A file for quartz (1538064) holds places that do not fit its own cell, so 1011097 is used |
+| The equations on the tablet | One state in at most 0.41 ms; a boiling line of 300 points in at most 51 ms; a path of 2,000 states in at most 0.49 s |
 
 Sources in the original plan that were turned down are in Appendix A.
 
@@ -132,7 +135,6 @@ Sources in the original plan that were turned down are in Appendix A.
 | ID | Assumption | Checked by | Confirm by |
 |---|---|---|---|
 | A-1 | The table's cells of pure colour and the chart's small squares read well on the panel | The user, on the tablet | The first build shown on the tablet |
-| A-2 | The fluid equations can be solved on the tablet within NFR-SPEED-001 | A timing run on the tablet | Before phase 2's mock-ups |
 
 ## 3. Requirements
 
@@ -144,11 +146,11 @@ is needed for that phase's release.
 **FR-001 Front page** (Must, phase 1)
 InkMatter shall show a front page with one tile for each subject in that release; a
 tap on a tile opens its subject.
-Acceptance: 1.0.0 shows two tiles.
+Acceptance: 1.0.0 shows two tiles, 1.1.0 four.
 
 **FR-002 Kind of figure** (Must, phase 1)
 InkMatter shall show on every subject's page the word Measured, Evaluated,
-Calculated, Estimated or Schematic for what is showing.
+Worked out, Estimated or Schematic for what is showing.
 Acceptance: inspection of the golden images of every subject in both layouts.
 
 **FR-003 Credit** (Must, phase 1)
@@ -187,7 +189,7 @@ new layout.
 **FR-009 Start on the front page** (Must, phase 1)
 When InkMatter starts, it shall show the front page. When the reader taps a subject's
 tile, InkMatter shall show the page that subject opens on: the table for Elements, the
-towers for Nuclides. Until it is closed, the element chosen and the table's colouring stay
+towers for Nuclides, the six substances for Phases, the shelves for Materials. Until it is closed, the element chosen and the table's colouring stay
 as they were left.
 Decision (the user, 2026-12-26): a tile leads to its subject's first page, never to the
 page inside it that was left.
@@ -219,10 +221,10 @@ first time.
 
 **FR-014 Find** (Must, phase 1)
 When the reader enters letters or figures on the shared keys, InkMatter shall list the
-elements and nuclides that match: a name's word starting with them, a symbol, an
-atomic number or a nuclide written as "carbon-14", "C-14" or "14C".
+elements, nuclides, substances and materials that match: a name's word starting with
+them, a symbol, an atomic number or a nuclide written as "carbon-14", "C-14" or "14C".
 Acceptance: "14c" lists carbon-14 first; "sulph" and "sulf" both list sulfur; "fe"
-lists iron first.
+lists iron first; "carb" lists carbon and carbon dioxide.
 
 **FR-015 Nothing found** (Must, phase 1; the failure path of FR-014)
 If nothing matches, then InkMatter shall say so and keep what was entered.
@@ -394,7 +396,7 @@ grey.
 
 ### 3.4 Phase 2: Phases
 
-Mock-ups of phase 2 are approved before it is built.
+Its drawings, like those of 3.5 and 3.6, were approved on 2026-12-26.
 
 **FR-060 The phase diagram** (Must)
 InkMatter shall draw a substance's phases by temperature and pressure (logarithmic) with
@@ -415,7 +417,7 @@ within 0.01%.
 
 **FR-063 The third is worked out** (Must)
 InkMatter shall let the reader set two of temperature, pressure and volume and shall mark
-the third as calculated.
+the third as worked out.
 Acceptance: no control changes the third.
 
 **FR-064 On the boundary** (Must; a failure path of FR-061)
@@ -454,7 +456,8 @@ Acceptance: graphene's sheet value is never shown beside copper's in one unit.
 
 **FR-083 A structure drawn** (Must)
 InkMatter shall draw a material's unit cell from its published structure in two fixed views
-with its axes, its edges in picometres and the authors of the structure named.
+with the cell's outline, its edges in picometres and the authors of the structure named. A
+sheet is drawn as a piece of it and a molecule whole.
 Acceptance: diamond's edge is 356.7 pm.
 
 ### 3.6 Phase 2: Handwritten notes
@@ -545,16 +548,18 @@ in About these figures.
   its form, conditions and the revision of the page it came from.
 - **Nuclides:** the IAEA's ground states with their marks for limits, estimates and
   missing values kept as they are and the date they were taken.
-- **Fluids (phase 2):** the coefficients of each published equation, its range and its
-  check values.
-- **State kept on the tablet:** the bookmarks and articles; from phase 2 the notes. They
-  stay until the reader deletes them; there is no storage limit.
+- **Fluids:** the coefficients of each published equation, its range and the borders of its
+  solid.
+- **Materials:** the figures of each as its source writes them, with their conditions, their
+  words and the places of the atoms in its cell.
+- **State kept on the tablet:** the bookmarks, the notes, the pens as last left and
+  articles. They stay until the reader deletes them; there is no storage limit.
 
 ## 4. Other requirements
 
 ### 4.1 Legal
 
-The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md will set
+The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md sets
 out:
 
 | Source | Terms as read on 2026-12-26 |
@@ -562,7 +567,8 @@ out:
 | IAEA LiveChart | Copying for commercial and non-commercial products allowed with acknowledgement of the IAEA |
 | Wikipedia | CC BY-SA 4.0; pictures carry their own licences |
 | CoolProp's fluid files | MIT |
-| Crystallography Open Database | CC0 by its own page; some files carry a narrower notice, so each is read (OQ-3) |
+| Crystallography Open Database | Each file by its own notice: only those placed in the public domain by their contributors are used, with nothing narrower beside it |
+| IAPWS's releases | May be published in whole or in part with acknowledgement of the association |
 
 InkMatter is not connected with any of them and uses no emblem of theirs.
 
@@ -598,8 +604,6 @@ guessed past a source's end.
 |---|---|---|---|
 | OQ-1 | Which free source gives spectral lines, NIST's being closed? | Research by the maintainer | FR-140, before phase 3's mock-ups |
 | OQ-2 | May NIMS's superconductor data be passed on? Its server did not answer on 2026-12-26 | Its terms, read by the maintainer | FR-120, before phase 3's mock-ups |
-| OQ-3 | Which structures carry no narrower notice than CC0? | The header of each file chosen | FR-083, before phase 2's data is made |
-| OQ-4 | May IAPWS's boundary equations be passed on? No terms were found on the page read | The release documents themselves | FR-060 and FR-180, before phase 2's data is made |
 
 ## Appendix C: Traceability
 
@@ -640,9 +644,22 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-048 | the golden images |
 | FR-049 | `domain/nuclides`: `TestAnElementIsShownByItsLongestLived`; `ui/app`: `TestComparing` |
 | FR-050 | `application`: `TestOneTower`; `ui/layout`: `TestATowerStandsInItsPlace`, `TestASlabIsTappedWhereItIsDrawn`; `ui/app`: `TestOneTower`; `tests/fit`: `TestEveryTowerFits` |
-| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.05 to 0.83 seconds |
-| NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: 0.05 seconds to read the data, 0.31 to draw the first page |
+| FR-060 | `domain/fluids`: `TestBoilingAgreesWithThePapers`, `TestTheSolidsBorders`; `application`: `TestTheDiagrams`, `TestThePhasesAreNamedWhereTheyAre` |
+| FR-061 | `domain/fluids`: `TestWaterAgreesWithItsCheckValues`, `TestAStateByTemperatureAndPressure`; `application`: `TestOneSubstance` |
+| FR-062, FR-063 | `domain/fluids`: `TestTheThirdIsWorkedOut`, `TestTwoPhasesStandTogether`; `application`: `TestTwoTellTheThird`, `TestTyping`, `TestWhatIsWorkedOut`; `ui/app`: `TestThePhases`, `TestAQuantityAskedFor` |
+| FR-064 | `application`: `TestOnTheBoilingLine` |
+| FR-065 | `domain/fluids`: `TestOutsideTheRange`; `application`: `TestWhyThereAreNoFigures`, `TestAStateThatCannotBe`, `TestTooNearTheCriticalPoint` |
+| FR-066 | `domain/fluids`: `TestHeating`, `TestSqueezing`; `application`: `TestAPathAtOnePressure`, `TestAPathAtOneTemperature`, `TestEveryPath`; `ui/app`: `TestThePaths` |
+| FR-080, FR-081 | `application`: `TestTheShelves`, `TestOneMaterial`; `infrastructure/sources`: `TestAMaterialIsHeldToItsSource`; `ui/app`: `TestTheMaterials` |
+| FR-082 | `application`: `TestTwoMaterials` |
+| FR-083 | `domain/materials`: `TestTheStructures`, `TestTheCrystalsReadFromFiles`; `infrastructure/sources`: `TestACrystalIsRead`; the golden images |
+| FR-100 | `application`: `TestNotes`, `TestSeveralPagesOfNotes`, `TestThePenIsKept`; `ui/app`: `TestTheNotes` |
+| FR-101 | WildFolio's own gate over the shared notebook |
+| FR-102 | the shared `ui/writing`: `TestInkThatCannotBeSaved` |
+| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.04 to 1.51 seconds |
+| NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: 0.05 seconds to read the data, 1.06 to draw the first page |
 | NFR-ACCURATE-001 | making the data again; `infrastructure/sources`: `TestAFigureAsItIsWritten` |
+| NFR-ACCURATE-002 | `domain/fluids`: `TestWaterAgreesWithItsCheckValues`, `TestBoilingAgreesWithThePapers` |
 | NFR-DIGITS-001 | `domain/figures`: `TestANumberKeepsItsDigits`; `domain/elements`: `TestACellsFigureIsShort` |
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys`; `tests/structural`: `TestTheTreeKeepsEveryInvariant` |
 | NFR-COLOUR-002 to NFR-COLOUR-004 | the shared `ui/theme` and `qtfb` tests; the golden images |

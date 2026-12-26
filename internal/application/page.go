@@ -14,11 +14,13 @@ const (
 	Front Subject = iota
 	Elements
 	Nuclides
+	Phases
+	Materials
 	subjects
 )
 
 // Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{Elements, Nuclides}
+var Subjects = []Subject{Elements, Nuclides, Phases, Materials}
 
 // ElementsView is a page about the elements.
 type ElementsView int
@@ -65,9 +67,11 @@ type NuclidesAt struct {
 // Page is what is showing with where each subject was left since the atlas
 // opened. A bookmark is one with its own subject's place alone.
 type Page struct {
-	Subject  Subject
-	Elements ElementsAt
-	Nuclides NuclidesAt
+	Subject   Subject
+	Elements  ElementsAt
+	Nuclides  NuclidesAt
+	Phases    PhasesAt
+	Materials MaterialsAt
 }
 
 // What each subject shows the first time (FR-009).
@@ -88,13 +92,22 @@ const (
 
 // alone is p with nothing of the subject not showing.
 func (p Page) alone() Page {
-	one := Page{Subject: p.Subject}
-	if p.Subject == Elements {
-		one.Elements = p.Elements
-	} else {
-		one.Nuclides = p.Nuclides
+	return Page{Subject: p.Subject}.with(p)
+}
+
+// with is p with the place in its subject that from has.
+func (p Page) with(from Page) Page {
+	switch p.Subject = from.Subject; p.Subject {
+	case Elements:
+		p.Elements = from.Elements
+	case Nuclides:
+		p.Nuclides = from.Nuclides
+	case Phases:
+		p.Phases = from.Phases
+	case Materials:
+		p.Materials = from.Materials
 	}
-	return one
+	return p
 }
 
 // usable is p with whatever does not hold replaced by where its subject opens
@@ -125,6 +138,7 @@ func (d *Desk) usable(p Page) Page {
 	if !n.showing(n.Z, n.N) {
 		n.centre(d.Chart)
 	}
+	p.Phases, p.Materials = d.usablePhases(p.Phases), d.usableMaterials(p.Materials)
 	return p
 }
 
@@ -146,11 +160,5 @@ func (n *NuclidesAt) showing(z, of int) bool {
 
 // Return shows the bookmark in place i.
 func (d *Desk) Return(i int) {
-	m := d.marks[i]
-	d.page.Subject = m.Subject
-	if m.Subject == Elements {
-		d.page.Elements = m.Elements
-	} else {
-		d.page.Nuclides = m.Nuclides
-	}
+	d.page = d.page.with(d.marks[i])
 }

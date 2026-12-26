@@ -12,40 +12,44 @@ import (
 	"inkmatter/internal/ui/theme"
 )
 
-// Front draws the front page: a tile for each subject (FR-001). The one of the
-// nuclides has their towers on it.
-func (p *Painter) Front(towers application.TowersPage) Drawn {
-	const edge = 4
+// Front draws the front page: a tile for each subject with a drawing of its own
+// (FR-001).
+func (p *Painter) Front(of application.FrontPage) Drawn {
+	const edge, dot, phasesTall = 4, 9, 1 / 1.55
 	s, at := p.sheet(), p.g.Front
 	mid := s.g.Width / 2
 	s.picture(p.mark, at.Mark)
 	s.StyledText(p.about.Title, mid, at.NameY, layout.AppPx, canvas.SerifBold, theme.Black, canvas.Middle)
 	s.StyledText(application.Subtitle, mid, at.TagY, layout.LabelPx, canvas.SerifItalic, theme.Black, canvas.Middle)
-	for i, of := range application.Subjects {
+	for i, subject := range application.Subjects {
 		t := at.Tiles[i]
 		s.Panel(t.Box, 0, edge, theme.White, theme.Black)
-		if of == application.Elements {
-			s.families(t.Art)
-		} else {
-			s.towers(small(t.Box), towers.Towers)
+		switch subject {
+		case application.Elements:
+			const tall = 0.72 // of its width
+			s.families(shaped(t.Art, tall))
+		case application.Nuclides:
+			s.towers(small(t.Art), of.Towers.Towers)
+		case application.Phases:
+			r := shaped(t.Art, phasesTall)
+			s.diagram(r, of.Diagram, dot)
+			s.regions(r, of.Diagram.Letters)
+		case application.Materials:
+			s.solid(t.Art, of.Solid, tileView(of.Solid))
 		}
-		s.StyledText(of.String(), t.Box.Min.X+t.Box.Dx()/2, t.NameY, layout.TilePx, canvas.SansBold, theme.Black, canvas.Middle)
+		s.StyledText(subject.String(), t.Box.Min.X+t.Box.Dx()/2, t.NameY, layout.TilePx, canvas.SansBold, theme.Black, canvas.Middle)
 		s.Spot(t.Box, Open, i)
 	}
-	s.Fill(image.Rect(0, s.g.NavRule, s.g.Width, s.g.NavRule+ruleWidth), theme.Black)
-	wide := s.StyledWidth(find.label, layout.ReadPx, canvas.Sans)
-	s.alone(bookmarks, layout.Margin)
-	s.alone(find, mid-wide/2-layout.TilePx)
-	return s.menu()
+	return s.along(bookmarks, find, notes)
 }
 
-// alone draws one control along the foot.
-func (s *sheet) alone(of control, x int) {
-	const signX, signY, wordX, wordY = 28, 38, 70, 57
-	y := s.g.NavY
-	of.sign.draw(s.Within(1, image.Pt(x+signX, y+signY)))
-	end := s.StyledText(of.label, x+wordX, y+wordY, layout.ReadPx, canvas.Sans, theme.Black, canvas.Start)
-	s.Spot(image.Rect(x, y, end, s.g.MenuControl.Max.Y), Go, of.nav)
+// shaped is as much of the middle of r as has a height of tall for each unit of
+// its width.
+func shaped(r image.Rectangle, tall float64) image.Rectangle {
+	w := min(r.Dx(), int(float64(r.Dy())/tall))
+	h := int(float64(w) * tall)
+	x, y := r.Min.X+(r.Dx()-w)/2, r.Min.Y+(r.Dy()-h)/2
+	return image.Rect(x, y, x+w, y+h)
 }
 
 // families draws a small periodic table in its families' colours.
@@ -56,19 +60,18 @@ func (s *sheet) families(r image.Rectangle) {
 	}
 }
 
-// small is how the towers stand on a tile.
-func small(box image.Rectangle) layout.Isometric {
+// small is how the towers stand inside r.
+func small(r image.Rectangle) layout.Isometric {
 	const (
 		slab, slope, pitch, line = 0.045, 0.5, 1.6, 2
-		side, head, name         = 120, 190, 130 // of the tile, kept free
-		deep                     = 33*slope + 2  // cells from the furthest corner to the nearest
-		wide                     = 32.4          // cells from side to side
-		off, over                = 1.8, 1.6      // the corner from the middle; the tallest over it
+		deep                     = 33*slope + 2 // cells from the furthest corner to the nearest
+		wide                     = 32.4         // cells from side to side
+		off, over                = 1.8, 1.6     // the corner from the middle; the tallest over it
 	)
 	across := math.Cos(math.Pi / 6)
-	cell := min(float64(box.Dx()-side)/(wide*across), float64(box.Dy()-head)/deep)
+	cell := min(float64(r.Dx())/(wide*across), float64(r.Dy())/deep)
 	return layout.Isometric{
-		X: float64(box.Min.X+box.Dx()/2) - off*cell*across, Y: float64(box.Min.Y) + (float64(box.Dy()-name)-deep*cell)/2 + over*cell,
+		X: float64(r.Min.X+r.Dx()/2) - off*cell*across, Y: float64(r.Min.Y) + (float64(r.Dy())-deep*cell)/2 + over*cell,
 		Side: cell, Slab: slab * cell, Slope: slope, Pitch: pitch, Line: line,
 	}
 }

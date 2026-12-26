@@ -51,11 +51,11 @@ func Draw(from application.Sources, about screens.About, log logging.Logger) ([]
 	}
 	var out []Shot
 	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
-		p, d := paint.New(g, fonts, about), application.Open(from, nowhere{}, log)
+		p, d := paint.New(g, fonts, about), application.Open(from, nowhere{}, &notebooks{}, log)
 		add := func(name string, of paint.Drawn) {
 			out = append(out, Shot{"inkmatter-" + name + "-" + string(g.Layout) + ".png", of.Frame})
 		}
-		add("front", p.Front(d.TheTowers()))
+		add("front", p.Front(d.TheFront()))
 
 		d.Show(application.Elements)
 		d.Choose(iron)
@@ -93,6 +93,9 @@ func Draw(from application.Sources, about screens.About, log logging.Logger) ([]
 		d.Along(passed)
 		add("nuclide", p.Nuclide(d.Head(), d.TheNuclide(), ""))
 		d.Keep()
+
+		matter(add, p, d)
+		written(add, p, d)
 
 		add("find", p.Find(d.Find(sought), 0))
 		rows, keeps := d.Bookmarks()

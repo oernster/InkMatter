@@ -9,6 +9,7 @@ import (
 	shared "remarkablepro-common/ui/theme"
 
 	"inkmatter/internal/domain/elements"
+	"inkmatter/internal/domain/fluids"
 	"inkmatter/internal/domain/nuclides"
 )
 
@@ -71,6 +72,38 @@ var lives = [nuclides.BandCount]color.RGBA{
 
 // Life is the colour of a band of half-lives.
 func Life(band int) color.RGBA { return lives[band] }
+
+// A phase diagram's phases, with the part of helium's under its triple point,
+// where it is superfluid.
+var (
+	phases = [fluids.PhaseCount]color.RGBA{
+		fluids.Solid: shared.Cyan, fluids.Liquid: shared.Blue, fluids.Vapour: shared.White, fluids.Gas: shared.White, fluids.Supercritical: shared.Yellow,
+	}
+	Superfluid = shared.Idle
+)
+
+// Phase is the colour of a phase.
+func Phase(p fluids.Phase) color.RGBA { return phases[p] }
+
+// The parts of a graph: the liquid's line, that of every other phase, the line
+// where two stand together and the ground under the dome where they may.
+var (
+	LiquidLine = shared.Blue
+	OtherLine  = shared.Red
+	Dome       = shared.Green
+)
+
+// atoms are the colours of the elements in the materials.
+var atoms = map[string]color.RGBA{
+	"C": shared.Black, "Si": shared.Orange, "Ge": shared.Green, "Ga": shared.Purple, "As": shared.Yellow, "N": shared.Blue, "Cu": shared.Orange,
+	"Al": shared.Idle, "Fe": shared.Red, "Ti": shared.Cyan, "Na": shared.Purple, "Cl": shared.Green, "Mg": shared.Yellow, "O": shared.Red,
+}
+
+// Atom is the colour of an element's atoms; false for one that has none yet.
+func Atom(symbol string) (color.RGBA, bool) {
+	c, ok := atoms[symbol]
+	return c, ok
+}
 
 // Edge is the colour of a line round a box of colour c, which shows against it.
 func Edge(c color.RGBA) color.RGBA {

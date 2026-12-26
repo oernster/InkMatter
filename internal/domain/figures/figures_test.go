@@ -64,3 +64,24 @@ func TestFiguresAreRaised(t *testing.T) {
 		t.Error("a figure on the line was taken for a raised one")
 	}
 }
+
+// What an equation gives is written plainly and quantities are added to the last
+// place of either.
+func TestFiguresAreAdded(t *testing.T) {
+	t.Parallel()
+	for v, want := range map[float64]string{273.16: "273.16", 1100: "1,100", 0: "0", 0.0100: "0.01", 101325: "101,325", 1e9: "1,000,000,000"} {
+		if got := Plain(v, 9).String(); got != want {
+			t.Errorf("%v is written %s, want %s", v, got, want)
+		}
+	}
+	zero, _ := Parse("273.15")
+	for in, want := range map[string][2]string{"25": {"298.15", "−248.15"}, "-273.15": {"0.00", "−546.30"}, "0.001": {"273.151", "−273.149"}} {
+		d, _ := Parse(in)
+		if up, down := d.Plus(zero).String(), d.Less(zero).String(); up != want[0] || down != want[1] {
+			t.Errorf("%s with %s and without: %s and %s, want %v", in, zero, up, down, want)
+		}
+	}
+	if got := OnLine("C₆₀ H₂O"); got != "C60 H2O" {
+		t.Errorf("on the line it is %s", got)
+	}
+}

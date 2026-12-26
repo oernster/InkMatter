@@ -6,7 +6,12 @@ package application
 import (
 	"slices"
 
+	"remarkablepro-common/application/notebook"
+	"remarkablepro-common/domain/ink"
+
 	"inkmatter/internal/domain/elements"
+	"inkmatter/internal/domain/fluids"
+	"inkmatter/internal/domain/materials"
 	"inkmatter/internal/domain/nuclides"
 	"inkmatter/internal/domain/passage"
 )
@@ -17,7 +22,13 @@ type Logger interface {
 }
 
 // State is what the atlas remembers when it is closed.
-type State struct{ Bookmarks []Page }
+type State struct {
+	Bookmarks []Page
+	// Written are the keys of the notebooks, the latest first; Tools how the pen
+	// was left.
+	Written []string        `json:",omitempty"`
+	Tools   *notebook.Tools `json:",omitempty"`
+}
 
 // Store keeps the state.
 type Store interface {
@@ -27,12 +38,14 @@ type Store interface {
 }
 
 // Sources are what the pages show: the elements, the nuclides with the day their
-// table was taken and the words.
+// table was taken, the fluids, the materials and the words.
 type Sources struct {
-	Table *elements.Table
-	Chart *nuclides.Chart
-	Dated string
-	Book  passage.Book
+	Table     *elements.Table
+	Chart     *nuclides.Chart
+	Dated     string
+	Fluids    []fluids.Substance
+	Materials []materials.Material
+	Book      passage.Book
 }
 
 // Desk is what is showing. Only the run loop uses it.
@@ -47,19 +60,30 @@ type Desk struct {
 	towers  []Tower
 	squares []Square
 	names   []string
-	named   []int // whose each name is
+	named   []int // the row each name leads to
+	// diagrams are each worked out when first shown.
+	diagrams []*Diagram
+
+	notebooks Notebooks
+	kit       *notebook.Kit
+	books     map[string]ink.Book // those read, by their keys
+	wrote     []string            // the keys of the notebooks, the latest first
 }
 
 // Open is the desk on the front page with each subject as it first shows
 // (FR-009) and the bookmarks. A state that cannot be read is logged and leaves
 // none of them.
-func Open(from Sources, store Store, log Logger) *Desk {
+func Open(from Sources, store Store, books Notebooks, log Logger) *Desk {
 	st, err := store.Read()
 	if err != nil {
 		log.Printf("the bookmarks: %v", err)
 	}
-	d := &Desk{Sources: from, store: store, log: log, towers: towersOf(from), squares: squaresOf(from)}
-	d.names, d.named = namesOf(from.Table)
+	d := &Desk{
+		Sources: from, store: store, log: log, towers: towersOf(from), squares: squaresOf(from), diagrams: make([]*Diagram, len(from.Fluids)),
+		notebooks: books, books: map[string]ink.Book{}, wrote: st.Written,
+	}
+	d.kit = notebook.NewKit(st.Tools, func(notebook.Tools) { d.save() }, log)
+	d.names, d.named = namesOf(from)
 	d.page = d.usable(Page{})
 	for _, m := range st.Bookmarks {
 		if m.Subject > Front && m.Subject < subjects {
@@ -70,7 +94,8 @@ func Open(from Sources, store Store, log Logger) *Desk {
 }
 
 func (d *Desk) save() error {
-	err := d.store.Write(State{Bookmarks: d.marks})
+	tools := d.kit.Tools()
+	err := d.store.Write(State{Bookmarks: d.marks, Written: d.wrote, Tools: &tools})
 	if err != nil {
 		d.log.Printf("keeping the bookmarks: %v", err)
 	}
@@ -86,31 +111,54 @@ func (d *Desk) Show(s Subject) {
 	d.First()
 }
 
-// First goes to the page its subject opens on: the table or the towers.
+// First goes to the page its subject opens on: the table or the towers,
+// the substances or the materials.
 func (d *Desk) First() {
 	switch d.page.Subject {
 	case Elements:
 		d.page.Elements.View = TheTable
 	case Nuclides:
 		d.page.Nuclides.View = Towers
+	case Phases:
+		d.page.Phases.View = AllSubstances
+	case Materials:
+		d.page.Materials.View = AllMaterials
 	}
 }
 
 // Inner reports whether another page of the subject leads to the one showing.
 func (d *Desk) Inner() bool {
-	return d.page.Subject == Elements && d.page.Elements.View != TheTable ||
-		d.page.Subject == Nuclides && d.page.Nuclides.View != Towers
+	at := d.page
+	d.First()
+	first := d.page
+	d.page = at
+	return first != at
 }
 
-// Move answers the arrows that go to the element or nuclide before and after: n
-// is -1 or 1. It stays where there is none.
+// Move answers the arrows that go to what stands before and after what is
+// showing: n is -1 or 1. It stays where there is none.
 func (d *Desk) Move(n int) {
-	if d.page.Subject == Elements {
+	switch d.page.Subject {
+	case Elements:
 		if z := d.page.Elements.Element + n; d.Table.Has(z) {
 			d.page.Elements.Element = z
 		}
-		return
+	case Nuclides:
+		d.moveNuclide(n)
+	case Phases:
+		if i := d.page.Phases.Of + n; i >= 0 && i < len(d.Fluids) {
+			view, warm := d.page.Phases.View, d.page.Phases.Warm
+			d.OpenSubstance(i)
+			d.page.Phases.View, d.page.Phases.Warm = view, warm
+		}
+	case Materials:
+		if i := d.page.Materials.Of + n; i >= 0 && i < len(d.Materials) {
+			d.page.Materials.Of = i
+		}
 	}
+}
+
+func (d *Desk) moveNuclide(n int) {
 	at := &d.page.Nuclides
 	if at.View == OneTower {
 		if z := at.Z + n; d.Table.Has(z) {
@@ -127,10 +175,14 @@ func (d *Desk) Move(n int) {
 // Article is the title of the article about what is showing; empty when there is
 // none.
 func (d *Desk) Article() string {
-	switch {
-	case d.page.Subject == Elements:
+	switch d.page.Subject {
+	case Elements:
 		return d.Book.Elements[d.chosen().Symbol].Article
-	case d.page.Subject != Nuclides:
+	case Phases:
+		return d.substance().Name
+	case Materials:
+		return d.wordsOf(d.material()).Article
+	case Front:
 		return ""
 	}
 	n := d.nuclide()

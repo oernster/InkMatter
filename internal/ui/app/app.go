@@ -14,6 +14,7 @@ import (
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/writing"
 
 	"inkmatter/internal/application"
 	"inkmatter/internal/ui/layout"
@@ -29,7 +30,7 @@ type Painter interface {
 	Geometry() layout.Geometry
 	Message(title, detail string) paint.Drawn
 
-	Front(towers application.TowersPage) paint.Drawn
+	Front(of application.FrontPage) paint.Drawn
 	Table(h application.Head, of application.TablePage) paint.Drawn
 	Element(h application.Head, of application.ElementPage, says string) paint.Drawn
 	Compared(h application.Head, of application.ComparePage) paint.Drawn
@@ -44,6 +45,18 @@ type Painter interface {
 	ChartAt(at image.Point) (z, n int)
 	Region(h application.Head, of application.RegionPage) paint.Drawn
 	Nuclide(h application.Head, of application.NuclidePage, says string) paint.Drawn
+
+	Substances(h application.Head, of []application.SubstanceTile) paint.Drawn
+	Substance(h application.Head, of application.SubstancePage, says string) paint.Drawn
+	Setting(h application.Head, of application.SettingPage) paint.Drawn
+	Path(h application.Head, of application.PathPage, says string) paint.Drawn
+	Shelves(h application.Head, of application.ShelvesPage) paint.Drawn
+	Material(h application.Head, of application.MaterialPage, says string) paint.Drawn
+	Solids(h application.Head, of application.MaterialsPage) paint.Drawn
+
+	// Pad draws the notebooks and Notes the list of them.
+	Pad() writing.Drawer
+	Notes(of []application.Written, page int) paint.Drawn
 
 	Properties(labels []string, on int) paint.Drawn
 	Bookmarks(rows []application.Listed, keeps bool, note string, page int) paint.Drawn
@@ -72,7 +85,7 @@ type Deps struct {
 	Has      func(rune) bool
 	Log      application.Logger
 	Painters Painters
-	Screen   screens.Screen
+	Screen   writing.Screen
 	// After waits; time.After in production.
 	After func(time.Duration) <-chan time.Time
 	// Awake keeps the tablet from sleeping until release is called.
@@ -89,13 +102,16 @@ const (
 	onPage kind = iota
 	onBookmarks
 	onFind
-	onShow // the properties the table can be coloured by
-	onPick // the table, asking for an element
+	onShow   // the properties the table can be coloured by
+	onPick   // the table, asking for an element
+	onTyping // a quantity
+	onShelf  // the materials, asking for one
+	onNotes  // the list of them
 	onArticle
 )
 
-// wanted is what the element tapped on the table that asks is for: a place in the
-// comparison or a look at its nuclides.
+// wanted is what the element or the material tapped on a page that asks is for: a
+// place in the comparison or a look at the element's nuclides.
 type wanted int
 
 const (
@@ -111,6 +127,7 @@ type view struct {
 	note  string // said until the next tap
 	typed string
 	want  wanted
+	entry application.Entry
 }
 
 // App runs one session. Only the run loop's goroutine touches it; the work
@@ -181,6 +198,12 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return p.Properties(desk.Choices())
 	case onPick:
 		return p.Table(desk.Head(), desk.Asking(a.question()))
+	case onTyping:
+		return p.Setting(desk.Head(), desk.SettingOf(v.entry))
+	case onShelf:
+		return p.Shelves(desk.Head(), desk.ShelvesAsking(int(v.want)))
+	case onNotes:
+		return p.Notes(desk.Notes(), v.page)
 	case onArticle:
 		v.page = a.article.Turn(ctx, a.pictures, nil, a.d.Screen.Layout(), p.Lay, v.page)
 		return p.Article(a.article.Reading, a.article.Laid, v.page)
@@ -190,8 +213,12 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return a.elements(p)
 	case application.Nuclides:
 		return a.nuclides(p)
+	case application.Phases:
+		return a.phases(p)
+	case application.Materials:
+		return a.materials(p)
 	}
-	return p.Front(desk.TheTowers())
+	return p.Front(desk.TheFront())
 }
 
 // question is what the table asks.

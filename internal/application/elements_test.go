@@ -9,6 +9,7 @@ import (
 	"inkmatter/internal/domain/nuclides"
 	"inkmatter/internal/domain/passage"
 	"inkmatter/testkit"
+	commonkit "remarkablepro-common/testkit"
 )
 
 // value is what a page's row says after its label, with its note.
@@ -187,7 +188,7 @@ func TestAMadeUpTable(t *testing.T) {
 		some = append(some, nuclides.Nuclide{Z: z, N: z})
 	}
 	chart := nuclides.NewChart(some)
-	d := Open(Sources{Table: of, Chart: chart, Book: passage.Book{}}, &testkit.Kept{}, nil)
+	d := Open(Sources{Table: of, Chart: chart, Book: passage.Book{}}, &testkit.Kept{}, &commonkit.Notebooks[string]{}, nil)
 	d.Show(Elements)
 	d.Colour(elements.Melting)
 	same(t, "the note", d.TheTable().Note, "Each colour holds 1 elements.")

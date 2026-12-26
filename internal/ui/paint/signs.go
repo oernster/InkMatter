@@ -21,6 +21,10 @@ const (
 	glass
 	ribbon
 	stacks
+	graph
+	lines
+	pencil
+	leftward
 )
 
 // control is one of a page's along the foot: nav is what it is among the
@@ -34,11 +38,15 @@ type control struct {
 var (
 	contents  = control{"Contents", squares, layout.NavContents}
 	find      = control{"Find", glass, layout.NavFind}
+	notes     = control{application.NotesTitle, pencil, layout.NavNotes}
 	bookmarks = control{"Bookmarks", ribbon, layout.NavBookmarks}
+	goBack    = control{screens.BackLabel, leftward, layout.NavBack}
 	// firsts go from a page of a subject to the one it opens on.
 	firsts = map[application.Subject]control{
-		application.Elements: {"Table", stacks, layout.NavFirst},
-		application.Nuclides: {"Towers", stacks, layout.NavFirst},
+		application.Elements:  {"Table", stacks, layout.NavFirst},
+		application.Nuclides:  {"Towers", stacks, layout.NavFirst},
+		application.Phases:    {"Phases", graph, layout.NavFirst},
+		application.Materials: {"List", lines, layout.NavFirst},
 	}
 )
 
@@ -64,6 +72,19 @@ func (k sign) draw(c canvas.Canvas) {
 		strokes(stroke{{-18, -28}, {18, -28}, {18, 28}, {0, 12}, {-18, 28}, {-18, -28}})
 	case stacks:
 		strokes(stroke{{-28, 26}, {-28, -26}, {-10, -26}, {-10, 26}}, stroke{{-10, -8}, {10, -8}, {10, 26}}, stroke{{10, -20}, {28, -20}, {28, 26}, {-28, 26}})
+	case graph:
+		strokes(stroke{{-26, -28}, {-26, 28}, {28, 28}}, stroke{{-22, 21}, {-10, 17}, {-3, 11}, {1, 2}, {5, -26}}, stroke{{1, 2}, {14, -3}, {25, -14}})
+	case lines:
+		for y := -20.0; y <= 20; y += 20 {
+			strokes(stroke{{-26, y}, {-20, y}}, stroke{{-9, y}, {27, y}})
+		}
+	case leftward:
+		strokes(stroke{{28, 0}, {-26, 0}}, stroke{{-4, -22}, {-26, 0}, {-4, 22}})
+	case pencil:
+		strokes(stroke{{6, 28}, {-22, 28}, {-22, -26}, {18, -26}, {18, -12}})
+		body := stroke{{-6, 14}, {-2, 0}, {22, -24}, {32, -14}, {8, 10}, {-6, 14}}
+		c.Polygon(body, theme.White)
+		strokes(body)
 	}
 }
 

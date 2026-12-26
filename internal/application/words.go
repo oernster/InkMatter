@@ -23,7 +23,7 @@ const (
 	BookmarksTitle = "Bookmarks"
 	NoBookmarks    = "No pages are kept yet."
 	FiguresName    = "About these figures"
-	FindTitle      = "Find an element or a nuclide"
+	FindTitle      = "Find anything in the atlas"
 	ShowTitle      = "Colour the table by"
 	Schematic      = "Schematic: how many electrons each shell holds. They do not travel on such rings."
 	InNature       = "Found in nature"
@@ -48,16 +48,20 @@ const (
 	measured  = "Measured"
 	evaluated = "Evaluated"
 	estimated = "Estimated"
+	workedOut = "Worked out"
 )
 
-var subjectNames = [subjects]string{Elements: "Elements", Nuclides: "Nuclides"}
+var subjectNames = [subjects]string{Elements: "Elements", Nuclides: "Nuclides", Phases: "Phases", Materials: "Materials"}
 
 func (s Subject) String() string { return subjectNames[s] }
 
 // Title is the heading of the page showing.
 func (d *Desk) Title() string {
-	if d.page.Subject == Elements && d.page.Elements.View == TwoElements {
+	switch at := d.page; {
+	case at.Subject == Elements && at.Elements.View == TwoElements:
 		return "Two elements"
+	case at.Subject == Materials && at.Materials.View == TwoMaterials:
+		return "Two materials"
 	}
 	return d.page.Subject.String()
 }
@@ -65,8 +69,13 @@ func (d *Desk) Title() string {
 // Kind is what stands behind the figures showing. An element most of whose
 // figures nobody has measured says so.
 func (d *Desk) Kind() string {
-	if d.page.Subject == Nuclides {
+	switch d.page.Subject {
+	case Nuclides:
 		return evaluated
+	case Phases:
+		return workedOut
+	case Materials:
+		return measured
 	}
 	sure, unsure := 0, 0
 	for _, v := range d.chosen().Figures {
@@ -89,8 +98,19 @@ func (d *Desk) Credit() string {
 	const (
 		wikipedia = "Wikipedia, CC BY-SA 4.0."
 		iaea      = "IAEA LiveChart of Nuclides, "
+		coolprop  = "Coefficients: CoolProp, MIT licence."
 	)
 	switch {
+	case d.page.Subject == Phases && d.page.Phases.View == AllSubstances:
+		return "Equations of state from the papers named on each page. " + coolprop
+	case d.page.Subject == Phases:
+		return "Equation of state: " + d.substance().Paper + ". " + coolprop
+	case d.page.Subject == Materials && d.page.Materials.View == AllMaterials:
+		return "Structures: their authors are named on each material's page."
+	case d.page.Subject == Materials && d.page.Materials.View == TwoMaterials:
+		return "Figures: " + wikipedia
+	case d.page.Subject == Materials:
+		return "Structure: " + d.material().Structure.By + ". Figures and words: " + wikipedia
 	case d.page.Subject == Elements && d.page.Elements.View == OneElement:
 		return "Figures and words: " + wikipedia + " Shares in nature: IAEA."
 	case d.page.Subject == Elements:
@@ -101,17 +121,32 @@ func (d *Desk) Credit() string {
 	return "Nuclides: " + iaea + d.Dated + "."
 }
 
+// FrontPage is what the front page's tiles show: the towers, water's phases and a
+// crystal of salt.
+type FrontPage struct {
+	Towers  TowersPage
+	Diagram Diagram
+	Solid   Solid
+}
+
+// TheFront is the front page.
+func (d *Desk) TheFront() FrontPage {
+	const water, salt = 0, 12 // among the substances and the materials
+	return FrontPage{d.TheTowers(), d.diagram(water), d.solid(salt)}
+}
+
 // Head is what stands round the page showing. Inner is whether another page of its
-// subject leads to it.
+// subject leads to it; Notes is what the control that leads to them says.
 type Head struct {
 	Subject             Subject
 	Title, Kind, Credit string
 	Inner               bool
+	Notes               string
 }
 
 // Head is that of the page showing.
 func (d *Desk) Head() Head {
-	return Head{Subject: d.page.Subject, Title: d.Title(), Kind: d.Kind(), Credit: d.Credit(), Inner: d.Inner()}
+	return Head{Subject: d.page.Subject, Title: d.Title(), Kind: d.Kind(), Credit: d.Credit(), Inner: d.Inner(), Notes: d.NotesLabel()}
 }
 
 // Row is a figure with its name; Note is a smaller line beside the name, such as
@@ -138,7 +173,12 @@ func (d *Desk) Bookmarks() (rows []Listed, keeps bool) {
 }
 
 func (d *Desk) nameOf(m Page) string {
-	if m.Subject == Elements {
+	switch m.Subject {
+	case Phases:
+		return d.nameOfPhases(m.Phases)
+	case Materials:
+		return d.nameOfMaterials(m.Materials)
+	case Elements:
 		at := m.Elements
 		one := d.Table.Of(at.Element).Name
 		switch at.View {
@@ -161,6 +201,30 @@ func (d *Desk) nameOf(m Page) string {
 		return d.Table.Of(at.Z).Name + "'s tower"
 	}
 	return d.name(at.Z, at.N)
+}
+
+func (d *Desk) nameOfPhases(at PhasesAt) string {
+	s := &d.Fluids[at.Of]
+	switch {
+	case at.View == AllSubstances:
+		return "The phase diagrams"
+	case at.View == OneSubstance:
+		return s.Name + " at a state"
+	case at.Warm:
+		return s.Name + " at one temperature"
+	}
+	return s.Name + " at one pressure"
+}
+
+func (d *Desk) nameOfMaterials(at MaterialsAt) string {
+	one := d.Materials[at.Of].Name
+	switch at.View {
+	case AllMaterials:
+		return "The materials"
+	case TwoMaterials:
+		return one + " beside " + within(&d.Materials[at.Also])
+	}
+	return one
 }
 
 // mostLetters is the longest a search may be.

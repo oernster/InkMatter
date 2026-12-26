@@ -1,0 +1,1303 @@
+{
+ "Pages": {
+  "Diamond": 1390279544,
+  "Graphene": 1393184711,
+  "Buckminsterfullerene": 1391421852,
+  "Gallium arsenide": 1392066399,
+  "Gallium nitride": 1393165106,
+  "Sodium chloride": 1386764108,
+  "Magnesium oxide": 1389725693,
+  "Quartz": 1389174944,
+  "Ice": 1390796643,
+  "Material properties of diamond": 1373926247,
+  "List of thermal conductivities": 1391462148
+ },
+ "Crystals": {
+  "1010168.cif": "5e3c6dc3cbb82b3af3e0f761b52f9db9294e099cf6dc90d05639e6e3c04328e1",
+  "1538173.cif": "72e6dbd234b6a8dc8f04813045397288be0770ba493a4b4db4db7303b181ec6d",
+  "1011097.cif": "67c8003189d8da1e6fdac0eeb97c19c02f4c3f12fef8f52af5c41a6ff4c3a84f"
+ },
+ "Materials": [
+  {
+   "Key": "diamond",
+   "Name": "Diamond",
+   "Formula": "C",
+   "Family": "carbon",
+   "Words": {
+    "Article": "Diamond",
+    "Revision": 1390279544,
+    "Sentences": [
+     "Diamond has the highest hardness and thermal conductivity of any natural material, properties that are used in major industrial applications such as cutting and polishing tools."
+    ]
+   },
+   "Structure": {
+    "Kind": "diamond",
+    "Name": "cubic",
+    "Atoms": [
+     "C"
+    ],
+    "Edge": "356.707",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Joined": true,
+    "Note": "at 20 °C",
+    "By": "Arblaster, 2018",
+    "Page": "Template:Infobox carbon",
+    "Says": [
+     "lattice constant 2=''a''&nbsp;=&nbsp;356.707&nbsp;pm<br />(at&nbsp;20&nbsp;°C)"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "3,515",
+     "Unit": "kg/m³",
+     "Note": "near room temperature",
+     "Page": "Template:Infobox carbon",
+     "Says": [
+      "density gpcm3nrt 2=diamond: 3.515"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "10",
+     "Unit": "on Mohs' scale",
+     "Page": "Template:Infobox carbon",
+     "Says": [
+      "Mohs hardness 2=diamond: 10"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "900 to 2,300",
+     "Unit": "W/(m·K)",
+     "Page": "Template:Infobox carbon",
+     "Says": [
+      "thermal conductivity 2=diamond: 900–2300"
+     ]
+    },
+    {
+     "Of": "gap",
+     "Value": "5.47",
+     "Unit": "eV",
+     "Page": "Material properties of diamond",
+     "Says": [
+      "[[band gap|bandgap]] of 5.47 eV"
+     ]
+    },
+    {
+     "Of": "refraction",
+     "Value": "2.418",
+     "Unit": "",
+     "Note": "at 500 nm",
+     "Page": "Diamond",
+     "Says": [
+      "refractive = 2.418 (at 500 nm)"
+     ]
+    },
+    {
+     "Of": "resistivity",
+     "Value": "10¹¹ to 10¹⁸",
+     "Unit": "Ω·m",
+     "Page": "Material properties of diamond",
+     "Says": [
+      "({{val|1.0e11}} – {{val|1.0e18|ul=Ω.m}})"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "graphite",
+   "Name": "Graphite",
+   "Formula": "C",
+   "Family": "carbon",
+   "Words": {
+    "Article": "Graphite",
+    "Revision": 1392815360,
+    "Sentences": [
+     "It consists of many stacked layers of graphene, typically in excess of hundreds of layers.",
+     "Graphite occurs naturally and is the most stable form of carbon under standard conditions."
+    ]
+   },
+   "Structure": {
+    "Kind": "graphite",
+    "Name": "hexagonal",
+    "Atoms": [
+     "C"
+    ],
+    "Edge": "246.14",
+    "Edge2": "670.94",
+    "Times": [
+     3,
+     3,
+     1
+    ],
+    "Joined": true,
+    "Note": "at 20 °C",
+    "By": "Arblaster, 2018",
+    "Page": "Template:Infobox carbon",
+    "Says": [
+     "''a''&nbsp;=&nbsp;246.14&nbsp;pm<br />''c''&nbsp;=&nbsp;670.94&nbsp;pm<br />(at&nbsp;20&nbsp;°C)"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "2,266",
+     "Unit": "kg/m³",
+     "Note": "near room temperature",
+     "Page": "Template:Infobox carbon",
+     "Says": [
+      "density gpcm3nrt=graphite: 2.266"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "1 to 2",
+     "Unit": "on Mohs' scale",
+     "Page": "Template:Infobox carbon",
+     "Says": [
+      "Mohs hardness=graphite: 1&ndash;2"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "146 to 246",
+     "Unit": "W/(m·K)",
+     "Note": "natural, longitudinal",
+     "Page": "List of thermal conductivities",
+     "Says": [
+      "146-246 (longitudinal), 92-175 (radial)"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "92 to 175",
+     "Unit": "W/(m·K)",
+     "Note": "natural, radial",
+     "Page": "List of thermal conductivities",
+     "Says": [
+      "146-246 (longitudinal), 92-175 (radial)"
+     ]
+    },
+    {
+     "Of": "resistivity",
+     "Value": "7.837",
+     "Unit": "µΩ·m",
+     "Page": "Template:Infobox carbon",
+     "Says": [
+      "electrical resistivity=graphite: 7.837",
+      "electrical resistivity unit prefix=µ"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "graphene",
+   "Name": "Graphene",
+   "Formula": "C",
+   "Family": "carbon",
+   "Words": {
+    "Article": "Graphene",
+    "Revision": 1393184711,
+    "Sentences": [
+     "In graphene, the carbon forms a sheet of interlocked atoms as hexagons one carbon atom thick.",
+     "The result resembles the face of a honeycomb."
+    ]
+   },
+   "Structure": {
+    "Kind": "sheet",
+    "Name": "hexagons",
+    "Atoms": [
+     "C"
+    ],
+    "Apart": "142",
+    "Times": [
+     4,
+     4,
+     0
+    ],
+    "Joined": true,
+    "By": "Wikipedia's article",
+    "Page": "Graphene",
+    "Says": [
+     "bonds]] is about 0.142 nanometers."
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "0.762",
+     "Unit": "mg/m²",
+     "Page": "Graphene",
+     "Says": [
+      "density of graphene is 0.762&nbsp;mg per square meter."
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "1,500 to 2,500",
+     "Unit": "W/(m·K)",
+     "Note": "hung free",
+     "Page": "Graphene",
+     "Says": [
+      "{{val|1,500}} – {{val|2,500|u=W⋅m<sup>−1</sup>⋅K<sup>−1</sup>}} for suspended single-layer graphene"
+     ]
+    },
+    {
+     "Of": "stiffness",
+     "Value": "about 1",
+     "Unit": "TPa",
+     "Page": "Graphene",
+     "Says": [
+      "[[Young's modulus]] (stiffness) close to {{convert|1|TPa|abbr=on|lk=on}}"
+     ]
+    },
+    {
+     "Of": "absorbs",
+     "Value": "about 2.3%",
+     "Unit": "",
+     "Page": "Graphene",
+     "Says": [
+      "it absorbs approximately 2.3% of light"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "c60",
+   "Name": "C₆₀ fullerene",
+   "Formula": "C₆₀",
+   "Family": "carbon",
+   "Words": {
+    "Article": "Buckminsterfullerene",
+    "Revision": 1391421852,
+    "Sentences": [
+     "It has a cage-like fused-ring structure (truncated icosahedron) made of twenty hexagons and twelve pentagons, and resembles an association football."
+    ]
+   },
+   "Structure": {
+    "Kind": "football",
+    "Name": "molecule",
+    "Atoms": [
+     "C"
+    ],
+    "Apart": "140",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Joined": true,
+    "By": "Wikipedia's article",
+    "Page": "Buckminsterfullerene",
+    "Says": [
+     "Its average bond length is 0.14&nbsp;nm."
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "across",
+     "Value": "about 710",
+     "Unit": "pm",
+     "Note": "nucleus to nucleus",
+     "Page": "Buckminsterfullerene",
+     "Says": [
+      "The nucleus to nucleus diameter of a {{chem|C|60}} molecule is about 0.71&nbsp;nm."
+     ]
+    },
+    {
+     "Of": "density",
+     "Value": "1,650",
+     "Unit": "kg/m³",
+     "Note": "of its solid",
+     "Page": "Buckminsterfullerene",
+     "Says": [
+      "Density = 1.65&nbsp;g/cm<sup>3</sup>"
+     ]
+    },
+    {
+     "Of": "absorbs from",
+     "Value": "about 1.6",
+     "Unit": "eV",
+     "Note": "its solid",
+     "Page": "Buckminsterfullerene",
+     "Says": [
+      "optical absorption threshold at ≈1.6&nbsp;eV"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "silicon",
+   "Name": "Silicon",
+   "Formula": "Si",
+   "Family": "semiconductors",
+   "Element": "Si",
+   "Structure": {
+    "Kind": "diamond",
+    "Name": "cubic",
+    "Atoms": [
+     "Si"
+    ],
+    "Edge": "543.0986",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Joined": true,
+    "Note": "at 20 °C",
+    "By": "Arblaster, 2018",
+    "Page": "Template:Infobox silicon",
+    "Says": [
+     "''a''&nbsp;=&nbsp;543.0986&nbsp;pm (at&nbsp;20&nbsp;°C)"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "2,329.085",
+     "Unit": "kg/m³",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox silicon",
+     "Says": [
+      "density=2.329085&nbsp;g/cm<sup>3</sup>",
+      "density conditions=(at&nbsp;20°&nbsp;C)"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "6.5",
+     "Unit": "on Mohs' scale",
+     "Page": "Template:Infobox silicon",
+     "Says": [
+      "Mohs hardness=6.5"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "1,687",
+     "Unit": "K",
+     "Page": "Template:Infobox silicon",
+     "Says": [
+      "melting point K=1687"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "149",
+     "Unit": "W/(m·K)",
+     "Page": "Template:Infobox silicon",
+     "Says": [
+      "thermal conductivity=149"
+     ]
+    },
+    {
+     "Of": "gap",
+     "Value": "1.12",
+     "Unit": "eV",
+     "Page": "Template:Infobox silicon",
+     "Says": [
+      "band gap=1.12"
+     ]
+    },
+    {
+     "Of": "resistivity",
+     "Value": "2,300",
+     "Unit": "Ω·m",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox silicon",
+     "Says": [
+      "electrical resistivity at 20=2.3{{e|3}}"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "germanium",
+   "Name": "Germanium",
+   "Formula": "Ge",
+   "Family": "semiconductors",
+   "Element": "Ge",
+   "Structure": {
+    "Kind": "diamond",
+    "Name": "cubic",
+    "Atoms": [
+     "Ge"
+    ],
+    "Edge": "565.774",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Joined": true,
+    "Note": "at 20 °C",
+    "By": "Arblaster, 2018",
+    "Page": "Template:Infobox germanium",
+    "Says": [
+     "''a''&nbsp;=&nbsp;565.774&nbsp;pm (at&nbsp;20&nbsp;°C)"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "5,327",
+     "Unit": "kg/m³",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox germanium",
+     "Says": [
+      "density=5.327&nbsp;g/cm<sup>3</sup>",
+      "density conditions=(at&nbsp;20°&nbsp;C)"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "6.0",
+     "Unit": "on Mohs' scale",
+     "Page": "Template:Infobox germanium",
+     "Says": [
+      "Mohs hardness=6.0"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "1,211.40",
+     "Unit": "K",
+     "Page": "Template:Infobox germanium",
+     "Says": [
+      "melting point K=1211.40"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "60.2",
+     "Unit": "W/(m·K)",
+     "Page": "Template:Infobox germanium",
+     "Says": [
+      "thermal conductivity=60.2"
+     ]
+    },
+    {
+     "Of": "gap",
+     "Value": "0.67",
+     "Unit": "eV",
+     "Page": "Template:Infobox germanium",
+     "Says": [
+      "band gap=0.67"
+     ]
+    },
+    {
+     "Of": "resistivity",
+     "Value": "1",
+     "Unit": "Ω·m",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox germanium",
+     "Says": [
+      "electrical resistivity at 20=1"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "gallium-arsenide",
+   "Name": "Gallium arsenide",
+   "Formula": "GaAs",
+   "Family": "semiconductors",
+   "Words": {
+    "Article": "Gallium arsenide",
+    "Revision": 1392066399,
+    "Sentences": [
+     "Gallium arsenide (GaAs) is a III-V direct band gap semiconductor with a zinc blende crystal structure."
+    ]
+   },
+   "Structure": {
+    "Kind": "zinc blende",
+    "Name": "cubic",
+    "Atoms": [
+     "Ga",
+     "As"
+    ],
+    "Edge": "565.315",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Joined": true,
+    "By": "Wikipedia's article",
+    "Page": "Gallium arsenide",
+    "Says": [
+     "LattConst_a = 565.315 pm"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "5,317.6",
+     "Unit": "kg/m³",
+     "Page": "Gallium arsenide",
+     "Says": [
+      "Density = 5.3176 g/cm<sup>3</sup>"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "1,238",
+     "Unit": "°C",
+     "Page": "Gallium arsenide",
+     "Says": [
+      "MeltingPtC = 1238"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "56",
+     "Unit": "W/(m·K)",
+     "Note": "at 300 K",
+     "Page": "Gallium arsenide",
+     "Says": [
+      "ThermalConductivity = 0.56 W/(cm·K) (at 300 K)"
+     ]
+    },
+    {
+     "Of": "gap",
+     "Value": "1.424",
+     "Unit": "eV",
+     "Note": "at 300 K",
+     "Page": "Gallium arsenide",
+     "Says": [
+      "BandGap = 1.424 eV (at 300 K)"
+     ]
+    },
+    {
+     "Of": "mobility",
+     "Value": "9,000",
+     "Unit": "cm²/(V·s)",
+     "Note": "at 300 K",
+     "Page": "Gallium arsenide",
+     "Says": [
+      "ElectronMobility = 9000 cm<sup>2</sup>/(V·s) (at 300 K)"
+     ]
+    },
+    {
+     "Of": "refraction",
+     "Value": "3.3",
+     "Unit": "",
+     "Page": "Gallium arsenide",
+     "Says": [
+      "RefractIndex = 3.3<ref"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "gallium-nitride",
+   "Name": "Gallium nitride",
+   "Formula": "GaN",
+   "Family": "semiconductors",
+   "Words": {
+    "Article": "Gallium nitride",
+    "Revision": 1393165106,
+    "Sentences": [
+     "Gallium nitride (GaN) is a binary III/V direct bandgap semiconductor commonly used in blue light-emitting diodes since the 1990s.",
+     "The compound is a very hard material that has a Wurtzite crystal structure."
+    ]
+   },
+   "Structure": {
+    "Crystal": "1010168.cif",
+    "Name": "hexagonal",
+    "Times": [
+     2,
+     2,
+     1
+    ],
+    "Joined": true,
+    "By": "Juza and Hahn, 1938"
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "6,100",
+     "Unit": "kg/m³",
+     "Page": "Gallium nitride",
+     "Says": [
+      "Density = 6.1&nbsp;g/cm<sup>3</sup>"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "more than 1,600",
+     "Unit": "°C",
+     "Page": "Gallium nitride",
+     "Says": [
+      "MeltingPt = >&nbsp;1600&nbsp;°C"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "130",
+     "Unit": "W/(m·K)",
+     "Note": "at 300 K",
+     "Page": "Gallium nitride",
+     "Says": [
+      "ThermalConductivity = 1.3&nbsp;W/(cm·K) (300&nbsp;K)"
+     ]
+    },
+    {
+     "Of": "gap",
+     "Value": "3.4",
+     "Unit": "eV",
+     "Note": "at 300 K",
+     "Page": "Gallium nitride",
+     "Says": [
+      "BandGap = 3.4&nbsp;eV (300&nbsp;K, direct)"
+     ]
+    },
+    {
+     "Of": "mobility",
+     "Value": "1,500",
+     "Unit": "cm²/(V·s)",
+     "Note": "at 300 K",
+     "Page": "Gallium nitride",
+     "Says": [
+      "ElectronMobility = 1500&nbsp;cm<sup>2</sup>/(V·s) (300&nbsp;K)"
+     ]
+    },
+    {
+     "Of": "refraction",
+     "Value": "2.429",
+     "Unit": "",
+     "Page": "Gallium nitride",
+     "Says": [
+      "RefractIndex = 2.429"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "copper",
+   "Name": "Copper",
+   "Formula": "Cu",
+   "Family": "metals",
+   "Element": "Cu",
+   "Structure": {
+    "Kind": "face-centred",
+    "Name": "cubic",
+    "Atoms": [
+     "Cu"
+    ],
+    "Edge": "361.50",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Note": "at 20 °C",
+    "By": "Arblaster, 2018",
+    "Page": "Template:Infobox copper",
+    "Says": [
+     "''a''&nbsp;=&nbsp;361.50&nbsp;pm (at&nbsp;20&nbsp;°C)"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "8,935",
+     "Unit": "kg/m³",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox copper",
+     "Says": [
+      "density=8.935&nbsp;g/cm<sup>3</sup>",
+      "density conditions=(at&nbsp;20°&nbsp;C)"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "3.0",
+     "Unit": "on Mohs' scale",
+     "Page": "Template:Infobox copper",
+     "Says": [
+      "Mohs hardness=3.0"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "1,357.77",
+     "Unit": "K",
+     "Page": "Template:Infobox copper",
+     "Says": [
+      "melting point K=1357.77"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "401",
+     "Unit": "W/(m·K)",
+     "Page": "Template:Infobox copper",
+     "Says": [
+      "thermal conductivity=401"
+     ]
+    },
+    {
+     "Of": "resistivity",
+     "Value": "16.78",
+     "Unit": "nΩ·m",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox copper",
+     "Says": [
+      "electrical resistivity unit prefix=n",
+      "electrical resistivity at 20=16.78"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "aluminium",
+   "Name": "Aluminium",
+   "Formula": "Al",
+   "Family": "metals",
+   "Element": "Al",
+   "Structure": {
+    "Kind": "face-centred",
+    "Name": "cubic",
+    "Atoms": [
+     "Al"
+    ],
+    "Edge": "404.93",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Note": "at 20 °C",
+    "By": "Arblaster, 2018",
+    "Page": "Template:Infobox aluminium",
+    "Says": [
+     "''a''&nbsp;=&nbsp;404.93&nbsp;pm (at&nbsp;20&nbsp;°C)"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "2,699",
+     "Unit": "kg/m³",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox aluminium",
+     "Says": [
+      "density= 2.699&nbsp;g/cm<sup>3</sup>",
+      "density conditions=(at&nbsp;20&nbsp;°C)"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "2.75",
+     "Unit": "on Mohs' scale",
+     "Page": "Template:Infobox aluminium",
+     "Says": [
+      "Mohs hardness=2.75"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "933.47",
+     "Unit": "K",
+     "Page": "Template:Infobox aluminium",
+     "Says": [
+      "melting point K=933.47"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "237",
+     "Unit": "W/(m·K)",
+     "Page": "Template:Infobox aluminium",
+     "Says": [
+      "thermal conductivity=237"
+     ]
+    },
+    {
+     "Of": "resistivity",
+     "Value": "26.5",
+     "Unit": "nΩ·m",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox aluminium",
+     "Says": [
+      "electrical resistivity unit prefix=n",
+      "electrical resistivity at 20=26.5"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "iron",
+   "Name": "Iron",
+   "Formula": "Fe",
+   "Family": "metals",
+   "Element": "Fe",
+   "Structure": {
+    "Kind": "body-centred",
+    "Name": "cubic",
+    "Atoms": [
+     "Fe"
+    ],
+    "Edge": "286.65",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Note": "at 20 °C",
+    "By": "Arblaster, 2018",
+    "Page": "Template:Infobox iron",
+    "Says": [
+     "''a''&nbsp;=&nbsp;286.65&nbsp;pm (at&nbsp;20&nbsp;°C)"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "7,874",
+     "Unit": "kg/m³",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox iron",
+     "Says": [
+      "density=7.874&nbsp;g/cm<sup>3</sup>",
+      "density conditions=(at&nbsp;20°&nbsp;C)"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "4",
+     "Unit": "on Mohs' scale",
+     "Page": "Template:Infobox iron",
+     "Says": [
+      "Mohs hardness=4"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "1,811",
+     "Unit": "K",
+     "Page": "Template:Infobox iron",
+     "Says": [
+      "melting point K=1811"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "80.4",
+     "Unit": "W/(m·K)",
+     "Page": "Template:Infobox iron",
+     "Says": [
+      "thermal conductivity=80.4"
+     ]
+    },
+    {
+     "Of": "resistivity",
+     "Value": "96.1",
+     "Unit": "nΩ·m",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox iron",
+     "Says": [
+      "electrical resistivity unit prefix=n",
+      "electrical resistivity at 20=96.1"
+     ]
+    },
+    {
+     "Of": "curie",
+     "Value": "1,043",
+     "Unit": "K",
+     "Page": "Template:Infobox iron",
+     "Says": [
+      "Curie point K=1043"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "titanium",
+   "Name": "Titanium",
+   "Formula": "Ti",
+   "Family": "metals",
+   "Element": "Ti",
+   "Structure": {
+    "Kind": "close-packed",
+    "Name": "hexagonal",
+    "Atoms": [
+     "Ti"
+    ],
+    "Edge": "295.05",
+    "Times": [
+     2,
+     2,
+     1
+    ],
+    "Note": "at 20 °C",
+    "By": "Arblaster, 2018",
+    "Page": "Template:Infobox titanium",
+    "Says": [
+     "''a''&nbsp;=&nbsp;295.05&nbsp;pm<br />''c''&nbsp;=&nbsp;468.33&nbsp;pm (at&nbsp;20&nbsp;°C)"
+    ],
+    "Edge2": "468.33"
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "4,502",
+     "Unit": "kg/m³",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox titanium",
+     "Says": [
+      "density=4.502&nbsp;g/cm<sup>3</sup>",
+      "density conditions=(at&nbsp;20°&nbsp;C)"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "6.0",
+     "Unit": "on Mohs' scale",
+     "Page": "Template:Infobox titanium",
+     "Says": [
+      "Mohs hardness=6.0"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "1,941",
+     "Unit": "K",
+     "Page": "Template:Infobox titanium",
+     "Says": [
+      "melting point K=1941"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "21.9",
+     "Unit": "W/(m·K)",
+     "Page": "Template:Infobox titanium",
+     "Says": [
+      "thermal conductivity=21.9"
+     ]
+    },
+    {
+     "Of": "resistivity",
+     "Value": "420",
+     "Unit": "nΩ·m",
+     "Note": "at 20 °C",
+     "Page": "Template:Infobox titanium",
+     "Says": [
+      "electrical resistivity unit prefix=n",
+      "electrical resistivity at 20=420"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "sodium-chloride",
+   "Name": "Sodium chloride",
+   "Formula": "NaCl",
+   "Family": "compounds",
+   "Words": {
+    "Article": "Sodium chloride",
+    "Revision": 1386764108,
+    "Sentences": [
+     "It is transparent or translucent, brittle, hygroscopic, and occurs as the mineral halite.",
+     "In its edible form, common table salt, it is commonly used as a condiment and food preservative."
+    ]
+   },
+   "Structure": {
+    "Kind": "halite",
+    "Name": "cubic",
+    "Atoms": [
+     "Na",
+     "Cl"
+    ],
+    "Edge": "564.02",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Joined": true,
+    "By": "Wikipedia's article",
+    "Page": "Sodium chloride",
+    "Says": [
+     "LattConst_a = 564.02 pm"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "2,170",
+     "Unit": "kg/m³",
+     "Page": "Sodium chloride",
+     "Says": [
+      "Density = 2.17 g/cm<sup>3</sup>"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "800.7",
+     "Unit": "°C",
+     "Page": "Sodium chloride",
+     "Says": [
+      "MeltingPtC = 800.7"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "6.5",
+     "Unit": "W/(m·K)",
+     "Note": "at 289 K",
+     "Page": "List of thermal conductivities",
+     "Says": [
+      "35.1 - 6.5 - 4.85<ref name=\"almazoptics.com\">",
+      "80 - 289 - 400<ref name=\"almazoptics.com\"/>"
+     ]
+    },
+    {
+     "Of": "refraction",
+     "Value": "1.5441",
+     "Unit": "",
+     "Note": "at 589 nm",
+     "Page": "Sodium chloride",
+     "Says": [
+      "RefractIndex = 1.5441 (at 589 nm)"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "magnesium-oxide",
+   "Name": "Magnesium oxide",
+   "Formula": "MgO",
+   "Family": "compounds",
+   "Words": {
+    "Article": "Magnesium oxide",
+    "Revision": 1389725693,
+    "Sentences": [
+     "It has an empirical formula of MgO and consists of a lattice of Mg²⁺ ions and O²⁻ ions held together by ionic bonding.",
+     "Because of its stability, MgO is used as a model system for investigating vibrational properties of crystals."
+    ]
+   },
+   "Structure": {
+    "Kind": "halite",
+    "Name": "cubic",
+    "Atoms": [
+     "Mg",
+     "O"
+    ],
+    "Edge": "421.2",
+    "Times": [
+     1,
+     1,
+     1
+    ],
+    "Joined": true,
+    "By": "Wikipedia's article",
+    "Page": "Magnesium oxide",
+    "Says": [
+     "LattConst_a = 4.212Å"
+    ]
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "3,600",
+     "Unit": "kg/m³",
+     "Page": "Magnesium oxide",
+     "Says": [
+      "Density = 3.6 g/cm<sup>3</sup>"
+     ]
+    },
+    {
+     "Of": "melting",
+     "Value": "2,852",
+     "Unit": "°C",
+     "Page": "Magnesium oxide",
+     "Says": [
+      "MeltingPtC = 2852"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "45 to 60",
+     "Unit": "W/(m·K)",
+     "Page": "Magnesium oxide",
+     "Says": [
+      "ThermalConductivity = 45–60&nbsp;W·m<sup>−1</sup>·K<sup>−1</sup>"
+     ]
+    },
+    {
+     "Of": "gap",
+     "Value": "7.8",
+     "Unit": "eV",
+     "Page": "Magnesium oxide",
+     "Says": [
+      "BandGap = 7.8 eV"
+     ]
+    },
+    {
+     "Of": "refraction",
+     "Value": "1.7355",
+     "Unit": "",
+     "Page": "Magnesium oxide",
+     "Says": [
+      "RefractIndex = 1.7355"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "quartz",
+   "Name": "Quartz",
+   "Formula": "SiO₂",
+   "Family": "compounds",
+   "Words": {
+    "Article": "Quartz",
+    "Revision": 1389174944,
+    "Sentences": [
+     "Its atoms are linked in a continuous framework of SiO₄ silicon–oxygen tetrahedra, with each oxygen atom being shared between two tetrahedra, giving an overall chemical formula of SiO₂."
+    ]
+   },
+   "Structure": {
+    "Crystal": "1011097.cif",
+    "Name": "trigonal",
+    "Times": [
+     2,
+     2,
+     1
+    ],
+    "Joined": true,
+    "By": "Wei, 1935"
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "2,650",
+     "Unit": "kg/m³",
+     "Note": "by its specific gravity",
+     "Page": "Quartz",
+     "Says": [
+      "gravity = 2.65; variable"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "7",
+     "Unit": "on Mohs' scale",
+     "Page": "Quartz",
+     "Says": [
+      "mohs = 7&nbsp;"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "12",
+     "Unit": "W/(m·K)",
+     "Note": "along the c axis, 300 K",
+     "Page": "List of thermal conductivities",
+     "Says": [
+      "12<ref name=\"CRC\"/> <math>\\parallel</math> to ''c'' axis, 06.8<ref name=\"CRC\"/> <math>\\perp</math> to ''c'' axis",
+      "{{Nts|300}}"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "6.8",
+     "Unit": "W/(m·K)",
+     "Note": "across it, 300 K",
+     "Page": "List of thermal conductivities",
+     "Says": [
+      "12<ref name=\"CRC\"/> <math>\\parallel</math> to ''c'' axis, 06.8<ref name=\"CRC\"/> <math>\\perp</math> to ''c'' axis",
+      "{{Nts|300}}"
+     ]
+    },
+    {
+     "Of": "refraction",
+     "Value": "1.543 to 1.545",
+     "Unit": "",
+     "Note": "the ordinary ray",
+     "Page": "Quartz",
+     "Says": [
+      "n<sub>ω</sub> = 1.543–1.545"
+     ]
+    },
+    {
+     "Of": "refraction",
+     "Value": "1.552 to 1.554",
+     "Unit": "",
+     "Note": "the extraordinary ray",
+     "Page": "Quartz",
+     "Says": [
+      "n<sub>ε</sub> = 1.552–1.554"
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "ice",
+   "Name": "Ice",
+   "Formula": "H₂O",
+   "Family": "compounds",
+   "Words": {
+    "Article": "Ice",
+    "Revision": 1390796643,
+    "Sentences": [
+     "As a naturally occurring crystalline inorganic solid with an ordered structure, ice is considered to be a mineral.",
+     "Depending on temperature and pressure, at least nineteen phases (packing geometries) can exist."
+    ]
+   },
+   "Structure": {
+    "Crystal": "1538173.cif",
+    "Name": "hexagonal",
+    "Times": [
+     2,
+     2,
+     1
+    ],
+    "Joined": true,
+    "By": "Goto, Hondoh and Mae, 1990"
+   },
+   "Figures": [
+    {
+     "Of": "density",
+     "Value": "916.7 to 916.8",
+     "Unit": "kg/m³",
+     "Note": "at 0 °C and 101,325 Pa",
+     "Page": "Ice",
+     "Says": [
+      "The [[density]] of ice is 0.9167<ref",
+      "–0.9168<ref name=Voitkovskii/>&nbsp;g/cm<sup>3</sup> at 0&nbsp;°C and standard atmospheric pressure (101,325&nbsp;Pa)"
+     ]
+    },
+    {
+     "Of": "hardness",
+     "Value": "2 or less",
+     "Unit": "on Mohs' scale",
+     "Note": "at its melting point",
+     "Page": "Ice",
+     "Says": [
+      "At its melting point, ice has a [[Mohs hardness]] of 2 or less"
+     ]
+    },
+    {
+     "Of": "conductivity",
+     "Value": "2.22",
+     "Unit": "W/(m·K)",
+     "Note": "at 273 K",
+     "Page": "List of thermal conductivities",
+     "Says": [
+      "-2.22<ref name=\"EngineeringToolbox-576\">",
+      " - 273<ref name=\"CRC\"/><ref name=\"EngineeringToolbox-576\"/>"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -23,15 +23,14 @@ type Tile struct {
 	NameY    int
 }
 
-// front places the tiles of the approved drawing; tall is the part of a table's
-// width its height may take.
-func front(tall float64, boxes ...image.Rectangle) Front {
-	const nameUp, side, room, wordsTall, down = 50, 60, 200, 150, 10
+// front places the tiles of the approved drawing.
+func front(boxes ...image.Rectangle) Front {
+	const nameUp, inside, words = 34, 24, 116
 	f := Front{Mark: rect(64, 34, 170, 170), NameY: 128, TagY: 196}
 	for _, b := range boxes {
-		w := b.Dx() - side - side
-		h := min(b.Dy()-room, int(float64(w)*tall))
-		f.Tiles = append(f.Tiles, Tile{Box: b, Art: rect(b.Min.X+side, b.Min.Y+(b.Dy()-wordsTall-h)/2+down, w, h), NameY: b.Max.Y - nameUp})
+		art := b.Inset(inside)
+		art.Max.Y = b.Max.Y - words
+		f.Tiles = append(f.Tiles, Tile{Box: b, Art: art, NameY: b.Max.Y - nameUp})
 	}
 	return f
 }
@@ -117,10 +116,7 @@ type Element struct {
 	NoteRoom          int
 	Nature            Column
 	RowsTop, RowsFoot int
-	Earlier, Later    image.Rectangle
-	PlaceY            int
-	Nuclides, Compare image.Rectangle
-	Read              image.Rectangle
+	Strip             Strip // to its nuclides, a comparison and its article
 }
 
 // Compare is the page of two elements: Label is how much of a row its name takes
@@ -235,17 +231,15 @@ func (r *Region) arrows(middle, top int) {
 
 func landscape() Geometry {
 	g := base(surface.Landscape)
-	g.Front = front(0.72, rect(40, 250, 1028, 1180), rect(1092, 250, 1028, 1180))
+	g.Front = front(grid(rect(40, 250, 2080, 1196), 2, 2, between)...)
 	g.Table = Table{
 		Cells: Cells{Left: 40, Top: 150, Wide: 2080.0 / elements.Columns, Tall: 96, Gap: 22, Number: 31, Symbol: 46, Low: 82}, KeyStep: 54, KeyPx: KeyPx,
 		Strip: Column{X: 40, TitleY: 1128, Room: 1020}, Buttons: buttons(1110, 1070, 1010, 100), Note: image.Pt(1110, 1348), NoteRoom: 1010,
 	}
 	g.Table.Key = g.Table.Cells.keyRoom()
-	across := row(810, 1284, 1310, 100, 3)
 	g.Element = Element{
 		Name: Column{X: 810, Room: 1310, TitleY: 214}, WordsY: 286, Lines: 4, Drawing: rect(40, 150, 720, 660), Outer: 300,
-		NoteAt: image.Pt(40, 860), NoteRoom: 720, Nature: Column{X: 40, Room: 720, TitleY: 1010}, RowsTop: 544, RowsFoot: 1262,
-		Earlier: rect(40, 1284, 150, 100), Later: rect(610, 1284, 150, 100), PlaceY: 1350, Nuclides: across[0], Compare: across[1], Read: across[2],
+		NoteAt: image.Pt(40, 860), NoteRoom: 720, Nature: Column{X: 40, Room: 720, TitleY: 1010}, RowsTop: 544, RowsFoot: 1262, Strip: strip(true, 3),
 	}
 	g.Compare = Compare{Left: 40, Top: 160, Label: 640, Each: 700, Apart: 20, Step: 110, BarDown: 14, RemarkDown: 28, RemarkLines: 1, UnitBeside: true, Note: image.Pt(40, 1210), NoteRoom: 2080, Buttons: row(40, 1280, 2080, 100, 3)}
 	g.Towers = Towers{
@@ -273,23 +267,22 @@ func landscape() Geometry {
 		Name: Column{X: 1270, Room: 850, TitleY: 214}, WordsY: 286, Lines: 5, Curve: rect(40, 150, 1180, 860), Mover: rect(40, 1036, 1180, 100), Turns: rect(40, 1280, 1180, 100), ArrowW: 150,
 		ChanceY: 1204, Rows: Column{X: 1270, Room: 850, TitleY: 490}, RowsFoot: 1080, RowStep: 74, Read: rect(1270, 1100, 850, 100), Chart: pair[0], Element: pair[1],
 	}
+	g.matterWide()
 	return g
 }
 
 func portrait() Geometry {
 	g := base(surface.Portrait)
-	const room = 1500
-	g.Front = front(0.42, rect(40, 250, 1540, 850), rect(40, 1124, 1540, 850))
+	const room = sideRoom
+	g.Front = front(grid(rect(40, 250, 1540, 1744), 2, 2, between)...)
 	g.Table = Table{
 		Cells: Cells{Left: 40, Top: 150, Wide: 1540.0 / elements.Columns, Tall: 118, Gap: 22, Number: 31, Symbol: 40, Low: 109}, KeyStep: 64, KeyPx: AppNamePx,
 		Strip: Column{X: Side, TitleY: 1392, Room: room}, Buttons: buttons(Side, 1690, room, 100), Note: image.Pt(Side, 1274), NoteRoom: room,
 	}
 	g.Table.Key = g.Table.Cells.keyRoom()
-	low := row(Side, 1842, room, 96, 2)
 	g.Element = Element{
 		Name: Column{X: Side, Room: room, TitleY: 214}, WordsY: 284, Lines: 4, Drawing: rect(Side, 500, 640, 540), Outer: 250,
-		NoteAt: image.Pt(750, 890), NoteRoom: 810, Nature: Column{X: 750, Room: 810, TitleY: 546}, RowsTop: 1094, RowsFoot: 1706,
-		Earlier: rect(Side, 1726, 130, 96), Later: rect(480, 1726, 130, 96), PlaceY: 1790, Nuclides: rect(650, 1726, 910, 96), Compare: low[0], Read: low[1],
+		NoteAt: image.Pt(750, 890), NoteRoom: 810, Nature: Column{X: 750, Room: 810, TitleY: 546}, RowsTop: 1094, RowsFoot: 1706, Strip: strip(false, 3),
 	}
 	g.Compare = Compare{Left: Side, Top: 170, Label: 400, Each: 545, Apart: 10, Step: 164, BarDown: 18, RemarkDown: 46, RemarkLines: 2, Note: image.Pt(Side, 1690), NoteRoom: room, Buttons: row(Side, 1810, room, 100, 3)}
 	g.Towers = Towers{
@@ -317,5 +310,6 @@ func portrait() Geometry {
 		Name: Column{X: Side, Room: room, TitleY: 214}, WordsY: 286, Lines: 3, Curve: rect(Side, 440, room, 600), Mover: rect(Side, 1062, room, 100), Turns: rect(Side, 1700, room, 90), ArrowW: 150,
 		ChanceY: 1214, Rows: Column{X: Side, Room: room, TitleY: 1294}, RowsFoot: 1682, RowStep: 66, Chart: three[0], Element: three[1], Read: three[2],
 	}
+	g.matterTall()
 	return g
 }

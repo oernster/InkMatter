@@ -1,0 +1,1762 @@
+[
+ {
+  "Key": "diamond",
+  "Name": "Diamond",
+  "Formula": "C",
+  "Family": 0,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 356707,
+    "Places": 3
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "C",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.5,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.5,
+      0.5,
+      0
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.25,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.75,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.75,
+      0.75,
+      0.25
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": true,
+   "Note": "at 20 °C",
+   "By": "Arblaster, 2018"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "3,515",
+    "Unit": "kg/m³",
+    "Note": "near room temperature"
+   },
+   {
+    "Of": 1,
+    "Value": "10",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "900 to 2,300",
+    "Unit": "W/(m·K)",
+    "Note": ""
+   },
+   {
+    "Of": 4,
+    "Value": "5.47",
+    "Unit": "eV",
+    "Note": ""
+   },
+   {
+    "Of": 5,
+    "Value": "2.418",
+    "Unit": "",
+    "Note": "at 500 nm"
+   },
+   {
+    "Of": 6,
+    "Value": "10¹¹ to 10¹⁸",
+    "Unit": "Ω·m",
+    "Note": ""
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Diamond",
+   "Revision": 1390279544,
+   "Sentences": [
+    "Diamond has the highest hardness and thermal conductivity of any natural material, properties that are used in major industrial applications such as cutting and polishing tools."
+   ]
+  }
+ },
+ {
+  "Key": "graphite",
+  "Name": "Graphite",
+  "Formula": "C",
+  "Family": 0,
+  "Structure": {
+   "Shape": 1,
+   "Name": "hexagonal",
+   "A": {
+    "Digits": 24614,
+    "Places": 2
+   },
+   "C": {
+    "Digits": 67094,
+    "Places": 2
+   },
+   "Atoms": [
+    {
+     "Element": "C",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.6666666666666666,
+      0.3333333333333333,
+      0.5
+     ]
+    }
+   ],
+   "Times": [
+    3,
+    3,
+    1
+   ],
+   "Joined": true,
+   "Note": "at 20 °C",
+   "By": "Arblaster, 2018"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "2,266",
+    "Unit": "kg/m³",
+    "Note": "near room temperature"
+   },
+   {
+    "Of": 1,
+    "Value": "1 to 2",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "146 to 246",
+    "Unit": "W/(m·K)",
+    "Note": "natural, longitudinal"
+   },
+   {
+    "Of": 3,
+    "Value": "92 to 175",
+    "Unit": "W/(m·K)",
+    "Note": "natural, radial"
+   },
+   {
+    "Of": 6,
+    "Value": "7.837",
+    "Unit": "µΩ·m",
+    "Note": ""
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Graphite",
+   "Revision": 1392815360,
+   "Sentences": [
+    "It consists of many stacked layers of graphene, typically in excess of hundreds of layers.",
+    "Graphite occurs naturally and is the most stable form of carbon under standard conditions."
+   ]
+  }
+ },
+ {
+  "Key": "graphene",
+  "Name": "Graphene",
+  "Formula": "C",
+  "Family": 0,
+  "Structure": {
+   "Shape": 2,
+   "Name": "hexagons",
+   "A": {
+    "Digits": 246,
+    "Places": 0
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "C",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "C",
+     "At": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0
+     ]
+    }
+   ],
+   "Times": [
+    4,
+    4,
+    0
+   ],
+   "Joined": true,
+   "Note": "",
+   "By": "Wikipedia's article"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "0.762",
+    "Unit": "mg/m²",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "1,500 to 2,500",
+    "Unit": "W/(m·K)",
+    "Note": "hung free"
+   },
+   {
+    "Of": 8,
+    "Value": "about 1",
+    "Unit": "TPa",
+    "Note": ""
+   },
+   {
+    "Of": 9,
+    "Value": "about 2.3%",
+    "Unit": "",
+    "Note": ""
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Graphene",
+   "Revision": 1393184711,
+   "Sentences": [
+    "In graphene, the carbon forms a sheet of interlocked atoms as hexagons one carbon atom thick.",
+    "The result resembles the face of a honeycomb."
+   ]
+  }
+ },
+ {
+  "Key": "c60",
+  "Name": "C₆₀ fullerene",
+  "Formula": "C₆₀",
+  "Family": 0,
+  "Structure": {
+   "Shape": 3,
+   "Name": "molecule",
+   "A": {
+    "Digits": 140,
+    "Places": 0
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "C",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": true,
+   "Note": "",
+   "By": "Wikipedia's article"
+  },
+  "Figures": [
+   {
+    "Of": 12,
+    "Value": "about 710",
+    "Unit": "pm",
+    "Note": "nucleus to nucleus"
+   },
+   {
+    "Of": 0,
+    "Value": "1,650",
+    "Unit": "kg/m³",
+    "Note": "of its solid"
+   },
+   {
+    "Of": 10,
+    "Value": "about 1.6",
+    "Unit": "eV",
+    "Note": "its solid"
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Buckminsterfullerene",
+   "Revision": 1391421852,
+   "Sentences": [
+    "It has a cage-like fused-ring structure (truncated icosahedron) made of twenty hexagons and twelve pentagons, and resembles an association football."
+   ]
+  }
+ },
+ {
+  "Key": "silicon",
+  "Name": "Silicon",
+  "Formula": "Si",
+  "Family": 1,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 5430986,
+    "Places": 4
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "Si",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0.5,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0.5,
+      0.5,
+      0
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0.25,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0.75,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0.75,
+      0.75,
+      0.25
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": true,
+   "Note": "at 20 °C",
+   "By": "Arblaster, 2018"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "2,329.085",
+    "Unit": "kg/m³",
+    "Note": "at 20 °C"
+   },
+   {
+    "Of": 1,
+    "Value": "6.5",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "1,687",
+    "Unit": "K",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "149",
+    "Unit": "W/(m·K)",
+    "Note": ""
+   },
+   {
+    "Of": 4,
+    "Value": "1.12",
+    "Unit": "eV",
+    "Note": ""
+   },
+   {
+    "Of": 6,
+    "Value": "2,300",
+    "Unit": "Ω·m",
+    "Note": "at 20 °C"
+   }
+  ],
+  "Element": "Si",
+  "Words": {
+   "Article": "",
+   "Revision": 0,
+   "Sentences": null
+  }
+ },
+ {
+  "Key": "germanium",
+  "Name": "Germanium",
+  "Formula": "Ge",
+  "Family": 1,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 565774,
+    "Places": 3
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "Ge",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Ge",
+     "At": [
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "Ge",
+     "At": [
+      0.5,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "Ge",
+     "At": [
+      0.5,
+      0.5,
+      0
+     ]
+    },
+    {
+     "Element": "Ge",
+     "At": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "Element": "Ge",
+     "At": [
+      0.25,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "Element": "Ge",
+     "At": [
+      0.75,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "Element": "Ge",
+     "At": [
+      0.75,
+      0.75,
+      0.25
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": true,
+   "Note": "at 20 °C",
+   "By": "Arblaster, 2018"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "5,327",
+    "Unit": "kg/m³",
+    "Note": "at 20 °C"
+   },
+   {
+    "Of": 1,
+    "Value": "6.0",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "1,211.40",
+    "Unit": "K",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "60.2",
+    "Unit": "W/(m·K)",
+    "Note": ""
+   },
+   {
+    "Of": 4,
+    "Value": "0.67",
+    "Unit": "eV",
+    "Note": ""
+   },
+   {
+    "Of": 6,
+    "Value": "1",
+    "Unit": "Ω·m",
+    "Note": "at 20 °C"
+   }
+  ],
+  "Element": "Ge",
+  "Words": {
+   "Article": "",
+   "Revision": 0,
+   "Sentences": null
+  }
+ },
+ {
+  "Key": "gallium-arsenide",
+  "Name": "Gallium arsenide",
+  "Formula": "GaAs",
+  "Family": 1,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 565315,
+    "Places": 3
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "Ga",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Ga",
+     "At": [
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "Ga",
+     "At": [
+      0.5,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "Ga",
+     "At": [
+      0.5,
+      0.5,
+      0
+     ]
+    },
+    {
+     "Element": "As",
+     "At": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "Element": "As",
+     "At": [
+      0.25,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "Element": "As",
+     "At": [
+      0.75,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "Element": "As",
+     "At": [
+      0.75,
+      0.75,
+      0.25
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": true,
+   "Note": "",
+   "By": "Wikipedia's article"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "5,317.6",
+    "Unit": "kg/m³",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "1,238",
+    "Unit": "°C",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "56",
+    "Unit": "W/(m·K)",
+    "Note": "at 300 K"
+   },
+   {
+    "Of": 4,
+    "Value": "1.424",
+    "Unit": "eV",
+    "Note": "at 300 K"
+   },
+   {
+    "Of": 7,
+    "Value": "9,000",
+    "Unit": "cm²/(V·s)",
+    "Note": "at 300 K"
+   },
+   {
+    "Of": 5,
+    "Value": "3.3",
+    "Unit": "",
+    "Note": ""
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Gallium arsenide",
+   "Revision": 1392066399,
+   "Sentences": [
+    "Gallium arsenide (GaAs) is a III-V direct band gap semiconductor with a zinc blende crystal structure."
+   ]
+  }
+ },
+ {
+  "Key": "gallium-nitride",
+  "Name": "Gallium nitride",
+  "Formula": "GaN",
+  "Family": 1,
+  "Structure": {
+   "Shape": 1,
+   "Name": "hexagonal",
+   "A": {
+    "Digits": 3180,
+    "Places": 1
+   },
+   "C": {
+    "Digits": 5166,
+    "Places": 1
+   },
+   "Atoms": [
+    {
+     "Element": "Ga",
+     "At": [
+      0.3333,
+      0.6667,
+      0
+     ]
+    },
+    {
+     "Element": "Ga",
+     "At": [
+      0.6667000000000001,
+      0.33330000000000004,
+      0.5
+     ]
+    },
+    {
+     "Element": "N",
+     "At": [
+      0.3333,
+      0.6667,
+      0.375
+     ]
+    },
+    {
+     "Element": "N",
+     "At": [
+      0.6667000000000001,
+      0.33330000000000004,
+      0.875
+     ]
+    }
+   ],
+   "Times": [
+    2,
+    2,
+    1
+   ],
+   "Joined": true,
+   "Note": "",
+   "By": "Juza and Hahn, 1938"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "6,100",
+    "Unit": "kg/m³",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "more than 1,600",
+    "Unit": "°C",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "130",
+    "Unit": "W/(m·K)",
+    "Note": "at 300 K"
+   },
+   {
+    "Of": 4,
+    "Value": "3.4",
+    "Unit": "eV",
+    "Note": "at 300 K"
+   },
+   {
+    "Of": 7,
+    "Value": "1,500",
+    "Unit": "cm²/(V·s)",
+    "Note": "at 300 K"
+   },
+   {
+    "Of": 5,
+    "Value": "2.429",
+    "Unit": "",
+    "Note": ""
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Gallium nitride",
+   "Revision": 1393165106,
+   "Sentences": [
+    "Gallium nitride (GaN) is a binary III/V direct bandgap semiconductor commonly used in blue light-emitting diodes since the 1990s.",
+    "The compound is a very hard material that has a Wurtzite crystal structure."
+   ]
+  }
+ },
+ {
+  "Key": "copper",
+  "Name": "Copper",
+  "Formula": "Cu",
+  "Family": 2,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 36150,
+    "Places": 2
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "Cu",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Cu",
+     "At": [
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "Cu",
+     "At": [
+      0.5,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "Cu",
+     "At": [
+      0.5,
+      0.5,
+      0
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": false,
+   "Note": "at 20 °C",
+   "By": "Arblaster, 2018"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "8,935",
+    "Unit": "kg/m³",
+    "Note": "at 20 °C"
+   },
+   {
+    "Of": 1,
+    "Value": "3.0",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "1,357.77",
+    "Unit": "K",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "401",
+    "Unit": "W/(m·K)",
+    "Note": ""
+   },
+   {
+    "Of": 6,
+    "Value": "16.78",
+    "Unit": "nΩ·m",
+    "Note": "at 20 °C"
+   }
+  ],
+  "Element": "Cu",
+  "Words": {
+   "Article": "",
+   "Revision": 0,
+   "Sentences": null
+  }
+ },
+ {
+  "Key": "aluminium",
+  "Name": "Aluminium",
+  "Formula": "Al",
+  "Family": 2,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 40493,
+    "Places": 2
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "Al",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Al",
+     "At": [
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "Al",
+     "At": [
+      0.5,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "Al",
+     "At": [
+      0.5,
+      0.5,
+      0
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": false,
+   "Note": "at 20 °C",
+   "By": "Arblaster, 2018"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "2,699",
+    "Unit": "kg/m³",
+    "Note": "at 20 °C"
+   },
+   {
+    "Of": 1,
+    "Value": "2.75",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "933.47",
+    "Unit": "K",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "237",
+    "Unit": "W/(m·K)",
+    "Note": ""
+   },
+   {
+    "Of": 6,
+    "Value": "26.5",
+    "Unit": "nΩ·m",
+    "Note": "at 20 °C"
+   }
+  ],
+  "Element": "Al",
+  "Words": {
+   "Article": "",
+   "Revision": 0,
+   "Sentences": null
+  }
+ },
+ {
+  "Key": "iron",
+  "Name": "Iron",
+  "Formula": "Fe",
+  "Family": 2,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 28665,
+    "Places": 2
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "Fe",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Fe",
+     "At": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": false,
+   "Note": "at 20 °C",
+   "By": "Arblaster, 2018"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "7,874",
+    "Unit": "kg/m³",
+    "Note": "at 20 °C"
+   },
+   {
+    "Of": 1,
+    "Value": "4",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "1,811",
+    "Unit": "K",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "80.4",
+    "Unit": "W/(m·K)",
+    "Note": ""
+   },
+   {
+    "Of": 6,
+    "Value": "96.1",
+    "Unit": "nΩ·m",
+    "Note": "at 20 °C"
+   },
+   {
+    "Of": 11,
+    "Value": "1,043",
+    "Unit": "K",
+    "Note": ""
+   }
+  ],
+  "Element": "Fe",
+  "Words": {
+   "Article": "",
+   "Revision": 0,
+   "Sentences": null
+  }
+ },
+ {
+  "Key": "titanium",
+  "Name": "Titanium",
+  "Formula": "Ti",
+  "Family": 2,
+  "Structure": {
+   "Shape": 1,
+   "Name": "hexagonal",
+   "A": {
+    "Digits": 29505,
+    "Places": 2
+   },
+   "C": {
+    "Digits": 46833,
+    "Places": 2
+   },
+   "Atoms": [
+    {
+     "Element": "Ti",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Ti",
+     "At": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0.5
+     ]
+    }
+   ],
+   "Times": [
+    2,
+    2,
+    1
+   ],
+   "Joined": false,
+   "Note": "at 20 °C",
+   "By": "Arblaster, 2018"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "4,502",
+    "Unit": "kg/m³",
+    "Note": "at 20 °C"
+   },
+   {
+    "Of": 1,
+    "Value": "6.0",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "1,941",
+    "Unit": "K",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "21.9",
+    "Unit": "W/(m·K)",
+    "Note": ""
+   },
+   {
+    "Of": 6,
+    "Value": "420",
+    "Unit": "nΩ·m",
+    "Note": "at 20 °C"
+   }
+  ],
+  "Element": "Ti",
+  "Words": {
+   "Article": "",
+   "Revision": 0,
+   "Sentences": null
+  }
+ },
+ {
+  "Key": "sodium-chloride",
+  "Name": "Sodium chloride",
+  "Formula": "NaCl",
+  "Family": 3,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 56402,
+    "Places": 2
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "Na",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Na",
+     "At": [
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "Na",
+     "At": [
+      0.5,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "Na",
+     "At": [
+      0.5,
+      0.5,
+      0
+     ]
+    },
+    {
+     "Element": "Cl",
+     "At": [
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Cl",
+     "At": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "Cl",
+     "At": [
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "Cl",
+     "At": [
+      0,
+      0.5,
+      0
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": true,
+   "Note": "",
+   "By": "Wikipedia's article"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "2,170",
+    "Unit": "kg/m³",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "800.7",
+    "Unit": "°C",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "6.5",
+    "Unit": "W/(m·K)",
+    "Note": "at 289 K"
+   },
+   {
+    "Of": 5,
+    "Value": "1.5441",
+    "Unit": "",
+    "Note": "at 589 nm"
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Sodium chloride",
+   "Revision": 1386764108,
+   "Sentences": [
+    "It is transparent or translucent, brittle, hygroscopic, and occurs as the mineral halite.",
+    "In its edible form, common table salt, it is commonly used as a condiment and food preservative."
+   ]
+  }
+ },
+ {
+  "Key": "magnesium-oxide",
+  "Name": "Magnesium oxide",
+  "Formula": "MgO",
+  "Family": 3,
+  "Structure": {
+   "Shape": 0,
+   "Name": "cubic",
+   "A": {
+    "Digits": 4212,
+    "Places": 1
+   },
+   "C": {
+    "Digits": 0,
+    "Places": 0
+   },
+   "Atoms": [
+    {
+     "Element": "Mg",
+     "At": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "Mg",
+     "At": [
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "Mg",
+     "At": [
+      0.5,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "Mg",
+     "At": [
+      0.5,
+      0.5,
+      0
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0,
+      0.5,
+      0
+     ]
+    }
+   ],
+   "Times": [
+    1,
+    1,
+    1
+   ],
+   "Joined": true,
+   "Note": "",
+   "By": "Wikipedia's article"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "3,600",
+    "Unit": "kg/m³",
+    "Note": ""
+   },
+   {
+    "Of": 2,
+    "Value": "2,852",
+    "Unit": "°C",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "45 to 60",
+    "Unit": "W/(m·K)",
+    "Note": ""
+   },
+   {
+    "Of": 4,
+    "Value": "7.8",
+    "Unit": "eV",
+    "Note": ""
+   },
+   {
+    "Of": 5,
+    "Value": "1.7355",
+    "Unit": "",
+    "Note": ""
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Magnesium oxide",
+   "Revision": 1389725693,
+   "Sentences": [
+    "It has an empirical formula of MgO and consists of a lattice of Mg²⁺ ions and O²⁻ ions held together by ionic bonding.",
+    "Because of its stability, MgO is used as a model system for investigating vibrational properties of crystals."
+   ]
+  }
+ },
+ {
+  "Key": "quartz",
+  "Name": "Quartz",
+  "Formula": "SiO₂",
+  "Family": 3,
+  "Structure": {
+   "Shape": 1,
+   "Name": "trigonal",
+   "A": {
+    "Digits": 4913,
+    "Places": 1
+   },
+   "C": {
+    "Digits": 5404,
+    "Places": 1
+   },
+   "Atoms": [
+    {
+     "Element": "O",
+     "At": [
+      0.417,
+      0.278,
+      0.222
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.722,
+      0.13899999999999996,
+      0.5553333333333333
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.861,
+      0.583,
+      0.8886666666666666
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.278,
+      0.417,
+      0.778
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.583,
+      0.861,
+      0.11133333333333331
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.13899999999999996,
+      0.722,
+      0.44466666666666665
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0.465,
+      0,
+      0.3333
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0,
+      0.465,
+      0.6666333333333333
+     ]
+    },
+    {
+     "Element": "Si",
+     "At": [
+      0.5349999999999999,
+      0.5349999999999999,
+      0
+     ]
+    }
+   ],
+   "Times": [
+    2,
+    2,
+    1
+   ],
+   "Joined": true,
+   "Note": "",
+   "By": "Wei, 1935"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "2,650",
+    "Unit": "kg/m³",
+    "Note": "by its specific gravity"
+   },
+   {
+    "Of": 1,
+    "Value": "7",
+    "Unit": "on Mohs' scale",
+    "Note": ""
+   },
+   {
+    "Of": 3,
+    "Value": "12",
+    "Unit": "W/(m·K)",
+    "Note": "along the c axis, 300 K"
+   },
+   {
+    "Of": 3,
+    "Value": "6.8",
+    "Unit": "W/(m·K)",
+    "Note": "across it, 300 K"
+   },
+   {
+    "Of": 5,
+    "Value": "1.543 to 1.545",
+    "Unit": "",
+    "Note": "the ordinary ray"
+   },
+   {
+    "Of": 5,
+    "Value": "1.552 to 1.554",
+    "Unit": "",
+    "Note": "the extraordinary ray"
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Quartz",
+   "Revision": 1389174944,
+   "Sentences": [
+    "Its atoms are linked in a continuous framework of SiO₄ silicon–oxygen tetrahedra, with each oxygen atom being shared between two tetrahedra, giving an overall chemical formula of SiO₂."
+   ]
+  }
+ },
+ {
+  "Key": "ice",
+  "Name": "Ice",
+  "Formula": "H₂O",
+  "Family": 3,
+  "Structure": {
+   "Shape": 1,
+   "Name": "hexagonal",
+   "A": {
+    "Digits": 4506,
+    "Places": 1
+   },
+   "C": {
+    "Digits": 7346,
+    "Places": 1
+   },
+   "Atoms": [
+    {
+     "Element": "O",
+     "At": [
+      0.3333,
+      0.6667,
+      0.0618
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.6666000000000001,
+      0.3333,
+      0.5618
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.33330000000000004,
+      0.6667000000000001,
+      0.4382
+     ]
+    },
+    {
+     "Element": "O",
+     "At": [
+      0.6666000000000001,
+      0.33330000000000004,
+      0.9382
+     ]
+    }
+   ],
+   "Times": [
+    2,
+    2,
+    1
+   ],
+   "Joined": true,
+   "Note": "",
+   "By": "Goto, Hondoh and Mae, 1990"
+  },
+  "Figures": [
+   {
+    "Of": 0,
+    "Value": "916.7 to 916.8",
+    "Unit": "kg/m³",
+    "Note": "at 0 °C and 101,325 Pa"
+   },
+   {
+    "Of": 1,
+    "Value": "2 or less",
+    "Unit": "on Mohs' scale",
+    "Note": "at its melting point"
+   },
+   {
+    "Of": 3,
+    "Value": "2.22",
+    "Unit": "W/(m·K)",
+    "Note": "at 273 K"
+   }
+  ],
+  "Element": "",
+  "Words": {
+   "Article": "Ice",
+   "Revision": 1390796643,
+   "Sentences": [
+    "As a naturally occurring crystalline inorganic solid with an ordered structure, ice is considered to be a mineral.",
+    "Depending on temperature and pressure, at least nineteen phases (packing geometries) can exist."
+   ]
+  }
+ }
+]

@@ -22,7 +22,18 @@ import (
 type rig struct {
 	*testing.T
 	*application.Desk
-	p *paint.Painter
+	p   *paint.Painter
+	has func(rune) bool
+}
+
+// letters holds words to the letters the font has.
+func (r rig) letters(what, words string) {
+	r.Helper()
+	for _, l := range words {
+		if !r.has(l) {
+			r.Errorf("%s: the font has no %q", what, l)
+		}
+	}
 }
 
 // over runs a test over what is built in, in each layout, beside the others.
@@ -39,8 +50,8 @@ func shared(t *testing.T, parts int, test func(r rig, part int)) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			d := application.Open(testkit.Sources(), &testkit.Kept{}, &commonkit.Log{})
-			test(rig{t, d, paint.New(g, fonts, screens.About{Title: "InkMatter"})}, i/2)
+			d := application.Open(testkit.Sources(), &testkit.Kept{}, &commonkit.Notebooks[string]{}, &commonkit.Log{})
+			test(rig{t, d, paint.New(g, fonts, screens.About{Title: "InkMatter"}), paint.Has(fonts)}, i/2)
 		})
 	}
 }
@@ -77,34 +88,22 @@ var says = []string{"", reader.SaysFetching, reader.SaysOffline, reader.SaysRefu
 
 // The font has every letter of what is said.
 func TestTheFontHasEveryLetter(t *testing.T) {
-	t.Parallel()
-	fonts, err := canvas.NewFonts()
-	if err != nil {
-		t.Fatal(err)
-	}
-	has, data := paint.Has(fonts), testkit.Sources()
-	d := application.Open(data, &testkit.Kept{}, &commonkit.Log{})
-	holds := func(what, words string) {
-		for _, r := range words {
-			if !has(r) {
-				t.Errorf("%s: the font has no %q", what, r)
+	over(t, func(r rig) {
+		for name, p := range r.Book.Elements {
+			r.letters(name, p.Text())
+		}
+		for name, p := range r.Book.Nuclides {
+			r.letters(name, p.Text())
+		}
+		for _, e := range r.Table.All {
+			r.OpenElement(e.Z)
+			page := r.TheElement()
+			r.letters(e.Name, page.Name+page.Symbol)
+			for _, row := range page.Rows {
+				r.letters(e.Name, row.Label+row.Note+row.Value+row.Short)
 			}
 		}
-	}
-	for name, p := range data.Book.Elements {
-		holds(name, p.Text())
-	}
-	for name, p := range data.Book.Nuclides {
-		holds(name, p.Text())
-	}
-	for _, e := range data.Table.All {
-		d.OpenElement(e.Z)
-		page := d.TheElement()
-		holds(e.Name, page.Name+page.Symbol)
-		for _, r := range page.Rows {
-			holds(e.Name, r.Label+r.Note+r.Value+r.Short)
-		}
-	}
+	})
 }
 
 // FR-020 to FR-025: the table by every property, with every element chosen.
@@ -169,7 +168,7 @@ func TestTheComparisonsFit(t *testing.T) {
 // FR-039 and FR-040: the towers and the whole chart.
 func TestTheTowersAndTheChartFit(t *testing.T) {
 	over(t, func(r rig) {
-		r.fits("front", r.p.Front(r.TheTowers()))
+		r.fits("front", r.p.Front(r.TheFront()))
 		r.Show(application.Nuclides)
 		// The buttons lie over the corner of the towers' own place.
 		r.whole("towers", r.p.Towers(r.Head(), r.TheTowers()))

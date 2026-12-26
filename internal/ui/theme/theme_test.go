@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"inkmatter/internal/domain/elements"
+	"inkmatter/internal/domain/fluids"
 	"inkmatter/internal/domain/nuclides"
 )
 
@@ -50,6 +51,12 @@ func TestOnlyPureHuesAndGreys(t *testing.T) {
 		bands = append(bands, Life(i))
 	}
 	check("half-lives", bands...)
+	// A gas is white too: which side of the boiling line it is on tells it apart.
+	check("phases", Phase(fluids.Solid), Phase(fluids.Liquid), Phase(fluids.Vapour), Phase(fluids.Supercritical), Superfluid)
+	check("a graph", LiquidLine, OtherLine, Dome)
+	for symbol, c := range atoms {
+		check(symbol, c)
+	}
 	if Edge(Black) == Black || Edge(White) != Black {
 		t.Error("an edge does not show")
 	}

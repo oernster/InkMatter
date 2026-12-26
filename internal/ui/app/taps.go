@@ -26,7 +26,7 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 		gone = a.menu(ctx)
 	} else {
 		faulted := true
-		a.guard(func() { a.answer(ctx, s, at); faulted = false })
+		a.guard(func() { gone = a.answer(ctx, s, at); faulted = false })
 		if faulted {
 			return false // the screen that says so stays
 		}
@@ -37,19 +37,19 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 	return gone
 }
 
-// answer does what a tap asks.
-func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
+// answer does what a tap asks; gone reports that the run is over.
+func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) (gone bool) {
 	desk, v := a.d.Desk, &a.view
 	if s.Act == paint.Read {
 		a.read(ctx)
-		return
+		return false
 	}
 	// Whatever was being fetched or said of an article is let go.
 	a.fetcher.Forget()
 	v.note = ""
 	switch s.Act {
 	case paint.Go:
-		a.navigate(s.At)
+		return a.navigate(ctx, s.At)
 	case paint.Back:
 		a.view = view{}
 	case paint.Turn:
@@ -70,12 +70,17 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		a.view = view{}
 	case paint.Remove:
 		v.note = desk.Drop(s.At)
+	case paint.OpenNotes:
+		desk.OpenNotes(s.At)
+		a.view = view{}
+		return a.write(ctx)
 	default:
 		a.explore(s, at)
 	}
+	return false
 }
 
-// explore answers a tap on a page of the elements or of the nuclides.
+// explore answers a tap on a page of a subject.
 func (a *App) explore(s paint.Spot, at image.Point) {
 	desk := a.d.Desk
 	switch s.Act {
@@ -125,6 +130,8 @@ func (a *App) explore(s paint.Spot, at image.Point) {
 		desk.Pass(s.At)
 	case paint.Along:
 		desk.Along(float64(at.X-s.Box.Min.X) / float64(s.Box.Dx()))
+	default:
+		a.matter(s, at)
 	}
 }
 
@@ -144,7 +151,7 @@ func (a *App) cell(z int) {
 }
 
 // navigate answers a control along the foot of a page.
-func (a *App) navigate(control int) {
+func (a *App) navigate(ctx context.Context, control int) (gone bool) {
 	a.view = view{}
 	switch control {
 	case layout.NavContents:
@@ -153,9 +160,12 @@ func (a *App) navigate(control int) {
 		a.d.Desk.First()
 	case layout.NavFind:
 		a.view.kind = onFind
+	case layout.NavNotes:
+		return a.write(ctx)
 	case layout.NavBookmarks:
 		a.view.kind = onBookmarks
 	}
+	return false
 }
 
 // key answers a key of the search's keyboard.

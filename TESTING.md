@@ -48,18 +48,22 @@ passed.
 `internal/domain`: a figure keeps the digits it was read with; every element has one
 cell of the table with its group, block and shells; a property's bands hold equal
 numbers; a half-life has its band; a decay leaves what it should; a quarter is left
-after two half-lives.
+after two half-lives. Water's figures agree with the check values its authors print and every
+substance boils where its paper says; each structure has the joins and distances it should.
 
 `internal/application`: every way each page changes, its words and what it saves; every
 mark of the source ("more than", "about") is in words on every nuclide; a value the
-source lacks is told as such; a bookmark that cannot be saved is said to be.
+source lacks is told as such; a bookmark that cannot be saved is said to be. Every state of every substance has a page that
+says what is known; a sheet is never compared with a solid; a note is found again by what it
+is about.
 
 `internal/infrastructure/packed` reads the data built in: how many nuclides there are
 of each half-life; every element's shells hold as many electrons as it has protons. A
 damaged file is refused.
 
 `internal/infrastructure/sources` makes the data from small made-up sources, whole
-and broken: every way a data box writes a figure, with its form and conditions.
+and broken: every way a data box writes a figure, with its form and conditions. A material's
+figure that its page does not hold is refused, as is an equation with a term not known here.
 
 `internal/ui/layout`: nothing overlaps on any screen in either layout, every key
 does something of its own, no text is under its size. A tower of every height stands clear
@@ -70,14 +74,15 @@ a key share one.
 
 `internal/ui/app` runs the real loop on a fake screen that taps, turns and closes:
 every control, each screen turned and then tapped, a restart, an article fetched,
-kept, late or refused, faults in drawing and beside the loop. It counts the
-requests: none before an article is asked for.
+kept, late or refused, faults in drawing and beside the loop. A note is written with a pen
+and is there after a restart. It counts the requests: none before an article is asked for.
 
 `tests/fit` draws every element, each beside the next, the table by every property, all
 3,386 nuclides with the region round them, the towers together, each of the 118 on its own,
-the chart and the lists, in both layouts: nothing may be cut. The font must hold every letter.
+the chart, the lists, every substance with its states and paths, every material and the
+notes, in both layouts: nothing may be cut. The font must hold every letter.
 
-`cmd/screenshot` compares 17 screens in both layouts with their golden images.
+`cmd/screenshot` compares 33 screens in both layouts with their golden images.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

@@ -16,16 +16,20 @@ import (
 	"inkmatter/internal/application"
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/figures"
+	"inkmatter/internal/domain/fluids"
+	"inkmatter/internal/domain/materials"
 	"inkmatter/internal/domain/nuclides"
 	"inkmatter/internal/domain/passage"
 )
 
 // The files, in the folder data beside this one.
 const (
-	ElementsFile = "elements.json"
-	NuclidesFile = "nuclides.bin"
-	WordsFile    = "words.json"
-	folder       = "data"
+	ElementsFile  = "elements.json"
+	NuclidesFile  = "nuclides.bin"
+	FluidsFile    = "fluids.json"
+	MaterialsFile = "materials.json"
+	WordsFile     = "words.json"
+	folder        = "data"
 )
 
 //go:embed data
@@ -39,15 +43,17 @@ var (
 
 // Data is what the atlas is built from.
 type Data struct {
-	Elements *elements.Table
-	Chart    *nuclides.Chart
-	Dated    string // the day the table of nuclides was taken
-	Book     passage.Book
+	Elements  *elements.Table
+	Chart     *nuclides.Chart
+	Dated     string // the day the table of nuclides was taken
+	Fluids    []fluids.Substance
+	Materials []materials.Material
+	Book      passage.Book
 }
 
 // Sources are the data as the desk takes them.
 func (d Data) Sources() application.Sources {
-	return application.Sources{Table: d.Elements, Chart: d.Chart, Dated: d.Dated, Book: d.Book}
+	return application.Sources{Table: d.Elements, Chart: d.Chart, Dated: d.Dated, Fluids: d.Fluids, Materials: d.Materials, Book: d.Book}
 }
 
 // Load reads what is built in. A failure is a build defect, since the files are
@@ -88,8 +94,21 @@ func Read(in fs.FS) (d Data, err error) {
 		return nil
 	})
 	read(NuclidesFile, func(raw []byte) (err error) { d.Chart, d.Dated, err = DecodeNuclides(raw); return })
+	read(FluidsFile, func(raw []byte) error { return listed(raw, &d.Fluids) })
+	read(MaterialsFile, func(raw []byte) error { return listed(raw, &d.Materials) })
 	read(WordsFile, func(raw []byte) error { return json.Unmarshal(raw, &d.Book) })
 	return d, err
+}
+
+// listed reads a list that may not be empty.
+func listed[T any](raw []byte, into *[]T) error {
+	if err := json.Unmarshal(raw, into); err != nil {
+		return err
+	}
+	if len(*into) == 0 {
+		return fmt.Errorf("%w: an empty list", ErrData)
+	}
+	return nil
 }
 
 // magic is the first line of the packed nuclides, which names the format.

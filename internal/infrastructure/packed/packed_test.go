@@ -128,7 +128,7 @@ func TestPackingAndDamage(t *testing.T) {
 func TestAFileThatCannotBeUsed(t *testing.T) {
 	t.Parallel()
 	whole := fstest.MapFS{}
-	for _, name := range []string{ElementsFile, NuclidesFile, WordsFile} {
+	for _, name := range []string{ElementsFile, NuclidesFile, FluidsFile, MaterialsFile, WordsFile} {
 		raw, err := files.ReadFile(folder + "/" + name)
 		if err != nil {
 			t.Fatal(err)

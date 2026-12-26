@@ -27,13 +27,10 @@ func (p *Painter) Element(h application.Head, of application.ElementPage, says s
 	s.note(application.Schematic, at.NoteAt, at.NoteRoom, noteLines, layout.AxisPx)
 	s.nature(at.Nature, of.Natural)
 	s.rows(of.Rows, at.Name, at.RowsTop, step, at.RowsFoot, layout.FigurePx)
-	s.Arrow(at.Earlier, -1, of.Earlier, Move, -1)
-	s.Arrow(at.Later, 1, of.Later, Move, 1)
-	between := image.Pt((at.Earlier.Max.X+at.Later.Min.X)/2, at.PlaceY)
-	s.label(of.Place, between, at.Later.Min.X-at.Earlier.Max.X, layout.FigurePx, canvas.Sans, canvas.Middle)
-	s.press(at.Nuclides, Beneath, 0, "Nuclides")
-	s.press(at.Compare, Compare, 1, "Compare")
-	s.read(at.Read, says)
+	s.steps(at.Strip, of.Place, of.Earlier, of.Later)
+	s.press(at.Strip.Buttons[0], Beneath, 0, "Nuclides")
+	s.press(at.Strip.Buttons[1], Compare, 1, "Compare")
+	s.read(at.Strip.Buttons[2], says)
 	return s.foot(h)
 }
 

@@ -161,7 +161,7 @@ func TestOneTower(t *testing.T) {
 	r.sees("towers")
 	r.taps(r.box(paint.Tower, 0).Min.Add(r.box(paint.Tower, 0).Size().Div(2)))
 	r.sees("tower of ")
-	at, _ := r.places.first(paint.About)
+	at, _ := r.places.page.First(paint.About)
 	r.does(paint.About, at)
 	r.sees("element ")
 }
@@ -184,7 +184,7 @@ func TestFinding(t *testing.T) {
 	r.types(letters, "1")
 	r.key(letters, "4", keys.Typing)
 	r.sees(`find "carbon 14"`, "Carbon-14")
-	i, _ := r.places.first(paint.Look)
+	i, _ := r.places.page.First(paint.Look)
 	r.does(paint.Look, i)
 	r.sees("nuclide Carbon-14")
 }
