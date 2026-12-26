@@ -92,6 +92,7 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		}
 
 		apart(t, name+" bookmarks", body, slices.Concat([]image.Rectangle{g.Lists.Action}, g.Lists.Rows, bar)...)
+		apart(t, name+" two buttons", g.Lists.Action, g.Lists.Halves[:]...)
 		apart(t, name+" find", body, slices.Concat([]image.Rectangle{g.Lists.Typed}, g.Lists.Found, boxes(g.Lists.Keys), bar)...)
 		apart(t, name+" show", body, append(slices.Clone(g.Lists.Shades), g.Reader.StoryBack)...)
 		strips := func(s Strip) []image.Rectangle {

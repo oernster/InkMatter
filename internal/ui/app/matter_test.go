@@ -141,11 +141,9 @@ func TestTheMaterials(t *testing.T) {
 func TestTheNotes(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Materials)
-	r.does(paint.Go, layout.NavNotes) // a list of materials has no notebook of its own
-	r.sees("notes , page 0")
-	r.does(paint.Go, layout.NavContents)
-	r.sees("front")
-	r.does(paint.Open, r.tile(application.Materials))
+	r.does(paint.Go, layout.NavBookmarks)
+	r.sees("bookmarks 0", "notes false")
+	r.does(paint.Back, 0)
 	r.sees("shelves")
 	r.does(paint.OpenMaterial, diamond)
 	r.sees("material Diamond")
@@ -161,14 +159,18 @@ func TestTheNotes(t *testing.T) {
 	}
 	r.does(paint.Go, layout.NavContents)
 	r.sees("front")
-	r.does(paint.Go, layout.NavNotes)
+	r.does(paint.Go, layout.NavBookmarks)
+	r.sees("bookmarks 0", "notes true")
+	r.does(paint.AllNotes, 0)
 	r.sees("notes Diamond, page 0")
 
 	again := newRig(t)
 	again.store, again.books = r.store, r.books
 	again.start()
 	again.sees("front")
-	again.does(paint.Go, layout.NavNotes)
+	again.does(paint.Go, layout.NavBookmarks)
+	again.sees("bookmarks 0", "notes true")
+	again.does(paint.AllNotes, 0)
 	again.sees("notes Diamond")
 	again.does(paint.OpenNotes, 0)
 	again.sees("notebook Diamond, 1 strokes")

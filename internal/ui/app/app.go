@@ -59,7 +59,7 @@ type Painter interface {
 	Notes(of []application.Written, page int) paint.Drawn
 
 	Properties(labels []string, on int) paint.Drawn
-	Bookmarks(rows []application.Listed, keeps bool, note string, page int) paint.Drawn
+	Bookmarks(rows []application.Listed, keeps, written bool, note string, page int) paint.Drawn
 	Find(of application.Search, page int) paint.Drawn
 
 	Lay(v story.View) screens.StoryLayout
@@ -191,7 +191,7 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 	switch v.kind {
 	case onBookmarks:
 		rows, keeps := desk.Bookmarks()
-		return p.Bookmarks(rows, keeps, v.note, v.page)
+		return p.Bookmarks(rows, keeps, desk.HasNotes(), v.note, v.page)
 	case onFind:
 		return p.Find(desk.Find(v.typed), v.page)
 	case onShow:

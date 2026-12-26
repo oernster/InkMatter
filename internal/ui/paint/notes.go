@@ -23,11 +23,6 @@ func (p *Painter) Notes(of []application.Written, page int) Drawn {
 	const inside, nameDown, sortDown, pagesDown, apart = 34, 92, 160, 216, 24
 	s, at := p.headed(application.NotesTitle), p.g.Notes
 	s.StyledText(application.LatestFirst, s.g.Width-layout.KindRight, layout.KindY, layout.SmallPx, canvas.Sans, theme.Black, canvas.End)
-	if len(of) == 0 {
-		const lines = 3
-		r := at.Rows[0]
-		s.passage(application.NoNotes, image.Pt(r.Min.X, r.Min.Y+nameDown), r.Dx(), lines)
-	}
 	pages := screens.Pages(len(of), len(at.Rows))
 	page = min(page, pages-1)
 	from, to := screens.OnPage(len(of), len(at.Rows), page)

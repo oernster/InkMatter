@@ -70,6 +70,8 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) (gone bo
 		a.view = view{}
 	case paint.Remove:
 		v.note = desk.Drop(s.At)
+	case paint.AllNotes:
+		a.view = view{kind: onNotes}
 	case paint.OpenNotes:
 		desk.OpenNotes(s.At)
 		a.view = view{}

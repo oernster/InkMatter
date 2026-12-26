@@ -79,13 +79,9 @@ func (a *App) matter(s paint.Spot, at image.Point) {
 }
 
 // write opens the notebook of what is showing to be written in until the reader
-// leaves it, else the list of everything written (FR-100, FR-101).
+// leaves it (FR-100).
 func (a *App) write(ctx context.Context) (gone bool) {
 	n := a.d.Desk.Write()
-	if n == nil {
-		a.view = view{kind: onNotes}
-		return false
-	}
 	gone = writing.Pad{
 		Screen: a.d.Screen, Session: a.session(), Menu: a.menu,
 		Drawer: func(l surface.Layout) writing.Drawer { return a.d.Painters.For(l).Pad() },

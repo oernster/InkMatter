@@ -26,11 +26,19 @@ func (s *sheet) bar(page, pages int) {
 }
 
 // Bookmarks draws a page of the pages kept with the button that keeps the one
-// behind it; note says what came of the last tap (FR-006, FR-007).
-func (p *Painter) Bookmarks(rows []application.Listed, keeps bool, note string, page int) Drawn {
+// behind it, the one that lists the notes if any are written (FR-103) and note,
+// which says what came of the last tap (FR-006, FR-007).
+func (p *Painter) Bookmarks(rows []application.Listed, keeps, written bool, note string, page int) Drawn {
 	s, at := p.titled(application.BookmarksTitle), p.g.Lists
+	keep, all := at.Action, at.Action
+	if keeps && written {
+		keep, all = at.Halves[0], at.Halves[1]
+	}
 	if keeps {
-		s.Button(at.Action, application.KeepLabel, false, Keep, 0)
+		s.Button(keep, application.KeepLabel, false, Keep, 0)
+	}
+	if written {
+		s.Button(all, application.AllNotes, false, AllNotes, 0)
 	}
 	if note == "" && len(rows) == 0 {
 		note = application.NoBookmarks

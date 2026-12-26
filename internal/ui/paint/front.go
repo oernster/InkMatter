@@ -40,7 +40,7 @@ func (p *Painter) Front(of application.FrontPage) Drawn {
 		s.StyledText(subject.String(), t.Box.Min.X+t.Box.Dx()/2, t.NameY, layout.TilePx, canvas.SansBold, theme.Black, canvas.Middle)
 		s.Spot(t.Box, Open, i)
 	}
-	return s.along(bookmarks, find, notes)
+	return s.along(bookmarks, find)
 }
 
 // shaped is as much of the middle of r as has a height of tall for each unit of

@@ -156,8 +156,8 @@ func (p drawn) Properties(labels []string, on int) paint.Drawn {
 	return p.said(p.Painter.Properties(labels, on), "properties at %s", labels[on])
 }
 
-func (p drawn) Bookmarks(rows []application.Listed, keeps bool, note string, page int) paint.Drawn {
-	return p.said(p.Painter.Bookmarks(rows, keeps, note, page), "bookmarks %d, page %d, keeps %v: %s", len(rows), page, keeps, note)
+func (p drawn) Bookmarks(rows []application.Listed, keeps, written bool, note string, page int) paint.Drawn {
+	return p.said(p.Painter.Bookmarks(rows, keeps, written, note, page), "bookmarks %d, page %d, keeps %v, notes %v: %s", len(rows), page, keeps, written, note)
 }
 
 func (p drawn) Find(of application.Search, page int) paint.Drawn {

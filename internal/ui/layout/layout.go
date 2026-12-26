@@ -156,10 +156,11 @@ var (
 	Portrait  = portrait()
 )
 
-// Lists is where a list's parts sit: the button over the bookmarks, a list's
-// rows, the search's over its keys and the buttons of the properties.
+// Lists is where a list's parts sit: the button over the bookmarks and the halves
+// it shares with a second, a list's rows, the search's over its keys and the buttons of the properties.
 type Lists struct {
 	Action      image.Rectangle
+	Halves      [2]image.Rectangle
 	Rows, Found []image.Rectangle
 	Typed       image.Rectangle
 	Keys        []keys.Key
@@ -186,6 +187,10 @@ func (g *Geometry) lists() {
 	bar := g.Reader.StoryBack.Min.Y - gap
 	l := &g.Lists
 	l.Action = rect(Margin, top, g.Room(), actionH)
+	half := (g.Room() - gap) / len(l.Halves)
+	for i := range l.Halves {
+		l.Halves[i] = rect(Margin+i*(half+gap), top, half, actionH)
+	}
 	for y := l.Action.Max.Y + gap; y+rowHeight <= bar; y += rowHeight {
 		l.Rows = append(l.Rows, rect(Margin, y, g.Room(), rowHeight))
 	}

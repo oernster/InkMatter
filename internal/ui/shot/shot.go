@@ -99,7 +99,7 @@ func Draw(from application.Sources, about screens.About, log logging.Logger) ([]
 
 		add("find", p.Find(d.Find(sought), 0))
 		rows, keeps := d.Bookmarks()
-		add("bookmarks", p.Bookmarks(rows, keeps, "", 0))
+		add("bookmarks", p.Bookmarks(rows, keeps, d.HasNotes(), "", 0))
 	}
 	return out, nil
 }

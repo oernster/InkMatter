@@ -182,9 +182,13 @@ func (s *sheet) controls(of application.Head, first ...control) Drawn {
 		s.Cut = append(s.Cut, fmt.Sprintf("the foot of %s by %d px", of.Title, lowest-s.g.Foot()))
 	}
 	s.label(of.Credit, image.Pt(s.g.Width/2, s.g.CreditY), s.g.Room(), layout.LeastPx, canvas.Sans, canvas.Middle)
-	written := notes
-	written.label = of.Notes
-	return s.along(append(first, find, written, bookmarks)...)
+	first = append(first, find)
+	if of.Notes != "" { // only where there is something to write in (FR-100)
+		written := notes
+		written.label = of.Notes
+		first = append(first, written)
+	}
+	return s.along(append(first, bookmarks)...)
 }
 
 // along draws controls along the foot, spread before the menu's button. It

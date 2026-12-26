@@ -272,7 +272,7 @@ func TestTheFrame(t *testing.T) {
 	check := func(title, kind string, credits ...string) {
 		t.Helper()
 		same(t, "the title", d.Title(), title)
-		same(t, "the head", d.Head(), Head{d.Page().Subject, title, kind, d.Credit(), d.Inner(), NotesTitle})
+		same(t, "the head", d.Head(), Head{d.Page().Subject, title, kind, d.Credit(), d.Inner(), d.NotesLabel()})
 		same(t, "the kind", d.Kind(), kind)
 		for _, c := range credits {
 			if !strings.Contains(d.Credit(), c) {

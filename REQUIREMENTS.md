@@ -470,6 +470,14 @@ Rationale: writing is why people own this tablet. Decision (the user, 2026-12-26
 1.0.0 but wanted.
 Acceptance: a note written on carbon is there after a restart and on no other page.
 
+**FR-103 Notes only where there is something to write in** (Must)
+While a page is about no one element, nuclide, substance or material, InkMatter shall show
+no Notes control. Where anything is written, the bookmarks shall hold a button that lists
+it, the latest first; a line of that list opens its notebook.
+Rationale: a control named Notes that opens no page to write on misleads (the user,
+2026-12-26).
+Acceptance: the front page has no Notes control; carbon's page has one.
+
 **FR-101 One notebook for the apps** (Must)
 InkMatter's notes shall use WildFolio's notebook code, moved to the shared module (C-5).
 Acceptance: WildFolio's own tests pass over the moved code.
@@ -479,7 +487,79 @@ If a note cannot be saved, then InkMatter shall say so, keep it on the screen an
 reason.
 Acceptance: with the folder read-only, the words are shown and the ink stays.
 
-### 3.7 Phase 3
+### 3.7 Fuller figures
+
+The user, 2026-12-26: what is reported "is really limited". Drawn in both layouts and not
+yet approved, so nothing here is built. The counts are those of the sources as read that day.
+
+**FR-200 Every figure of an element** (Must)
+When the reader asks for all the figures of an element, InkMatter shall show each figure of
+its data box in groups: atom, crystal, heat, strength, electricity and magnetism, name and
+history. FR-027 and FR-028 hold for each.
+Rationale: the boxes hold 32 kinds of figure for the middle element, 8 for the poorest and
+37 for the richest.
+Acceptance: iron shows a Young's modulus of 211 GPa and a Curie point of 1,043 K.
+
+**FR-201 Materials in families** (Must)
+InkMatter shall hold at least 200 materials in families, opening on the families; a tap on
+one lists what is in it. This replaces the number in FR-080.
+Rationale: of 212 candidates asked for, 183 have a data box; 76 metals can be taken from the
+elements.
+Acceptance: the count is reached and each figure has a source.
+
+**FR-202 Every figure of a material** (Must)
+When the reader asks for all the figures of a material, InkMatter shall show each figure its
+source gives with its conditions, in groups.
+Acceptance: zinc oxide shows a band gap of 3.2 eV marked direct.
+
+**FR-203 A structure only where it is known** (Must; the failure path of FR-083)
+If no published structure of a material has been checked against its formula and its
+symmetry, then InkMatter shall say that its atoms are not drawn and draw none.
+Rationale: a source names several forms of some materials, so a structure read by machine
+can be that of the wrong one.
+Acceptance: a test finds each drawn cell to hold its material's atoms in the right numbers.
+
+**FR-204 Materials ranked** (Must)
+InkMatter shall draw one family (else all the materials) as bars in order of a figure the reader
+chooses. FR-082 holds.
+Acceptance: indium antimonide's band gap stands before silicon's; a material without the
+figure is counted below the bars and not drawn at nought.
+
+**FR-205 Every figure of a nuclide** (Must)
+When the reader asks for all the figures of a nuclide, InkMatter shall show those of FR-043
+with its binding energy, the energy to take out a neutron or a proton, the energy each decay
+lets go, its charge radius, its magnetic and quadrupole moments and the year it was found,
+where the source gives them, with its place on the curve of binding energy.
+Rationale: of 3,386 nuclides 3,357 have a binding energy, 1,147 a magnetic moment and 909 a
+radius.
+Acceptance: uranium-238 shows 7.5701 MeV for each particle.
+
+**FR-206 What a nuclide becomes** (Must)
+When the reader asks what a nuclide becomes, InkMatter shall draw each step of its likeliest
+decay down to a stable nuclide with the half-life of each, saying which ways are left out.
+Acceptance: uranium-238 comes to lead-206 in 14 steps.
+
+**FR-207 A decay that cannot be followed** (Must; the failure path of FR-206)
+If a step leaves a nuclide the source does not hold or whose decay it does not give, then
+InkMatter shall end the drawing there and say why.
+Acceptance: a test follows every nuclide and none goes round for ever.
+
+**FR-208 More substances** (Must)
+InkMatter shall hold at least 24 substances in Phases, each checked against the reference
+values of its equation (NFR-ACCURATE-002), shown by the range in which each can be a liquid.
+Where no border of the solid is published, the diagram shall say so and draw none.
+Rationale: the fluid files hold 137 substances, 30 of them with a melting line.
+Acceptance: water, ammonia, methane, hydrogen and xenon are among them.
+
+**FR-209 Every figure of a state** (Must)
+When the reader asks for all the figures of a state, InkMatter shall add to those of FR-061
+its internal energy, speed of sound, compressibility and expansion; where a published
+equation gives them, its viscosity, thermal conductivity and surface tension.
+Rationale: 76 substances have an equation for viscosity, 72 for conductivity and 109 for
+surface tension.
+Acceptance: water at 298.15 K and 100,000 Pa shows 1,496.7 m/s and 0.8900 mPa s.
+
+### 3.8 Phase 3
 
 Each subject is written out in full here, with its mock-ups, before it is built. What is
 settled now:
@@ -503,7 +583,7 @@ Acceptance: each names its entry and its authors.
 **FR-170 Electronic and magnetic materials** (Must)
 InkMatter shall show band gaps, conductivity and magnetic order with the temperature each
 holds for.
-Acceptance: silicon's band gap names its temperature.
+Acceptance: silicon's band gap names its temperature. FR-202 and FR-204 cover part of it.
 
 **FR-180 Advanced phases** (Must)
 InkMatter shall add the forms of ice, helium's superfluid range and boundaries at high
@@ -514,7 +594,7 @@ Acceptance: ice shows more than one solid phase.
 InkMatter shall show selected molecules with their structural formulae, bonds and figures.
 Acceptance: each figure has a source.
 
-### 3.8 Non-functional requirements
+### 3.9 Non-functional requirements
 
 | ID | Requirement | Measured by |
 |---|---|---|
@@ -537,12 +617,12 @@ Acceptance: each figure has a source.
 Not claimed: that it is fit for engineering, laboratory safety or medical use. It says so
 in About these figures.
 
-### 3.9 External interfaces
+### 3.10 External interfaces
 
 - Wikipedia's MediaWiki API and page HTML; Wikimedia Commons by picture name.
 - AppLoad's qtfb protocol through the shared module.
 
-### 3.10 Data requirements
+### 3.11 Data requirements
 
 - **Elements:** for each of 118 the figures of FR-026 as the source writes them, each with
   its form, conditions and the revision of the page it came from.
@@ -654,6 +734,7 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-082 | `application`: `TestTwoMaterials` |
 | FR-083 | `domain/materials`: `TestTheStructures`, `TestTheCrystalsReadFromFiles`; `infrastructure/sources`: `TestACrystalIsRead`; the golden images |
 | FR-100 | `application`: `TestNotes`, `TestSeveralPagesOfNotes`, `TestThePenIsKept`; `ui/app`: `TestTheNotes` |
+| FR-103 | `application`: `TestNotes`; `ui/app`: `TestTheNotes` |
 | FR-101 | WildFolio's own gate over the shared notebook |
 | FR-102 | the shared `ui/writing`: `TestInkThatCannotBeSaved` |
 | NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.04 to 1.51 seconds |

@@ -36,9 +36,13 @@ func written(d desk) string {
 func TestNotes(t *testing.T) {
 	t.Parallel()
 	d := opened()
-	same(t, "none yet", len(d.Notes()), 0)
+	same(t, "none yet", d.HasNotes(), false)
 	if d.Write() != nil {
 		t.Error("the front page has a notebook")
+	}
+	for _, s := range []Subject{Front, Elements, Nuclides, Phases, Materials} {
+		d.Show(s)
+		same(t, "no control where nothing can be written", d.NotesLabel(), "")
 	}
 	d.Wrote()
 	same(t, "nothing kept for it", len(d.kept.State.Written), 0)
@@ -59,7 +63,8 @@ func TestNotes(t *testing.T) {
 	d.OpenMaterial(called(t, "Diamond"))
 	d.writes(t)
 	d.First()
-	same(t, "the control over all the materials", d.NotesLabel(), "Notes")
+	same(t, "no control over all the materials", d.NotesLabel(), "")
+	same(t, "some", d.HasNotes(), true)
 	const all = "Diamond, Material, 1 page; Water, Substance, 1 page; Carbon-14, Nuclide, 1 page; Iron, Element, 1 page"
 	same(t, "all", written(d), all)
 	same(t, "its writing", len(d.Notes()[0].Strokes), 1)

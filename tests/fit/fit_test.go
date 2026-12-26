@@ -229,7 +229,7 @@ func TestTheNuclidesFit(t *testing.T) {
 // FR-006 and FR-014: the bookmarks and the search.
 func TestTheListsFit(t *testing.T) {
 	over(t, func(r rig) {
-		r.fits("no bookmarks", r.p.Bookmarks(nil, false, "", 0))
+		r.fits("no bookmarks", r.p.Bookmarks(nil, false, true, "", 0))
 		for z := 1; z <= elements.Count; z++ {
 			r.OpenElement(z)
 			r.Keep()
@@ -238,7 +238,7 @@ func TestTheListsFit(t *testing.T) {
 		}
 		rows, keeps := r.Bookmarks()
 		for page := range 3 {
-			r.fits("bookmarks", r.p.Bookmarks(rows, keeps, application.NoteNotKept, page))
+			r.fits("bookmarks", r.p.Bookmarks(rows, keeps, true, application.NoteNotKept, page))
 		}
 		for _, typed := range []string{"", "c", "u23", "14", "carbon-14", "zzzzzzzzzzzzzzzzzzzzzzzz"} {
 			found := r.Find(typed)

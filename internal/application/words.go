@@ -136,7 +136,7 @@ func (d *Desk) TheFront() FrontPage {
 }
 
 // Head is what stands round the page showing. Inner is whether another page of its
-// subject leads to it; Notes is what the control that leads to them says.
+// subject leads to it; Notes is what the control that opens them says, if any.
 type Head struct {
 	Subject             Subject
 	Title, Kind, Credit string

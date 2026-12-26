@@ -108,11 +108,10 @@ func TestTheMaterialsFit(t *testing.T) {
 	})
 }
 
-// FR-101: the list of notes with nothing in it, then with a line for everything
+// FR-103: the list of notes with a line for everything
 // that can have a notebook of the longest names.
 func TestTheNotesFit(t *testing.T) {
 	over(t, func(r rig) {
-		r.fits("no notes", r.p.Notes(r.Notes(), 0))
 		jot := func(open func()) {
 			open()
 			n := r.Write()

@@ -43,6 +43,7 @@ const (
 	OpenMaterial                   // the material, unless the page asks for one
 	AboutMaterial                  // the material
 	CompareMaterial                // whose place the next material tapped takes: 0 or 1
+	AllNotes                       // the list of notes
 	OpenNotes                      // the line of the list of notes
 	Look                           // what a line of a search stands for
 	Key                            // the key's place on the keyboard

@@ -18,10 +18,11 @@ type Notebooks interface {
 	Names() []string
 }
 
-// NotesTitle heads the list of everything written; NoNotes stands in its place.
+// NotesTitle heads the list of everything written; AllNotes is the button that
+// opens it.
 const (
 	NotesTitle  = "Notes"
-	NoNotes     = "Nothing is written yet. Open an element, a nuclide, a substance or a material, then tap Notes."
+	AllNotes    = "Everything you wrote"
 	LatestFirst = "Latest first"
 )
 
@@ -111,20 +112,25 @@ func (d *Desk) book(key string) ink.Book {
 	return b
 }
 
-// NotesLabel is the control that leads to the notes, with how many pages are
-// written about what is showing.
+// NotesLabel is the control that opens the notebook of what is showing, with how
+// many pages are written in it; empty where there is nothing to write in, so that
+// no control is there to tap.
 func (d *Desk) NotesLabel() string {
-	if t, ok := d.about(); ok {
-		if n := d.book(t.key).Written(); n > 0 {
-			return fmt.Sprintf("%s %d", NotesTitle, n)
-		}
+	t, ok := d.about()
+	if !ok {
+		return ""
+	}
+	if n := d.book(t.key).Written(); n > 0 {
+		return fmt.Sprintf("%s %d", NotesTitle, n)
 	}
 	return NotesTitle
 }
 
+// HasNotes reports whether anything is written.
+func (d *Desk) HasNotes() bool { return len(d.notes()) > 0 }
+
 // Write opens the notebook of what is showing (FR-100); nil for a page about
-// nothing alone, whose control leads to the list of them all. Wrote is called
-// when it is left.
+// nothing alone, which has no control for it. Wrote is called when it is left.
 func (d *Desk) Write() *notebook.Notebook {
 	t, ok := d.about()
 	if !ok {
