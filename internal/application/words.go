@@ -52,12 +52,16 @@ const (
 	workedOut = "Worked out"
 )
 
-var subjectNames = [subjects]string{Elements: "Elements", Nuclides: "Nuclides", Phases: "Phases", Materials: "Materials"}
+var subjectNames = [subjects]string{Elements: "Elements", Nuclides: "Nuclides", Phases: "Phases", Materials: "Materials",
+	Superconductors: "Superconductors", Spectra: "Spectra", Crystals: "Crystals", Electromagnetism: "Electromagnetism", Extremes: "Extreme phases", Molecules: "Molecules"}
 
 func (s Subject) String() string { return subjectNames[s] }
 
 // Title is the heading of the page showing.
 func (d *Desk) Title() string {
+	if t := d.topic(d.page.Subject); t != nil {
+		return t.title()
+	}
 	switch at := d.page; {
 	case at.Subject == Elements && at.Elements.View == TwoElements:
 		return "Two elements"
@@ -70,6 +74,9 @@ func (d *Desk) Title() string {
 // Kind is what stands behind the figures showing. An element most of whose
 // figures nobody has measured says so.
 func (d *Desk) Kind() string {
+	if t := d.topic(d.page.Subject); t != nil {
+		return t.kind()
+	}
 	switch d.page.Subject {
 	case Nuclides:
 		return evaluated
@@ -101,6 +108,9 @@ func (d *Desk) Credit() string {
 		iaea      = "IAEA LiveChart of Nuclides, "
 		coolprop  = "Coefficients: CoolProp, MIT licence."
 	)
+	if t := d.topic(d.page.Subject); t != nil {
+		return t.credit()
+	}
 	switch {
 	case d.page.Subject == Phases && (d.page.Phases.View == AllSubstances || d.page.Phases.View == AllDiagrams):
 		return "Equations of state from the papers named on each page. " + coolprop
@@ -149,12 +159,27 @@ type FrontPage struct {
 	Towers  TowersPage
 	Diagram Diagram
 	Solid   Solid
+
+	Superconductors  SuperconductorsTile
+	Spectra          SpectraTile
+	Crystals         CrystalsTile
+	Electromagnetism ElectromagnetismTile
+	Extremes         ExtremesTile
+	Molecules        MoleculesTile
 }
 
 // TheFront is the front page.
 func (d *Desk) TheFront() FrontPage {
 	const water, salt = 0, 12 // among the substances and the materials
-	return FrontPage{d.TheTowers(), d.diagram(water), d.solid(salt)}
+	return FrontPage{
+		Towers: d.TheTowers(), Diagram: d.diagram(water), Solid: d.solid(salt),
+		Superconductors:  d.superconductorsTile(),
+		Spectra:          d.spectraTile(),
+		Crystals:         d.crystalsTile(),
+		Electromagnetism: d.electromagnetismTile(),
+		Extremes:         d.extremesTile(),
+		Molecules:        d.moleculesTile(),
+	}
 }
 
 // Head is what stands round the page showing. Inner is whether another page of its
@@ -195,6 +220,9 @@ func (d *Desk) Bookmarks() (rows []Listed, keeps bool) {
 }
 
 func (d *Desk) nameOf(m Page) string {
+	if t := d.on(m).topic(m.Subject); t != nil {
+		return t.name()
+	}
 	switch m.Subject {
 	case Phases:
 		return d.nameOfPhases(m.Phases)

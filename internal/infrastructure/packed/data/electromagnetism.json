@@ -1,0 +1,2760 @@
+{
+ "Conductors": [
+  {
+   "Name": "Silver",
+   "Formula": "Ag",
+   "Material": "silver",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1587,
+     "Places": 11
+    },
+    "High": {
+     "Digits": 1587,
+     "Places": 11
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Copper",
+   "Formula": "Cu",
+   "Material": "copper",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1678,
+     "Places": 11
+    },
+    "High": {
+     "Digits": 1678,
+     "Places": 11
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Copper, annealed",
+   "Formula": "Cu",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 172,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 172,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Gold",
+   "Formula": "Au",
+   "Material": "gold",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 2214,
+     "Places": 11
+    },
+    "High": {
+     "Digits": 2214,
+     "Places": 11
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Aluminium",
+   "Formula": "Al",
+   "Material": "aluminium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 265,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 265,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Brass, 5% zinc",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 300,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 300,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Calcium",
+   "Formula": "Ca",
+   "Material": "calcium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 336,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 336,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Beryllium",
+   "Formula": "Be",
+   "Material": "beryllium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 36,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 36,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Rhodium",
+   "Formula": "Rh",
+   "Material": "rhodium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 433,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 433,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Magnesium",
+   "Formula": "Mg",
+   "Material": "magnesium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 439,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 439,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Iridium",
+   "Formula": "Ir",
+   "Material": "iridium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 471,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 471,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Sodium",
+   "Formula": "Na",
+   "Material": "sodium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 477,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 477,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Tungsten",
+   "Formula": "W",
+   "Material": "tungsten",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 528,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 528,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Molybdenum",
+   "Formula": "Mo",
+   "Material": "molybdenum",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 534,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 534,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Zinc",
+   "Formula": "Zn",
+   "Material": "zinc",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 590,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 590,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Brass, 30% zinc",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 599,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 599,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Cobalt",
+   "Formula": "Co",
+   "Material": "cobalt",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 624,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 624,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Nickel",
+   "Formula": "Ni",
+   "Material": "nickel",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 693,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 693,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Ruthenium",
+   "Formula": "Ru",
+   "Material": "ruthenium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 71,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 71,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Potassium",
+   "Formula": "K",
+   "Material": "potassium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 72,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 72,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Cadmium",
+   "Formula": "Cd",
+   "Material": "cadmium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 727,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 727,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 22 °C"
+  },
+  {
+   "Name": "Osmium",
+   "Formula": "Os",
+   "Material": "osmium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 812,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 812,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Indium",
+   "Formula": "In",
+   "Material": "indium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 837,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 837,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Lithium",
+   "Formula": "Li",
+   "Material": "lithium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 928,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 928,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Iron",
+   "Formula": "Fe",
+   "Material": "iron",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 961,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 961,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Platinum",
+   "Formula": "Pt",
+   "Material": "platinum",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 105,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 105,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Palladium",
+   "Formula": "Pd",
+   "Material": "palladium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1054,
+     "Places": 10
+    },
+    "High": {
+     "Digits": 1054,
+     "Places": 10
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Phosphor bronze",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 112,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 112,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Tin",
+   "Formula": "Sn",
+   "Material": "tin",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 115,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 115,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Chromium",
+   "Formula": "Cr",
+   "Material": "chromium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 125,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 125,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Rubidium",
+   "Formula": "Rb",
+   "Material": "rubidium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 128,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 128,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Tantalum",
+   "Formula": "Ta",
+   "Material": "tantalum",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 131,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 131,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Strontium",
+   "Formula": "Sr",
+   "Material": "strontium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 132,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 132,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Carbon steel",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 143,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 143,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Niobium",
+   "Formula": "Nb",
+   "Material": "niobium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 152,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 152,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Thorium",
+   "Formula": "Th",
+   "Material": "thorium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 157,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 157,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Protactinium",
+   "Formula": "Pa",
+   "Material": "protactinium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 177,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 177,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Thallium",
+   "Formula": "Tl",
+   "Material": "thallium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 18,
+     "Places": 8
+    },
+    "High": {
+     "Digits": 18,
+     "Places": 8
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Rhenium",
+   "Formula": "Re",
+   "Material": "rhenium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 193,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 193,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Vanadium",
+   "Formula": "V",
+   "Material": "vanadium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 197,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 197,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Technetium",
+   "Formula": "Tc",
+   "Material": "technetium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 200,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 200,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Caesium",
+   "Formula": "Cs",
+   "Material": "caesium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 205,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 205,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Lead",
+   "Formula": "Pb",
+   "Material": "lead",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 208,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 208,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Ytterbium",
+   "Formula": "Yb",
+   "Material": "ytterbium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 250,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 250,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "β, of many crystals, at room temperature"
+  },
+  {
+   "Name": "Gallium",
+   "Formula": "Ga",
+   "Material": "gallium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 270,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 270,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Uranium",
+   "Formula": "U",
+   "Material": "uranium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 280,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 280,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Galinstan",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 289,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 289,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Hafnium",
+   "Formula": "Hf",
+   "Material": "hafnium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 331,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 331,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Barium",
+   "Formula": "Ba",
+   "Material": "barium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 332,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 332,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Arsenic",
+   "Formula": "As",
+   "Material": "",
+   "Element": "As",
+   "Resists": {
+    "Low": {
+     "Digits": 333,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 333,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Polonium",
+   "Formula": "Po",
+   "Material": "",
+   "Element": "Po",
+   "Resists": {
+    "Low": {
+     "Digits": 40,
+     "Places": 8
+    },
+    "High": {
+     "Digits": 40,
+     "Places": 8
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C, α-Po"
+  },
+  {
+   "Name": "Antimony",
+   "Formula": "Sb",
+   "Material": "",
+   "Element": "Sb",
+   "Resists": {
+    "Low": {
+     "Digits": 417,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 417,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Titanium",
+   "Formula": "Ti",
+   "Material": "titanium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 420,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 420,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Zirconium",
+   "Formula": "Zr",
+   "Material": "zirconium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 421,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 421,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Electrical steel",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 460,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 460,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Manganin",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 482,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 482,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Constantan",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 490,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 490,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Scandium",
+   "Formula": "Sc",
+   "Material": "scandium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 562,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 562,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "α, of many crystals, at room temperature, calculated"
+  },
+  {
+   "Name": "Lutetium",
+   "Formula": "Lu",
+   "Material": "lutetium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 582,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 582,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "of many crystals, at room temperature"
+  },
+  {
+   "Name": "Yttrium",
+   "Formula": "Y",
+   "Material": "yttrium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 596,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 596,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "α, of many crystals, at room temperature"
+  },
+  {
+   "Name": "Lanthanum",
+   "Formula": "La",
+   "Material": "lanthanum",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 615,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 615,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "α, of many crystals, at room temperature"
+  },
+  {
+   "Name": "Neodymium",
+   "Formula": "Nd",
+   "Material": "neodymium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 643,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 643,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "of many crystals"
+  },
+  {
+   "Name": "Thulium",
+   "Formula": "Tm",
+   "Material": "thulium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 676,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 676,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "of many crystals, at room temperature"
+  },
+  {
+   "Name": "Americium",
+   "Formula": "Am",
+   "Material": "",
+   "Element": "Am",
+   "Resists": {
+    "Low": {
+     "Digits": 69,
+     "Places": 8
+    },
+    "High": {
+     "Digits": 69,
+     "Places": 8
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Stainless steel",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 690,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 690,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Praseodymium",
+   "Formula": "Pr",
+   "Material": "praseodymium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 700,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 700,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "of many crystals, at room temperature"
+  },
+  {
+   "Name": "Promethium",
+   "Formula": "Pm",
+   "Material": "promethium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 75,
+     "Places": 8
+    },
+    "High": {
+     "Digits": 75,
+     "Places": 8
+    },
+    "Rough": "about"
+   },
+   "Note": "at room temperature"
+  },
+  {
+   "Name": "Holmium",
+   "Formula": "Ho",
+   "Material": "holmium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 814,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 814,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "of many crystals, at room temperature"
+  },
+  {
+   "Name": "Cerium",
+   "Formula": "Ce",
+   "Material": "cerium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 828,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 828,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "β-Ce, of many crystals, at room temperature"
+  },
+  {
+   "Name": "Erbium",
+   "Formula": "Er",
+   "Material": "erbium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 860,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 860,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "of many crystals, at room temperature"
+  },
+  {
+   "Name": "Europium",
+   "Formula": "Eu",
+   "Material": "europium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 900,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 900,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "of many crystals, at room temperature"
+  },
+  {
+   "Name": "Dysprosium",
+   "Formula": "Dy",
+   "Material": "dysprosium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 926,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 926,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "α, of many crystals, at room temperature"
+  },
+  {
+   "Name": "Samarium",
+   "Formula": "Sm",
+   "Material": "samarium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 940,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 940,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "α, of many crystals, at room temperature"
+  },
+  {
+   "Name": "Mercury",
+   "Formula": "Hg",
+   "Material": "mercury",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 961,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 961,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 25 °C"
+  },
+  {
+   "Name": "Radium",
+   "Formula": "Ra",
+   "Material": "radium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": 6
+    },
+    "High": {
+     "Digits": 1,
+     "Places": 6
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Nichrome",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 110,
+     "Places": 8
+    },
+    "High": {
+     "Digits": 110,
+     "Places": 8
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Terbium",
+   "Formula": "Tb",
+   "Material": "terbium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1150,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 1150,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "α, of many crystals, at room temperature"
+  },
+  {
+   "Name": "Neptunium",
+   "Formula": "Np",
+   "Material": "neptunium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1220,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 1220,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 22 °C"
+  },
+  {
+   "Name": "Curium",
+   "Formula": "Cm",
+   "Material": "",
+   "Element": "Cm",
+   "Resists": {
+    "Low": {
+     "Digits": 125,
+     "Places": 8
+    },
+    "High": {
+     "Digits": 125,
+     "Places": 8
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Bismuth",
+   "Formula": "Bi",
+   "Material": "bismuth",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 129,
+     "Places": 8
+    },
+    "High": {
+     "Digits": 129,
+     "Places": 8
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Gadolinium",
+   "Formula": "Gd",
+   "Material": "gadolinium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1310,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 1310,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "α, of many crystals"
+  },
+  {
+   "Name": "Manganese",
+   "Formula": "Mn",
+   "Material": "manganese",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 144,
+     "Places": 8
+    },
+    "High": {
+     "Digits": 144,
+     "Places": 8
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Plutonium",
+   "Formula": "Pu",
+   "Material": "plutonium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1460,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 1460,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Francium",
+   "Formula": "Fr",
+   "Material": "",
+   "Element": "Fr",
+   "Resists": {
+    "Low": {
+     "Digits": 3,
+     "Places": 6
+    },
+    "High": {
+     "Digits": 3,
+     "Places": 6
+    },
+    "Rough": ""
+   },
+   "Note": "calculated"
+  },
+  {
+   "Name": "Graphite",
+   "Formula": "C",
+   "Material": "graphite",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 7837,
+     "Places": 9
+    },
+    "High": {
+     "Digits": 7837,
+     "Places": 9
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Amorphous carbon",
+   "Formula": "C",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 5,
+     "Places": 4
+    },
+    "High": {
+     "Digits": 8,
+     "Places": 4
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Gallium arsenide",
+   "Formula": "GaAs",
+   "Material": "gallium-arsenide",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": 3
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -8
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Graphite across its layers",
+   "Formula": "C",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 30,
+     "Places": 4
+    },
+    "High": {
+     "Digits": 30,
+     "Places": 4
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Sea water",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 21,
+     "Places": 2
+    },
+    "High": {
+     "Digits": 21,
+     "Places": 2
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Swimming pool water",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 33,
+     "Places": 2
+    },
+    "High": {
+     "Digits": 40,
+     "Places": 2
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Germanium",
+   "Formula": "Ge",
+   "Material": "germanium",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 1,
+     "Places": 0
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Chlorine",
+   "Formula": "Cl",
+   "Material": "",
+   "Element": "Cl",
+   "Resists": {
+    "Low": {
+     "Digits": 10,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 10,
+     "Places": 0
+    },
+    "Rough": "more than"
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Drinking water",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 2,
+     "Places": -1
+    },
+    "High": {
+     "Digits": 2,
+     "Places": -3
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Bone",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 166,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 166,
+     "Places": 0
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Wood, damp",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -3
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -4
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Silicon",
+   "Formula": "Si",
+   "Material": "silicon",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 2300,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 2300,
+     "Places": 0
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Deionised water",
+   "Formula": "H₂O",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 18,
+     "Places": -4
+    },
+    "High": {
+     "Digits": 18,
+     "Places": -4
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Ultrapure water",
+   "Formula": "H₂O",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 182,
+     "Places": -3
+    },
+    "High": {
+     "Digits": 182,
+     "Places": -3
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Boron",
+   "Formula": "B",
+   "Material": "",
+   "Element": "B",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -6
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -6
+    },
+    "Rough": "about"
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Iodine",
+   "Formula": "I",
+   "Material": "",
+   "Element": "I",
+   "Resists": {
+    "Low": {
+     "Digits": 13,
+     "Places": -6
+    },
+    "High": {
+     "Digits": 13,
+     "Places": -6
+    },
+    "Rough": ""
+   },
+   "Note": "at 0 °C"
+  },
+  {
+   "Name": "Air",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -9
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -15
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Bromine",
+   "Formula": "Br",
+   "Material": "",
+   "Element": "Br",
+   "Resists": {
+    "Low": {
+     "Digits": 78,
+     "Places": -9
+    },
+    "High": {
+     "Digits": 78,
+     "Places": -9
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C"
+  },
+  {
+   "Name": "Glass",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -11
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -15
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Diamond",
+   "Formula": "C",
+   "Material": "diamond",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -11
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -18
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Hard rubber",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -13
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -13
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Wood, oven dry",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -14
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -16
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "Sulfur",
+   "Formula": "S",
+   "Material": "",
+   "Element": "S",
+   "Resists": {
+    "Low": {
+     "Digits": 2,
+     "Places": -15
+    },
+    "High": {
+     "Digits": 2,
+     "Places": -15
+    },
+    "Rough": ""
+   },
+   "Note": "at 20 °C, amorphous"
+  },
+  {
+   "Name": "Fused quartz",
+   "Formula": "SiO₂",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 75,
+     "Places": -16
+    },
+    "High": {
+     "Digits": 75,
+     "Places": -16
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "PET",
+   "Formula": "",
+   "Material": "",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -21
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -21
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  },
+  {
+   "Name": "PTFE",
+   "Formula": "(C₂F₄)ₙ",
+   "Material": "polytetrafluoroethylene",
+   "Element": "",
+   "Resists": {
+    "Low": {
+     "Digits": 1,
+     "Places": -23
+    },
+    "High": {
+     "Digits": 1,
+     "Places": -25
+    },
+    "Rough": ""
+   },
+   "Note": ""
+  }
+ ],
+ "Magnets": [
+  {
+   "Name": "Cobalt",
+   "Formula": "Co",
+   "Material": "cobalt",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 1388,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 1388,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Iron",
+   "Formula": "Fe",
+   "Material": "iron",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 1043,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 1043,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Samarium-cobalt magnet",
+   "Formula": "Sm, Co",
+   "Material": "",
+   "Element": "",
+   "Order": 3,
+   "Lasts": {
+    "Low": {
+     "Digits": 993,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 1073,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Potassium ferrite",
+   "Formula": "KFeO₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 983,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 983,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Alnico",
+   "Formula": "Al, Ni, Co",
+   "Material": "",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 973,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 1133,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Iron(III) oxide",
+   "Formula": "Fe₂O₃",
+   "Material": "iron-iii-oxide",
+   "Element": "",
+   "Order": 1,
+   "Lasts": {
+    "Low": {
+     "Digits": 948,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 948,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Nickel ferrite",
+   "Formula": "NiFe₂O₄",
+   "Material": "",
+   "Element": "",
+   "Order": 1,
+   "Lasts": {
+    "Low": {
+     "Digits": 858,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 858,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Magnetite",
+   "Formula": "Fe₃O₄",
+   "Material": "magnetite",
+   "Element": "",
+   "Order": 1,
+   "Lasts": {
+    "Low": {
+     "Digits": 858,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 858,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Copper ferrite",
+   "Formula": "CuFe₂O₄",
+   "Material": "",
+   "Element": "",
+   "Order": 1,
+   "Lasts": {
+    "Low": {
+     "Digits": 728,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 728,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Strontium ferrite",
+   "Formula": "Sr, Fe, O",
+   "Material": "",
+   "Element": "",
+   "Order": 3,
+   "Lasts": {
+    "Low": {
+     "Digits": 723,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 723,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Magnesium ferrite",
+   "Formula": "MgFe₂O₄",
+   "Material": "",
+   "Element": "",
+   "Order": 1,
+   "Lasts": {
+    "Low": {
+     "Digits": 713,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 713,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Manganese bismuthide",
+   "Formula": "MnBi",
+   "Material": "",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 630,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 630,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Nickel",
+   "Formula": "Ni",
+   "Material": "nickel",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 627,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 627,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Neodymium magnet",
+   "Formula": "Nd₂Fe₁₄B",
+   "Material": "",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 593,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 593,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Manganese antimonide",
+   "Formula": "MnSb",
+   "Material": "",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 587,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 587,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Manganese ferrite",
+   "Formula": "MnFe₂O₄",
+   "Material": "",
+   "Element": "",
+   "Order": 1,
+   "Lasts": {
+    "Low": {
+     "Digits": 573,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 573,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Yttrium iron garnet",
+   "Formula": "Y₃Fe₅O₁₂",
+   "Material": "",
+   "Element": "",
+   "Order": 1,
+   "Lasts": {
+    "Low": {
+     "Digits": 560,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 560,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Nickel(II) oxide",
+   "Formula": "NiO",
+   "Material": "nickel-ii-oxide",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 525,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 525,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Chromium(IV) oxide",
+   "Formula": "CrO₂",
+   "Material": "chromium-iv-oxide",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 386,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 386,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Manganese arsenide",
+   "Formula": "MnAs",
+   "Material": "",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 318,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 318,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Chromium",
+   "Formula": "Cr",
+   "Material": "chromium",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 308,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 308,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Manganese(II) telluride",
+   "Formula": "MnTe",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 307,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 307,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Chromium(III) oxide",
+   "Formula": "Cr₂O₃",
+   "Material": "chromium-iii-oxide",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 307,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 307,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Gadolinium",
+   "Formula": "Gd",
+   "Material": "gadolinium",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 2934,
+     "Places": 1
+    },
+    "High": {
+     "Digits": 2934,
+     "Places": 1
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Cobalt(II) oxide",
+   "Formula": "CoO",
+   "Material": "cobalt-ii-oxide",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 291,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 291,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Terbium",
+   "Formula": "Tb",
+   "Material": "terbium",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 219,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 219,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Iron(II) oxide",
+   "Formula": "FeO",
+   "Material": "iron-ii-oxide",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 198,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 198,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Manganese(II) sulfide",
+   "Formula": "MnS",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 160,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 160,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Manganese(II) oxide",
+   "Formula": "MnO",
+   "Material": "manganese-ii-oxide",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 116,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 116,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Dysprosium",
+   "Formula": "Dy",
+   "Material": "dysprosium",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 88,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 88,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Iron oxychloride",
+   "Formula": "FeOCl",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 80,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 80,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Iron(II) fluoride",
+   "Formula": "FeF₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 79,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 79,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Nickel(II) iodide",
+   "Formula": "NiI₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 75,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 75,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Europium(II) oxide",
+   "Formula": "EuO",
+   "Material": "",
+   "Element": "",
+   "Order": 0,
+   "Lasts": {
+    "Low": {
+     "Digits": 69,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 69,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Manganese(II) fluoride",
+   "Formula": "MnF₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 67,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 67,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Curium",
+   "Formula": "Cm",
+   "Material": "",
+   "Element": "Cm",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 52,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 52,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Nickel(II) chloride",
+   "Formula": "NiCl₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 50,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 50,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Neodymium germanide",
+   "Formula": "Nd₅Ge₃",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 50,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 50,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Chromium(II) chloride",
+   "Formula": "CrCl₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 25,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 25,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Iron(II) chloride",
+   "Formula": "FeCl₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 24,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 24,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Neodymium",
+   "Formula": "Nd",
+   "Material": "neodymium",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 20,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 20,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Chromium(II) iodide",
+   "Formula": "CrI₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 12,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 12,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  },
+  {
+   "Name": "Iron(II) iodide",
+   "Formula": "FeI₂",
+   "Material": "",
+   "Element": "",
+   "Order": 2,
+   "Lasts": {
+    "Low": {
+     "Digits": 9,
+     "Places": 0
+    },
+    "High": {
+     "Digits": 9,
+     "Places": 0
+    },
+    "Rough": ""
+   }
+  }
+ ]
+}

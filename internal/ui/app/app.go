@@ -61,6 +61,13 @@ type Painter interface {
 	Material(h application.Head, of application.MaterialPage, says string) paint.Drawn
 	Solids(h application.Head, of application.MaterialsPage) paint.Drawn
 
+	superconductorsPainter
+	spectraPainter
+	crystalsPainter
+	electromagnetismPainter
+	extremesPainter
+	moleculesPainter
+
 	// Pad draws the notebooks and Notes the list of them.
 	Pad() writing.Drawer
 	Notes(of []application.Written, page int) paint.Drawn
@@ -229,6 +236,18 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return a.phases(p)
 	case application.Materials:
 		return a.materials(p)
+	case application.Superconductors:
+		return a.superconductors(p)
+	case application.Spectra:
+		return a.spectra(p)
+	case application.Crystals:
+		return a.crystals(p)
+	case application.Electromagnetism:
+		return a.electromagnetism(p)
+	case application.Extremes:
+		return a.extremes(p)
+	case application.Molecules:
+		return a.molecules(p)
 	}
 	return p.Front(desk.TheFront())
 }

@@ -138,7 +138,7 @@ func (a *App) explore(s paint.Spot, at image.Point) {
 	case paint.Along:
 		desk.Along(float64(at.X-s.Box.Min.X) / float64(s.Box.Dx()))
 	default:
-		a.matter(s, at)
+		a.further(s, at)
 	}
 }
 

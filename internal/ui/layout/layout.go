@@ -118,6 +118,13 @@ type Geometry struct {
 	Material   Material
 	Solids     Solids
 	Notes      Notes
+
+	Superconductors  Superconductors
+	Spectra          Spectra
+	Crystals         Crystals
+	Electromagnetism Electromagnetism
+	Extremes         Extremes
+	Molecules        Molecules
 }
 
 // Wide reports whether g is the landscape layout.
@@ -158,6 +165,12 @@ func base(l surface.Layout) Geometry {
 	g.substances()
 	g.families()
 	g.nuclei()
+	g.superconductors()
+	g.spectra()
+	g.crystals()
+	g.electromagnetism()
+	g.extremes()
+	g.molecules()
 	return g
 }
 

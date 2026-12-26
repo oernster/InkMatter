@@ -14,12 +14,18 @@ import (
 	"remarkablepro-common/infrastructure/packing"
 
 	"inkmatter/internal/application"
+	"inkmatter/internal/domain/crystals"
+	"inkmatter/internal/domain/electromagnetism"
 	"inkmatter/internal/domain/elements"
+	"inkmatter/internal/domain/extremes"
 	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/fluids"
 	"inkmatter/internal/domain/materials"
+	"inkmatter/internal/domain/molecules"
 	"inkmatter/internal/domain/nuclides"
 	"inkmatter/internal/domain/passage"
+	"inkmatter/internal/domain/spectra"
+	"inkmatter/internal/domain/superconductors"
 )
 
 // The files, in the folder data beside this one.
@@ -49,11 +55,25 @@ type Data struct {
 	Fluids    []fluids.Substance
 	Materials []materials.Material
 	Book      passage.Book
+
+	Superconductors  superconductors.Atlas
+	Spectra          spectra.Atlas
+	Crystals         crystals.Atlas
+	Electromagnetism electromagnetism.Atlas
+	Extremes         extremes.Atlas
+	Molecules        molecules.Atlas
 }
 
 // Sources are the data as the desk takes them.
 func (d Data) Sources() application.Sources {
-	return application.Sources{Table: d.Elements, Chart: d.Chart, Dated: d.Dated, Fluids: d.Fluids, Materials: d.Materials, Book: d.Book}
+	return application.Sources{Table: d.Elements, Chart: d.Chart, Dated: d.Dated, Fluids: d.Fluids, Materials: d.Materials, Book: d.Book,
+		Superconductors:  d.Superconductors,
+		Spectra:          d.Spectra,
+		Crystals:         d.Crystals,
+		Electromagnetism: d.Electromagnetism,
+		Extremes:         d.Extremes,
+		Molecules:        d.Molecules,
+	}
 }
 
 // Load reads what is built in. A failure is a build defect, since the files are
@@ -97,6 +117,12 @@ func Read(in fs.FS) (d Data, err error) {
 	read(FluidsFile, func(raw []byte) error { return listed(raw, &d.Fluids) })
 	read(MaterialsFile, func(raw []byte) error { return listed(raw, &d.Materials) })
 	read(WordsFile, func(raw []byte) error { return json.Unmarshal(raw, &d.Book) })
+	read(SuperconductorsFile, func(raw []byte) (err error) { d.Superconductors, err = readSuperconductors(raw); return })
+	read(SpectraFile, func(raw []byte) (err error) { d.Spectra, err = readSpectra(raw); return })
+	read(CrystalsFile, func(raw []byte) (err error) { d.Crystals, err = readCrystals(raw); return })
+	read(ElectromagnetismFile, func(raw []byte) (err error) { d.Electromagnetism, err = readElectromagnetism(raw); return })
+	read(ExtremesFile, func(raw []byte) (err error) { d.Extremes, err = readExtremes(raw); return })
+	read(MoleculesFile, func(raw []byte) (err error) { d.Molecules, err = readMolecules(raw); return })
 	return d, err
 }
 

@@ -70,12 +70,12 @@ func TestOpensOnTheFrontPage(t *testing.T) {
 // FR-001.
 func TestTheSubjects(t *testing.T) {
 	t.Parallel()
-	same(t, "subjects", len(Subjects), 4)
+	same(t, "subjects", len(Subjects), 10)
 	names := ""
 	for _, s := range Subjects {
 		names += s.String() + " "
 	}
-	same(t, "their names", names, "Elements Nuclides Phases Materials ")
+	same(t, "their names", names, "Elements Nuclides Phases Materials Superconductors Spectra Crystals Electromagnetism Extreme phases Molecules ")
 }
 
 // FR-006: bookmarks are listed the latest first, are there after a restart,
@@ -197,7 +197,7 @@ func TestFind(t *testing.T) {
 	for typed, want := range map[string]string{
 		"14c": "Carbon-14", "C-14": "Carbon-14", "carbon 14": "Carbon-14", "sulph": "Sulfur", "sulf": "Sulfur", "fe": "Iron",
 		"aluminum": "Aluminium", "cesi": "Caesium", "26": "Iron", "u 23": "Uranium-230", "neutron": "Neutron", "294": "Livermorium-294",
-		"ice": "Ice", "h2o": "Water", "nacl": "Sodium chloride", "c60": "C₆₀ fullerene", "arg": "Argon", "graphi": "Graphite", "co2": "Carbon dioxide",
+		"ice": "Ice", "h2o": "Water", "nacl": "Sodium chloride", "c60": "C₆₀ fullerene", "argo": "Argon", "graphi": "Graphite", "co2": "Carbon dioxide",
 	} {
 		s := d.Find(typed)
 		if len(s.Rows) == 0 || s.Rows[0].Name != want || s.None != "" {
@@ -216,7 +216,7 @@ func TestFind(t *testing.T) {
 		}
 		same(t, "opening "+typed, got, want)
 	}
-	same(t, "what each is", labels(d.Find("silicon").Rows, func(l Listed) string { return l.Under }), "Si, element 14; Material, Si; Material, SiC; Material, SiO₂; Material, Si₃N₄")
+	same(t, "what each is", labels(d.Find("silicon").Rows, func(l Listed) string { return l.Under }), "Si, element 14; Material, Si; Material, SiC; Superconductor, SiC:Al; Superconductor, SiC:B; Material, SiO₂; Material, Si₃N₄; Spectrum, 15 lines; Superconductor, Si:B; Superconductor, Ba₈Si₄₆; Superconductor, V₃Si")
 	same(t, "a substance", labels(d.Find("he").Rows[:1], func(l Listed) string { return l.Name }), "Helium")
 	same(t, "a formula with figures", d.Find("h2o").Rows[0].Under, "Phases of H₂O")
 	if s := d.Find(""); len(s.Rows) != 0 || s.None != "" {
@@ -250,7 +250,12 @@ func TestAboutTheseFigures(t *testing.T) {
 	phases := read()
 	d.Show(Materials)
 	materials := read()
-	same(t, "the front page has them all", front, strings.Join([]string{of, nuclides, phases, materials}, "\n"))
+	var rest []string
+	for _, further := range Subjects[Materials:] {
+		d.Show(further)
+		rest = append(rest, read())
+	}
+	same(t, "the front page has them all", front, strings.Join(append([]string{of, nuclides, phases, materials}, rest...), "\n"))
 	for _, want := range []string{"Wikipedia's data box", "CC BY-SA 4.0", "LiveChart of Nuclides", "11 melting points, 16 boiling points, 19 electronegativities, 9 electron affinities and 23 heats conducted", "not fit for"} {
 		if !strings.Contains(of, want) {
 			t.Errorf("the elements' page lacks %q", want)

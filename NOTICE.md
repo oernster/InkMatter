@@ -71,6 +71,64 @@ were placed in the public domain by their contributors:
 | Quartz | [1011097](https://www.crystallography.net/cod/1011097.html) | Wei, 1935 |
 | Ice | [1538173](https://www.crystallography.net/cod/1538173.html) | Goto, Hondoh and Mae, 1990 |
 
+## Superconductors
+
+`internal/infrastructure/packed/data/superconductors.json` is made from two sources.
+
+- **The reports:** [SuperCon Datasheet, version 240322](https://doi.org/10.48505/nims.4487), by the
+  National Institute for Materials Science (NIMS), Japan, under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: only the year, the
+  temperature, the field and the family worked out from the formula are kept.
+- **The list and the words:** Wikipedia's articles, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  `cmd/packmatter/superconductors.json` names each with its revision.
+
+## Spectra
+
+`internal/infrastructure/packed/data/spectra.bin` is made from tables of the United States National
+Bureau of Standards, works of the United States government with no copyright there:
+
+- Meggers, Corliss and Scribner, [NBS Monograph 145](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph145p1.pdf), 1975;
+- Martin, [the spectrum of helium](https://nvlpubs.nist.gov/nistpubs/jres/64A/jresv64An1p19_A1b.pdf), 1960;
+- Meggers and Humphreys, [neon, argon, krypton and xenon](https://nvlpubs.nist.gov/nistpubs/jres/13/jresv13n3p293_A2b.pdf), 1934;
+- [NBS Monograph 3](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph3v1.pdf), 1960, for the refraction of air.
+
+The scans were read by machine; a line not confirmed a second way is left out. The words, the
+letters of the Sun's lines and the constants are Wikipedia's, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Crystals
+
+`internal/infrastructure/packed/data/crystals.json` holds figures and sentences of Wikipedia, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with places of atoms from files of
+the Crystallography Open Database that their contributors placed in the public domain. The app
+names the entry and its authors on each form's page; `cmd/packmatter/crystals.json` lists them.
+
+## Electromagnetism
+
+`internal/infrastructure/packed/data/electromagnetism.json` holds figures of Wikipedia's articles,
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+`cmd/packmatter/electromagnetism.json` names each with its revision.
+
+## Extreme phases
+
+`internal/infrastructure/packed/data/extremes.json` holds published equations and figures, each with
+the name of its source; no text or drawing of the papers is copied. Ice's melting is IAPWS
+R14-08(2011), as above. Helium's lines are McCarty's, NBS Technical Note 631, 1972, a work of the
+United States government. A figure of carbon's melting is from
+[arXiv 2503.02069](https://arxiv.org/abs/2503.02069), under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The words are Wikipedia's, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `cmd/packmatter/extremes.json` names every source.
+
+## Molecules
+
+`internal/infrastructure/packed/data/molecules.json` holds shapes and drawings worked out by
+[PubChem](https://pubchem.ncbi.nlm.nih.gov), of the National Library of Medicine, in the public
+domain. It asks to be acknowledged; those who sent it records may claim rights in them. Changed here:
+the places are rounded and turned. The figures and words are Wikipedia's, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); `cmd/packmatter/molecules.json` names
+each article with its revision.
+
+None of these bodies is connected with InkMatter; it uses no emblem of theirs.
+
 ## Words
 
 `internal/infrastructure/packed/data/words.json` holds whole sentences of Wikipedia's

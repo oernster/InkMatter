@@ -42,9 +42,10 @@ var menuButtons = [layout.MenuButtons]string{
 // Credits are what About says the atlas ships from others (FR-003).
 var Credits = []screens.Credit{
 	{Project: "Nuclides: the IAEA's LiveChart of Nuclides", Terms: "See About these figures"},
-	{Project: "Phases: CoolProp's coefficients", Terms: "MIT licence"},
-	{Project: "Phases: water's equation, IAPWS", Terms: "See About these figures"},
-	{Project: "Materials: Crystallography Open Database", Terms: "Public domain files"},
+	{Project: "Phases: CoolProp (MIT licence) and IAPWS", Terms: "See About these figures"},
+	{Project: "Materials, crystals: Crystallography Open Database", Terms: "Public domain files"},
+	{Project: "Superconductors: NIMS SuperCon Datasheet, 2024", Terms: "CC BY 4.0"},
+	{Project: "Spectra: US National Bureau of Standards. Molecules: PubChem", Terms: "Public domain"},
 	{Project: "Figures of elements and materials, words: Wikipedia", Terms: "CC BY-SA 4.0"},
 }
 

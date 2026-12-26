@@ -88,11 +88,13 @@ type Ball struct {
 }
 
 // Model is what is drawn of a structure: its atoms, the edges of the cells and
-// which atoms are joined, by their places among the balls.
+// which atoms are joined, by their places among the balls. Orders are how many times
+// each pair is, of a molecule alone.
 type Model struct {
-	Balls []Ball
-	Edges [][2]Point
-	Joins [][2]int
+	Balls  []Ball
+	Edges  [][2]Point
+	Joins  [][2]int
+	Orders []int
 }
 
 // tiny is how far a place may be off by rounding, in parts of an edge.

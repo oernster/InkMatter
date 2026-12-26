@@ -1,0 +1,3396 @@
+{
+ "Sources": {
+  "berman": {
+   "Cite": "R. Berman and F. Simon, On the Graphite-Diamond Equilibrium, Zeitschrift für Elektrochemie 59, 333, 1955",
+   "Address": "https://doi.org/10.1002/bbpc.19550590503",
+   "Page": "",
+   "Revision": 0
+  },
+  "bose": {
+   "Cite": "K. Bose and J. Ganguly, Quartz-coesite transition revisited, American Mineralogist 80, 231, 1995",
+   "Address": "https://doi.org/10.2138/am-1995-3-404",
+   "Page": "",
+   "Revision": 0
+  },
+  "carbon": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Carbon",
+   "Revision": 1389464364
+  },
+  "coesite": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Coesite",
+   "Revision": 1331292643
+  },
+  "cristobalite": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Cristobalite",
+   "Revision": 1383412642
+  },
+  "diamond": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Diamond",
+   "Revision": 1390279544
+  },
+  "ghiringhelli": {
+   "Cite": "L. M. Ghiringhelli and others, State-of-the-art models for the phase diagram of carbon and diamond nucleation, arXiv 0804.1671",
+   "Address": "https://arxiv.org/abs/0804.1671",
+   "Page": "",
+   "Revision": 0
+  },
+  "graphite": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Graphite",
+   "Revision": 1392815360
+  },
+  "helium": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Helium",
+   "Revision": 1389311509
+  },
+  "hemingway": {
+   "Cite": "B. S. Hemingway and others, Heat capacity and thermodynamic properties for coesite and jadeite, American Mineralogist 83, 409, 1998",
+   "Address": "https://pubs.usgs.gov/publication/70021027",
+   "Page": "",
+   "Revision": 0
+  },
+  "iapws": {
+   "Cite": "IAPWS R14-08(2011), Revised Release on the Pressure along the Melting and Sublimation Curves of Ordinary Water Substance",
+   "Address": "https://iapws.org/documents/release/MeltSub",
+   "Page": "",
+   "Revision": 0
+  },
+  "lambda": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Lambda point",
+   "Revision": 1314306379
+  },
+  "mccarty": {
+   "Cite": "R. D. McCarty, Thermophysical Properties of Helium-4 from 2 to 1500 K, NBS Technical Note 631, 1972",
+   "Address": "https://archive.org/details/thermophysicalpr631mcca",
+   "Page": "",
+   "Revision": 0
+  },
+  "nucleation": {
+   "Cite": "D. Donadio and others, Metastability and Ostwald Step Rule in the Crystallisation of Diamond and Graphite from Molten Carbon, arXiv 2503.02069",
+   "Address": "https://arxiv.org/abs/2503.02069",
+   "Page": "",
+   "Revision": 0
+  },
+  "ono": {
+   "Cite": "S. Ono and others, Precise determination of the phase boundary between coesite and stishovite in SiO₂, Physics of the Earth and Planetary Interiors 264, 1, 2017",
+   "Address": "https://doi.org/10.1016/j.pepi.2017.01.003",
+   "Page": "",
+   "Revision": 0
+  },
+  "phases": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Phases of ice",
+   "Revision": 1391468557
+  },
+  "quartz": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Quartz",
+   "Revision": 1389174944
+  },
+  "saika": {
+   "Cite": "I. Saika-Voivod and others, Phase diagram of silica from computer simulation, arXiv cond-mat/0406192",
+   "Address": "https://arxiv.org/abs/cond-mat/0406192",
+   "Page": "",
+   "Revision": 0
+  },
+  "stishovite": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Stishovite",
+   "Revision": 1381352076
+  },
+  "superfluid": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Superfluid helium-4",
+   "Revision": 1392198704
+  },
+  "tridymite": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Tridymite",
+   "Revision": 1380356534
+  },
+  "triple": {
+   "Cite": "",
+   "Address": "",
+   "Page": "Triple point",
+   "Revision": 1387790283
+  },
+  "zhang": {
+   "Cite": "J. Zhang and others, Melting and subsolidus relations of SiO₂ at 9 to 14 GPa, Journal of Geophysical Research 98, 19785, 1993",
+   "Address": "https://doi.org/10.1029/93JB02218",
+   "Page": "",
+   "Revision": 0
+  }
+ },
+ "Of": [
+  {
+   "Key": "ice",
+   "Name": "Ice",
+   "Formula": "H₂O",
+   "Unit": "GPa",
+   "Article": "Phases of ice",
+   "Credit": "Melting: IAPWS R14-08. Where ices meet: Wikipedia, CC BY-SA 4.0.",
+   "Note": "Solid edges are from an equation. Dashed ones only join or lead away from the points where phases meet, so their path is a sketch. Open dots: sources differ. At 2.45 GPa ice VII melts at about 373 K, where water boils.",
+   "Derived": false,
+   "Least": {
+    "T": 190,
+    "P": 0
+   },
+   "Most": {
+    "T": 390,
+    "P": 2.8
+   },
+   "Across": [
+    200,
+    250,
+    300,
+    350
+   ],
+   "Up": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5
+   ],
+   "Edges": [
+    {
+     "Key": "melt-i",
+     "By": "iapws",
+     "Law": {
+      "Unit": "Pa",
+      "Base": 782646298.1766065,
+      "Over": 273.16,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": -731170722.5140901,
+        "To": 3
+       },
+       {
+        "N": -49433088.64844631,
+        "To": 25.75
+       },
+       {
+        "N": -2041875.3570702001,
+        "To": 103.75
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 251.165,
+     "To": 273.16,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "melt-iii",
+     "By": "iapws",
+     "Law": {
+      "Unit": "Pa",
+      "Base": 146007045.432,
+      "Over": 251.165,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": 62558954.567999996,
+        "To": 60
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 251.165,
+     "To": 256.164,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "melt-v",
+     "By": "iapws",
+     "Law": {
+      "Unit": "Pa",
+      "Base": -65542221.00000006,
+      "Over": 256.164,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": 415642221.00000006,
+        "To": 8
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 256.164,
+     "To": 273.31,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "melt-vi",
+     "By": "iapws",
+     "Law": {
+      "Unit": "Pa",
+      "Base": -47278224,
+      "Over": 273.31,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": 679678224,
+        "To": 4.6
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 273.31,
+     "To": 355,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "melt-vii",
+     "By": "iapws",
+     "Law": {
+      "Unit": "MPa",
+      "Base": 2216,
+      "Over": 355,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": 1.73683,
+        "To": -1
+       },
+       {
+        "N": -0.0544606,
+        "To": 5
+       },
+       {
+        "N": 8.06106e-8,
+        "To": 22
+       }
+      ],
+      "Less": true,
+      "Log": true
+     },
+     "From": 355,
+     "To": 390,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "i-iii",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 251.165,
+       "P": 0.208566
+      },
+      {
+       "T": 238.15,
+       "P": 0.213
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "i-ii",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 238.15,
+       "P": 0.213
+      },
+      {
+       "T": 190,
+       "P": 0.17
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "ii-iii",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 238.15,
+       "P": 0.213
+      },
+      {
+       "T": 249.15,
+       "P": 0.344
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "iii-v",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 249.15,
+       "P": 0.344
+      },
+      {
+       "T": 256.164,
+       "P": 0.3501
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "ii-v",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 249.15,
+       "P": 0.344
+      },
+      {
+       "T": 203.15,
+       "P": 0.626
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "v-vi",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 203.15,
+       "P": 0.626
+      },
+      {
+       "T": 273.31,
+       "P": 0.6324
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "ii-vi",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 203.15,
+       "P": 0.626
+      },
+      {
+       "T": 190,
+       "P": 0.626
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "vi-vii",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 355,
+       "P": 2.216
+      },
+      {
+       "T": 278,
+       "P": 2.1
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "vi-viii",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 278,
+       "P": 2.1
+      },
+      {
+       "T": 190,
+       "P": 2.1
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "vii-viii",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 278,
+       "P": 2.1
+      },
+      {
+       "T": 278,
+       "P": 2.8
+      }
+     ],
+     "Hidden": false
+    }
+   ],
+   "Phases": [
+    {
+     "Key": "liquid",
+     "Name": "Liquid",
+     "Short": "Liquid",
+     "Within": "the liquid",
+     "Drawn": "",
+     "Ring": null,
+     "At": {
+      "T": 345,
+      "P": 0.8
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": null
+    },
+    {
+     "Key": "i",
+     "Name": "Ice I",
+     "Short": "I",
+     "Within": "ice I",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 190,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "melt-i",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "i-iii",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "i-ii",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 222,
+      "P": 0.08
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "hexagonal",
+       "By": "phases"
+      },
+      {
+       "Label": "Density",
+       "Note": "",
+       "Value": "0.9167 g/cm³",
+       "By": "phases"
+      }
+     ]
+    },
+    {
+     "Key": "ii",
+     "Name": "Ice II",
+     "Short": "II",
+     "Within": "ice II",
+     "Drawn": "II",
+     "Ring": [
+      {
+       "Edge": "i-ii",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "ii-iii",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "ii-v",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "ii-vi",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 217,
+      "P": 0.38
+     },
+     "Big": false,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "rhombohedral",
+       "By": "phases"
+      },
+      {
+       "Label": "Made from ice I",
+       "Note": "",
+       "Value": "300 MPa, 190 to 210 K",
+       "By": "phases"
+      }
+     ]
+    },
+    {
+     "Key": "iii",
+     "Name": "Ice III",
+     "Short": "III",
+     "Within": "ice III",
+     "Drawn": "III",
+     "Ring": [
+      {
+       "Edge": "melt-iii",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "iii-v",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "ii-iii",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "i-iii",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 262,
+      "P": 0.26
+     },
+     "Big": false,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "tetragonal",
+       "By": "phases"
+      },
+      {
+       "Label": "Density",
+       "Note": "at 350 MPa",
+       "Value": "1.16 g/cm³",
+       "By": "phases"
+      }
+     ]
+    },
+    {
+     "Key": "v",
+     "Name": "Ice V",
+     "Short": "V",
+     "Within": "ice V",
+     "Drawn": "V",
+     "Ring": [
+      {
+       "Edge": "melt-v",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "v-vi",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "ii-v",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "iii-v",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 246,
+      "P": 0.52
+     },
+     "Big": false,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "monoclinic",
+       "By": "phases"
+      },
+      {
+       "Label": "Density",
+       "Note": "at 350 MPa",
+       "Value": "1.24 g/cm³",
+       "By": "phases"
+      }
+     ]
+    },
+    {
+     "Key": "vi",
+     "Name": "Ice VI",
+     "Short": "VI",
+     "Within": "ice VI",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "melt-vi",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "vi-vii",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "vi-viii",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "ii-vi",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "v-vi",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 245,
+      "P": 1.35
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "tetragonal",
+       "By": "phases"
+      },
+      {
+       "Label": "Density",
+       "Note": "",
+       "Value": "1.31 g/cm³",
+       "By": "phases"
+      }
+     ]
+    },
+    {
+     "Key": "vii",
+     "Name": "Ice VII",
+     "Short": "VII",
+     "Within": "ice VII",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "melt-vii",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 390,
+        "P": 2.8
+       }
+      },
+      {
+       "Edge": "vii-viii",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "vi-vii",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 326,
+      "P": 2.5
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "cubic",
+       "By": "phases"
+      },
+      {
+       "Label": "Density",
+       "Note": "",
+       "Value": "1.65 g/cm³",
+       "By": "phases"
+      }
+     ]
+    },
+    {
+     "Key": "viii",
+     "Name": "Ice VIII",
+     "Short": "VIII",
+     "Within": "ice VIII",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "vi-viii",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 190,
+        "P": 2.8
+       }
+      },
+      {
+       "Edge": "vii-viii",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 234,
+      "P": 2.42
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "tetragonal",
+       "By": "phases"
+      },
+      {
+       "Label": "Made from ice VII",
+       "Note": "",
+       "Value": "2.1 GPa, under 278 K",
+       "By": "phases"
+      }
+     ]
+    }
+   ],
+   "Meets": [
+    {
+     "Phases": [
+      "liquid",
+      "i",
+      "iii"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": 251165,
+         "Places": 3
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 208566,
+         "Places": 3
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "MPa"
+       },
+       "By": "iapws"
+      }
+     ]
+    },
+    {
+     "Phases": [
+      "liquid",
+      "iii",
+      "v"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": 256164,
+         "Places": 3
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 3501,
+         "Places": 1
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "MPa"
+       },
+       "By": "iapws"
+      }
+     ]
+    },
+    {
+     "Phases": [
+      "liquid",
+      "v",
+      "vi"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": 27331,
+         "Places": 2
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 6324,
+         "Places": 1
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "MPa"
+       },
+       "By": "iapws"
+      }
+     ]
+    },
+    {
+     "Phases": [
+      "liquid",
+      "vi",
+      "vii"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": 355,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 2216,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "MPa"
+       },
+       "By": "iapws"
+      }
+     ]
+    },
+    {
+     "Phases": [
+      "i",
+      "ii",
+      "iii"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": -35,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "°C"
+       },
+       "P": {
+        "Of": {
+         "Digits": 213,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "MPa"
+       },
+       "By": "triple"
+      }
+     ]
+    },
+    {
+     "Phases": [
+      "ii",
+      "iii",
+      "v"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": -24,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "°C"
+       },
+       "P": {
+        "Of": {
+         "Digits": 344,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "MPa"
+       },
+       "By": "triple"
+      }
+     ]
+    },
+    {
+     "Phases": [
+      "ii",
+      "v",
+      "vi"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": -70,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "°C"
+       },
+       "P": {
+        "Of": {
+         "Digits": 626,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "MPa"
+       },
+       "By": "triple"
+      },
+      {
+       "T": {
+        "Of": {
+         "Digits": -55,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "°C"
+       },
+       "P": {
+        "Of": {
+         "Digits": 620,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "MPa"
+       },
+       "By": "triple"
+      }
+     ]
+    }
+   ],
+   "Marks": null,
+   "Groups": [
+    {
+     "Title": "Where three meet",
+     "Apart": false,
+     "Rows": [
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 1
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 2
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 3
+      }
+     ]
+    },
+    {
+     "Title": "Between the solids",
+     "Apart": false,
+     "Rows": [
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 4
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 5
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "helium",
+   "Name": "Helium-4",
+   "Formula": "He",
+   "Unit": "MPa",
+   "Article": "Superfluid helium-4",
+   "Credit": "Lines: McCarty, NBS Technical Note 631, 1972. Least pressure to freeze: Wikipedia, CC BY-SA 4.0.",
+   "Note": "Superfluid helium flows without friction. At ordinary pressure helium never freezes, however cold. The dashed edge is a sketch. The 2.172 K is on the helium scale of 1958; Wikipedia gives 2.1768 K.",
+   "Derived": false,
+   "Least": {
+    "T": 1,
+    "P": 0
+   },
+   "Most": {
+    "T": 5.5,
+    "P": 0.008
+   },
+   "Across": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "Up": [
+    0,
+    0.002,
+    0.004,
+    0.006,
+    0.008
+   ],
+   "Edges": [
+    {
+     "Key": "lambda",
+     "By": "mccarty",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 2.172,
+       "P": 0.0000050358524999999996
+      },
+      {
+       "T": 2.15,
+       "P": 0.00023608725
+      },
+      {
+       "T": 2.1,
+       "P": 0.000693063
+      },
+      {
+       "T": 2.05,
+       "P": 0.00110545575
+      },
+      {
+       "T": 2,
+       "P": 0.0014874509999999999
+      },
+      {
+       "T": 1.95,
+       "P": 0.0018461414999999999
+      },
+      {
+       "T": 1.9,
+       "P": 0.00218355375
+      },
+      {
+       "T": 1.85,
+       "P": 0.0025027275
+      },
+      {
+       "T": 1.8,
+       "P": 0.00280366275
+      },
+      {
+       "T": 1.763,
+       "P": 0.0030134054999999996
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "melt",
+     "By": "mccarty",
+     "Law": {
+      "Unit": "kgf/cm²",
+      "Base": 33.28,
+      "Over": 1,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": -44.156,
+        "To": 1
+       },
+       {
+        "N": 31.799,
+        "To": 2
+       },
+       {
+        "N": -4.8159,
+        "To": 3
+       },
+       {
+        "N": 0.30313,
+        "To": 4
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 1.8,
+     "To": 3,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "vapour",
+     "By": "mccarty",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 2.172,
+       "P": 0.0000050358524999999996
+      },
+      {
+       "T": 2.2,
+       "P": 0.000005325642
+      },
+      {
+       "T": 2.4,
+       "P": 0.000008337021
+      },
+      {
+       "T": 2.6,
+       "P": 0.0000123515175
+      },
+      {
+       "T": 2.8,
+       "P": 0.000017529224999999996
+      },
+      {
+       "T": 3,
+       "P": 0.0000240241575
+      },
+      {
+       "T": 3.2,
+       "P": 0.000031978169999999996
+      },
+      {
+       "T": 3.4,
+       "P": 0.000041543249999999996
+      },
+      {
+       "T": 3.6,
+       "P": 0.00005289165
+      },
+      {
+       "T": 3.8,
+       "P": 0.00006614496000000001
+      },
+      {
+       "T": 4,
+       "P": 0.0000814653
+      },
+      {
+       "T": 4.2,
+       "P": 0.00009901479
+      },
+      {
+       "T": 4.4,
+       "P": 0.00011895554999999999
+      },
+      {
+       "T": 4.6,
+       "P": 0.000141551025
+      },
+      {
+       "T": 4.8,
+       "P": 0.00016698359999999998
+      },
+      {
+       "T": 5,
+       "P": 0.000195455925
+      },
+      {
+       "T": 5.1,
+       "P": 0.00021095864999999997
+      },
+      {
+       "T": 5.201,
+       "P": 0.000227474625
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "start",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 1.763,
+       "P": 0.003013406
+      },
+      {
+       "T": 1.8,
+       "P": 0.0031306
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "freeze",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 1,
+       "P": 0.0025
+      },
+      {
+       "T": 1.5,
+       "P": 0.0025
+      },
+      {
+       "T": 1.763,
+       "P": 0.003013406
+      }
+     ],
+     "Hidden": false
+    }
+   ],
+   "Phases": [
+    {
+     "Key": "helium",
+     "Name": "Solid",
+     "Short": "Solid",
+     "Within": "the solid",
+     "Drawn": "",
+     "Ring": null,
+     "At": {
+      "T": 1.6,
+      "P": 0.0054
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Needs at least",
+       "Note": "",
+       "Value": "about 25 bar",
+       "By": "helium"
+      },
+      {
+       "Label": "Density",
+       "Note": "at 1.15 K, 66 atm",
+       "Value": "0.214 ± 0.006 g/cm³",
+       "By": "helium"
+      }
+     ]
+    },
+    {
+     "Key": "liquid",
+     "Name": "Liquid",
+     "Short": "Liquid",
+     "Within": "the liquid",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "lambda",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "start",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "melt",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 3,
+        "P": 0.008
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 5.5,
+        "P": 0.008
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 5.5,
+        "P": 0.000227475
+       }
+      },
+      {
+       "Edge": "vapour",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 3.9,
+      "P": 0.003
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Boils at ordinary pressure",
+       "Note": "",
+       "Value": "4.2 K",
+       "By": "helium"
+      },
+      {
+       "Label": "Critical point",
+       "Note": "",
+       "Value": "5.201 K, 2.245 atm",
+       "By": "mccarty"
+      }
+     ]
+    },
+    {
+     "Key": "superfluid",
+     "Name": "Superfluid",
+     "Short": "Superfluid",
+     "Within": "the superfluid",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 1,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 2.172,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "lambda",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "freeze",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 1.52,
+      "P": 0.00125
+     },
+     "Big": false,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Starts under its own vapour",
+       "Note": "",
+       "Value": "2.172 K, 0.0497 atm",
+       "By": "mccarty"
+      },
+      {
+       "Label": "The same by Wikipedia",
+       "Note": "",
+       "Value": "2.1768 K, 5.0418 kPa",
+       "By": "lambda"
+      },
+      {
+       "Label": "Starts where it freezes",
+       "Note": "",
+       "Value": "1.763 K, 29.74 atm",
+       "By": "mccarty"
+      },
+      {
+       "Label": "Flows",
+       "Note": "",
+       "Value": "without friction",
+       "By": "superfluid"
+      }
+     ]
+    },
+    {
+     "Key": "gas",
+     "Name": "Gas",
+     "Short": "Gas",
+     "Within": "the gas",
+     "Drawn": "Gas ↓",
+     "Ring": [
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 2.172,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "vapour",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 5.5,
+        "P": 0.000227475
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 5.5,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 5.05,
+      "P": 0.00056
+     },
+     "Big": false,
+     "Undrawn": false,
+     "Facts": null
+    }
+   ],
+   "Meets": [
+    {
+     "Phases": [
+      "superfluid",
+      "liquid",
+      "gas"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": 2172,
+         "Places": 3
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 497,
+         "Places": 4
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "atm"
+       },
+       "By": "mccarty"
+      }
+     ]
+    },
+    {
+     "Phases": [
+      "superfluid",
+      "liquid",
+      "helium"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": 1763,
+         "Places": 3
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 2974,
+         "Places": 2
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "atm"
+       },
+       "By": "mccarty"
+      }
+     ]
+    }
+   ],
+   "Marks": [
+    {
+     "At": {
+      "T": 5.201,
+      "P": 0.000227475
+     },
+     "Name": ""
+    }
+   ],
+   "Groups": [
+    {
+     "Title": "Superfluid below",
+     "Apart": false,
+     "Rows": [
+      {
+       "Label": "Under its own vapour",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "lambda"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 2172,
+         "Places": 3
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": true,
+       "Meet": 0
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "lambda"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 210,
+         "Places": 2
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": true,
+       "Meet": 0
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "lambda"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 190,
+         "Places": 2
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": true,
+       "Meet": 0
+      },
+      {
+       "Label": "Where it freezes",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "lambda"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 1763,
+         "Places": 3
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": true,
+       "Meet": 0
+      }
+     ]
+    },
+    {
+     "Title": "Freezing",
+     "Apart": false,
+     "Rows": [
+      {
+       "Label": "Needs at least",
+       "Value": "about 2.5 MPa",
+       "By": "helium",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "melt"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 2,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "melt"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 3,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": false,
+       "Meet": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "carbon",
+   "Name": "Carbon",
+   "Formula": "C",
+   "Unit": "GPa",
+   "Article": "Diamond",
+   "Credit": "Edge: Berman and Simon, 1955. Melting: arXiv 0804.1671, 2503.02069; Wikipedia, CC BY-SA 4.0.",
+   "Note": "Diamond is not the settled form at everyday pressure: graphite is. A diamond lasts because its atoms would have to cross a high barrier to change. Dashed edges are sketches. Open dots: where each source has all three meet.",
+   "Derived": true,
+   "Least": {
+    "T": 0,
+    "P": 0
+   },
+   "Most": {
+    "T": 6000,
+    "P": 20
+   },
+   "Across": [
+    0,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+   ],
+   "Up": [
+    0,
+    5,
+    10,
+    15,
+    20
+   ],
+   "Edges": [
+    {
+     "Key": "berman",
+     "By": "berman",
+     "Law": {
+      "Unit": "atm",
+      "Base": 7000,
+      "Over": 1,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": 27,
+        "To": 1
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 1200,
+     "To": 4500,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "cold",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 0,
+       "P": 1.3
+      },
+      {
+       "T": 500,
+       "P": 2
+      },
+      {
+       "T": 1200,
+       "P": 3.992205
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "graphite",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 4600,
+       "P": 0.0108
+      },
+      {
+       "T": 4500,
+       "P": 13.0202625
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "diamond",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 4500,
+       "P": 13.0202625
+      },
+      {
+       "T": 4800,
+       "P": 20
+      }
+     ],
+     "Hidden": false
+    }
+   ],
+   "Phases": [
+    {
+     "Key": "liquid",
+     "Name": "Liquid",
+     "Short": "Liquid",
+     "Within": "the liquid",
+     "Drawn": "",
+     "Ring": null,
+     "At": {
+      "T": 5350,
+      "P": 11
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": null
+    },
+    {
+     "Key": "graphite",
+     "Name": "Graphite",
+     "Short": "Graphite",
+     "Within": "graphite",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 4600,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "graphite",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "berman",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "cold",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 3300,
+      "P": 3.6
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "hexagonal or rhombohedral",
+       "By": "graphite"
+      },
+      {
+       "Label": "Density",
+       "Note": "",
+       "Value": "2.09 to 2.23 g/cm³",
+       "By": "graphite"
+      },
+      {
+       "Label": "With its liquid and vapour",
+       "Note": "",
+       "Value": "4,600 ± 300 K, 10.8 ± 0.2 MPa",
+       "By": "carbon"
+      }
+     ]
+    },
+    {
+     "Key": "diamond",
+     "Name": "Diamond",
+     "Short": "Diamond",
+     "Within": "diamond",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "cold",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "berman",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "diamond",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 20
+       }
+      }
+     ],
+     "At": {
+      "T": 1700,
+      "P": 13
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "cubic",
+       "By": "diamond"
+      },
+      {
+       "Label": "Density",
+       "Note": "",
+       "Value": "3.5 to 3.53 g/cm³",
+       "By": "diamond"
+      },
+      {
+       "Label": "At 20 °C and 1 atm",
+       "Note": "",
+       "Value": "metastable",
+       "By": "diamond"
+      }
+     ]
+    }
+   ],
+   "Meets": [
+    {
+     "Phases": [
+      "graphite",
+      "diamond",
+      "liquid"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": 4100,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 200,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 125,
+         "Places": 1
+        },
+        "Off": {
+         "Digits": 1,
+         "Places": 0
+        },
+        "Unit": "GPa"
+       },
+       "By": "nucleation"
+      },
+      {
+       "T": {
+        "Of": {
+         "Digits": 4650,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 50,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 105,
+         "Places": 1
+        },
+        "Off": {
+         "Digits": 5,
+         "Places": 1
+        },
+        "Unit": "GPa"
+       },
+       "By": "nucleation"
+      },
+      {
+       "T": {
+        "Of": {
+         "Digits": 4250,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 10,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 164,
+         "Places": 1
+        },
+        "Off": {
+         "Digits": 7,
+         "Places": 1
+        },
+        "Unit": "GPa"
+       },
+       "By": "ghiringhelli"
+      },
+      {
+       "T": {
+        "Of": {
+         "Digits": 5000,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "P": {
+        "Of": {
+         "Digits": 12,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "GPa"
+       },
+       "By": "diamond"
+      }
+     ]
+    }
+   ],
+   "Marks": [
+    {
+     "At": {
+      "T": 293.15,
+      "P": 0.000101325
+     },
+     "Name": "here, now"
+    }
+   ],
+   "Groups": [
+    {
+     "Title": "Graphite to diamond",
+     "Apart": false,
+     "Rows": [
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "berman"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 1200,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "berman"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 2000,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "berman"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 3000,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": false,
+       "Meet": 0
+      }
+     ]
+    },
+    {
+     "Title": "All three meet",
+     "Apart": true,
+     "Rows": [
+      {
+       "Label": "",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "silica",
+   "Name": "Silica",
+   "Formula": "SiO₂",
+   "Unit": "GPa",
+   "Article": "Silicon dioxide",
+   "Credit": "Edges: Hemingway 1998, Ono 2017, Zhang 1993. At ordinary pressure: Wikipedia, CC BY-SA 4.0.",
+   "Note": "The dots along the foot are the changes at ordinary pressure. No source here says how far up tridymite and cristobalite reach. Solid edges run as far as they were measured. Dashed ones are sketches, the melting line too.",
+   "Derived": false,
+   "Least": {
+    "T": 300,
+    "P": 0
+   },
+   "Most": {
+    "T": 3300,
+    "P": 16
+   },
+   "Across": [
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000
+   ],
+   "Up": [
+    0,
+    5,
+    10,
+    15
+   ],
+   "Edges": [
+    {
+     "Key": "hemingway",
+     "By": "hemingway",
+     "Law": {
+      "Unit": "GPa",
+      "Base": 1.76,
+      "Over": 1,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": 0.001,
+        "To": 1
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 600,
+     "To": 1500,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "bose",
+     "By": "bose",
+     "Law": {
+      "Unit": "kbar",
+      "Base": 21.945,
+      "Over": 1,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": 0.006901,
+        "To": 1
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 773.15,
+     "To": 1473.15,
+     "Points": null,
+     "Hidden": true
+    },
+    {
+     "Key": "ono",
+     "By": "ono",
+     "Law": {
+      "Unit": "GPa",
+      "Base": 4.7,
+      "Over": 1,
+      "Zero": 0,
+      "Terms": [
+       {
+        "N": 0.0031,
+        "To": 1
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 1200,
+     "To": 1700,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "zhang",
+     "By": "zhang",
+     "Law": {
+      "Unit": "GPa",
+      "Base": 5.8,
+      "Over": 1,
+      "Zero": 273.15,
+      "Terms": [
+       {
+        "N": 0.0028,
+        "To": 1
+       }
+      ],
+      "Less": false,
+      "Log": false
+     },
+     "From": 2273.15,
+     "To": 3073.15,
+     "Points": null,
+     "Hidden": false
+    },
+    {
+     "Key": "quartz-cold",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 300,
+       "P": 2.06
+      },
+      {
+       "T": 600,
+       "P": 2.36
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "quartz-hot",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 1500,
+       "P": 3.26
+      },
+      {
+       "T": 2575.2,
+       "P": 4.3352
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "stishovite-cold",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 300,
+       "P": 5.63
+      },
+      {
+       "T": 1200,
+       "P": 8.42
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "between",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 1700,
+       "P": 9.97
+      },
+      {
+       "T": 2273.15,
+       "P": 11.4
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "melt-quartz",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 1986.15,
+       "P": 0.000101325
+      },
+      {
+       "T": 2575.2,
+       "P": 4.3352
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "melt-coesite",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 2575.2,
+       "P": 4.3352
+      },
+      {
+       "T": 3073.15,
+       "P": 8
+      },
+      {
+       "T": 3073.15,
+       "P": 13.7
+      }
+     ],
+     "Hidden": false
+    },
+    {
+     "Key": "melt-stishovite",
+     "By": "",
+     "Law": null,
+     "From": 0,
+     "To": 0,
+     "Points": [
+      {
+       "T": 3073.15,
+       "P": 13.7
+      },
+      {
+       "T": 3123.15,
+       "P": 14
+      },
+      {
+       "T": 3300,
+       "P": 15.06
+      }
+     ],
+     "Hidden": false
+    }
+   ],
+   "Phases": [
+    {
+     "Key": "liquid",
+     "Name": "Liquid",
+     "Short": "Liquid",
+     "Within": "the liquid",
+     "Drawn": "",
+     "Ring": null,
+     "At": {
+      "T": 2880,
+      "P": 3
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": null
+    },
+    {
+     "Key": "quartz",
+     "Name": "Quartz",
+     "Short": "Quartz",
+     "Within": "quartz",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 300,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 1986.15,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "melt-quartz",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "quartz-hot",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "hemingway",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "quartz-cold",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 1150,
+      "P": 1.3
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "alpha, then beta",
+       "Value": "trigonal, then hexagonal",
+       "By": "quartz"
+      },
+      {
+       "Label": "Alpha turns to beta at",
+       "Note": "",
+       "Value": "573 °C",
+       "By": "quartz"
+      },
+      {
+       "Label": "Specific gravity",
+       "Note": "",
+       "Value": "2.65",
+       "By": "quartz"
+      }
+     ]
+    },
+    {
+     "Key": "coesite",
+     "Name": "Coesite",
+     "Short": "Coesite",
+     "Within": "coesite",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "quartz-cold",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "hemingway",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "quartz-hot",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "melt-coesite",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "zhang",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "between",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "ono",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "stishovite-cold",
+       "Back": true,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      }
+     ],
+     "At": {
+      "T": 1500,
+      "P": 6.2
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "monoclinic",
+       "By": "coesite"
+      },
+      {
+       "Label": "Density",
+       "Note": "",
+       "Value": "2.92 (calculated)",
+       "By": "coesite"
+      },
+      {
+       "Label": "Melts from 8 to 13.7 GPa",
+       "Note": "",
+       "Value": "at almost one temperature",
+       "By": "zhang"
+      }
+     ]
+    },
+    {
+     "Key": "stishovite",
+     "Name": "Stishovite",
+     "Short": "Stishovite",
+     "Within": "stishovite",
+     "Drawn": "",
+     "Ring": [
+      {
+       "Edge": "stishovite-cold",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "ono",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "between",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "zhang",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "melt-stishovite",
+       "Back": false,
+       "At": {
+        "T": 0,
+        "P": 0
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 3300,
+        "P": 16
+       }
+      },
+      {
+       "Edge": "",
+       "Back": false,
+       "At": {
+        "T": 300,
+        "P": 16
+       }
+      }
+     ],
+     "At": {
+      "T": 1300,
+      "P": 13
+     },
+     "Big": true,
+     "Undrawn": false,
+     "Facts": [
+      {
+       "Label": "Crystal",
+       "Note": "",
+       "Value": "tetragonal",
+       "By": "stishovite"
+      },
+      {
+       "Label": "Specific gravity",
+       "Note": "synthetic",
+       "Value": "4.35",
+       "By": "stishovite"
+      },
+      {
+       "Label": "Melted at",
+       "Note": "",
+       "Value": "2,850 °C, 14 GPa",
+       "By": "zhang"
+      }
+     ]
+    },
+    {
+     "Key": "tridymite",
+     "Name": "Tridymite",
+     "Short": "Tridymite",
+     "Within": "tridymite",
+     "Drawn": "",
+     "Ring": null,
+     "At": {
+      "T": 0,
+      "P": 0
+     },
+     "Big": false,
+     "Undrawn": true,
+     "Facts": [
+      {
+       "Label": "At ordinary pressure",
+       "Note": "",
+       "Value": "870 to 1,470 °C",
+       "By": "tridymite"
+      },
+      {
+       "Label": "Specific gravity",
+       "Note": "",
+       "Value": "2.25 to 2.28",
+       "By": "tridymite"
+      }
+     ]
+    },
+    {
+     "Key": "cristobalite",
+     "Name": "Cristobalite",
+     "Short": "Cristobalite",
+     "Within": "cristobalite",
+     "Drawn": "",
+     "Ring": null,
+     "At": {
+      "T": 0,
+      "P": 0
+     },
+     "Big": false,
+     "Undrawn": true,
+     "Facts": [
+      {
+       "Label": "At ordinary pressure",
+       "Note": "",
+       "Value": "above 1,470 °C",
+       "By": "cristobalite"
+      },
+      {
+       "Label": "Melts at",
+       "Note": "",
+       "Value": "1,713 °C",
+       "By": "cristobalite"
+      },
+      {
+       "Label": "Specific gravity",
+       "Note": "",
+       "Value": "2.32 to 2.36",
+       "By": "cristobalite"
+      }
+     ]
+    }
+   ],
+   "Meets": [
+    {
+     "Phases": [
+      "coesite",
+      "stishovite",
+      "liquid"
+     ],
+     "Found": [
+      {
+       "T": {
+        "Of": {
+         "Digits": 2800,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "°C"
+       },
+       "P": {
+        "Of": {
+         "Digits": 137,
+         "Places": 1
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "GPa"
+       },
+       "By": "zhang"
+      },
+      {
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "P": {
+        "Of": {
+         "Digits": 134,
+         "Places": 1
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "GPa"
+       },
+       "By": "saika"
+      }
+     ]
+    }
+   ],
+   "Marks": [
+    {
+     "At": {
+      "T": 846.15,
+      "P": 0.000101325
+     },
+     "Name": ""
+    },
+    {
+     "At": {
+      "T": 1143.15,
+      "P": 0.000101325
+     },
+     "Name": ""
+    },
+    {
+     "At": {
+      "T": 1743.15,
+      "P": 0.000101325
+     },
+     "Name": ""
+    },
+    {
+     "At": {
+      "T": 1986.15,
+      "P": 0.000101325
+     },
+     "Name": ""
+    }
+   ],
+   "Groups": [
+    {
+     "Title": "At ordinary pressure",
+     "Apart": false,
+     "Rows": [
+      {
+       "Label": "Alpha to beta quartz",
+       "Value": "846 K",
+       "By": "quartz",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "Quartz to tridymite",
+       "Value": "1,143 K",
+       "By": "tridymite",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "Tridymite to cristobalite",
+       "Value": "1,743 K",
+       "By": "tridymite",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "Cristobalite melts",
+       "Value": "1,986 K",
+       "By": "cristobalite",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 0
+      }
+     ]
+    },
+    {
+     "Title": "Under pressure",
+     "Apart": false,
+     "Rows": [
+      {
+       "Label": "To coesite, 1,000 K",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "hemingway",
+        "bose"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 1000,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "To stishovite, 1,500 K",
+       "Value": "",
+       "By": "",
+       "Edges": [
+        "ono"
+       ],
+       "T": {
+        "Of": {
+         "Digits": 1500,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": "K"
+       },
+       "Turned": false,
+       "Meet": 0
+      },
+      {
+       "Label": "Where both melt",
+       "Value": "",
+       "By": "",
+       "Edges": null,
+       "T": {
+        "Of": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Off": {
+         "Digits": 0,
+         "Places": 0
+        },
+        "Unit": ""
+       },
+       "Turned": false,
+       "Meet": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

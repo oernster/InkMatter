@@ -60,6 +60,21 @@ const (
 	Remove                         // the bookmark
 )
 
+// ActsEach is how many numbers each further subject has for the acts of its own
+// pages, which are beside those pages.
+const ActsEach = 100
+
+// Where each one's start.
+const (
+	_ Act = ActsEach * iota
+	SuperconductorsActs
+	SpectraActs
+	CrystalsActs
+	ElectromagnetismActs
+	ExtremesActs
+	MoleculesActs
+)
+
 // apart is how far apart the protons are in a Ring's number.
 const apart = 1000
 

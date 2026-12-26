@@ -86,10 +86,13 @@ func (d *Desk) ranked() (out []int) {
 }
 
 // choices are the kinds that most of some materials have a figure of, in the order
-// of the kinds.
+// of the kinds. Among all of them stiffness gives its place to the band gap (FR-172).
 func (d *Desk) choices(of []int) (out []facts.Kind) {
 	many := map[facts.Kind]int{}
 	for by := range rankedIn {
+		if by == facts.Stiffness && d.page.Materials.Whole {
+			continue
+		}
 		for _, i := range of {
 			if _, _, ok := rank(&d.Materials[i], by); ok {
 				many[by]++

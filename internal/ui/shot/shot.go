@@ -108,6 +108,9 @@ func Draw(from application.Sources, about screens.About, log logging.Logger) ([]
 		add("nuclide-chain-long", p.Chain(d.Head(), d.TheChain()))
 
 		matter(add, p, d)
+		for _, draw := range []func(adds, *paint.Painter, *application.Desk){superconductors, spectra, crystals, electromagnetism, extremes, molecules} {
+			draw(add, p, d)
+		}
 		written(add, p, d)
 
 		add("find", p.Find(d.Find(sought), 0))

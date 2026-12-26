@@ -30,6 +30,8 @@ func (d *Desk) Figures() story.View {
 			heading, words = "Phases: worked out by each substance's published equation of state", d.aboutPhases()
 		case Materials:
 			heading, words = "Materials: measured", d.aboutMaterials()
+		default:
+			heading, words = d.topic(s).figures()
 		}
 		v.Body = append(v.Body, story.Block{Text: heading, Heading: true})
 		for _, w := range append(words, notFor) {

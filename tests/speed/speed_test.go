@@ -31,6 +31,13 @@ const (
 	heaviest = 146
 )
 
+// page is one screen: how it is come to and how it is drawn.
+type page struct {
+	name string
+	to   func()
+	draw func(*paint.Painter) paint.Drawn
+}
+
 // NFR-SPEED-001: from a tap to the frame handed to AppLoad.
 func BenchmarkPages(b *testing.B) {
 	fonts, err := canvas.NewFonts()
@@ -38,11 +45,7 @@ func BenchmarkPages(b *testing.B) {
 		b.Fatal(err)
 	}
 	d := application.Open(testkit.Sources(), &testkit.Kept{}, &commonkit.Notebooks[string]{}, log.Default())
-	pages := []struct {
-		name string
-		to   func()
-		draw func(*paint.Painter) paint.Drawn
-	}{
+	pages := []page{
 		{"front", func() {}, func(p *paint.Painter) paint.Drawn { return p.Front(d.TheFront()) }},
 		{"table", func() { d.Show(application.Elements) }, func(p *paint.Painter) paint.Drawn { return p.Table(d.Head(), d.TheTable()) }},
 		{"element", func() { d.OpenElement(carbon) }, func(p *paint.Painter) paint.Drawn { return p.Element(d.Head(), d.TheElement(), "") }},
@@ -71,7 +74,7 @@ func BenchmarkPages(b *testing.B) {
 	}
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
 	surface := make([]byte, qtfb.Bytes(size))
-	for _, page := range pages {
+	for _, page := range append(pages, further(d)...) {
 		page.to()
 		for turn, g := range map[qtfb.Turn]layout.Geometry{qtfb.TurnNone: layout.Portrait, qtfb.TurnLeft: layout.Landscape} {
 			p := paint.New(g, fonts, screens.About{})

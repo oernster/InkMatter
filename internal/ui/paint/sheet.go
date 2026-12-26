@@ -16,7 +16,8 @@ const everyFigure = "Every figure"
 
 // firstPage is what goes back from every figure of a thing to its first page.
 var firstPage = map[application.Subject]Act{
-	application.Elements: About, application.Phases: Diagram, application.Materials: AboutMaterial,
+	application.Elements: About, application.Phases: Diagram, application.Materials: AboutMaterial, application.Extremes: DrawExtreme,
+	application.Superconductors: OpenSuperconductor, application.Crystals: OpenForm, application.Molecules: OpenMolecule,
 }
 
 // Sheet draws a page of every figure of a thing (FR-200, FR-202, FR-209). says is

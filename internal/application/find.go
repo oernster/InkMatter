@@ -19,7 +19,7 @@ var also = map[string]string{"Al": "Aluminum", "Cs": "Cesium", "S": "Sulphur"}
 // namesOf are the names a search reads, folded, with the row each leads to; the
 // neutron, which is no element, counts as having no proton. A substance or a
 // material is found by its formula too.
-func namesOf(from Sources) (names []string, of []int) {
+func namesOf(from Sources, things []Findable) (names []string, of []int) {
 	for _, e := range from.Table.All {
 		for _, name := range []string{e.Name, also[e.Symbol]} {
 			if name != "" {
@@ -38,6 +38,9 @@ func namesOf(from Sources) (names []string, of []int) {
 	}
 	for i, m := range from.Materials {
 		add(firstMaterial+i, m.Name, m.Formula)
+	}
+	for i, e := range things {
+		add(firstEntry+i, append([]string{e.Name}, e.Also...)...)
 	}
 	return names, of
 }
@@ -71,7 +74,7 @@ func (d *Desk) Find(typed string) Search {
 		return s
 	case number == "":
 		for _, z := range named {
-			if z < 0 {
+			if z < 0 || z >= firstEntry {
 				s.Rows = append(s.Rows, d.solidOrFluid(z))
 			} else if d.Table.Has(z) {
 				s.Rows = append(s.Rows, d.elementRow(z))
@@ -85,7 +88,7 @@ func (d *Desk) Find(typed string) Search {
 			s.Rows = append(s.Rows, d.elementRow(z))
 		}
 		for _, i := range letters.Find(d.names, letters.Fold(typed)) {
-			if at := d.named[i]; at < 0 && !slices.ContainsFunc(s.Rows, func(l Listed) bool { return l.At == at }) {
+			if at := d.named[i]; (at < 0 || at >= firstEntry) && !slices.ContainsFunc(s.Rows, func(l Listed) bool { return l.At == at }) {
 				s.Rows = append(s.Rows, d.solidOrFluid(at)) // a formula with figures in it
 			}
 		}
@@ -162,6 +165,10 @@ func (d *Desk) elementRow(z int) Listed {
 }
 
 func (d *Desk) solidOrFluid(at int) Listed {
+	if at >= firstEntry {
+		e := d.things[at-firstEntry]
+		return Listed{At: at, Name: e.Name, Under: e.Under}
+	}
 	if at >= firstMaterial {
 		m := &d.Materials[at-firstMaterial]
 		return Listed{At: at, Name: m.Name, Under: "Material, " + m.Formula}
@@ -173,6 +180,9 @@ func (d *Desk) solidOrFluid(at int) Listed {
 // Look opens what a row of a search stands for.
 func (d *Desk) Look(at int) {
 	switch {
+	case at >= firstEntry:
+		d.page = d.page.with(d.things[at-firstEntry].Page)
+		return
 	case at >= firstMaterial && at < 0:
 		d.OpenMaterial(at - firstMaterial)
 		return

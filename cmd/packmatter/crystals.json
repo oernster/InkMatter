@@ -1,0 +1,573 @@
+{
+ "Pages": {
+  "Brookite": 1382276920,
+  "Vaterite": 1292104232,
+  "Andalusite": 1391296787,
+  "Kyanite": 1381071012,
+  "Sillimanite": 1223083680,
+  "Template:Infobox iron": 1385643747,
+  "Template:Infobox tin": 1379417624
+ },
+ "Files": {
+  "8104534.cif": "6e68d82b63db26b852739491c5c3ce2657ef2ced6231be3562d06a21874f6136",
+  "1010938.cif": "8ee0e9f982cd440b6a463dcc4ad361d3f33a0d37d879966beba02ea7648a836e",
+  "1544731.cif": "28a465a5f4f6378b69d0ef68c3ac1a0253144f7af610ee127ecab868bdd86554",
+  "4102355.cif": "66683c6f73ca5cd9104488908f878a83c7cfefa56b6dbf419d99eba0efa0ebf8",
+  "7206075.cif": "73de943d4bcb1928513c0b7c680a5c4cba0cae240fc0bff35d6fbe8e9686cab0",
+  "8104269.cif": "1ee3a063ef0e5596be57d4aaa7c4627e23396227128fae3804fe7aa99179bc5d",
+  "1547350.cif": "4177abf19ea78da9f8ce3d60c9f6437b4fdf141bd707c8e7485812a1511ca126",
+  "5000085.cif": "2a5c50b5ff8fc7f9d988a7207401b602a09b5a3237f1cf2fea4dc1871c801430",
+  "1010924.cif": "c2d15659c09a31689571fb569b8c7b3b9b87dfbc6d119985a089bed911c227d0",
+  "1008755.cif": "4fab868aebf53b4ea7bdd329001a848316244709c94f51290c57a700d0ed96f2",
+  "1011204.cif": "550ee4c686e2a10801a4d20902d055fddbd2ac2803fcd9a2f858983f6cd29de3",
+  "1100043.cif": "5bd2697c4be04a8aa458f82d85e0a2dc81474c724c80a8d6f159d3a7197efb51",
+  "1100044.cif": "ec7b1dd492a78608dcb66f978565a0ff0e49da4a47d8a6bfc0d783750fba9a0f",
+  "5000115.cif": "47912df6ece2ac4d306be9deff2d14a9c54c03e236dfeec310582e90318c7bbe",
+  "1011013.cif": "c86a58ff518148bafa92246a19d4ed9c494dd4e2d17da47b1adb6b61ad78cfed",
+  "7040217.cif": "8a23e005a9bfbefc43befca38b0b158cf4dbd8725833cf5bc1a39da7a3b92198"
+ },
+ "Compositions": [
+  {
+   "Key": "carbon",
+   "Name": "Carbon",
+   "Formula": "C",
+   "Weighs": "C",
+   "Of": "C",
+   "Words": {
+    "Article": "Allotropes of carbon",
+    "Revision": 1389370807,
+    "Sentences": [
+     "Well-known forms of carbon include diamond and graphite.",
+     "Diamond is thermodynamically less stable than graphite at pressures below 1.7 GPa."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "diamond",
+     "Name": "Diamond",
+     "System": "cubic",
+     "Article": "Diamond",
+     "Held": "diamond"
+    },
+    {
+     "Key": "graphite",
+     "Name": "Graphite",
+     "System": "hexagonal",
+     "Article": "Graphite",
+     "Held": "graphite"
+    },
+    {
+     "Key": "c60",
+     "Name": "C₆₀ fullerene",
+     "System": "a molecule",
+     "Article": "Buckminsterfullerene",
+     "Held": "c60"
+    },
+    {
+     "Key": "graphene",
+     "Name": "Graphene",
+     "System": "a sheet",
+     "Article": "Graphene",
+     "Held": "graphene"
+    }
+   ]
+  },
+  {
+   "Key": "silica",
+   "Name": "Silica",
+   "Formula": "SiO₂",
+   "Weighs": "SiO2",
+   "Of": "Si",
+   "Words": {
+    "Article": "Silicon dioxide",
+    "Revision": 1392838303,
+    "Sentences": [
+     "In crystalline form, this substance can be found naturally occurring as quartz, tridymite (high-temperature form), cristobalite (high-temperature form), stishovite (high-pressure form), and coesite (high-pressure form)."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "quartz",
+     "Name": "Quartz",
+     "System": "trigonal",
+     "Article": "Quartz",
+     "By": "Wei, 1935",
+     "Held": "quartz",
+     "Entry": "1011097"
+    },
+    {
+     "Key": "tridymite",
+     "Name": "Tridymite",
+     "System": "orthorhombic",
+     "Article": "Tridymite",
+     "By": "Kihara, Matsumoto and Imamura, 1986",
+     "File": "8104534.cif",
+     "Times": [
+      1,
+      2,
+      1
+     ],
+     "Held": "tridymite",
+     "Note": "at 443 K"
+    },
+    {
+     "Key": "cristobalite",
+     "Name": "Cristobalite",
+     "System": "tetragonal",
+     "Article": "Cristobalite",
+     "By": "Nieuwenkamp, 1935",
+     "File": "1010938.cif",
+     "Times": [
+      2,
+      2,
+      1
+     ],
+     "Held": "cristobalite"
+    },
+    {
+     "Key": "coesite",
+     "Name": "Coesite",
+     "System": "monoclinic",
+     "Article": "Coesite",
+     "Held": "coesite",
+     "Why": "No free file of the database gives the structure its article describes."
+    },
+    {
+     "Key": "stishovite",
+     "Name": "Stishovite",
+     "System": "tetragonal",
+     "Article": "Stishovite",
+     "By": "Sugiyama, Endo and Koto, 1987",
+     "File": "1544731.cif",
+     "Times": [
+      1,
+      1,
+      2
+     ],
+     "Held": "stishovite"
+    }
+   ]
+  },
+  {
+   "Key": "titania",
+   "Name": "Titanium dioxide",
+   "Formula": "TiO₂",
+   "Weighs": "TiO2",
+   "Of": "Ti",
+   "Words": {
+    "Article": "Titanium dioxide",
+    "Revision": 1392503132,
+    "Sentences": [
+     "The crystal structures of rutile and anatase are tetragonal in symmetry whereas brookite is orthorhombic."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "rutile",
+     "Name": "Rutile",
+     "System": "tetragonal",
+     "Article": "Rutile",
+     "By": "Dorolti and others, 2010",
+     "File": "4102355.cif",
+     "Times": [
+      1,
+      1,
+      2
+     ],
+     "Held": "rutile"
+    },
+    {
+     "Key": "anatase",
+     "Name": "Anatase",
+     "System": "tetragonal",
+     "Article": "Anatase",
+     "By": "Rezaee and others, 2011",
+     "File": "7206075.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Held": "anatase",
+     "Note": "at 298 K"
+    },
+    {
+     "Key": "brookite",
+     "Name": "Brookite",
+     "System": "orthorhombic",
+     "Article": "Brookite",
+     "By": "Pauling and Sturdivant, 1928",
+     "File": "8104269.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Box": "Brookite"
+    }
+   ]
+  },
+  {
+   "Key": "calcium-carbonate",
+   "Name": "Calcium carbonate",
+   "Formula": "CaCO₃",
+   "Weighs": "CaCO3",
+   "Of": "Ca",
+   "Words": {
+    "Article": "Calcium carbonate",
+    "Revision": 1388410771,
+    "Sentences": [
+     "Calcium carbonate crystallizes in three anhydrous polymorphs, of which calcite is the thermodynamically most stable at room temperature, aragonite is only slightly less so, and vaterite is the least stable."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "calcite",
+     "Name": "Calcite",
+     "System": "trigonal",
+     "Article": "Calcite",
+     "By": "Ishizawa, Setoguchi and Yanagisawa, 2013",
+     "File": "1547350.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Held": "calcite",
+     "Note": "at 295 K"
+    },
+    {
+     "Key": "aragonite",
+     "Name": "Aragonite",
+     "System": "orthorhombic",
+     "Article": "Aragonite",
+     "By": "de Villiers, 1971",
+     "File": "5000085.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Held": "aragonite"
+    },
+    {
+     "Key": "vaterite",
+     "Name": "Vaterite",
+     "System": "hexagonal",
+     "Article": "Vaterite",
+     "Box": "Vaterite",
+     "Why": "No free file of the database gives the structure its article describes."
+    }
+   ]
+  },
+  {
+   "Key": "aluminium-silicate",
+   "Name": "Aluminium silicate",
+   "Formula": "Al₂SiO₅",
+   "Weighs": "Al2SiO5",
+   "Of": "Al",
+   "Words": {
+    "Article": "Aluminium silicate",
+    "Revision": 1389753632,
+    "Sentences": [
+     "Andalusite, kyanite, and sillimanite are the principal aluminium silicate minerals.",
+     "These three minerals are commonly used as index minerals in metamorphic rocks."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "andalusite",
+     "Name": "Andalusite",
+     "System": "orthorhombic",
+     "Article": "Andalusite",
+     "By": "Taylor, 1929",
+     "File": "1010924.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Box": "Andalusite"
+    },
+    {
+     "Key": "kyanite",
+     "Name": "Kyanite",
+     "System": "triclinic",
+     "Article": "Kyanite",
+     "By": "de Rango and others, 1966",
+     "File": "1008755.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Box": "Kyanite"
+    },
+    {
+     "Key": "sillimanite",
+     "Name": "Sillimanite",
+     "System": "orthorhombic",
+     "Article": "Sillimanite",
+     "By": "Taylor, 1928",
+     "File": "1011204.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Box": "Sillimanite"
+    }
+   ]
+  },
+  {
+   "Key": "zinc-sulfide",
+   "Name": "Zinc sulfide",
+   "Formula": "ZnS",
+   "Weighs": "ZnS",
+   "Of": "Zn",
+   "Words": {
+    "Article": "Zinc sulfide",
+    "Revision": 1383292202,
+    "Sentences": [
+     "The more stable cubic form is known also as zinc blende or sphalerite.",
+     "The transition from the sphalerite form to the wurtzite form occurs at around 1020 °C."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "sphalerite",
+     "Name": "Sphalerite",
+     "System": "cubic",
+     "Article": "Sphalerite",
+     "By": "Jumpertz, 1955",
+     "File": "1100043.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Held": "sphalerite"
+    },
+    {
+     "Key": "wurtzite",
+     "Name": "Wurtzite",
+     "System": "hexagonal",
+     "Article": "Wurtzite",
+     "By": "Kisi and Elcombe, 1989",
+     "File": "1100044.cif",
+     "Times": [
+      2,
+      2,
+      1
+     ],
+     "Held": "wurtzite"
+    }
+   ]
+  },
+  {
+   "Key": "iron-disulfide",
+   "Name": "Iron disulfide",
+   "Formula": "FeS₂",
+   "Weighs": "FeS2",
+   "Of": "Fe",
+   "Words": {
+    "Article": "Marcasite",
+    "Revision": 1369617789,
+    "Sentences": [
+     "The mineral marcasite, sometimes called \"white iron pyrite\", is iron sulfide (FeS₂) with orthorhombic crystal structure.",
+     "It is physically and crystallographically distinct from pyrite, which is iron sulfide with cubic crystal structure."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "pyrite",
+     "Name": "Pyrite",
+     "System": "cubic",
+     "Article": "Pyrite",
+     "By": "Brostigen and Kjekshus, 1969",
+     "File": "5000115.cif",
+     "Times": [
+      1,
+      1,
+      1
+     ],
+     "Held": "pyrite"
+    },
+    {
+     "Key": "marcasite",
+     "Name": "Marcasite",
+     "System": "orthorhombic",
+     "Article": "Marcasite",
+     "By": "Buerger, 1937",
+     "File": "1011013.cif",
+     "Times": [
+      1,
+      1,
+      2
+     ],
+     "Held": "marcasite"
+    }
+   ]
+  },
+  {
+   "Key": "iron",
+   "Name": "Iron",
+   "Formula": "Fe",
+   "Weighs": "Fe",
+   "Of": "Fe",
+   "Words": {
+    "Article": "Allotropes of iron",
+    "Revision": 1389296390,
+    "Sentences": [
+     "When heating iron above 912 °C (1,674 °F), its crystal structure changes to a face-centered cubic (fcc) crystalline structure."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "alpha-iron",
+     "Name": "Alpha iron",
+     "System": "cubic",
+     "Article": "Iron",
+     "By": "Arblaster, 2018",
+     "Metal": true,
+     "Note": "at 20 °C",
+     "Laid": {
+      "Kind": "body-centred",
+      "Atoms": [
+       "Fe"
+      ],
+      "Edge": "286.65",
+      "Times": [
+       2,
+       2,
+       2
+      ],
+      "Page": "Template:Infobox iron",
+      "Says": [
+       "''a''&nbsp;=&nbsp;286.65&nbsp;pm (at&nbsp;20&nbsp;°C)"
+      ]
+     },
+     "Figures": [
+      {
+       "Of": "density",
+       "Value": "7,874",
+       "Unit": "kg/m³",
+       "Note": "at 20 °C",
+       "Page": "Template:Infobox iron",
+       "Says": [
+        "|density=7.874&nbsp;g/cm<sup>3</sup>",
+        "|density conditions=(at&nbsp;20°&nbsp;C)"
+       ]
+      }
+     ]
+    },
+    {
+     "Key": "gamma-iron",
+     "Name": "Gamma iron",
+     "System": "cubic",
+     "Article": "Austenite",
+     "By": "Cardarelli, 2008",
+     "Metal": true,
+     "Note": "at 916 °C",
+     "Laid": {
+      "Kind": "face-centred",
+      "Atoms": [
+       "Fe"
+      ],
+      "Edge": "364.68",
+      "Times": [
+       2,
+       2,
+       2
+      ],
+      "Page": "Template:Infobox iron",
+      "Says": [
+       "''a''&nbsp;=&nbsp;364.68&nbsp;pm (at&nbsp;916&nbsp;°C)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "Key": "tin",
+   "Name": "Tin",
+   "Formula": "Sn",
+   "Weighs": "Sn",
+   "Of": "Sn",
+   "Words": {
+    "Article": "Tin",
+    "Revision": 1393228571,
+    "Sentences": [
+     "It has two main allotropes: at room temperature, the stable allotrope is β-tin, a silvery-white, malleable metal; at low temperatures it is less dense grey α-tin, which has the diamond cubic structure."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "white-tin",
+     "Name": "White tin",
+     "System": "tetragonal",
+     "Article": "Tin",
+     "By": "Allison and others, 2016",
+     "File": "7040217.cif",
+     "Times": [
+      1,
+      1,
+      2
+     ],
+     "Metal": true,
+     "Note": "at 298 K",
+     "Figures": [
+      {
+       "Of": "density",
+       "Value": "7,289",
+       "Unit": "kg/m³",
+       "Note": "at 20 °C",
+       "Page": "Template:Infobox tin",
+       "Says": [
+        "white (β): 7.289&nbsp;g/cm<sup>3</sup>",
+        "|density conditions=(at&nbsp;20°&nbsp;C)"
+       ]
+      }
+     ]
+    },
+    {
+     "Key": "grey-tin",
+     "Name": "Grey tin",
+     "System": "cubic",
+     "Article": "Tin",
+     "By": "Arblaster, 2018",
+     "Note": "at 20 °C",
+     "Laid": {
+      "Kind": "diamond",
+      "Atoms": [
+       "Sn"
+      ],
+      "Edge": "648.96",
+      "Times": [
+       1,
+       1,
+       1
+      ],
+      "Page": "Template:Infobox tin",
+      "Says": [
+       "''a''&nbsp;=&nbsp;648.96&nbsp;pm (at&nbsp;20&nbsp;°C)"
+      ]
+     },
+     "Figures": [
+      {
+       "Of": "density",
+       "Value": "5,770",
+       "Unit": "kg/m³",
+       "Note": "at 20 °C",
+       "Page": "Template:Infobox tin",
+       "Says": [
+        "gray (α): 5.770&nbsp;g/cm<sup>3</sup>",
+        "|density conditions=(at&nbsp;20°&nbsp;C)"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

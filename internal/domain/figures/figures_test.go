@@ -39,7 +39,7 @@ func TestADecimalIsWorkedWith(t *testing.T) {
 	if got := (Decimal{Digits: 3}).Times(2, 1).String(); got != "6" {
 		t.Errorf("twice 3 is %s", got)
 	}
-	for in, want := range map[string]string{"24110": "24,100", "24150": "24,200", "-24150": "−24,200", "99.96": "100", "5.5": "5.5"} {
+	for in, want := range map[string]string{"24110": "24,100", "24150": "24,200", "-24150": "−24,200", "99.96": "100", "2.8846": "2.88", "-2.8846": "−2.88", "5.5": "5.5"} {
 		d, _ := Parse(in)
 		if got := d.Round(3).String(); got != want {
 			t.Errorf("%s to three digits is %s, want %s", in, got, want)

@@ -130,11 +130,18 @@ func read(of facts.Kind, line, usual string, wanted ...string) (facts.Fact, erro
 	return f, nil
 }
 
+// colder is a remark that begins with a figure less than nought.
+var colder = regexp.MustCompile(`^\x{2212}\d`)
+
 // remarksOf joins what stands round a figure into one remark.
 func remarksOf(parts ...string) string {
 	var out []string
 	for _, p := range parts {
-		p = strings.Trim(spaced(strings.NewReplacer(") (", ", ", " (", ", ", "(", "", ")", "", "]", "", "[", "", "（", "", "）", "").Replace(p)), " ,;:"+figures.Minus)
+		p = strings.Trim(spaced(strings.NewReplacer(") (", ", ", " (", ", ", "(", "", ")", "", "]", "", "[", "", "（", "", "）", "").Replace(p)), " ,;:")
+		if !colder.MatchString(p) {
+			p = strings.TrimPrefix(p, figures.Minus)
+		}
+		p = strings.TrimSuffix(p, figures.Minus)
 		if p != "" && !slices.Contains(out, p) {
 			out = append(out, p)
 		}
@@ -144,4 +151,4 @@ func remarksOf(parts ...string) string {
 
 // british puts a box's words in the atlas's spelling.
 var british = strings.NewReplacer("Colorless", "colourless", "colorless", "colourless", "Color", "Colour", "color", "colour", "Luster", "lustre", "gray", "grey", "Gray", "Grey", "fiber", "fibre", " luster", " lustre",
-	"centered", "centred", "vapor", "vapour", "odor", "odour", "@", "at ", "r.t.", "room temperature")
+	"centered", "centred", "evapor", "evapor", "vapor", "vapour", "odor", "odour", "@", "at ", "r.t.", "room temperature")

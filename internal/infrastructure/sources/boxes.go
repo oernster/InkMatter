@@ -280,6 +280,11 @@ func turning(b map[string]string, key string, of facts.Kind, pass func(string, e
 			f.Note = remarksOf(f.Note, strings.ReplaceAll(remark, "\n", ", "))
 		}
 		low := strings.ToLower(f.Note)
+		if m := breaksAt.FindStringSubmatch(low); m != nil { // a figure of its own, past this one
+			out = append(out, facts.Fact{Of: facts.BreaksUp, Value: m[1], Unit: strings.ToUpper(m[2])})
+			f.Note = strings.TrimPrefix(f.Note[len(m[0]):], ", ")
+			low = strings.ToLower(f.Note)
+		}
 		for _, end := range []struct {
 			says string
 			of   facts.Kind
@@ -301,6 +306,9 @@ func turning(b map[string]string, key string, of facts.Kind, pass func(string, e
 
 // degrees is a temperature among the remarks of another.
 var degrees = regexp.MustCompile(`^(\d[\d,]*(?:\.\d+)?) (°C|K)$`)
+
+// breaksAt is a remark that says where else a material breaks up.
+var breaksAt = regexp.MustCompile(`^decomposes at (\d[\d,]*(?:\.\d+)?) (°c|k)`)
 
 // split takes the temperatures in a remark for figures of their own, as a box has
 // them that gives one to each form.

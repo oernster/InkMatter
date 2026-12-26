@@ -23,8 +23,9 @@ import (
 type rig struct {
 	*testing.T
 	*application.Desk
-	p   *paint.Painter
-	has func(rune) bool
+	p     *paint.Painter
+	fonts *canvas.Fonts
+	has   func(rune) bool
 }
 
 // letters holds words to the letters the font has.
@@ -52,7 +53,7 @@ func shared(t *testing.T, parts int, test func(r rig, part int)) {
 				t.Fatal(err)
 			}
 			d := application.Open(testkit.Sources(), &testkit.Kept{}, &commonkit.Notebooks[string]{}, &commonkit.Log{})
-			test(rig{t, d, paint.New(g, fonts, screens.About{Title: "InkMatter"}), paint.Has(fonts)}, i/2)
+			test(rig{t, d, paint.New(g, fonts, screens.About{Title: "InkMatter"}), fonts, paint.Has(fonts)}, i/2)
 		})
 	}
 }
@@ -71,7 +72,8 @@ func (r rig) fits(what string, d paint.Drawn) {
 	}
 }
 
-// whole holds a page to saying all of its words with every place to tap on it.
+// whole holds a page to saying all of its words with every place to tap on it. The
+// frame is then drawn on again.
 func (r rig) whole(what string, d paint.Drawn) {
 	r.Helper()
 	for _, words := range d.Cut {
@@ -82,6 +84,7 @@ func (r rig) whole(what string, d paint.Drawn) {
 			r.Errorf("%s: %v of %d leaves the frame", what, s.Box, s.Act)
 		}
 	}
+	r.fonts.Again(d.Frame)
 }
 
 // sheet holds every page of a thing's figures to its place and the font (FR-200).

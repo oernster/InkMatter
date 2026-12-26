@@ -15,7 +15,7 @@ import (
 // Front draws the front page: a tile for each subject with a drawing of its own
 // (FR-001).
 func (p *Painter) Front(of application.FrontPage) Drawn {
-	const edge, dot, phasesTall = 4, 9, 1 / 1.55
+	const edge, dot, phasesTall, aside = 4, 9, 1 / 1.55, 30
 	s, at := p.sheet(), p.g.Front
 	mid := s.g.Width / 2
 	s.picture(p.mark, at.Mark)
@@ -36,8 +36,20 @@ func (p *Painter) Front(of application.FrontPage) Drawn {
 			s.regions(r, of.Diagram.Letters)
 		case application.Materials:
 			s.solid(t.Art, of.Solid, tileView(of.Solid))
+		case application.Superconductors:
+			s.superconductorsTile(t.Art, of.Superconductors)
+		case application.Spectra:
+			s.spectraTile(t.Art, of.Spectra)
+		case application.Crystals:
+			s.crystalsTile(t.Art, of.Crystals)
+		case application.Electromagnetism:
+			s.electromagnetismTile(t.Art, of.Electromagnetism)
+		case application.Extremes:
+			s.extremesTile(t.Art, of.Extremes)
+		case application.Molecules:
+			s.moleculesTile(t.Art, of.Molecules)
 		}
-		s.StyledText(subject.String(), t.Box.Min.X+t.Box.Dx()/2, t.NameY, layout.TilePx, canvas.SansBold, theme.Black, canvas.Middle)
+		s.shrunk(subject.String(), image.Pt(t.Box.Min.X+t.Box.Dx()/2, t.NameY), t.Box.Dx()-aside, canvas.SansBold, canvas.Middle, layout.TilePx, layout.LabelPx)
 		s.Spot(t.Box, Open, i)
 	}
 	return s.along(bookmarks, find)

@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"image"
+	"strings"
 	"testing"
 	"time"
 
@@ -81,7 +82,11 @@ func opened(t *testing.T, s application.Subject) *rig {
 	r.sees("front")
 	if s != application.Front {
 		r.does(paint.Open, r.tile(s))
-		r.sees(map[application.Subject]string{application.Elements: "table", application.Nuclides: "towers", application.Phases: "substances", application.Materials: "families"}[s])
+		page, old := map[application.Subject]string{application.Elements: "table", application.Nuclides: "towers", application.Phases: "substances", application.Materials: "families"}[s]
+		if !old { // the page a further subject opens on has the subject's name
+			page = strings.ToLower(s.String())
+		}
+		r.sees(page)
 	}
 	return r
 }

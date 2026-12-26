@@ -49,21 +49,26 @@ func facing(shape materials.Shape, v view) func(materials.Point) place {
 	}
 }
 
-// part is a ball of the drawing or a join, nearer or further.
+// part is a ball of the drawing or a join of so many lines, nearer or further.
 type part struct {
-	near float64
-	ball bool
-	col  color.RGBA
-	a, b place
+	near  float64
+	lines int // none for a ball
+	size  float64
+	col   color.RGBA
+	a, b  place
 }
 
 // solid draws a structure inside r (FR-081): the balls all of one size, a share of
-// how far the nearest two are apart.
+// how far the nearest two are apart. Those of a molecule are as its own size asks,
+// its hydrogens smaller, with a line for each time two are joined.
 func (s *sheet) solid(r image.Rectangle, of application.Solid, v view) {
 	const (
 		rim                    = 1.2 // left round the balls, in their radii
 		cell, least            = 0.16, 2.5
 		join, thinnest, tucked = 0.3, 3, 0.92
+		several, spaced        = 0.2, 0.5 // the lines of a double join
+		closest                = 7        // from one to the next
+		smaller                = 0.72     // a molecule's hydrogen
 	)
 	m, turn := of.Model, facing(of.Shape, v)
 	lo, hi := place{math.Inf(1), math.Inf(1)}, place{math.Inf(-1), math.Inf(-1)}
@@ -86,6 +91,16 @@ func (s *sheet) solid(r image.Rectangle, of application.Solid, v view) {
 	wide, tall := hi[0]-lo[0], hi[1]-lo[1]
 	radius := ballSize(balls, min(w/wide, h/tall), min(w, h))
 	scale := min((w-2*rim*radius)/wide, (h-2*rim*radius)/tall)
+	molecule := m.Orders != nil
+	if molecule {
+		radius, scale = moleculeSize(wide, tall, w, h)
+	}
+	size := func(b materials.Ball) float64 {
+		if molecule && b.Element == hydrogen {
+			return radius * smaller
+		}
+		return radius
+	}
 	at := func(p place) point {
 		return point{float64(r.Min.X) + w/2 + (p[0]-(lo[0]+hi[0])/2)*scale, float64(r.Min.Y) + h/2 + (p[1]-(lo[1]+hi[1])/2)*scale}
 	}
@@ -101,26 +116,60 @@ func (s *sheet) solid(r image.Rectangle, of application.Solid, v view) {
 		if !ok {
 			s.Cut = append(s.Cut, "the colour of "+b.Element)
 		}
-		parts = append(parts, part{near: balls[i][2], ball: true, col: col, a: balls[i]})
+		parts = append(parts, part{near: balls[i][2], size: size(b), col: col, a: balls[i]})
 	}
-	for _, j := range m.Joins {
+	for i, j := range m.Joins {
 		// From the skin of one ball to that of the other.
 		a, b := balls[j[0]], balls[j[1]]
-		f := radius * tucked / scale / math.Sqrt((a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1])+(a[2]-b[2])*(a[2]-b[2]))
+		long := math.Sqrt((a[0]-b[0])*(a[0]-b[0]) + (a[1]-b[1])*(a[1]-b[1]) + (a[2]-b[2])*(a[2]-b[2]))
+		skin := func(of int) float64 { return size(m.Balls[of]) * tucked / scale / long }
+		from, to := skin(j[0]), skin(j[1])
 		var c, d place
 		for i := range a {
-			c[i], d[i] = a[i]+(b[i]-a[i])*f, b[i]+(a[i]-b[i])*f
+			c[i], d[i] = a[i]+(b[i]-a[i])*from, b[i]+(a[i]-b[i])*to
 		}
-		parts = append(parts, part{near: (a[2] + b[2]) / 2, a: c, b: d})
+		lines := 1
+		if molecule {
+			lines = m.Orders[i]
+		}
+		parts = append(parts, part{near: (a[2] + b[2]) / 2, lines: lines, a: c, b: d})
 	}
 	slices.SortStableFunc(parts, func(a, b part) int { return cmp.Compare(a.near, b.near) })
 	for _, p := range parts {
-		if p.ball {
-			s.ball(at(p.a), radius, p.col)
-		} else {
+		switch p.lines {
+		case 0:
+			s.ball(at(p.a), p.size, p.col)
+		case 1:
 			line(p.a, p.b, max(thinnest, radius*join), theme.Black)
+		default:
+			s.joins(at(p.a), at(p.b), p.lines, max(thinnest, radius*several), max(closest, radius*spaced))
 		}
 	}
+}
+
+const hydrogen = "H"
+
+// joins draws a double join or a triple one: lines side by side, apart from one to the
+// next.
+func (s *sheet) joins(a, b point, lines int, wide, apart float64) {
+	long := math.Hypot(b[0]-a[0], b[1]-a[1])
+	if long == 0 { // seen end on
+		return
+	}
+	across := point{(a[1] - b[1]) / long, (b[0] - a[0]) / long}
+	for i := range lines {
+		off := (float64(i) - float64(lines-1)/2) * apart
+		by := point{across[0] * off, across[1] * off}
+		screens.Strokes(s.Canvas, theme.Black, wide, stroke{{a[0] + by[0], a[1] + by[1]}, {b[0] + by[0], b[1] + by[1]}})
+	}
+}
+
+// moleculeSize is the radius of a molecule's balls in pixels with how many a
+// picometre takes.
+func moleculeSize(wide, tall, w, h float64) (radius, scale float64) {
+	const ball, rim, largest = 36, 1.2, 0.13 // picometres; radii left round it; a share of the drawing's side
+	scale = min(w/(wide+2*rim*ball), h/(tall+2*rim*ball), largest*min(w, h)/ball)
+	return ball * scale, scale
 }
 
 // ballSize is a ball's radius in pixels, scale being about how many a picometre

@@ -111,9 +111,10 @@ go run ./cmd/screenshot -out build
 
 `internal/infrastructure/packed/data` is made by a command, never by hand. It reads
 Wikipedia's pages at the revisions of `cmd/packmatter/pages.json`, downloads the IAEA's
-table of ground states, CoolProp's files of 24 fluids and three files of the
-Crystallography Open Database, checks each against the SHA-256 written down for it, then
-checks every sentence against its article's revision:
+table of ground states, CoolProp's files of 24 fluids, the NIMS datasheet of superconductors,
+the papers of the extreme phases and files of the Crystallography Open Database, checks each
+against the SHA-256 written down for it, then checks every sentence against its article's
+revision:
 
 ```powershell
 go run ./cmd/packmatter
@@ -143,7 +144,12 @@ are written by hand in `cmd/packmatter/materials.json`, each figure with the wor
 source. The command stops at one whose words are not in the page it names. What a box says
 in a way the command cannot read is told and left out.
 
-One part can be made alone: `elements`, `nuclides`, `fluids`, `materials` or `words`:
+PubChem serves only today's shapes, so those used are kept in
+`cmd/packmatter/molecules-shapes.json`. The lines of the spectra are in `spectra.txt` beside it,
+which names its sources and their SHA-256 at its head.
+
+One part can be made alone: `elements`, `nuclides`, `fluids`, `materials`, `words`,
+`superconductors`, `spectra`, `crystals`, `electromagnetism`, `extremes` or `molecules`:
 
 ```powershell
 go run ./cmd/packmatter -only elements

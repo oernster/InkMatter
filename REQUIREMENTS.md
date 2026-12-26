@@ -25,7 +25,7 @@ on the next one starts after it.
 |---|---|---|
 | 1 | 1.0.0 | Elements, Nuclides |
 | 2 | 1.1.0 | Phases, Materials, handwritten notes |
-| 3 | 1.2.0 | Superconductivity, Spectroscopy, Crystals, Electronic and magnetic materials, Advanced phases, Molecules |
+| 3 | 1.2.0 | Superconductors (superconductivity), Spectra (spectroscopy), Crystals, Electromagnetism (electronic and magnetic materials), Extreme phases (advanced phases), Molecules |
 
 Won't this time:
 
@@ -71,6 +71,18 @@ Out of scope (decided, not deferred):
 - CoolProp: <https://github.com/CoolProp/CoolProp>
 - IAPWS R14-08(2011), the melting and sublimation of ice: <https://www.iapws.org>
 - Crystallography Open Database: <https://www.crystallography.net/cod/>
+- NIMS SuperCon Datasheet, version 240322: <https://doi.org/10.48505/nims.4487>
+- Meggers, Corliss and Scribner, Tables of Spectral-Line Intensities, NBS Monograph 145, 1975
+- Martin, The spectrum of helium, Journal of Research of the NBS 64A, 1960
+- Meggers and Humphreys, the spectra of neon, argon, krypton and xenon, Journal of Research
+  of the NBS 13, 1934
+- The refraction of air: NBS Monograph 3, 1960
+- McCarty, Thermophysical Properties of Helium-4, NBS Technical Note 631, 1972
+- Berman and Simon, On the graphite-diamond equilibrium, 1955
+- Carbon's melting: <https://arxiv.org/abs/0804.1671> and <https://arxiv.org/abs/2503.02069>
+- Hemingway and others, the quartz-coesite boundary, 1998:
+  <https://pubs.usgs.gov/publication/70021027>
+- PubChem: <https://pubchem.ncbi.nlm.nih.gov>
 - InkCosmos: REQUIREMENTS.md, the nearest app in shape
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
 - WildFolio: REQUIREMENTS.md, its handwriting notebook
@@ -79,8 +91,10 @@ Out of scope (decided, not deferred):
   `-TOWER-IRON`, `-TOWER-MERCURY`, `-CHART`, `-REGION`, `-NUCLIDE`; those of section 3.7:
   `-MATERIALS-FAMILIES`, `-MATERIALS-FAMILY`, `-MATERIALS-RANKED`, `-MATERIAL-FIGURES`,
   `-ELEMENT-FIGURES`, `-NUCLIDE-FIGURES`, `-NUCLIDE-CHAIN`, `-PHASES-MANY`,
-  `-SUBSTANCE-FIGURES`. The rest of phase 2 was approved from the app's own drawings,
-  which are its golden images
+  `-SUBSTANCE-FIGURES`; those of section 3.8: `-FRONT-TEN`, `-SUPER-LIST`, `-SUPER-YEARS`,
+  `-SUPER-ONE`, `-SPECTRA`, `-SPECTRUM`, `-FORMS-LIST`, `-FORMS`, `-CONDUCT`, `-MAGNETS`,
+  `-ICE`, `-HELIUM`, `-CARBON`, `-MOLECULES`, `-MOLECULE`. The rest of phase 2 was approved
+  from the app's own drawings, which are its golden images
 
 ## 2. Overall description
 
@@ -109,7 +123,12 @@ The sources, measured on a computer on 2026-12-26:
 | Wikipedia's other element tables | Electron configurations, electron affinities, oxidation states and standard atomic weights with their ranges, each a page of its own |
 | IAEA ground states | 3,386 rows in 0.9 MB: 244 stable, 179 with no half-life, 166 with a limit or an approximate half-life; 808 masses estimated from trends |
 | CoolProp's fluids | 139, each a file of published coefficients with its range; water's and nitrogen's hold a melting curve as well. In release 8.1.0 water's file has two figures of a melting pressure the wrong way round beside IAPWS's own |
-| Crystallography Open Database | Files of one sort say only that their contributors placed them in the public domain; others carry a narrower notice. A file for quartz (1538064) holds places that do not fit its own cell, so 1011097 is used |
+| Crystallography Open Database | Files of one sort say only that their contributors placed them in the public domain; others carry a narrower notice. 17 of the first sort give the forms of FR-160 within 5% of their density; none does for coesite or vaterite. A file for quartz (1538064) holds places that do not fit its own cell, so 1011097 is used |
+| NIMS SuperCon Datasheet | 33,465 rows, 26,358 with a critical temperature, 1913 to 2023. The first year of a material in it is not the year of its discovery. Retracted and mistaken reports are not marked |
+| NBS Monograph 145 | 70 metals from 200 to 900 nm in air, read from scanned pages; 38,090 lines confirmed a second way, 874 not and left out with 297 bands of oxides. Brightness is wrong in places, so the lower of two readings is used |
+| The gases | Helium's lines from a paper of 1960, those of neon, argon, krypton and xenon from one of 1934, both of the National Bureau of Standards. Those four have no brightness. No table with plain terms was found for oxygen or nitrogen |
+| PubChem's molecules | 170, each with a flat drawing; five have no computed shape |
+| Helium's melting line | CoolProp's is wrong below about 2.2 K; Technical Note 631's equation agrees with its own table there |
 | The equations on the tablet | One state in at most 0.41 ms; a boiling line of 300 points in at most 51 ms; a path of 2,000 states in at most 0.49 s |
 
 Sources in the original plan that were turned down are in Appendix A.
@@ -149,7 +168,7 @@ is needed for that phase's release.
 **FR-001 Front page** (Must, phase 1)
 InkMatter shall show a front page with one tile for each subject in that release; a
 tap on a tile opens its subject.
-Acceptance: 1.0.0 shows two tiles, 1.1.0 four.
+Acceptance: 1.0.0 shows two tiles, 1.1.0 four, 1.2.0 ten.
 
 **FR-002 Kind of figure** (Must, phase 1)
 InkMatter shall show on every subject's page the word Measured, Evaluated,
@@ -192,8 +211,11 @@ new layout.
 **FR-009 Start on the front page** (Must, phase 1)
 When InkMatter starts, it shall show the front page. When the reader taps a subject's
 tile, InkMatter shall show the page that subject opens on: the table for Elements, the
-towers for Nuclides, the list of substances for Phases, the families for Materials. Until it is closed, the element chosen and the table's colouring stay
-as they were left.
+towers for Nuclides, the list of substances for Phases, the families for Materials, the list
+by temperature for Superconductors, the elements' strips for Spectra, the recipes for
+Crystals, the list by resistivity for Electromagnetism, ice for Extreme phases, the drawings
+for Molecules. Until it is closed, the element chosen and the table's colouring stay as they
+were left.
 Decision (the user, 2026-12-26): a tile leads to its subject's first page, never to the
 page inside it that was left.
 Acceptance: close on uranium, open on the front page; leave Nuclides on carbon-14, tap its
@@ -565,38 +587,168 @@ Acceptance: water at 298.15 K and 100,000 Pa shows 1,496.7 m/s and 0.8900 mPa s.
 
 ### 3.8 Phase 3
 
-Each subject is written out in full here, with its mock-ups, before it is built. What is
-settled now:
+Drawn in both layouts from the real sources; the figures in the drawings are the sources'
+own. The user approved the drawings on 2026-12-26. FR-002 to FR-005, FR-011 to
+FR-015 and the notes of FR-100 hold for each subject.
 
-**FR-120 Superconductivity** (Must)
-InkMatter shall show selected superconductors by critical temperature, each with its
-pressure, field, year and whether the claim is demonstrated, disputed, retracted or
-predicted.
-Acceptance: a retracted claim is never drawn as a demonstrated one.
+#### Superconductors
 
-**FR-140 Spectroscopy** (Must)
-InkMatter shall draw an element's lines by wavelength with the visible range in its
-colours, saying whether each wavelength is in air or in vacuum.
-Acceptance: hydrogen's red line is at 656.3 nm in air.
+**FR-120 The list by temperature** (Must)
+InkMatter shall list at least 60 superconductors from the highest temperature below which
+resistance is gone to the lowest, each with its formula, its family (cuprate, iron-based,
+hydride or other), the pressure it needs and its standing: demonstrated or retracted.
+Acceptance: LaH₁₀ shows 250 K at 150 GPa; lead shows 7.19 K.
 
-**FR-160 Crystals** (Must)
-InkMatter shall add structures from the Crystallography Open Database, with several forms of
-one composition shown side by side.
-Acceptance: each names its entry and its authors.
+**FR-121 A claim that was retracted** (Must; the failure path of FR-120)
+If the paper behind a claim was retracted, then InkMatter shall draw it as a dashed outline
+in the list, as a cross among the years and with the word "retracted" in both, never as a
+bar or a dot of its family.
+Acceptance: the claims of 288 K (2020) and 294 K (2023) are drawn so.
 
-**FR-170 Electronic and magnetic materials** (Must)
-InkMatter shall show band gaps, conductivity and magnetic order with the temperature each
-holds for.
-Acceptance: silicon's band gap names its temperature. FR-202 and FR-204 cover part of it.
+**FR-122 The reports by year** (Must)
+InkMatter shall draw the reports of the NIMS datasheet by year and temperature in the
+colours of their families, with the boiling point of nitrogen and a warm room marked.
+Acceptance: 1987 shows the first reports above 77 K; the page counts 26,171 reports.
 
-**FR-180 Advanced phases** (Must)
-InkMatter shall add the forms of ice, helium's superfluid range and boundaries at high
-pressure, each from a published source of its own.
-Acceptance: ice shows more than one solid phase.
+**FR-123 A report nobody upheld** (Must; the failure path of FR-122)
+If a report is higher than the highest demonstrated temperature of its family in the list of
+FR-120, then InkMatter shall leave it out of the drawing and say on the page how many were
+left out.
+Rationale: the datasheet does not mark withdrawn or mistaken reports; it holds 323 K for 2001.
+Acceptance: the number on the page equals the number left out; no dot stands above 250 K.
 
-**FR-190 Molecules** (Must)
-InkMatter shall show selected molecules with their structural formulae, bonds and figures.
-Acceptance: each figure has a source.
+**FR-124 One superconductor** (Must)
+When the reader opens a superconductor, InkMatter shall show the lowest, middle and highest
+temperature reported, how many reports there are, its standing and the year of the first
+report in the table; where its field at 0 K has a source, it shall draw the field it bears by
+temperature, marked as worked out.
+Acceptance: Nb₃Sn shows 27 reports from 17.2 to 18.3 K.
+
+**FR-125 No field given** (Must; a failure path of FR-124)
+If a superconductor has no sourced field, then InkMatter shall say "not known" and draw no
+curve.
+Acceptance: LaH₁₀ shows the words.
+
+#### Spectra
+
+**FR-140 The lines of each element** (Must)
+InkMatter shall draw the lines an element gives between 380 and 750 nm on a black strip, each
+in the nearest pure colour of its wavelength, with a scale in nanometres and the words "in
+air".
+Rationale: brightness is told by the width of a line and by a chart beneath, since every
+colour is pure.
+Acceptance: hydrogen's red line is at 656.3 nm.
+
+**FR-141 One element's lines** (Must)
+When the reader opens an element's lines, InkMatter shall show its strip, the brightness of
+each line on a scale of tenfold steps and its brightest lines in figures; "Every line" shows
+all that are held, those outside the visible range too.
+Acceptance: calcium shows 393.366 and 396.847 nm.
+
+**FR-142 A line that could not be checked** (Must; the failure path of FR-141)
+If a line read from the printed table was not found a second time or does not fit the atom's
+own energy levels, then InkMatter shall leave it out and say on the page that a missing line
+is not one the element lacks.
+Rationale: the table was read from scanned pages. 38,090 lines were confirmed; some real
+ones were not.
+Acceptance: a test finds no unconfirmed line in the packed data.
+
+**FR-143 Match a line** (Must)
+When the reader sets a wavelength, InkMatter shall list the elements with a line within
+0.5 nm of it, the nearest first.
+Acceptance: 589.0 nm lists sodium among them.
+
+**FR-144 Nothing matches** (Must; the failure path of FR-143)
+If no line is held within 0.5 nm of the wavelength set, then InkMatter shall say so and name
+the nearest one held.
+Acceptance: a wavelength between two lines shows the words.
+
+#### Crystals
+
+**FR-160 One recipe, several crystals** (Must)
+InkMatter shall list at least nine compositions that form more than one crystal, each with
+its forms and the system of each; a tap on one shows its forms side by side, drawn and with
+their figures.
+Acceptance: carbon shows diamond, graphite and C₆₀ with their densities; graphene is a tap
+away.
+
+**FR-161 More structures** (Must)
+InkMatter shall draw the structures of the forms of FR-160 from the Crystallography Open
+Database, each naming its entry and its authors; a form simple enough to be laid out from its
+published cell names the article instead.
+Acceptance: calcite and aragonite are drawn, each with its entry.
+
+**FR-162 A form with no usable structure** (Must; the failure path of FR-161)
+If a form has no entry that C-8 allows and FR-203 accepts, then InkMatter shall list the form
+with its figures and say that its atoms are not drawn.
+Acceptance: such a form shows the words.
+
+#### Electromagnetism
+
+**FR-170 How much each resists** (Must)
+InkMatter shall list materials by resistivity on a scale of powers of ten, as metal, insulator
+or between; a range in the source is drawn and written as a range.
+Acceptance: silver shows 1.587 × 10⁻⁸ Ω·m; glass shows 10¹¹ to 10¹⁵ Ω·m.
+
+**FR-171 Magnetic order** (Must)
+InkMatter shall list magnetic materials by the temperature their order lasts to, with 20 °C
+marked; it shall tell ferromagnets, ferrimagnets and antiferromagnets apart by colour and by
+a drawing of their arrows.
+Acceptance: iron shows 1,043 K as a ferromagnet and nickel(II) oxide 525 K as an
+antiferromagnet.
+
+**FR-172 Band gaps** (Must)
+When the reader asks for band gaps, InkMatter shall open the ranking of FR-204 by band gap.
+Acceptance: the same page opens from Materials and from here.
+
+**FR-173 A magnet whose kind is not given** (Must; the failure path of FR-171)
+If a source gives a temperature and no kind of order, then InkMatter shall draw its bar white
+and write "kind not known".
+Acceptance: such a material shows the words.
+
+#### Extreme phases
+
+**FR-180 Phases at high pressure or deep cold** (Must)
+InkMatter shall draw the phases of ice, helium-4 with its superfluid, carbon and silica by
+temperature and pressure, each from published sources of its own, with the points where three
+phases meet.
+Acceptance: ice shows I, II, III, V, VI, VII and VIII; helium's superfluid begins at 2.172 K
+under its own vapour.
+
+**FR-181 An edge that is only a sketch** (Must; the failure path of FR-180)
+If no published equation or table gives an edge between two phases, then InkMatter shall draw
+it dashed to join the points that are known and say that it is a sketch.
+Acceptance: no solid line is drawn without a source.
+
+**FR-182 Sources that disagree** (Must)
+If published values of a point differ by more than their stated uncertainty, then InkMatter
+shall show the range and the words "sources differ".
+Acceptance: carbon's triple point shows 10.5 to 16.4 GPa and 4,100 to 5,000 K, with a dot for
+each source.
+
+#### Molecules
+
+**FR-190 The molecules** (Must)
+InkMatter shall hold at least 100 molecules in families, each shown as a small drawing with
+its name and formula; hydrogen is white, carbon black, nitrogen blue, oxygen red and sulfur
+yellow, with a key on the page.
+Acceptance: water, glucose and caffeine are among them.
+
+**FR-191 One molecule** (Must)
+When the reader opens a molecule, InkMatter shall show its shape and its structural formula,
+its molar mass, atoms, joins and their lengths and the figures its source gives.
+Acceptance: caffeine shows 194.19 g/mol and 24 atoms.
+
+**FR-192 A shape that was worked out** (Must)
+InkMatter shall say beside each shape and each length taken from it that it was worked out,
+never measured.
+Rationale: PubChem computes these shapes with a force field.
+Acceptance: inspection of the golden images.
+
+**FR-193 No shape held** (Must; the failure path of FR-191)
+If a molecule has no computed shape, then InkMatter shall show its structural formula alone
+and say why.
+Acceptance: such a molecule shows the words.
 
 ### 3.9 Non-functional requirements
 
@@ -636,6 +788,14 @@ in About these figures.
   solid.
 - **Materials:** the figures of each as its source writes them, with their conditions, their
   words and the places of the atoms in its cell.
+- **Superconductors:** 111 with their family, pressure and standing; the reports of the NIMS
+  datasheet by year.
+- **Spectra:** the lines of 76 elements with their brightness where the source gives it.
+- **Crystals:** nine compositions in 26 forms, 24 of them with the places of their atoms.
+- **Electromagnetism:** 110 resistivities and 43 magnetic materials.
+- **Extreme phases:** the equations and points of ice, helium-4, carbon and silica, each with
+  its source.
+- **Molecules:** 170 in 13 families, with the places and joins of their atoms.
 - **State kept on the tablet:** the bookmarks, the notes, the pens as last left and
   articles. They stay until the reader deletes them; there is no storage limit.
 
@@ -652,6 +812,10 @@ out:
 | Wikipedia | CC BY-SA 4.0; pictures carry their own licences |
 | CoolProp's fluid files | MIT |
 | Crystallography Open Database | Each file by its own notice: only those placed in the public domain by their contributors are used, with nothing narrower beside it |
+| NIMS SuperCon Datasheet | CC BY 4.0 |
+| NBS Monographs 3 and 145, Technical Note 631 and the two papers of the gases' lines | Works of the United States government, with no copyright there |
+| PubChem's shapes and drawings | Computed by the National Library of Medicine, in the public domain; it asks to be acknowledged and says that those who sent it records may claim rights in them |
+| Published equations and points of a phase boundary | The equation or figure is used with its paper named; no text or drawing is copied |
 | IAPWS's releases | May be published in whole or in part with acknowledgement of the association |
 
 InkMatter is not connected with any of them and uses no emblem of theirs.
@@ -679,21 +843,19 @@ guessed past a source's end.
 | Ready-made tables of fluid properties | The published equations, solved in Go | No C++ tool to run and no error from reading between points |
 | Data packs, downloaded apart | Built into the app | As InkCosmos: the tablet has the space |
 | Original articles | Wikipedia's own sentences and articles | No text written by AI |
+| NIST's superconductor and spectra data | NIMS's datasheet and NBS Monograph 145 | NIST's databases reserve their rights |
 | Restrained colours | Pure colours on white | Muted shades read as grey on this panel |
 | No notes | Notes by hand in 1.1.0 | The user asked for them |
 
 ## Appendix B: Open questions
 
-| ID | Question | Answered by | Needed for |
-|---|---|---|---|
-| OQ-1 | Which free source gives spectral lines, NIST's being closed? | Research by the maintainer | FR-140, before phase 3's mock-ups |
-| OQ-2 | May NIMS's superconductor data be passed on? Its server did not answer on 2026-12-26 | Its terms, read by the maintainer | FR-120, before phase 3's mock-ups |
+None.
 
 ## Appendix C: Traceability
 
 The test that fails when the requirement breaks. Paths are under `internal` unless they
 start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
-`TestTheScreensMatchTheirGoldens`. The rows of later phases are added as each is built.
+`TestTheScreensMatchTheirGoldens`.
 
 | Requirement | Test |
 |---|---|
@@ -741,6 +903,25 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-103 | `application`: `TestNotes`; `ui/app`: `TestTheNotes` |
 | FR-101 | WildFolio's own gate over the shared notebook |
 | FR-102 | the shared `ui/writing`: `TestInkThatCannotBeSaved` |
+| FR-120, FR-121 | `application`: `TestTheSuperconductorsByTemperature`; `infrastructure/packed`: `TestHowManySuperconductorsAreBuiltIn`; `infrastructure/sources`: `TestAClaimWithdrawnIsKeptApart` |
+| FR-122, FR-123 | `application`: `TestTheSuperconductorsByYear`; `domain/superconductors`: `TestTheAtlas` |
+| FR-124, FR-125 | `application`: `TestNiobiumTin`, `TestWhatIsNotKnownOfASuperconductor`; `tests/fit`: `TestEverySuperconductorFits` |
+| FR-140 | `domain/spectra`: `TestTheHueOfAWavelength`, `TestHydrogenIsWorkedOut`; `application`: `TestTheListOfSpectra`; `tests/fit`: `TestTheListOfSpectraFits` |
+| FR-141 | `application`: `TestOneSpectrum`, `TestEveryLine`; `tests/fit`: `TestEverySpectrumFits` |
+| FR-142 | `infrastructure/sources`: `TestNoLineNotConfirmedIsPacked`; `application`: `TestSpectraWithLessTold` |
+| FR-143, FR-144 | `domain/spectra`: `TestMatchingAWavelength`; `application`: `TestMatchingALine`; `ui/app`: `TestMatchingALine` |
+| FR-160 | `application`: `TestOneRecipeSeveralCrystals`, `TestFormsSideBySide`; `ui/app`: `TestTheCrystals` |
+| FR-161 | `application`: `TestAFormNamesItsEntry`; `infrastructure/sources`: `TestAFormIsHeldToItsSources` |
+| FR-162 | `application`: `TestAFormThatIsNotDrawn`; `infrastructure/sources`: `TestAFormWithNoFile` |
+| FR-170 | `domain/electromagnetism`: `TestSorts`; `application`: `TestTheConductors` |
+| FR-171, FR-173 | `application`: `TestTheMagnets`; `infrastructure/sources`: `TestHowLongAnOrderLasts` |
+| FR-172 | `application`: `TestTheBandGaps` |
+| FR-180 | `domain/extremes`: `TestTheEquationsAgreeWithTheirSources`, `TestWhichPhaseStandsWhere`; `application`: `TestTheExtremeFigures` |
+| FR-181 | `domain/extremes`: `TestEverySolidEdgeHasASource`; `application`: `TestTheLinesOfAnExtreme` |
+| FR-182 | `domain/extremes`: `TestWhereSourcesDiffer`; `application`: `TestTheDotsOfAnExtreme` |
+| FR-190 | `application`: `TestTheMolecules`; `domain/molecules`: `TestTheFamilies`; `tests/fit`: `TestTheMoleculeListsFit` |
+| FR-191, FR-192 | `application`: `TestOneMolecule`; `domain/molecules`: `TestTheLengths`, `TestAShapeIsOnlyTurned`, `TestTheStructuralFormula`; the golden images |
+| FR-193 | `application`: `TestAMoleculeWithNoShape` |
 | FR-200 | `application`: `TestEveryFigureOfAnElement`; `infrastructure/sources`: `TestABoxIsRead` |
 | FR-201 | `infrastructure/packed`: `TestHowManyAreBuiltIn`; `application`: `TestTheFamilies`; `tests/fit`: `TestTheFamiliesFit` |
 | FR-202 | `application`: `TestEveryFigureOfAMaterial`; `ui/app`: `TestTheFiguresOfTheMaterials` |
@@ -751,7 +932,7 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-208 | `infrastructure/packed`: `TestHowManyAreBuiltIn`; `domain/fluids`: `TestEverySubstanceAgreesWithItsReferenceValues`, `TestEveryBoilingLineRises`; `application`: `TestTheSubstancesAreListed`, `TestABorderThatIsNotHeld` |
 | FR-209 | `domain/fluids`: `TestWaterAtARoomsTemperature`, `TestEverySubstanceAgreesWithItsReferenceValues`; `application`: `TestEveryFigureOfASubstance`; `infrastructure/sources`: `TestAnEquationOfFlow` |
 | NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.05 to 1.61 seconds. The slowest is the towers together: 0.35 seconds with the processor at full speed, up to 1.61 when it runs slowly to save power |
-| NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: 0.05 seconds to read the data, 1.06 to draw the first page |
+| NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: 0.91 seconds to read the data, 0.20 to draw the first page |
 | NFR-ACCURATE-001 | making the data again; `infrastructure/sources`: `TestAFigureAsItIsWritten` |
 | NFR-ACCURATE-002 | `domain/fluids`: `TestEverySubstanceAgreesWithItsReferenceValues`, `TestWaterAgreesWithItsCheckValues`, `TestBoilingAgreesWithThePapers` |
 | NFR-DIGITS-001 | `domain/figures`: `TestANumberKeepsItsDigits`; `domain/elements`: `TestACellsFigureIsShort` |

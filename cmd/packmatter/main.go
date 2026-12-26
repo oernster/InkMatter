@@ -22,6 +22,12 @@
 //	go run ./cmd/packmatter -only fluids
 //	go run ./cmd/packmatter -only materials
 //	go run ./cmd/packmatter -only words
+//	go run ./cmd/packmatter -only superconductors
+//	go run ./cmd/packmatter -only spectra
+//	go run ./cmd/packmatter -only crystals
+//	go run ./cmd/packmatter -only electromagnetism
+//	go run ./cmd/packmatter -only extremes
+//	go run ./cmd/packmatter -only molecules
 //
 // To pick sentences, see an article's:
 //
@@ -40,6 +46,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"remarkablepro-common/infrastructure/answers"
@@ -119,12 +126,12 @@ var flows []byte
 var rules = pace.Rules{Gap: 300 * time.Millisecond, Limit: time.Minute, Patience: time.Minute, Rest: time.Minute}
 
 // parts are what can be made alone, in the order they are made.
-var parts = []string{"elements", "nuclides", "fluids", "materials", "words"}
+var parts = []string{"elements", "nuclides", "fluids", "materials", "words", "superconductors", "spectra", "crystals", "electromagnetism", "extremes", "molecules"}
 
 func main() {
 	from := flag.String("from", "", "the folder holding the table of nuclides; it is downloaded when none is named")
 	newer := flag.Bool("newer", false, "take the table of nuclides whatever its SHA-256 and tell it")
-	only := flag.String("only", "", "make one part alone: elements, nuclides, fluids, materials or words")
+	only := flag.String("only", "", "make one part alone: "+strings.Join(parts, ", "))
 	tell := flag.String("tell", "", "show the sentences of the article of this title instead")
 	revision := flag.Int64("revision", 0, "the revision to show")
 	flag.Parse()
@@ -133,12 +140,19 @@ func main() {
 	paced := pace.New(http.DefaultTransport, rules, pace.SystemClock{}, inkmatter.Agent())
 	client := &http.Client{Transport: answers.Kept{Folder: kept, Next: paced.Client(wikipedia.Kind).Transport}}
 	wiki := wikipedia.New(client, wikipedia.API, log.Default())
+	further := maker{client: client, wiki: wiki}
 	make := map[string]func() error{
-		"elements":  func() error { return elements(ctx, client) },
-		"nuclides":  func() error { return nuclides(ctx, *from, *newer) },
-		"fluids":    func() error { return fluids(ctx) },
-		"materials": func() error { return materials(ctx, client, wiki) },
-		"words":     func() error { return words(ctx, wiki) },
+		"elements":         func() error { return elements(ctx, client) },
+		"nuclides":         func() error { return nuclides(ctx, *from, *newer) },
+		"fluids":           func() error { return fluids(ctx) },
+		"materials":        func() error { return materials(ctx, client, wiki) },
+		"words":            func() error { return words(ctx, wiki) },
+		"superconductors":  func() error { return further.superconductors(ctx) },
+		"spectra":          func() error { return further.spectra(ctx) },
+		"crystals":         func() error { return further.crystals(ctx) },
+		"electromagnetism": func() error { return further.electromagnetism(ctx) },
+		"extremes":         func() error { return further.extremes(ctx) },
+		"molecules":        func() error { return further.molecules(ctx) },
 	}
 	var err error
 	switch {
@@ -157,6 +171,12 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+// maker is what the parts made from pages and files are given.
+type maker struct {
+	client *http.Client
+	wiki   wikipedia.Source
 }
 
 func revisions() (at map[string]int64, err error) {
@@ -217,9 +237,9 @@ func fluids(ctx context.Context) error {
 	return writeJSON(packed.FluidsFile, all)
 }
 
-// crystals is where the open database keeps its files. It refused https when this
+// openDatabase is where the Crystallography Open Database keeps its files. It refused https when this
 // was written; the SHA-256 is what says that a file is the one meant.
-const crystals = "http://www.crystallography.net/cod/"
+const openDatabase = "http://www.crystallography.net/cod/"
 
 // materials makes the materials from those written by hand, held to their sources
 // (FR-080 to FR-083).
@@ -247,7 +267,7 @@ func materials(ctx context.Context, client *http.Client, wiki wikipedia.Source) 
 	}
 	files := map[string]string{}
 	for file, sum := range in.Crystals {
-		body, err := pinned.Source{Name: file, Address: crystals + file}.Read(ctx, "")
+		body, err := pinned.Source{Name: file, Address: openDatabase + file}.Read(ctx, "")
 		if err == nil {
 			err = pinned.Check(file, sum, body)
 		}

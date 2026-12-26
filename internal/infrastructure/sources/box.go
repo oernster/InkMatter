@@ -16,6 +16,8 @@ var (
 	counted = regexp.MustCompile(`([A-Za-z)\]])(\d+)`)
 	// raised is a charge or a number of one written over the line.
 	raised = regexp.MustCompile(`<sup>([IVX]+)</sup>`)
+	// pointed is how far off a figure may be, with no nought ahead of its point.
+	pointed = regexp.MustCompile(`± ?\.(\d)`)
 	// lineEnd is a line ended in a way of its own.
 	lineEnd = regexp.MustCompile(`(?i)\{\{(?:br|break)\}\}|</?p>|<br[^<>]*>`)
 	// calculated marks a figure that rests on a calculation, by the source it names.
@@ -45,12 +47,21 @@ func inBox(name string, given []string) string {
 		return chemical(given)
 	case "overline", "overbar":
 		return given[0] + "\u0305"
+	case "sm", "smallcaps":
+		return strings.ToUpper(given[0])
+	case "frac":
+		if len(given) > 2 && given[1] == "1" && given[2] == "2" {
+			return given[0] + ".5"
+		}
 	case "nbsp", "thinsp":
 		return " "
 	case "minus", "snd":
 		return figures.Minus
 	case "cvt", "convert":
 		if unit := 1; len(given) > unit {
+			if given[unit] == "+/-" && len(given) > unit+2 {
+				return given[0] + offBy + given[unit+1] + " " + given[unit+2]
+			}
 			if given[unit] == "-" || given[unit] == "to" || given[unit] == "\u2013" {
 				return given[0] + "\u2013" + given[unit+1] + " " + given[unit+2]
 			}
@@ -80,12 +91,18 @@ func inBox(name string, given []string) string {
 
 // boxOf is what the first box of a material's article is given, by name.
 func boxOf(wikitext string) map[string]string {
+	return boxNamed(wikitext, func(name string) bool { return strings.HasPrefix(name, "chembox") || name == "infobox mineral" })
+}
+
+// boxNamed is what the boxes with some names in lower case are given.
+func boxNamed(wikitext string, wanted func(name string) bool) map[string]string {
 	out := map[string]string{}
 	wikitext = lineEnd.ReplaceAllString(calculated.ReplaceAllString(braced(comments.ReplaceAllString(wikitext, "")), " (calculated)"), "\n")
+	wikitext = pointed.ReplaceAllString(wikitext, "± 0.$1")
 	wikitext = raised.ReplaceAllString(wikitext, " $1")
 	wikitext = lowered.ReplaceAllStringFunc(wikitext, func(m string) string { return lowerDigits.Replace(lowered.FindStringSubmatch(m)[1]) })
 	plain(wikitext, func(name string, given []string) string {
-		if low := strings.ToLower(name); !strings.HasPrefix(low, "chembox") && low != "infobox mineral" {
+		if !wanted(strings.ToLower(name)) {
 			return inBox(name, given)
 		}
 		for _, g := range given {

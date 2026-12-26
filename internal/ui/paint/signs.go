@@ -47,6 +47,13 @@ var (
 		application.Nuclides:  {"Towers", stacks, layout.NavFirst},
 		application.Phases:    {"Phases", graph, layout.NavFirst},
 		application.Materials: {"List", lines, layout.NavFirst},
+
+		application.Superconductors:  {"List", lines, layout.NavFirst},
+		application.Spectra:          {"List", lines, layout.NavFirst},
+		application.Crystals:         {"List", lines, layout.NavFirst},
+		application.Electromagnetism: {"List", lines, layout.NavFirst},
+		application.Extremes:         {"List", lines, layout.NavFirst},
+		application.Molecules:        {"List", lines, layout.NavFirst},
 	}
 )
 

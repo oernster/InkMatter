@@ -16,11 +16,17 @@ const (
 	Nuclides
 	Phases
 	Materials
+	Superconductors
+	Spectra
+	Crystals
+	Electromagnetism
+	Extremes
+	Molecules
 	subjects
 )
 
 // Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{Elements, Nuclides, Phases, Materials}
+var Subjects = []Subject{Elements, Nuclides, Phases, Materials, Superconductors, Spectra, Crystals, Electromagnetism, Extremes, Molecules}
 
 // ElementsView is a page about the elements.
 type ElementsView int
@@ -75,6 +81,13 @@ type Page struct {
 	Nuclides  NuclidesAt
 	Phases    PhasesAt
 	Materials MaterialsAt
+
+	Superconductors  SuperconductorsAt
+	Spectra          SpectraAt
+	Crystals         CrystalsAt
+	Electromagnetism ElectromagnetismAt
+	Extremes         ExtremesAt
+	Molecules        MoleculesAt
 }
 
 // What each subject shows the first time (FR-009).
@@ -109,6 +122,18 @@ func (p Page) with(from Page) Page {
 		p.Phases = from.Phases
 	case Materials:
 		p.Materials = from.Materials
+	case Superconductors:
+		p.Superconductors = from.Superconductors
+	case Spectra:
+		p.Spectra = from.Spectra
+	case Crystals:
+		p.Crystals = from.Crystals
+	case Electromagnetism:
+		p.Electromagnetism = from.Electromagnetism
+	case Extremes:
+		p.Extremes = from.Extremes
+	case Molecules:
+		p.Molecules = from.Molecules
 	}
 	return p
 }
@@ -142,6 +167,9 @@ func (d *Desk) usable(p Page) Page {
 		n.centre(d.Chart)
 	}
 	p.Phases, p.Materials = d.usablePhases(p.Phases), d.usableMaterials(p.Materials)
+	for _, s := range further {
+		d.topic(s).usable(&p)
+	}
 	return p
 }
 

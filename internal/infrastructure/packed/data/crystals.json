@@ -1,0 +1,5902 @@
+{
+ "Compositions": [
+  {
+   "Key": "carbon",
+   "Name": "Carbon",
+   "Formula": "C",
+   "Of": "C",
+   "Words": {
+    "Article": "Allotropes of carbon",
+    "Revision": 1389370807,
+    "Sentences": [
+     "Well-known forms of carbon include diamond and graphite.",
+     "Diamond is thermodynamically less stable than graphite at pressures below 1.7 GPa."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "diamond",
+     "Name": "Diamond",
+     "System": "cubic",
+     "Article": "Diamond",
+     "Entry": "",
+     "By": "Arblaster, 2018",
+     "Note": "at 20 °C",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 356707,
+        "Places": 3
+       },
+       {
+        "Digits": 356707,
+        "Places": 3
+       },
+       {
+        "Digits": 356707,
+        "Places": 3
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "C",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.5,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.5,
+         0.5,
+         0
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.25,
+         0.25,
+         0.25
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.25,
+         0.75,
+         0.75
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.75,
+         0.25,
+         0.75
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.75,
+         0.75,
+         0.25
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "C",
+       "B": "C",
+       "Within": 185
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 0,
+       "Value": "3,515",
+       "Unit": "kg/m³",
+       "Note": "near room temperature"
+      },
+      {
+       "Of": 1,
+       "Value": "10",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 3,
+       "Value": "900 to 2,300",
+       "Unit": "W/(m·K)",
+       "Note": ""
+      },
+      {
+       "Of": 4,
+       "Value": "5.47",
+       "Unit": "eV",
+       "Note": ""
+      },
+      {
+       "Of": 5,
+       "Value": "2.418",
+       "Unit": "",
+       "Note": "at 500 nm"
+      },
+      {
+       "Of": 6,
+       "Value": "10¹¹ to 10¹⁸",
+       "Unit": "Ω·m",
+       "Note": ""
+      },
+      {
+       "Of": 19,
+       "Value": "cubic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "Fd3̅m (No. 227)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "octahedral",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "typically yellow, brown, or grey to colourless. less often blue, green, black, translucent white, pink, violet, orange, purple, and red",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "adamantine",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to subtransparent to translucent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "colourless",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "111 (perfect in four directions)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "irregular/uneven",
+       "Unit": "",
+       "Note": ""
+      }
+     ]
+    },
+    {
+     "Key": "graphite",
+     "Name": "Graphite",
+     "System": "hexagonal",
+     "Article": "Graphite",
+     "Entry": "",
+     "By": "Arblaster, 2018",
+     "Note": "at 20 °C",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 24614,
+        "Places": 2
+       },
+       {
+        "Digits": 24614,
+        "Places": 2
+       },
+       {
+        "Digits": 67094,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 120,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "C",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.3333333333333333,
+         0.6666666666666666,
+         0
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.6666666666666666,
+         0.3333333333333333,
+         0.5
+        ]
+       }
+      ],
+      "Times": [
+       3,
+       3,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "C",
+       "B": "C",
+       "Within": 185
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 0,
+       "Value": "2,266",
+       "Unit": "kg/m³",
+       "Note": "near room temperature"
+      },
+      {
+       "Of": 1,
+       "Value": "1 to 2",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 3,
+       "Value": "146 to 246",
+       "Unit": "W/(m·K)",
+       "Note": "natural, longitudinal"
+      },
+      {
+       "Of": 3,
+       "Value": "92 to 175",
+       "Unit": "W/(m·K)",
+       "Note": "natural, radial"
+      },
+      {
+       "Of": 6,
+       "Value": "7.837",
+       "Unit": "µΩ·m",
+       "Note": ""
+      },
+      {
+       "Of": 19,
+       "Value": "hexagonal or rhombohedral",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "P6₃mc (buckled) P6₃/mmc (flat)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 23,
+       "Value": "4",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "tabular, six-sided foliated masses, granular to compacted masses",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "iron-black to steel-grey; deep blue in transmitted light",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "metallic, earthy",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "opaque, transparent only in extremely thin flakes",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "black",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "basal, perfect on [0001]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "flaky, otherwise rough when not on cleavage",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 51,
+       "Value": "soluble in molten nickel, warm chlorosulfuric acid",
+       "Unit": "",
+       "Note": ""
+      }
+     ]
+    },
+    {
+     "Key": "c60",
+     "Name": "C₆₀ fullerene",
+     "System": "a molecule",
+     "Article": "Buckminsterfullerene",
+     "Entry": "",
+     "By": "Wikipedia's article",
+     "Note": "",
+     "Structure": {
+      "Shape": 5,
+      "Name": "molecule",
+      "A": {
+       "Digits": 140,
+       "Places": 0
+      },
+      "C": {
+       "Digits": 0,
+       "Places": 0
+      },
+      "Atoms": [
+       {
+        "Element": "C",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ],
+      "Joined": true,
+      "Note": "",
+      "By": "Wikipedia's article"
+     },
+     "Figures": [
+      {
+       "Of": 13,
+       "Value": "about 710",
+       "Unit": "pm",
+       "Note": "nucleus to nucleus"
+      },
+      {
+       "Of": 0,
+       "Value": "1,650",
+       "Unit": "kg/m³",
+       "Note": "of its solid"
+      },
+      {
+       "Of": 11,
+       "Value": "about 1.6",
+       "Unit": "eV",
+       "Note": "its solid"
+      },
+      {
+       "Of": 19,
+       "Value": "face-centred cubic, cF1924",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "Fm3̅m, No. 225",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "dark needle-like crystals",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 51,
+       "Value": "insoluble in water",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "1,415.4",
+       "Unit": "pm",
+       "Note": "a"
+      }
+     ]
+    },
+    {
+     "Key": "graphene",
+     "Name": "Graphene",
+     "System": "a sheet",
+     "Article": "Graphene",
+     "Entry": "",
+     "By": "Wikipedia's article",
+     "Note": "",
+     "Structure": {
+      "Shape": 4,
+      "Name": "hexagons",
+      "A": {
+       "Digits": 246,
+       "Places": 0
+      },
+      "C": {
+       "Digits": 0,
+       "Places": 0
+      },
+      "Atoms": [
+       {
+        "Element": "C",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.3333333333333333,
+         0.6666666666666666,
+         0
+        ]
+       }
+      ],
+      "Times": [
+       4,
+       4,
+       0
+      ],
+      "Joined": true,
+      "Note": "",
+      "By": "Wikipedia's article"
+     },
+     "Figures": [
+      {
+       "Of": 0,
+       "Value": "0.762",
+       "Unit": "mg/m²",
+       "Note": ""
+      },
+      {
+       "Of": 3,
+       "Value": "1,500 to 2,500",
+       "Unit": "W/(m·K)",
+       "Note": "hung free"
+      },
+      {
+       "Of": 9,
+       "Value": "about 1",
+       "Unit": "TPa",
+       "Note": ""
+      },
+      {
+       "Of": 10,
+       "Value": "about 2.3%",
+       "Unit": "",
+       "Note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "silica",
+   "Name": "Silica",
+   "Formula": "SiO₂",
+   "Of": "Si",
+   "Words": {
+    "Article": "Silicon dioxide",
+    "Revision": 1392838303,
+    "Sentences": [
+     "In crystalline form, this substance can be found naturally occurring as quartz, tridymite (high-temperature form), cristobalite (high-temperature form), stishovite (high-pressure form), and coesite (high-pressure form)."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "quartz",
+     "Name": "Quartz",
+     "System": "trigonal",
+     "Article": "Quartz",
+     "Entry": "1011097",
+     "By": "Wei, 1935",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 4913,
+        "Places": 1
+       },
+       {
+        "Digits": 4913,
+        "Places": 1
+       },
+       {
+        "Digits": 5404,
+        "Places": 1
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 120,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "O",
+        "At": [
+         0.417,
+         0.278,
+         0.222
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.722,
+         0.13899999999999996,
+         0.5553333333333333
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.861,
+         0.583,
+         0.8886666666666666
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.278,
+         0.417,
+         0.778
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.583,
+         0.861,
+         0.11133333333333331
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.13899999999999996,
+         0.722,
+         0.44466666666666665
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.465,
+         0,
+         0.3333
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0,
+         0.465,
+         0.6666333333333333
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.5349999999999999,
+         0.5349999999999999,
+         0
+        ]
+       }
+      ],
+      "Times": [
+       2,
+       2,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "O",
+       "B": "Si",
+       "Within": 212
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 0,
+       "Value": "2,650",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 1,
+       "Value": "7",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 3,
+       "Value": "12",
+       "Unit": "W/(m·K)",
+       "Note": "along the c axis, 300 K"
+      },
+      {
+       "Of": 3,
+       "Value": "6.8",
+       "Unit": "W/(m·K)",
+       "Note": "across it, 300 K"
+      },
+      {
+       "Of": 5,
+       "Value": "1.543 to 1.545",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "1.552 to 1.554",
+       "Unit": "",
+       "Note": "the extraordinary ray"
+      },
+      {
+       "Of": 19,
+       "Value": "α-quartz: trigonal, β-quartz: hexagonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "α-quartz: P3₂21 (no. 154), β-quartz: P6₂22 (no. 180) or P6₄22 (no. 181)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "491.33",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "540.53",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "3",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "6-sided prism ending in 6-sided pyramid (typical), drusy, fine-grained to microcrystalline, massive",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "colourless, pink, orange, white, green, yellow, blue, purple, dark brown, or black",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous, waxy to dull when massive",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to nearly opaque",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "conchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 51,
+       "Value": "insoluble at STP; 1 ppmmass at 400 °C and 500 lb/in² to 2600 ppmmass at 500 °C and 1500 lb/in²",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 2,
+       "Value": "1,670",
+       "Unit": "°C",
+       "Note": "β tridymite"
+      },
+      {
+       "Of": 2,
+       "Value": "1,713",
+       "Unit": "°C",
+       "Note": "β cristobalite"
+      }
+     ]
+    },
+    {
+     "Key": "tridymite",
+     "Name": "Tridymite",
+     "System": "orthorhombic",
+     "Article": "Tridymite",
+     "Entry": "8104534",
+     "By": "Kihara, Matsumoto and Imamura, 1986",
+     "Note": "at 443 K",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 8730,
+        "Places": 1
+       },
+       {
+        "Digits": 5000,
+        "Places": 1
+       },
+       {
+        "Digits": 8201,
+        "Places": 1
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "O",
+        "At": [
+         0.327,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.673,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.827,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.173,
+         0.5,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0.5774,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0.4226,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5,
+         0.07739999999999991,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5,
+         0.9226,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.2503,
+         0.3182,
+         0.2801
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.7497,
+         0.6818,
+         0.7801
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.7497,
+         0.3182,
+         0.21989999999999998
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.2503,
+         0.6818,
+         0.7199
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.7503,
+         0.8182,
+         0.2801
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.24969999999999998,
+         0.18180000000000002,
+         0.7801
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.24969999999999998,
+         0.8182,
+         0.21989999999999998
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.7503,
+         0.18180000000000002,
+         0.7199
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.1685,
+         0.5512,
+         0.188
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.8315,
+         0.4488,
+         0.688
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.8315,
+         0.5512,
+         0.312
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.1685,
+         0.4488,
+         0.812
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.6685,
+         0.051200000000000134,
+         0.188
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.3315,
+         0.9488,
+         0.688
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.3315,
+         0.051200000000000134,
+         0.312
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.6685,
+         0.9488,
+         0.812
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       2,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "O",
+       "B": "Si",
+       "Within": 212
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "orthorhombic, (α-tridymite)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "C222₁",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "platy, sheet forms",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "colourless, white, grey",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "[0001] indistinct, [1010] imperfect",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "brittle, conchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "7",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "2,250 to 2,280",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 5,
+       "Value": "1.468 to 1.482",
+       "Unit": "",
+       "Note": "the least of three"
+      },
+      {
+       "Of": 5,
+       "Value": "1.470 to 1.484",
+       "Unit": "",
+       "Note": "the middle of three"
+      },
+      {
+       "Of": 5,
+       "Value": "1.474 to 1.486",
+       "Unit": "",
+       "Note": "the greatest of three"
+      }
+     ]
+    },
+    {
+     "Key": "cristobalite",
+     "Name": "Cristobalite",
+     "System": "tetragonal",
+     "Article": "Cristobalite",
+     "Entry": "1010938",
+     "By": "Nieuwenkamp, 1935",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 4964,
+        "Places": 1
+       },
+       {
+        "Digits": 4964,
+        "Places": 1
+       },
+       {
+        "Digits": 6920,
+        "Places": 1
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "O",
+        "At": [
+         0.245,
+         0.1,
+         0.175
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.755,
+         0.9,
+         0.675
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.4,
+         0.745,
+         0.425
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.6,
+         0.255,
+         0.925
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.1,
+         0.245,
+         0.825
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.9,
+         0.755,
+         0.325
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.255,
+         0.6,
+         0.07500000000000001
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.745,
+         0.4,
+         0.575
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.3,
+         0.3,
+         0
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.7,
+         0.7,
+         0.5
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.2,
+         0.8,
+         0.25
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.8,
+         0.2,
+         0.75
+        ]
+       }
+      ],
+      "Times": [
+       2,
+       2,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "O",
+       "B": "Si",
+       "Within": 212
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "tetragonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "P4₁2₁2, P4₃2₁2",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "497.09 ± 0.01",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "692.78 ± 0.02",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "4",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "octahedra or spherulites up to several cm in diameter",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "colourless, white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "conchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "6 to 7",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "2,320 to 2,360",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 2,
+       "Value": "1,713",
+       "Unit": "°C",
+       "Note": "β"
+      },
+      {
+       "Of": 5,
+       "Value": "1.487",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "1.484",
+       "Unit": "",
+       "Note": "the extraordinary ray"
+      }
+     ]
+    },
+    {
+     "Key": "coesite",
+     "Name": "Coesite",
+     "System": "monoclinic",
+     "Article": "Coesite",
+     "Entry": "",
+     "By": "",
+     "Note": "No free file of the database gives the structure its article describes.",
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "monoclinic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "C2/c",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 21,
+       "Value": "120.00",
+       "Unit": "°",
+       "Note": "β"
+      },
+      {
+       "Of": 23,
+       "Value": "16",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "inclusions in UHP metamorphic minerals up to 3 mm in size",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "colourless",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "conchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "7.5 to 8",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 5,
+       "Value": "1.594",
+       "Unit": "",
+       "Note": "x"
+      },
+      {
+       "Of": 5,
+       "Value": "1.595",
+       "Unit": "",
+       "Note": "y"
+      },
+      {
+       "Of": 5,
+       "Value": "1.599",
+       "Unit": "",
+       "Note": "z"
+      }
+     ]
+    },
+    {
+     "Key": "stishovite",
+     "Name": "Stishovite",
+     "System": "tetragonal",
+     "Article": "Stishovite",
+     "Entry": "1544731",
+     "By": "Sugiyama, Endo and Koto, 1987",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 41797,
+        "Places": 2
+       },
+       {
+        "Digits": 41797,
+        "Places": 2
+       },
+       {
+        "Digits": 26669,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "O",
+        "At": [
+         0.30613,
+         0.30613,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.69387,
+         0.69387,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.19387,
+         0.80613,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.80613,
+         0.19387,
+         0.5
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       2
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "O",
+       "B": "Si",
+       "Within": 212
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "tetragonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "P4₂/mnm (No. 136)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "417.72 ± 0.07",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "266.51 ± 0.04",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "2",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "colourless (when pure)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to translucent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "9.5",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "4,350",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity, synthetic"
+      },
+      {
+       "Of": 0,
+       "Value": "4,290",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity, calculated"
+      },
+      {
+       "Of": 5,
+       "Value": "1.799 to 1.800",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "1.826 to 1.845",
+       "Unit": "",
+       "Note": "the extraordinary ray"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "titania",
+   "Name": "Titanium dioxide",
+   "Formula": "TiO₂",
+   "Of": "Ti",
+   "Words": {
+    "Article": "Titanium dioxide",
+    "Revision": 1392503132,
+    "Sentences": [
+     "The crystal structures of rutile and anatase are tetragonal in symmetry whereas brookite is orthorhombic."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "rutile",
+     "Name": "Rutile",
+     "System": "tetragonal",
+     "Article": "Rutile",
+     "Entry": "4102355",
+     "By": "Dorolti and others, 2010",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 458878,
+        "Places": 3
+       },
+       {
+        "Digits": 458878,
+        "Places": 3
+       },
+       {
+        "Digits": 295756,
+        "Places": 3
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 9000000,
+        "Places": 5
+       },
+       {
+        "Digits": 9000000,
+        "Places": 5
+       },
+       {
+        "Digits": 9000000,
+        "Places": 5
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "O",
+        "At": [
+         0.30233,
+         0.30233,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.19767,
+         0.80233,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.69767,
+         0.69767,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.80233,
+         0.19767,
+         0.5
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       2
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "O",
+       "B": "Ti",
+       "Within": 271
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "tetragonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "P4₂/mnm",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "459.37",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "295.87",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "2",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "acicular to prismatic crystals, elongated and striated parallel to [001]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "brown, reddish brown, blood red, red, brownish yellow, pale yellow, yellow, pale blue, violet, rarely grass-green, greyish black; black if high in Nb−Ta",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "adamantine to metallic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "opaque, transparent in thin fragments",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "bright red to dark red",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "prismatic, [110] good, [100] moderate, parting on [092] and [011]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "uneven to sub-conchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 51,
+       "Value": "insoluble in acids",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "6.0 to 6.5",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "4,230",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity, increasing with Nb−Ta content"
+      },
+      {
+       "Of": 5,
+       "Value": "2.613",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "2.909",
+       "Unit": "",
+       "Note": "the extraordinary ray, 589 nm"
+      }
+     ]
+    },
+    {
+     "Key": "anatase",
+     "Name": "Anatase",
+     "System": "tetragonal",
+     "Article": "Anatase",
+     "Entry": "7206075",
+     "By": "Rezaee and others, 2011",
+     "Note": "at 298 K",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 37850,
+        "Places": 2
+       },
+       {
+        "Digits": 37850,
+        "Places": 2
+       },
+       {
+        "Digits": 95196,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0,
+         0.21017
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0.5,
+         0.039830000000000004
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0,
+         0.78983
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0.5,
+         0.46016999999999997
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5,
+         0.5,
+         0.71017
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5,
+         0,
+         0.53983
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5,
+         0.5,
+         0.28983000000000003
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5,
+         0,
+         0.96017
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0,
+         0.5,
+         0.25
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.5,
+         0,
+         0.75
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "O",
+       "B": "Ti",
+       "Within": 271
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "tetragonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "I4₁/amd",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 23,
+       "Value": "4",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "pyramidal (crystals are shaped like pyramids), tabular (form dimensions are thin in one direction)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "black, reddish to yellowish brown, dark blue, grey",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "adamantine to splendent, metallic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to nearly opaque",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "pale yellowish white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "perfect on [001] and [011]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "subconchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "5.5 to 6",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "3,790 to 3,970",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 5,
+       "Value": "2.561",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "2.488",
+       "Unit": "",
+       "Note": "the extraordinary ray"
+      }
+     ]
+    },
+    {
+     "Key": "brookite",
+     "Name": "Brookite",
+     "System": "orthorhombic",
+     "Article": "Brookite",
+     "Entry": "8104269",
+     "By": "Pauling and Sturdivant, 1928",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 9185,
+        "Places": 1
+       },
+       {
+        "Digits": 5447,
+        "Places": 1
+       },
+       {
+        "Digits": 5145,
+        "Places": 1
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "O",
+        "At": [
+         0.23,
+         0.105,
+         0.535
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.27,
+         0.895,
+         0.03500000000000014
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.73,
+         0.395,
+         0.46499999999999997
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.77,
+         0.605,
+         0.965
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.77,
+         0.895,
+         0.46499999999999997
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.73,
+         0.105,
+         0.9649999999999999
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.27,
+         0.605,
+         0.535
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.23,
+         0.395,
+         0.03500000000000003
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.01,
+         0.155,
+         0.18
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.49,
+         0.845,
+         0.6799999999999999
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.51,
+         0.345,
+         0.8200000000000001
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.99,
+         0.655,
+         0.32
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.99,
+         0.845,
+         0.8200000000000001
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.51,
+         0.155,
+         0.32000000000000006
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.49,
+         0.655,
+         0.18
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.01,
+         0.345,
+         0.6799999999999999
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.127,
+         0.113,
+         0.873
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.373,
+         0.887,
+         0.373
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.627,
+         0.387,
+         0.127
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.873,
+         0.613,
+         0.627
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.873,
+         0.887,
+         0.127
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.627,
+         0.113,
+         0.627
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.373,
+         0.613,
+         0.873
+        ]
+       },
+       {
+        "Element": "Ti",
+        "At": [
+         0.127,
+         0.387,
+         0.373
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "O",
+       "B": "Ti",
+       "Within": 271
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "orthorhombic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "Pbca",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "545.58",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "918.19",
+       "Unit": "pm",
+       "Note": "b"
+      },
+      {
+       "Of": 20,
+       "Value": "514.29",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "8",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "tabular and striated, pyramidal or pseudohexagonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "deep red, reddish brown, yellowish brown, brown, or black",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "submetallic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "opaque to translucent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white, greyish or yellowish",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "poor on [120], in traces on [001]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "subconchoidal to irregular",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "5.5 to 6",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "4,080 to 4,180",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 5,
+       "Value": "2.583",
+       "Unit": "",
+       "Note": "the least of three"
+      },
+      {
+       "Of": 5,
+       "Value": "2.584",
+       "Unit": "",
+       "Note": "the middle of three"
+      },
+      {
+       "Of": 5,
+       "Value": "2.700",
+       "Unit": "",
+       "Note": "the greatest of three"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "calcium-carbonate",
+   "Name": "Calcium carbonate",
+   "Formula": "CaCO₃",
+   "Of": "Ca",
+   "Words": {
+    "Article": "Calcium carbonate",
+    "Revision": 1388410771,
+    "Sentences": [
+     "Calcium carbonate crystallizes in three anhydrous polymorphs, of which calcite is the thermodynamically most stable at room temperature, aragonite is only slightly less so, and vaterite is the least stable."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "calcite",
+     "Name": "Calcite",
+     "System": "trigonal",
+     "Article": "Calcite",
+     "Entry": "1547350",
+     "By": "Ishizawa, Setoguchi and Yanagisawa, 2013",
+     "Note": "at 295 K",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 49876,
+        "Places": 2
+       },
+       {
+        "Digits": 49876,
+        "Places": 2
+       },
+       {
+        "Digits": 170575,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 120,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "C",
+        "At": [
+         0,
+         0,
+         0.25
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0,
+         0,
+         0.75
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.6666666666666666,
+         0.3333333333333333,
+         0.5833333333333333
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.6666666666666666,
+         0.3333333333333333,
+         0.08333333333333331
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.3333333333333333,
+         0.6666666666666666,
+         0.9166666666666666
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.3333333333333333,
+         0.6666666666666666,
+         0.41666666666666663
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0.6666666666666666,
+         0.3333333333333333,
+         0.3333333333333333
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0.6666666666666666,
+         0.3333333333333333,
+         0.8333333333333334
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0.3333333333333333,
+         0.6666666666666666,
+         0.6666666666666666
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0.3333333333333333,
+         0.6666666666666666,
+         0.16666666666666666
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.255,
+         0,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0.255,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.745,
+         0.745,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.745,
+         0,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0.745,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.255,
+         0.255,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.9216666666666666,
+         0.3333333333333333,
+         0.5833333333333333
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.6666666666666666,
+         0.5883333333333334,
+         0.5833333333333333
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.4116666666666666,
+         0.07833333333333331,
+         0.5833333333333333
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.4116666666666666,
+         0.3333333333333333,
+         0.08333333333333331
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.6666666666666666,
+         0.07833333333333331,
+         0.08333333333333331
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.9216666666666666,
+         0.5883333333333334,
+         0.08333333333333331
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5883333333333334,
+         0.6666666666666666,
+         0.9166666666666666
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.3333333333333333,
+         0.9216666666666666,
+         0.9166666666666666
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.07833333333333331,
+         0.4116666666666666,
+         0.9166666666666666
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.07833333333333331,
+         0.6666666666666666,
+         0.41666666666666663
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.3333333333333333,
+         0.4116666666666666,
+         0.41666666666666663
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5883333333333334,
+         0.9216666666666666,
+         0.41666666666666663
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "C",
+       "B": "O",
+       "Within": 172
+      },
+      {
+       "A": "Ca",
+       "B": "O",
+       "Within": 290
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "trigonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "R3̅c",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "498.96 ± 0.02",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "1,706.10 ± 0.11",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "6",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "botryoidal, concretionary, druse, globular, granular, massive, rhombohedral, scalenohedral, stalactitic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "typically colourless or creamy white, may have shades of brownish colours",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous to pearly on cleavage surfaces",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to translucent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "perfect on [101̅1] three directions with angle of 74° 55'",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "conchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 51,
+       "Value": "soluble in dilute acids",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "3",
+       "Unit": "on Mohs' scale",
+       "Note": "defining mineral"
+      },
+      {
+       "Of": 0,
+       "Value": "2,710",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 5,
+       "Value": "1.640 to 1.660",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "1.486",
+       "Unit": "",
+       "Note": "the extraordinary ray"
+      }
+     ]
+    },
+    {
+     "Key": "aragonite",
+     "Name": "Aragonite",
+     "System": "orthorhombic",
+     "Article": "Aragonite",
+     "Entry": "5000085",
+     "By": "de Villiers, 1971",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 49614,
+        "Places": 2
+       },
+       {
+        "Digits": 79671,
+        "Places": 2
+       },
+       {
+        "Digits": 57404,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "C",
+        "At": [
+         0.25,
+         0.7622,
+         0.9138
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.25,
+         0.7378,
+         0.4138
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.75,
+         0.2378,
+         0.0862
+        ]
+       },
+       {
+        "Element": "C",
+        "At": [
+         0.75,
+         0.2622,
+         0.5862
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0.25,
+         0.415,
+         0.7597
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0.25,
+         0.08500000000000002,
+         0.25970000000000004
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0.75,
+         0.585,
+         0.24029999999999996
+        ]
+       },
+       {
+        "Element": "Ca",
+        "At": [
+         0.75,
+         0.915,
+         0.7403
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.25,
+         0.9225,
+         0.9038
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.25,
+         0.5775,
+         0.4038
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.75,
+         0.07750000000000001,
+         0.0962
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.75,
+         0.4224999999999999,
+         0.5962
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.4736,
+         0.681,
+         0.9138
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.02639999999999998,
+         0.819,
+         0.4138
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.9736,
+         0.31899999999999995,
+         0.0862
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5264,
+         0.18100000000000005,
+         0.5862
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.5264,
+         0.31899999999999995,
+         0.0862
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.9736,
+         0.18100000000000005,
+         0.5862
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.02639999999999998,
+         0.681,
+         0.9138
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.4736,
+         0.819,
+         0.4138
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "C",
+       "B": "O",
+       "Within": 172
+      },
+      {
+       "A": "Ca",
+       "B": "O",
+       "Within": 290
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "orthorhombic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "Pmcn (No. 62)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "495.98 ± 0.05",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "796.41 ± 0.09",
+       "Unit": "pm",
+       "Note": "b"
+      },
+      {
+       "Of": 20,
+       "Value": "573.79 ± 0.06",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 57,
+       "Value": "commonly dendritic or pseudo-hexagonal; can also be acicular, tabular, prismatic, coral-like",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "can come in a variety of colours, but commonly red or white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous, waxy, resinous",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to opaque",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "good on [110], poor on [110]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "subconchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 51,
+       "Value": "soluble in acids, and saltwater (but takes longer)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "3.5 to 4",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "2,940",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 5,
+       "Value": "1.550",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "1.650",
+       "Unit": "",
+       "Note": "the extraordinary ray"
+      }
+     ]
+    },
+    {
+     "Key": "vaterite",
+     "Name": "Vaterite",
+     "System": "hexagonal",
+     "Article": "Vaterite",
+     "Entry": "",
+     "By": "",
+     "Note": "No free file of the database gives the structure its article describes.",
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "hexagonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "P6₃/mmc [P6₃/m 2/m 2/c]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 23,
+       "Value": "6",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "fine fibrous crystals, typically less than 0.1 mm, in spherulitic aggregates",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "colourless",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "sub-vitreous, waxy",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to semi-transparent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "irregular to uneven, splintery",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "3",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "2,540",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 5,
+       "Value": "1.550",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "1.650",
+       "Unit": "",
+       "Note": "the extraordinary ray"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "aluminium-silicate",
+   "Name": "Aluminium silicate",
+   "Formula": "Al₂SiO₅",
+   "Of": "Al",
+   "Words": {
+    "Article": "Aluminium silicate",
+    "Revision": 1389753632,
+    "Sentences": [
+     "Andalusite, kyanite, and sillimanite are the principal aluminium silicate minerals.",
+     "These three minerals are commonly used as index minerals in metamorphic rocks."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "andalusite",
+     "Name": "Andalusite",
+     "System": "orthorhombic",
+     "Article": "Andalusite",
+     "Entry": "1010924",
+     "By": "Taylor, 1929",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 776,
+        "Places": 0
+       },
+       {
+        "Digits": 790,
+        "Places": 0
+       },
+       {
+        "Digits": 556,
+        "Places": 0
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Al",
+        "At": [
+         0,
+         0,
+         0.25
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.5,
+         0.5,
+         0.25
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0,
+         0,
+         0.75
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.5,
+         0.5,
+         0.75
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.86,
+         0.36,
+         0
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.14,
+         0.64,
+         0
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.36,
+         0.14,
+         0.5
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.64,
+         0.86,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.08,
+         0.86,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.92,
+         0.14,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.58,
+         0.64,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.42,
+         0.36,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.04,
+         0.83,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.96,
+         0.17,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.54,
+         0.67,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.46,
+         0.32999999999999996,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.14,
+         0.4,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.86,
+         0.6,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.64,
+         0.09999999999999998,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.36,
+         0.9,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.21,
+         0.14,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.79,
+         0.86,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.71,
+         0.36,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.29000000000000004,
+         0.64,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.79,
+         0.86,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.21,
+         0.14,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.29000000000000004,
+         0.64,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.71,
+         0.36,
+         0.75
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.28,
+         0.25,
+         0
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.72,
+         0.75,
+         0
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.78,
+         0.25,
+         0.5
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.21999999999999997,
+         0.75,
+         0.5
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "Al",
+       "B": "O",
+       "Within": 224
+      },
+      {
+       "A": "O",
+       "B": "Si",
+       "Within": 212
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "orthorhombic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "Pnnm",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "779.80",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "790.31",
+       "Unit": "pm",
+       "Note": "b"
+      },
+      {
+       "Of": 20,
+       "Value": "555.66",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "4",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "As euhedral crystals or columnar aggregates having nearly square cross sections; fibrous compact to massive",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "pink, violet, yellow, green, white, grey; in thin section, colourless to pink or green",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to nearly opaque with inclusions",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "good on [110], poor on [100]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "uneven to subconchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "6.5 to 7.5",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "3,170",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity, ± 0.04"
+      },
+      {
+       "Of": 5,
+       "Value": "1.629 to 1.640",
+       "Unit": "",
+       "Note": "the least of three"
+      },
+      {
+       "Of": 5,
+       "Value": "1.633 to 1.644",
+       "Unit": "",
+       "Note": "the middle of three"
+      },
+      {
+       "Of": 5,
+       "Value": "1.638 to 1.650",
+       "Unit": "",
+       "Note": "the greatest of three"
+      }
+     ]
+    },
+    {
+     "Key": "kyanite",
+     "Name": "Kyanite",
+     "System": "triclinic",
+     "Article": "Kyanite",
+     "Entry": "1008755",
+     "By": "de Rango and others, 1966",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 711,
+        "Places": 0
+       },
+       {
+        "Digits": 783,
+        "Places": 0
+       },
+       {
+        "Digits": 558,
+        "Places": 0
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 8988,
+        "Places": 2
+       },
+       {
+        "Digits": 10123,
+        "Places": 2
+       },
+       {
+        "Digits": 10610,
+        "Places": 2
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Al",
+        "At": [
+         0.1739,
+         0.7959,
+         0.0424
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.8261000000000001,
+         0.2041,
+         0.9576
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.2026,
+         0.8011,
+         0.5502
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.7974,
+         0.1989,
+         0.4498
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.4,
+         0.1134,
+         0.859
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.6,
+         0.8866,
+         0.141
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.388,
+         0.5829,
+         0.3348
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.612,
+         0.4171,
+         0.6652
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.3904,
+         0.3538,
+         0.3721
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.6095999999999999,
+         0.6462,
+         0.6279
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.3767,
+         0.8140000000000001,
+         0.3192
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.6233,
+         0.186,
+         0.6808000000000001
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.2259,
+         0.0464,
+         0.5441
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.7741,
+         0.9536,
+         0.4559
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.2169,
+         0.5657,
+         0.5653
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.7831,
+         0.4343,
+         0.4347
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.3899,
+         0.3465,
+         0.8327
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.6101,
+         0.6535,
+         0.1673
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.378,
+         0.8688,
+         0.8608
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.622,
+         0.1312,
+         0.1392
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.2169,
+         0.0542,
+         0.07
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.7831,
+         0.9458,
+         0.9299999999999999
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.2081,
+         0.5528,
+         0.0351
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.7919,
+         0.4472,
+         0.9649
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0,
+         0.2255,
+         0.2562
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.0005,
+         0.7745,
+         0.7438
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.9982,
+         0.2682,
+         0.7438
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.0018,
+         0.7318,
+         0.2562
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.2035,
+         0.4347,
+         0.7931
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.7965,
+         0.5653,
+         0.2069
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.209,
+         0.1687,
+         0.3108
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.791,
+         0.8313,
+         0.6892
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "Al",
+       "B": "O",
+       "Within": 224
+      },
+      {
+       "A": "O",
+       "B": "Si",
+       "Within": 212
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "triclinic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "P1̅",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "712.62 ± 0.12",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "785.2 ± 1.0",
+       "Unit": "pm",
+       "Note": "b"
+      },
+      {
+       "Of": 20,
+       "Value": "557.24 ± 0.10",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 21,
+       "Value": "89.99 ± 0.02",
+       "Unit": "°",
+       "Note": "α"
+      },
+      {
+       "Of": 21,
+       "Value": "101.11 ± 0.02",
+       "Unit": "°",
+       "Note": "β"
+      },
+      {
+       "Of": 21,
+       "Value": "106.03 ± 0.01",
+       "Unit": "°",
+       "Note": "γ"
+      },
+      {
+       "Of": 23,
+       "Value": "4",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "columnar; fibrous; bladed",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "blue, white, rarely green, light grey to grey, rarely yellow, pink, orange, and black, can be zoned",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous to white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to translucent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "[100] perfect [010] imperfect with 79° angle between",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "splintery",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "4.5 to 5",
+       "Unit": "on Mohs' scale",
+       "Note": "parallel to one axis"
+      },
+      {
+       "Of": 1,
+       "Value": "6.5 to 7",
+       "Unit": "on Mohs' scale",
+       "Note": "perpendicular to that axis"
+      },
+      {
+       "Of": 0,
+       "Value": "3,530 to 3,650",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity, measured"
+      },
+      {
+       "Of": 0,
+       "Value": "3,670",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity, calculated"
+      },
+      {
+       "Of": 5,
+       "Value": "1.712 to 1.718",
+       "Unit": "",
+       "Note": "the least of three"
+      },
+      {
+       "Of": 5,
+       "Value": "1.720 to 1.725",
+       "Unit": "",
+       "Note": "the middle of three"
+      },
+      {
+       "Of": 5,
+       "Value": "1.727 to 1.734",
+       "Unit": "",
+       "Note": "the greatest of three"
+      }
+     ]
+    },
+    {
+     "Key": "sillimanite",
+     "Name": "Sillimanite",
+     "System": "orthorhombic",
+     "Article": "Sillimanite",
+     "Entry": "1011204",
+     "By": "Taylor, 1928",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 743,
+        "Places": 0
+       },
+       {
+        "Digits": 758,
+        "Places": 0
+       },
+       {
+        "Digits": 574,
+        "Places": 0
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Al",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.5,
+         0.5,
+         0
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.86,
+         0.33,
+         0.25
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.64,
+         0.8300000000000001,
+         0.25
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.14,
+         0.6699999999999999,
+         0.75
+        ]
+       },
+       {
+        "Element": "Al",
+        "At": [
+         0.36,
+         0.16999999999999998,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.11,
+         0.12,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.39,
+         0.62,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.89,
+         0.88,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.61,
+         0.38,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.9,
+         0.84,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.6,
+         0.33999999999999997,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.1,
+         0.16,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.4,
+         0.66,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.08,
+         0.46,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.42,
+         0.96,
+         0.25
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.92,
+         0.54,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.58,
+         0.03999999999999998,
+         0.75
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.15,
+         0.8200000000000001,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.35,
+         0.32,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.85,
+         0.18,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.65,
+         0.6799999999999999,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.85,
+         0.18,
+         0
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.65,
+         0.6799999999999999,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.15,
+         0.8200000000000001,
+         0.5
+        ]
+       },
+       {
+        "Element": "O",
+        "At": [
+         0.35,
+         0.32,
+         0
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.18,
+         0.65,
+         0.25
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.32,
+         0.15000000000000002,
+         0.25
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.8200000000000001,
+         0.35,
+         0.75
+        ]
+       },
+       {
+        "Element": "Si",
+        "At": [
+         0.6799999999999999,
+         0.85,
+         0.75
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "Al",
+       "B": "O",
+       "Within": 224
+      },
+      {
+       "A": "O",
+       "B": "Si",
+       "Within": 212
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "orthorhombic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "Pbnm",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "747",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "766",
+       "Unit": "pm",
+       "Note": "b"
+      },
+      {
+       "Of": 20,
+       "Value": "575",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "4",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "prismatic crystals, fibrous, acicular",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "colourless or white to grey, also brown, yellow, yellow-green, grey-green, blue-green, blue; colourless in thin section",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "vitreous to subadamantine, silky",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to translucent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "white",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "[010] perfect",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "splintery",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "7",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "3,240",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 5,
+       "Value": "1.653 to 1.661",
+       "Unit": "",
+       "Note": "the least of three"
+      },
+      {
+       "Of": 5,
+       "Value": "1.654 to 1.670",
+       "Unit": "",
+       "Note": "the middle of three"
+      },
+      {
+       "Of": 5,
+       "Value": "1.669 to 1.684",
+       "Unit": "",
+       "Note": "the greatest of three"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "zinc-sulfide",
+   "Name": "Zinc sulfide",
+   "Formula": "ZnS",
+   "Of": "Zn",
+   "Words": {
+    "Article": "Zinc sulfide",
+    "Revision": 1383292202,
+    "Sentences": [
+     "The more stable cubic form is known also as zinc blende or sphalerite.",
+     "The transition from the sphalerite form to the wurtzite form occurs at around 1020 °C."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "sphalerite",
+     "Name": "Sphalerite",
+     "System": "cubic",
+     "Article": "Sphalerite",
+     "Entry": "1100043",
+     "By": "Jumpertz, 1955",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 54145,
+        "Places": 2
+       },
+       {
+        "Digits": 54145,
+        "Places": 2
+       },
+       {
+        "Digits": 54145,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "S",
+        "At": [
+         0.25,
+         0.25,
+         0.25
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.25,
+         0.75,
+         0.75
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.75,
+         0.25,
+         0.75
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.75,
+         0.75,
+         0.25
+        ]
+       },
+       {
+        "Element": "Zn",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Zn",
+        "At": [
+         0,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "Zn",
+        "At": [
+         0.5,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "Zn",
+        "At": [
+         0.5,
+         0.5,
+         0
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "S",
+       "B": "S",
+       "Within": 252
+      },
+      {
+       "A": "S",
+       "B": "Zn",
+       "Within": 272
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "cubic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "F4̅3m (No. 216)",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "540.6",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 23,
+       "Value": "4",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "euhedral crystals, occurs as well-formed crystals showing good external form. granular, generally occurs as anhedral to subhedral crystals in matrix",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "light to dark brown, red-brown, yellow, red, green, light blue, black and colourless",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "adamantine, resinous, greasy",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "transparent to translucent, opaque when iron-rich",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "brownish white, pale yellow",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "perfect dodecahedral on [011]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "uneven to conchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "3.5 to 4",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "3,900 to 4,200",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      },
+      {
+       "Of": 5,
+       "Value": "2.369",
+       "Unit": "",
+       "Note": "the least of three"
+      }
+     ]
+    },
+    {
+     "Key": "wurtzite",
+     "Name": "Wurtzite",
+     "System": "hexagonal",
+     "Article": "Wurtzite",
+     "Entry": "1100044",
+     "By": "Kisi and Elcombe, 1989",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 38227,
+        "Places": 2
+       },
+       {
+        "Digits": 38227,
+        "Places": 2
+       },
+       {
+        "Digits": 62607,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 120,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "S",
+        "At": [
+         0.3333,
+         0.6667,
+         0.3748
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.6667000000000001,
+         0.33330000000000004,
+         0.8748
+        ]
+       },
+       {
+        "Element": "Zn",
+        "At": [
+         0.3333,
+         0.6667,
+         0
+        ]
+       },
+       {
+        "Element": "Zn",
+        "At": [
+         0.6667000000000001,
+         0.33330000000000004,
+         0.5
+        ]
+       }
+      ],
+      "Times": [
+       2,
+       2,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "S",
+       "B": "S",
+       "Within": 252
+      },
+      {
+       "A": "S",
+       "B": "Zn",
+       "Within": 272
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "hexagonal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "P6₃mc",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "radial clusters and colloform crusts and masses. also as tabular crystals",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "brownish black, orange brown, reddish brown, black",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "resinous, brilliant submetallic on crystal faces",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "translucent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "light brown",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "[112̅0] and [0001]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "uneven, irregular",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "3.5 to 4",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "4,090",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity, measured, 4.10 calculated"
+      },
+      {
+       "Of": 5,
+       "Value": "2.356",
+       "Unit": "",
+       "Note": "the ordinary ray"
+      },
+      {
+       "Of": 5,
+       "Value": "2.378",
+       "Unit": "",
+       "Note": "the extraordinary ray"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "iron-disulfide",
+   "Name": "Iron disulfide",
+   "Formula": "FeS₂",
+   "Of": "Fe",
+   "Words": {
+    "Article": "Marcasite",
+    "Revision": 1369617789,
+    "Sentences": [
+     "The mineral marcasite, sometimes called \"white iron pyrite\", is iron sulfide (FeS₂) with orthorhombic crystal structure.",
+     "It is physically and crystallographically distinct from pyrite, which is iron sulfide with cubic crystal structure."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "pyrite",
+     "Name": "Pyrite",
+     "System": "cubic",
+     "Article": "Pyrite",
+     "Entry": "5000115",
+     "By": "Brostigen and Kjekshus, 1969",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 54179,
+        "Places": 2
+       },
+       {
+        "Digits": 54179,
+        "Places": 2
+       },
+       {
+        "Digits": 54179,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Fe",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Fe",
+        "At": [
+         0.5,
+         0.5,
+         0
+        ]
+       },
+       {
+        "Element": "Fe",
+        "At": [
+         0,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "Fe",
+        "At": [
+         0.5,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.384,
+         0.384,
+         0.384
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.884,
+         0.11599999999999999,
+         0.616
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.616,
+         0.884,
+         0.11599999999999999
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.11599999999999999,
+         0.616,
+         0.884
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.616,
+         0.616,
+         0.616
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.11599999999999999,
+         0.884,
+         0.384
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.384,
+         0.11599999999999999,
+         0.884
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.884,
+         0.384,
+         0.11599999999999999
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "Fe",
+       "B": "S",
+       "Within": 284
+      },
+      {
+       "A": "S",
+       "B": "S",
+       "Within": 252
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "cubic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "Pa3̅",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "541.7",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 23,
+       "Value": "4",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "cubic, faces may be striated, but also frequently octahedral and pyritohedral. often inter-grown, massive, radiated, granular, globular, and stalactitic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "pale brass-yellow reflective; tarnishes darker and iridescent",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "metallic, glistening",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "opaque",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "greenish-black to brownish-black",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "indistinct on [001]; partings on [011] and [111]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "very uneven, sometimes conchoidal",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 51,
+       "Value": "insoluble in water",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "4,800 to 5,000",
+       "Unit": "kg/m³",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "6 to 6.5",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "4,950 to 5,100",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity"
+      }
+     ]
+    },
+    {
+     "Key": "marcasite",
+     "Name": "Marcasite",
+     "System": "orthorhombic",
+     "Article": "Marcasite",
+     "Entry": "1011013",
+     "By": "Buerger, 1937",
+     "Note": "",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 4436,
+        "Places": 1
+       },
+       {
+        "Digits": 5414,
+        "Places": 1
+       },
+       {
+        "Digits": 3381,
+        "Places": 1
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Fe",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Fe",
+        "At": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.2,
+         0.378,
+         0
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.8,
+         0.622,
+         0
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.7,
+         0.122,
+         0.5
+        ]
+       },
+       {
+        "Element": "S",
+        "At": [
+         0.3,
+         0.878,
+         0.5
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       2
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "Fe",
+       "B": "S",
+       "Within": 284
+      },
+      {
+       "A": "S",
+       "B": "S",
+       "Within": 252
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 19,
+       "Value": "orthorhombic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 56,
+       "Value": "Pnnm",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 20,
+       "Value": "443.6",
+       "Unit": "pm",
+       "Note": "a"
+      },
+      {
+       "Of": 20,
+       "Value": "541.4",
+       "Unit": "pm",
+       "Note": "b"
+      },
+      {
+       "Of": 20,
+       "Value": "338.1",
+       "Unit": "pm",
+       "Note": "c"
+      },
+      {
+       "Of": 23,
+       "Value": "2",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 57,
+       "Value": "crystals typically tabular on [010], curved faces common; stalactitic, reniform, massive; cockscomb and spearhead shapes due to twinning on [101]",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 50,
+       "Value": "tin-white on fresh surface, pale bronze-yellow, darkening on exposure, iridescent tarnish",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 58,
+       "Value": "metallic",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 59,
+       "Value": "opaque",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 60,
+       "Value": "dark-grey to black",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 61,
+       "Value": "cleavage: [101], rather distinct; [110] in traces",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 62,
+       "Value": "irregular/uneven",
+       "Unit": "",
+       "Note": ""
+      },
+      {
+       "Of": 1,
+       "Value": "6 to 6.5",
+       "Unit": "on Mohs' scale",
+       "Note": ""
+      },
+      {
+       "Of": 0,
+       "Value": "4,875",
+       "Unit": "kg/m³",
+       "Note": "by its specific gravity, calculated, 4.887 measured"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Key": "iron",
+   "Name": "Iron",
+   "Formula": "Fe",
+   "Of": "Fe",
+   "Words": {
+    "Article": "Allotropes of iron",
+    "Revision": 1389296390,
+    "Sentences": [
+     "When heating iron above 912 °C (1,674 °F), its crystal structure changes to a face-centered cubic (fcc) crystalline structure."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "alpha-iron",
+     "Name": "Alpha iron",
+     "System": "cubic",
+     "Article": "Iron",
+     "Entry": "",
+     "By": "Arblaster, 2018",
+     "Note": "at 20 °C",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 28665,
+        "Places": 2
+       },
+       {
+        "Digits": 28665,
+        "Places": 2
+       },
+       {
+        "Digits": 28665,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Fe",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Fe",
+        "At": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      "Times": [
+       2,
+       2,
+       2
+      ]
+     },
+     "Metal": true,
+     "Pairs": [
+      {
+       "A": "Fe",
+       "B": "Fe",
+       "Within": 317
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 0,
+       "Value": "7,874",
+       "Unit": "kg/m³",
+       "Note": "at 20 °C"
+      }
+     ]
+    },
+    {
+     "Key": "gamma-iron",
+     "Name": "Gamma iron",
+     "System": "cubic",
+     "Article": "Austenite",
+     "Entry": "",
+     "By": "Cardarelli, 2008",
+     "Note": "at 916 °C",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 36468,
+        "Places": 2
+       },
+       {
+        "Digits": 36468,
+        "Places": 2
+       },
+       {
+        "Digits": 36468,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Fe",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Fe",
+        "At": [
+         0,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "Fe",
+        "At": [
+         0.5,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "Fe",
+        "At": [
+         0.5,
+         0.5,
+         0
+        ]
+       }
+      ],
+      "Times": [
+       2,
+       2,
+       2
+      ]
+     },
+     "Metal": true,
+     "Pairs": [
+      {
+       "A": "Fe",
+       "B": "Fe",
+       "Within": 317
+      }
+     ],
+     "Figures": null
+    }
+   ]
+  },
+  {
+   "Key": "tin",
+   "Name": "Tin",
+   "Formula": "Sn",
+   "Of": "Sn",
+   "Words": {
+    "Article": "Tin",
+    "Revision": 1393228571,
+    "Sentences": [
+     "It has two main allotropes: at room temperature, the stable allotrope is β-tin, a silvery-white, malleable metal; at low temperatures it is less dense grey α-tin, which has the diamond cubic structure."
+    ]
+   },
+   "Forms": [
+    {
+     "Key": "white-tin",
+     "Name": "White tin",
+     "System": "tetragonal",
+     "Article": "Tin",
+     "Entry": "7040217",
+     "By": "Allison and others, 2016",
+     "Note": "at 298 K",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 58323,
+        "Places": 2
+       },
+       {
+        "Digits": 58323,
+        "Places": 2
+       },
+       {
+        "Digits": 31823,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 9000000,
+        "Places": 5
+       },
+       {
+        "Digits": 9000000,
+        "Places": 5
+       },
+       {
+        "Digits": 9000000,
+        "Places": 5
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Sn",
+        "At": [
+         0,
+         0.25,
+         0.875
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0,
+         0.75,
+         0.125
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0.5,
+         0.75,
+         0.375
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0.5,
+         0.25,
+         0.625
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       2
+      ]
+     },
+     "Metal": true,
+     "Pairs": [
+      {
+       "A": "Sn",
+       "B": "Sn",
+       "Within": 334
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 0,
+       "Value": "7,289",
+       "Unit": "kg/m³",
+       "Note": "at 20 °C"
+      }
+     ]
+    },
+    {
+     "Key": "grey-tin",
+     "Name": "Grey tin",
+     "System": "cubic",
+     "Article": "Tin",
+     "Entry": "",
+     "By": "Arblaster, 2018",
+     "Note": "at 20 °C",
+     "Cell": {
+      "Edges": [
+       {
+        "Digits": 64896,
+        "Places": 2
+       },
+       {
+        "Digits": 64896,
+        "Places": 2
+       },
+       {
+        "Digits": 64896,
+        "Places": 2
+       }
+      ],
+      "Angles": [
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       },
+       {
+        "Digits": 90,
+        "Places": 0
+       }
+      ],
+      "Atoms": [
+       {
+        "Element": "Sn",
+        "At": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0.5,
+         0,
+         0.5
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0.5,
+         0.5,
+         0
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0.25,
+         0.25,
+         0.25
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0.25,
+         0.75,
+         0.75
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0.75,
+         0.25,
+         0.75
+        ]
+       },
+       {
+        "Element": "Sn",
+        "At": [
+         0.75,
+         0.75,
+         0.25
+        ]
+       }
+      ],
+      "Times": [
+       1,
+       1,
+       1
+      ]
+     },
+     "Pairs": [
+      {
+       "A": "Sn",
+       "B": "Sn",
+       "Within": 334
+      }
+     ],
+     "Figures": [
+      {
+       "Of": 0,
+       "Value": "5,770",
+       "Unit": "kg/m³",
+       "Note": "at 20 °C"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

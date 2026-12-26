@@ -107,10 +107,10 @@ var (
 	Dome       = shared.Green
 )
 
-// atoms are the colours of the elements in the materials, no two alike in one
-// compound.
+// atoms are the colours of the elements in the materials and the molecules,
+// no two alike in one compound.
 var atoms = map[string]color.RGBA{
-	"C":  shared.Black,
+	"C": shared.Black, "H": shared.White,
 	"Si": shared.Orange, "Cu": shared.Orange, "P": shared.Orange, "Se": shared.Orange, "B": shared.Orange, "I": shared.Orange, "Be": shared.Orange, "Rb": shared.Orange, "Os": shared.Orange,
 	"Ge": shared.Green, "Cl": shared.Green, "F": shared.Green, "Ni": shared.Green, "Pr": shared.Green,
 	"Ga": shared.Purple, "Na": shared.Purple, "In": shared.Purple, "Te": shared.Purple, "Li": shared.Purple, "K": shared.Purple, "Co": shared.Purple, "V": shared.Purple, "Mn": shared.Purple, "Nd": shared.Purple, "Eu": shared.Purple, "Ho": shared.Purple,

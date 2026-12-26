@@ -17,7 +17,6 @@ const Minus = "−"
 
 const (
 	ten       = 10
-	half      = 5 // of ten, from where a digit rounds up
 	bits      = 64
 	thousands = 3 // digits between commas
 	// most is how many digits are held: more than any source gives.
@@ -112,14 +111,19 @@ func Near(v float64, digits int) Decimal {
 	return d
 }
 
-// Round is d to at most so many digits.
+// Round is d to at most so many digits. It is rounded once, from all of its digits: one
+// digit after another would take 2.8846 up to 2.89.
 func (d Decimal) Round(digits int) Decimal {
-	for d.Count() > digits {
-		up := int64(half)
+	for d.Count() > digits { // a second time only where nines ran over, as 99.96 does
+		step := int64(1)
+		for range d.Count() - digits {
+			step *= ten
+		}
+		up := step / 2
 		if d.Digits < 0 {
 			up = -up
 		}
-		d = Decimal{Digits: (d.Digits + up) / ten, Places: d.Places - 1}
+		d = Decimal{Digits: (d.Digits + up) / step, Places: d.Places - (d.Count() - digits)}
 	}
 	return d
 }

@@ -59,6 +59,11 @@ func (d *Desk) about() (t thing, ok bool) {
 	case Materials:
 		t = thing{materialKey + d.material().Key, d.material().Name, "Material", at}
 		ok = at.Materials.View == OneMaterial || at.Materials.View == AllOfMaterial
+	default:
+		if of := d.topic(at.Subject); of != nil {
+			t.page = at
+			t.key, t.name, t.sort, ok = of.about()
+		}
 	}
 	return t, ok
 }
@@ -85,8 +90,15 @@ func (d *Desk) keyed(key string) (t thing, ok bool) {
 			}
 		}
 	}
-	t, ok = at.about()
-	return t, ok && t.key == key
+	if t, ok = at.about(); ok && t.key == key {
+		return t, true
+	}
+	for _, e := range d.things {
+		if t, ok = d.on(e.Page).about(); ok && t.key == key {
+			return t, true
+		}
+	}
+	return thing{}, false
 }
 
 // has goes to a nuclide if there is one of so many protons and neutrons.

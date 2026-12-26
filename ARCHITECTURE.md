@@ -1,8 +1,8 @@
 # Architecture
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
-of the elements and nuclides are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for
-each layout; those of the phases, the materials and the notes are golden images.
+are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout; those of the
+phases, the materials and the notes are golden images.
 
 ## 1. Invariants
 
@@ -13,7 +13,7 @@ each layout; those of the phases, the materials and the notes are golden images.
 | I-3 | One home for colours, `internal/ui/theme`; pure hues, black, white and greys only | the same guard; `internal/ui/theme/theme_test.go` |
 | I-4 | No user-specific data in source, tests or docs | the same guard |
 | I-5 | No Go file over 400 lines; none in the 381 to 399 band | the same guard |
-| I-6 | The data is made only from files whose SHA-256 is written in `cmd/packmatter` and from the page revisions in its `pages.json` and `materials.json` | the shared `pinned` tests; `sources_test.go` (`TestPagesAtTheirRevisions`) |
+| I-6 | The data is made only from files whose SHA-256 is written in `cmd/packmatter` and from the page revisions written beside it | the shared `pinned` tests; `sources_test.go` (`TestPagesAtTheirRevisions`) |
 | I-7 | A figure is written with the digits its source gives and no more | `figures_test.go` (`TestANumberKeepsItsDigits`) |
 | I-8 | Every built-in sentence is in its article's recorded revision word for word | `cmd/packmatter` refuses any other; `sources_test.go` (`TestSentencesAreHeldToTheirArticles`) |
 | I-9 | A figure its source does not have is "not known" or "?", never 0 | `internal/application/elements_test.go` (`TestAnElement`), `nuclides_test.go` (`TestEveryHalfLifeSaysWhatItsSourceDoes`) |
@@ -24,6 +24,8 @@ each layout; those of the phases, the materials and the notes are golden images.
 | I-14 | A state outside its equation's range has no figures, only the range | `phases_test.go` (`TestWhyThereAreNoFigures`) |
 | I-15 | A sheet's figures never stand beside a solid's as if alike | `materials_test.go` (`TestTwoMaterials`) |
 | I-16 | Ink that cannot be saved stays on the page and is said to be unsaved | the shared `ui/writing` tests (`TestInkThatCannotBeSaved`) |
+| I-17 | A line of a spectrum that was not confirmed a second way is never built in | `internal/infrastructure/sources/spectra_test.go` (`TestNoLineNotConfirmedIsPacked`) |
+| I-18 | An edge between phases is solid only where a source gives it | `internal/domain/extremes/extremes_test.go` (`TestEverySolidEdgeHasASource`) |
 
 ## 2. Layers
 
@@ -40,6 +42,13 @@ internal/domain/
                             of temperature, pressure and volume; its borders, paths and flow
   materials                 a solid's figures with their conditions; its cell, sheet or
                             molecule laid out as balls and joins
+  superconductors           the list, the reports by year, the field each bears
+  spectra                   an element's lines, the hue of a wavelength, hydrogen worked
+                            out, a wavelength matched
+  crystals                  one composition's forms, the neighbours of an atom
+  electromagnetism          how much each resists, how warm a magnetic order lasts
+  extremes                  the edges and points between phases at high pressure and deep cold
+  molecules                 a shape turned, its joins and lengths, its structural formula
   passage                   sentences of an article with its revision
 internal/application        what the app does: Desk (the page of each subject, the
                             bookmarks, saved at every change), what is written about each
@@ -75,6 +84,12 @@ kept with it, as are the words predicted, calculated and extrapolated. The IAEA'
 of ground states is checked against its SHA-256; its limits, estimates and missing values
 are kept as they are. The sentences are read against the articles they name.
 
+Phase 3's sources are read likewise. The datasheet of superconductors, the scanned tables of
+spectral lines and the files of crystals are checked against their SHA-256. The lines were read
+from the scans once; `spectra.txt` holds those confirmed a second way, in the book's other table
+or by the atom's own energy levels. The molecules' shapes are kept in `molecules-shapes.json`, since
+PubChem serves only today's. `extremes.json` holds each equation and point beside its source.
+
 The equations are CoolProp's files of one release, each checked by its SHA-256. A term this
 app does not know stops the command. Its equations of viscosity and
 conduction are written out in `cmd/packmatter/flows.json` where CoolProp has them in its
@@ -91,6 +106,12 @@ Crystallography Open Database, checked likewise.
 | `words.json` | 175 passages: 118 of elements, 57 of nuclides | 0.04 MB |
 | `fluids.json` | the equations of 24 substances | 0.18 MB |
 | `materials.json` | 250 materials with their words, 101 of them with the places of their atoms | 0.60 MB |
+| `superconductors.json` | 111 superconductors and the reports by year | 0.33 MB |
+| `spectra.bin` | the lines of 76 elements | 0.14 MB |
+| `crystals.json` | 9 compositions in 26 forms | 0.10 MB |
+| `electromagnetism.json` | 110 resistivities, 43 magnetic materials | 0.04 MB |
+| `extremes.json` | the phases of 4 substances | 0.06 MB |
+| `molecules.json` | 170 molecules | 0.45 MB |
 
 `packed.Load` reads them at the start and trusts nothing in them: every count is
 capped before memory is set aside.
@@ -155,6 +176,10 @@ cannot be read are moved aside and kept.
 | Paths and borders | worked out once and kept while the app runs | again at each page | a path of 2,000 states takes up to half a second on the tablet |
 | Atoms' balls | one size for all of a drawing | sizes by element | the drawing shows where atoms are; the page says so |
 | What is written about | a thing, by its key | a page | a note on water is there whatever state it is set to |
+| A report nobody upheld | left out of the drawing, the number left out told on the page | drawn with the rest | the datasheet does not mark withdrawn reports; one holds 323 K |
+| A line that could not be checked | left out, the page says so | shown with a mark | a misread digit looks like a line of another element |
+| An edge no source gives | dashed, called a sketch | left out | the phases would have no shape; the words say what is known |
+| A molecule's joins and figures | every join drawn, single or double, with its length worked out | a flat drawing alone | the shape is what a molecule is |
 | Kind of figure | a word on every page | one note in About | a measurement and an estimate look alike |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

@@ -1,0 +1,2197 @@
+{
+ "Pages": {
+  "High-temperature superconductivity": 1393332478,
+  "Cuprate superconductor": 1384869159,
+  "Iron-based superconductor": 1392799116,
+  "Room-temperature superconductor": 1387747950,
+  "List of superconductors": 1386001897
+ },
+ "Built": {
+  "Cu": "like copper",
+  "Mg": "like magnesium",
+  "W": "like tungsten",
+  "In": "like indium",
+  "beta-Sn": "like β-tin",
+  "alpha-Hg": "like α-mercury",
+  "dhcp": "close packed (dhcp)",
+  "fcc": "close packed (fcc)",
+  "clathrate": "cages (clathrate)",
+  "GIC": "graphite with metal between",
+  "Sr2RuO4": "like Sr₂RuO₄",
+  "fullerene": "cages of carbon",
+  "ZnS(wurtzite)": "like wurtzite",
+  "AlB2": "like AlB₂",
+  "Cr3Si(A15)": "like Cr₃Si (A15)",
+  "NaCl": "like NaCl",
+  "CaB6": "like CaB₆",
+  "UB12": "like UB₁₂",
+  "T": "the T phase",
+  "Y123": "the Y-123 phase",
+  "Hg1201": "the Hg-1201 phase",
+  "Hg1212": "the Hg-1212 phase",
+  "Hg1223": "the Hg-1223 phase",
+  "Bi2201": "the Bi-2201 phase",
+  "Bi2212": "the Bi-2212 phase",
+  "Bi2223": "the Bi-2223 phase",
+  "Tl2201": "the Tl-2201 phase",
+  "Tl2212": "the Tl-2212 phase",
+  "Tl2223": "the Tl-2223 phase",
+  "Tl1234": "the Tl-1234 phase",
+  "oxypnictide": "an oxypnictide",
+  "ThCr2Si2": "like ThCr₂Si₂",
+  "PbFCl": "like PbFCl"
+ },
+ "Superconductors": [
+  {
+   "Key": "aluminium",
+   "Name": "Aluminium",
+   "Formula": "Al",
+   "Family": "other",
+   "Kelvin": "1.20",
+   "Of": [
+    "Al1"
+   ],
+   "Element": "Al",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Aluminium|Al]]\n|Element\n|1.20"
+   ]
+  },
+  {
+   "Key": "bismuth",
+   "Name": "Bismuth",
+   "Formula": "Bi",
+   "Family": "other",
+   "Kelvin": "0.00053",
+   "Of": [
+    "Bi1"
+   ],
+   "Element": "Bi",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Bismuth|Bi]]\n|Element\n|data-sort-value=0.00053|5.3{{e|−4}}"
+   ]
+  },
+  {
+   "Key": "cadmium",
+   "Name": "Cadmium",
+   "Formula": "Cd",
+   "Family": "other",
+   "Kelvin": "0.52",
+   "Of": [
+    "Cd1"
+   ],
+   "Element": "Cd",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Cadmium|Cd]]\n|Element\n|0.52"
+   ]
+  },
+  {
+   "Key": "gallium",
+   "Name": "Gallium",
+   "Formula": "Ga",
+   "Family": "other",
+   "Kelvin": "1.083",
+   "Of": [
+    "Ga1"
+   ],
+   "Element": "Ga",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Gallium|Ga]]\n|Element\n|1.083"
+   ]
+  },
+  {
+   "Key": "hafnium",
+   "Name": "Hafnium",
+   "Formula": "Hf",
+   "Family": "other",
+   "Kelvin": "0.165",
+   "Of": [
+    "Hf1"
+   ],
+   "Element": "Hf",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Hafnium|Hf]]\n|Element\n|0.165"
+   ]
+  },
+  {
+   "Key": "mercury-alpha",
+   "Name": "Mercury α",
+   "Formula": "α-Hg",
+   "Family": "other",
+   "Kelvin": "4.15",
+   "Of": [
+    "Hg1"
+   ],
+   "Loose": "in any form",
+   "Element": "Hg",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Mercury (element)|α-Hg]]\n|Element\n|4.15"
+   ]
+  },
+  {
+   "Key": "mercury-beta",
+   "Name": "Mercury β",
+   "Formula": "β-Hg",
+   "Family": "other",
+   "Kelvin": "3.95",
+   "Of": [
+    "Hg1"
+   ],
+   "Loose": "in any form",
+   "Element": "Hg",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Mercury (element)|β-Hg]]\n|Element\n|3.95"
+   ]
+  },
+  {
+   "Key": "indium",
+   "Name": "Indium",
+   "Formula": "In",
+   "Family": "other",
+   "Kelvin": "3.4",
+   "Of": [
+    "In1"
+   ],
+   "Element": "In",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Indium|In]]\n|Element\n|3.4"
+   ]
+  },
+  {
+   "Key": "iridium",
+   "Name": "Iridium",
+   "Formula": "Ir",
+   "Family": "other",
+   "Kelvin": "0.14",
+   "Of": [
+    "Ir1"
+   ],
+   "Element": "Ir",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Iridium|Ir]]\n|Element\n|0.14"
+   ]
+  },
+  {
+   "Key": "lanthanum-alpha",
+   "Name": "Lanthanum α",
+   "Formula": "α-La",
+   "Family": "other",
+   "Kelvin": "4.9",
+   "Of": [
+    "La1"
+   ],
+   "Loose": "in any form",
+   "Element": "La",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Lanthanum|α-La]]\n|Element\n|4.9"
+   ]
+  },
+  {
+   "Key": "lanthanum-beta",
+   "Name": "Lanthanum β",
+   "Formula": "β-La",
+   "Family": "other",
+   "Kelvin": "6.3",
+   "Of": [
+    "La1"
+   ],
+   "Loose": "in any form",
+   "Element": "La",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Lanthanum|β-La]]\n|Element\n|6.3"
+   ]
+  },
+  {
+   "Key": "lithium",
+   "Name": "Lithium",
+   "Formula": "Li",
+   "Family": "other",
+   "Kelvin": "0.0004",
+   "Of": [
+    "Li1"
+   ],
+   "Element": "Li",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Lithium|Li]]\n|Element\n|data-sort-value=0.0004|4{{e|−4}}"
+   ]
+  },
+  {
+   "Key": "molybdenum",
+   "Name": "Molybdenum",
+   "Formula": "Mo",
+   "Family": "other",
+   "Kelvin": "0.92",
+   "Of": [
+    "Mo1"
+   ],
+   "Element": "Mo",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Molybdenum|Mo]]\n|Element\n|0.92"
+   ]
+  },
+  {
+   "Key": "niobium",
+   "Name": "Niobium",
+   "Formula": "Nb",
+   "Family": "other",
+   "Kelvin": "9.26",
+   "Of": [
+    "Nb1"
+   ],
+   "Element": "Nb",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Niobium|Nb]]\n|Element\n|9.26"
+   ]
+  },
+  {
+   "Key": "osmium",
+   "Name": "Osmium",
+   "Formula": "Os",
+   "Family": "other",
+   "Kelvin": "0.65",
+   "Of": [
+    "Os1"
+   ],
+   "Element": "Os",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Osmium|Os]]\n|Element\n|0.65"
+   ]
+  },
+  {
+   "Key": "protactinium",
+   "Name": "Protactinium",
+   "Formula": "Pa",
+   "Family": "other",
+   "Kelvin": "1.4",
+   "Of": [
+    "Pa1"
+   ],
+   "Element": "Pa",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Protactinium|Pa]]\n|Element\n|1.4"
+   ]
+  },
+  {
+   "Key": "lead",
+   "Name": "Lead",
+   "Formula": "Pb",
+   "Family": "other",
+   "Kelvin": "7.19",
+   "Of": [
+    "Pb1"
+   ],
+   "Element": "Pb",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Lead|Pb]]\n|Element\n|7.19"
+   ]
+  },
+  {
+   "Key": "rhenium",
+   "Name": "Rhenium",
+   "Formula": "Re",
+   "Family": "other",
+   "Kelvin": "2.4",
+   "Of": [
+    "Re1"
+   ],
+   "Element": "Re",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Rhenium|Re]]\n|Element\n|2.4"
+   ]
+  },
+  {
+   "Key": "rhodium",
+   "Name": "Rhodium",
+   "Formula": "Rh",
+   "Family": "other",
+   "Kelvin": "0.000325",
+   "Of": [
+    "Rh1"
+   ],
+   "Element": "Rh",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Rhodium|Rh]]\n|Element\n|data-sort-value=0.000325|3.25{{e|−4}}"
+   ]
+  },
+  {
+   "Key": "ruthenium",
+   "Name": "Ruthenium",
+   "Formula": "Ru",
+   "Family": "other",
+   "Kelvin": "0.49",
+   "Of": [
+    "Ru1"
+   ],
+   "Element": "Ru",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Ruthenium|Ru]]\n|Element\n|0.49"
+   ]
+  },
+  {
+   "Key": "tin",
+   "Name": "Tin",
+   "Formula": "Sn",
+   "Family": "other",
+   "Kelvin": "3.72",
+   "Of": [
+    "Sn1"
+   ],
+   "Element": "Sn",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Tin|Sn]]\n|Element\n|3.72"
+   ]
+  },
+  {
+   "Key": "tantalum",
+   "Name": "Tantalum",
+   "Formula": "Ta",
+   "Family": "other",
+   "Kelvin": "4.48",
+   "Of": [
+    "Ta1"
+   ],
+   "Element": "Ta",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Tantalum|Ta]]\n|Element\n|4.48"
+   ]
+  },
+  {
+   "Key": "technetium",
+   "Name": "Technetium",
+   "Formula": "Tc",
+   "Family": "other",
+   "Kelvin": "7.46 to 11.2",
+   "Of": [
+    "Tc1"
+   ],
+   "Element": "Tc",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Technetium|Tc]]\n|Element\n|7.46–11.2"
+   ]
+  },
+  {
+   "Key": "thorium",
+   "Name": "Thorium α",
+   "Formula": "α-Th",
+   "Family": "other",
+   "Kelvin": "1.37",
+   "Of": [
+    "Th1"
+   ],
+   "Loose": "in any form",
+   "Element": "Th",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Thorium|α-Th]]\n|Element\n|1.37"
+   ]
+  },
+  {
+   "Key": "titanium",
+   "Name": "Titanium",
+   "Formula": "Ti",
+   "Family": "other",
+   "Kelvin": "0.39",
+   "Of": [
+    "Ti1"
+   ],
+   "Element": "Ti",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Titanium|Ti]]\n|Element\n|0.39"
+   ]
+  },
+  {
+   "Key": "thallium",
+   "Name": "Thallium",
+   "Formula": "Tl",
+   "Family": "other",
+   "Kelvin": "2.39",
+   "Of": [
+    "Tl1"
+   ],
+   "Element": "Tl",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Thallium|Tl]]\n|Element\n|2.39"
+   ]
+  },
+  {
+   "Key": "uranium-alpha",
+   "Name": "Uranium α",
+   "Formula": "α-U",
+   "Family": "other",
+   "Kelvin": "0.68",
+   "Of": [
+    "U1"
+   ],
+   "Loose": "in any form",
+   "Element": "U",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Uranium|α-U]]\n|Element\n|0.68"
+   ]
+  },
+  {
+   "Key": "uranium-beta",
+   "Name": "Uranium β",
+   "Formula": "β-U",
+   "Family": "other",
+   "Kelvin": "1.8",
+   "Of": [
+    "U1"
+   ],
+   "Loose": "in any form",
+   "Element": "U",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Uranium|β-U]]\n|Element\n|1.8"
+   ]
+  },
+  {
+   "Key": "vanadium",
+   "Name": "Vanadium",
+   "Formula": "V",
+   "Family": "other",
+   "Kelvin": "5.03",
+   "Of": [
+    "V1"
+   ],
+   "Element": "V",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Vanadium|V]]\n|Element\n|5.03"
+   ]
+  },
+  {
+   "Key": "tungsten-alpha",
+   "Name": "Tungsten α",
+   "Formula": "α-W",
+   "Family": "other",
+   "Kelvin": "0.015",
+   "Of": [
+    "W1"
+   ],
+   "Loose": "in any form",
+   "Element": "W",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Tungsten|α-W]]\n|Element\n|0.015"
+   ]
+  },
+  {
+   "Key": "tungsten-beta",
+   "Name": "Tungsten β",
+   "Formula": "β-W",
+   "Family": "other",
+   "Kelvin": "1 to 4",
+   "Of": [
+    "W1"
+   ],
+   "Loose": "in any form",
+   "Element": "W",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Beta-tungsten|β-W]]\n|Element\n|1–4"
+   ]
+  },
+  {
+   "Key": "ytterbium",
+   "Name": "Ytterbium",
+   "Formula": "Yb",
+   "Family": "other",
+   "Kelvin": "1.4",
+   "Pressure": "over 86 GPa",
+   "Of": [
+    "Yb1"
+   ],
+   "Element": "Yb",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Ytterbium|Yb]]\n|Element\n|1.4 (>86 GPa)"
+   ]
+  },
+  {
+   "Key": "zinc",
+   "Name": "Zinc",
+   "Formula": "Zn",
+   "Family": "other",
+   "Kelvin": "0.855",
+   "Of": [
+    "Zn1"
+   ],
+   "Element": "Zn",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[zinc|Zn]]\n|Element\n|0.855"
+   ]
+  },
+  {
+   "Key": "zirconium",
+   "Name": "Zirconium",
+   "Formula": "Zr",
+   "Family": "other",
+   "Kelvin": "0.55",
+   "Of": [
+    "Zr1"
+   ],
+   "Element": "Zr",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[zirconium|Zr]]\n|Element\n|0.55"
+   ]
+  },
+  {
+   "Key": "boron-diamond",
+   "Name": "Diamond with boron",
+   "Formula": "C:B",
+   "Family": "other",
+   "Kelvin": "11.4",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Diamond|Diamond:B]]\n|Element\n|11.4"
+   ]
+  },
+  {
+   "Key": "gallium-germanium",
+   "Name": "Germanium with gallium",
+   "Formula": "Ge:Ga",
+   "Family": "other",
+   "Kelvin": "3.5",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Germanium|Ge:Ga]]\n|Element\n|3.5"
+   ]
+  },
+  {
+   "Key": "boron-silicon",
+   "Name": "Silicon with boron",
+   "Formula": "Si:B",
+   "Family": "other",
+   "Kelvin": "0.4",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Silicon|Si:B]]\n|Element\n|0.4"
+   ]
+  },
+  {
+   "Key": "barium-silicon-clathrate",
+   "Name": "Barium in silicon cages",
+   "Formula": "Ba₈Si₄₆",
+   "Family": "other",
+   "Kelvin": "8.07",
+   "Of": [
+    "Ba8Si46"
+   ],
+   "Words": {
+    "Article": "Superconductivity",
+    "Revision": 1390699964,
+    "Sentences": [
+     "Superconductivity is a set of physical properties observed in superconductors: materials where electrical resistance is exactly zero and magnetic fields are expelled from the material.",
+     "Unlike an ordinary metallic conductor, whose resistance decreases gradually as its temperature is lowered, even down to near absolute zero, a superconductor has a characteristic critical temperature below which the resistance drops abruptly to zero."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|Ba<sub>8</sub>Si<sub>46</sub>\n|Clathrate\n|8.07"
+   ]
+  },
+  {
+   "Key": "calcium-graphite",
+   "Name": "Calcium in graphite",
+   "Formula": "C₆Ca",
+   "Family": "other",
+   "Kelvin": "11.5",
+   "Of": [
+    "C6Ca1"
+   ],
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>6</sub>Ca]]\n|Compound\n|11.5"
+   ]
+  },
+  {
+   "Key": "lithium-calcium-graphite",
+   "Name": "Lithium-calcium graphite",
+   "Formula": "C₆Li₃Ca₂",
+   "Family": "other",
+   "Kelvin": "11.15",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>6</sub>Li<sub>3</sub>Ca<sub>2</sub>]]\n|Compound\n|11.15"
+   ]
+  },
+  {
+   "Key": "potassium-graphite-8",
+   "Name": "Potassium in graphite",
+   "Formula": "C₈K",
+   "Family": "other",
+   "Kelvin": "0.14",
+   "Of": [
+    "C8K1"
+   ],
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>8</sub>K]]\n|Compound\n|0.14"
+   ]
+  },
+  {
+   "Key": "potassium-mercury-graphite",
+   "Name": "Potassium-mercury graphite",
+   "Formula": "C₈KHg",
+   "Family": "other",
+   "Kelvin": "1.4",
+   "Of": [
+    "C8K1Hg1"
+   ],
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>8</sub>KHg]]\n|Compound\n|1.4"
+   ]
+  },
+  {
+   "Key": "potassium-graphite-6",
+   "Name": "Potassium in graphite, more",
+   "Formula": "C₆K",
+   "Family": "other",
+   "Kelvin": "1.5",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>6</sub>K]]\n|Compound\n|1.5"
+   ]
+  },
+  {
+   "Key": "potassium-graphite-3",
+   "Name": "Potassium in graphite, most",
+   "Formula": "C₃K",
+   "Family": "other",
+   "Kelvin": "3.0",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>3</sub>K]]\n|Compound\n|3.0"
+   ]
+  },
+  {
+   "Key": "lithium-graphite",
+   "Name": "Lithium in graphite",
+   "Formula": "C₂Li",
+   "Family": "other",
+   "Kelvin": "1.9",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>2</sub>Li]]\n|Compound\n|1.9"
+   ]
+  },
+  {
+   "Key": "sodium-graphite-3",
+   "Name": "Sodium in graphite",
+   "Formula": "C₃Na",
+   "Family": "other",
+   "Kelvin": "2.3 to 3.8",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>3</sub>Na]]\n|Compound\n|2.3–3.8"
+   ]
+  },
+  {
+   "Key": "sodium-graphite-2",
+   "Name": "Sodium in graphite, more",
+   "Formula": "C₂Na",
+   "Family": "other",
+   "Kelvin": "5.0",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>2</sub>Na]]\n|Compound\n|5.0"
+   ]
+  },
+  {
+   "Key": "rubidium-graphite",
+   "Name": "Rubidium in graphite",
+   "Formula": "C₈Rb",
+   "Family": "other",
+   "Kelvin": "0.025",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>8</sub>Rb]]\n|Compound\n|0.025"
+   ]
+  },
+  {
+   "Key": "strontium-graphite",
+   "Name": "Strontium in graphite",
+   "Formula": "C₆Sr",
+   "Family": "other",
+   "Kelvin": "1.65",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>6</sub>Sr]]\n|Compound\n|1.65"
+   ]
+  },
+  {
+   "Key": "ytterbium-graphite",
+   "Name": "Ytterbium in graphite",
+   "Formula": "C₆Yb",
+   "Family": "other",
+   "Kelvin": "6.5",
+   "Of": [
+    "C6Yb1"
+   ],
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Intercalated graphite|C<sub>6</sub>Yb]]\n|Compound\n|6.5"
+   ]
+  },
+  {
+   "Key": "strontium-ruthenate",
+   "Name": "Strontium ruthenate",
+   "Formula": "Sr₂RuO₄",
+   "Family": "other",
+   "Kelvin": "0.93",
+   "Of": [
+    "Sr2Ru1O4"
+   ],
+   "Words": {
+    "Article": "Superconductivity",
+    "Revision": 1390699964,
+    "Sentences": [
+     "Superconductivity is a set of physical properties observed in superconductors: materials where electrical resistance is exactly zero and magnetic fields are expelled from the material.",
+     "Unlike an ordinary metallic conductor, whose resistance decreases gradually as its temperature is lowered, even down to near absolute zero, a superconductor has a characteristic critical temperature below which the resistance drops abruptly to zero."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[distrontium ruthenate|Sr<sub>2</sub>RuO<sub>4</sub>]]\n|Compound\n|0.93"
+   ]
+  },
+  {
+   "Key": "caesium-rubidium-fulleride",
+   "Name": "Caesium rubidium fulleride",
+   "Formula": "Cs₂RbC₆₀",
+   "Family": "other",
+   "Kelvin": "33",
+   "Of": [
+    "Cs2Rb1C60"
+   ],
+   "Words": {
+    "Article": "Fulleride",
+    "Revision": 1314787325,
+    "Sentences": [
+     "In 1991, it was revealed that potassium-doped C₆₀ becomes superconducting at 18 K (−255 °C).",
+     "Since then, superconductivity has been reported in fullerene doped with various other alkali metals."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Fulleride#Alkali metal derivatives|C<sub>60</sub>Cs<sub>2</sub>Rb]]\n|Compound\n|33"
+   ]
+  },
+  {
+   "Key": "potassium-fulleride",
+   "Name": "Potassium fulleride",
+   "Formula": "K₃C₆₀",
+   "Family": "other",
+   "Kelvin": "19.8",
+   "Of": [
+    "C60K3"
+   ],
+   "Words": {
+    "Article": "Fulleride",
+    "Revision": 1314787325,
+    "Sentences": [
+     "In 1991, it was revealed that potassium-doped C₆₀ becomes superconducting at 18 K (−255 °C).",
+     "Since then, superconductivity has been reported in fullerene doped with various other alkali metals."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Fulleride#Alkali metal derivatives|C<sub>60</sub>K<sub>3</sub>]]\n|Compound\n|19.8"
+   ]
+  },
+  {
+   "Key": "rubidium-fulleride",
+   "Name": "Rubidium fulleride",
+   "Formula": "RbₓC₆₀",
+   "Family": "other",
+   "Kelvin": "28",
+   "Of": [
+    "C60Rb3"
+   ],
+   "Loose": "as Rb₃C₆₀",
+   "Words": {
+    "Article": "Fulleride",
+    "Revision": 1314787325,
+    "Sentences": [
+     "In 1991, it was revealed that potassium-doped C₆₀ becomes superconducting at 18 K (−255 °C).",
+     "Since then, superconductivity has been reported in fullerene doped with various other alkali metals."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Fulleride#Alkali metal derivatives|C<sub>60</sub>Rb<sub>X</sub>]]\n|Compound\n|28"
+   ]
+  },
+  {
+   "Key": "caesium-fulleride",
+   "Name": "Caesium fulleride",
+   "Formula": "Cs₃C₆₀",
+   "Family": "other",
+   "Kelvin": "38",
+   "Of": [
+    "C60Cs3"
+   ],
+   "Words": {
+    "Article": "Fulleride",
+    "Revision": 1314787325,
+    "Sentences": [
+     "In 1991, it was revealed that potassium-doped C₆₀ becomes superconducting at 18 K (−255 °C).",
+     "Since then, superconductivity has been reported in fullerene doped with various other alkali metals."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Fulleride#Alkali metal derivatives|C<sub>60</sub>Cs<sub>3</sub>]]\n|Compound\n|38"
+   ]
+  },
+  {
+   "Key": "iron-tetraboride",
+   "Name": "Iron tetraboride",
+   "Formula": "FeB₄",
+   "Family": "other",
+   "Kelvin": "2.9",
+   "Words": {
+    "Article": "Superconductivity",
+    "Revision": 1390699964,
+    "Sentences": [
+     "Superconductivity is a set of physical properties observed in superconductors: materials where electrical resistance is exactly zero and magnetic fields are expelled from the material.",
+     "Unlike an ordinary metallic conductor, whose resistance decreases gradually as its temperature is lowered, even down to near absolute zero, a superconductor has a characteristic critical temperature below which the resistance drops abruptly to zero."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Iron tetraboride|FeB<sub>4</sub>]]\n|Compound\n|2.9"
+   ]
+  },
+  {
+   "Key": "indium-nitride",
+   "Name": "Indium nitride",
+   "Formula": "InN",
+   "Family": "other",
+   "Kelvin": "3",
+   "Of": [
+    "In1N1"
+   ],
+   "Material": "indium-nitride",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Indium(III) nitride|InN]]\n|Compound\n|3"
+   ]
+  },
+  {
+   "Key": "indium-oxide",
+   "Name": "Indium(III) oxide",
+   "Formula": "In₂O₃",
+   "Family": "other",
+   "Kelvin": "3.3",
+   "Of": [
+    "In2O3"
+   ],
+   "Material": "indium-iii-oxide",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Indium(III) oxide|In<sub>2</sub>O<sub>3</sub>]]\n|Compound\n|3.3"
+   ]
+  },
+  {
+   "Key": "lanthanum-hexaboride",
+   "Name": "Lanthanum hexaboride",
+   "Formula": "LaB₆",
+   "Family": "other",
+   "Kelvin": "0.45",
+   "Of": [
+    "La1B6"
+   ],
+   "Material": "lanthanum-hexaboride",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Lanthanum hexaboride|LaB<sub>6</sub>]]\n|Compound\n|0.45"
+   ]
+  },
+  {
+   "Key": "magnesium-diboride",
+   "Name": "Magnesium diboride",
+   "Formula": "MgB₂",
+   "Family": "other",
+   "Kelvin": "39",
+   "Of": [
+    "Mg1B2"
+   ],
+   "Words": {
+    "Article": "Magnesium diboride",
+    "Revision": 1370479146,
+    "Sentences": [
+     "The compound becomes superconducting at 39 K (−234 °C), which has attracted attention.",
+     "Magnesium diboride's superconducting properties were discovered in 2001."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Magnesium diboride|MgB<sub>2</sub>]]\n|Compound\n|39"
+   ]
+  },
+  {
+   "Key": "niobium-aluminium",
+   "Name": "Niobium-aluminium",
+   "Formula": "Nb₃Al",
+   "Family": "other",
+   "Kelvin": "18",
+   "Of": [
+    "Nb3Al1"
+   ],
+   "Words": {
+    "Article": "Type-II superconductor",
+    "Revision": 1383861294,
+    "Sentences": [
+     "In superconductivity, a type-II superconductor is a superconductor that exhibits an intermediate phase of mixed ordinary and superconducting properties at intermediate temperature and fields above the superconducting phases."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|Nb<sub>3</sub>Al\n|Compound\n|18"
+   ]
+  },
+  {
+   "Key": "niobium-carbonitride",
+   "Name": "Niobium carbide nitride",
+   "Formula": "NbC₁₋ₓNₓ",
+   "Family": "other",
+   "Kelvin": "17.8",
+   "Of": [
+    "Nb1C*N*"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Type-II superconductor",
+    "Revision": 1383861294,
+    "Sentences": [
+     "In superconductivity, a type-II superconductor is a superconductor that exhibits an intermediate phase of mixed ordinary and superconducting properties at intermediate temperature and fields above the superconducting phases."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|NbC<sub>1-x</sub>N<sub>x</sub>\n|Compound\n|17.8"
+   ]
+  },
+  {
+   "Key": "niobium-germanium",
+   "Name": "Niobium-germanium",
+   "Formula": "Nb₃Ge",
+   "Family": "other",
+   "Kelvin": "23.2",
+   "Of": [
+    "Nb3Ge1"
+   ],
+   "Words": {
+    "Article": "Niobium–germanium",
+    "Revision": 1292722987,
+    "Sentences": [
+     "It is a superconductor with a critical temperature of 23.2 K.",
+     "Nb₃Ge was discovered to be a superconductor in 1973 and for 13 years (until the discovery in 1986 of the cuprate superconductors) it held the record as having the highest critical temperature."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Niobium-germanium|Nb<sub>3</sub>Ge]]\n|Compound\n|23.2"
+   ]
+  },
+  {
+   "Key": "niobium-monoxide",
+   "Name": "Niobium monoxide",
+   "Formula": "NbO",
+   "Family": "other",
+   "Kelvin": "1.38",
+   "Of": [
+    "Nb1O1"
+   ],
+   "Words": {
+    "Article": "Superconductivity",
+    "Revision": 1390699964,
+    "Sentences": [
+     "Superconductivity is a set of physical properties observed in superconductors: materials where electrical resistance is exactly zero and magnetic fields are expelled from the material.",
+     "Unlike an ordinary metallic conductor, whose resistance decreases gradually as its temperature is lowered, even down to near absolute zero, a superconductor has a characteristic critical temperature below which the resistance drops abruptly to zero."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Niobium monoxide|NbO]]\n|Compound\n|1.38"
+   ]
+  },
+  {
+   "Key": "niobium-nitride",
+   "Name": "Niobium nitride",
+   "Formula": "NbN",
+   "Family": "other",
+   "Kelvin": "16",
+   "Of": [
+    "Nb1N1"
+   ],
+   "Words": {
+    "Article": "Niobium nitride",
+    "Revision": 1391601353,
+    "Sentences": [
+     "At low temperatures (~16 K) NbN becomes a superconductor; this property is widely used in precise detectors for infrared light and is being investigated for superconducting resonators."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Niobium nitride|NbN]]\n|Compound\n|16"
+   ]
+  },
+  {
+   "Key": "niobium-tin",
+   "Name": "Niobium-tin",
+   "Formula": "Nb₃Sn",
+   "Family": "other",
+   "Kelvin": "18.3",
+   "Of": [
+    "Nb3Sn1"
+   ],
+   "Words": {
+    "Article": "Niobium–tin",
+    "Revision": 1370479102,
+    "Sentences": [
+     "Nb₃Sn was discovered to be a superconductor in 1954.",
+     "Application temperatures are commonly around 4.2 K (−268.95 °C; −452.11 °F), the boiling point of liquid helium at atmospheric pressure."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Niobium-tin|Nb<sub>3</sub>Sn]]\n|Compound\n|18.3"
+   ]
+  },
+  {
+   "Key": "niobium-titanium",
+   "Name": "Niobium-titanium",
+   "Formula": "NbTi",
+   "Family": "other",
+   "Kelvin": "10",
+   "Of": [
+    "Nb*Ti*"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Niobium–titanium",
+    "Revision": 1370480366,
+    "Sentences": [
+     "Niobium–titanium (Nb-Ti) is a ductile alloy of niobium and titanium, used industrially as a type II superconductor wire for superconducting magnets, normally as Nb-Ti fibres in an aluminium or copper matrix.",
+     "For stronger magnetic fields, higher performance superconductors, such as niobium–tin, are commonly used, but these are more difficult to fabricate and thus more expensive to produce."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Niobium-titanium|NbTi]]\n|Compound\n|10"
+   ]
+  },
+  {
+   "Key": "boron-silicon-carbide",
+   "Name": "Silicon carbide with boron",
+   "Formula": "SiC:B",
+   "Family": "other",
+   "Kelvin": "1.4",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Silicon carbide|SiC:B]]\n|Compound\n|1.4"
+   ]
+  },
+  {
+   "Key": "aluminium-silicon-carbide",
+   "Name": "Silicon carbide with aluminium",
+   "Formula": "SiC:Al",
+   "Family": "other",
+   "Kelvin": "1.5",
+   "Words": {
+    "Article": "Covalent superconductor",
+    "Revision": 1342250284,
+    "Sentences": [
+     "Covalent superconductors are superconducting materials where the atoms are linked by covalent bonds.",
+     "The first such material was boron-doped synthetic diamond grown by the high-pressure high-temperature (HPHT) method."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Covalent superconductors#Silicon carbide|SiC:Al]]\n|Compound\n|1.5"
+   ]
+  },
+  {
+   "Key": "titanium-nitride",
+   "Name": "Titanium nitride",
+   "Formula": "TiN",
+   "Family": "other",
+   "Kelvin": "5.6",
+   "Of": [
+    "Ti1N1"
+   ],
+   "Material": "titanium-nitride",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Titanium nitride|TiN]]\n|Compound\n|5.6"
+   ]
+  },
+  {
+   "Key": "vanadium-silicon",
+   "Name": "Vanadium-silicon",
+   "Formula": "V₃Si",
+   "Family": "other",
+   "Kelvin": "17",
+   "Of": [
+    "V3Si1"
+   ],
+   "Words": {
+    "Article": "Superconductivity",
+    "Revision": 1390699964,
+    "Sentences": [
+     "Superconductivity is a set of physical properties observed in superconductors: materials where electrical resistance is exactly zero and magnetic fields are expelled from the material.",
+     "Unlike an ordinary metallic conductor, whose resistance decreases gradually as its temperature is lowered, even down to near absolute zero, a superconductor has a characteristic critical temperature below which the resistance drops abruptly to zero."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Vanadium-silicon|V<sub>3</sub>Si]]\n|Compound\n|17"
+   ]
+  },
+  {
+   "Key": "yttrium-hexaboride",
+   "Name": "Yttrium hexaboride",
+   "Formula": "YB₆",
+   "Family": "other",
+   "Kelvin": "8.4",
+   "Of": [
+    "Y1B6"
+   ],
+   "Words": {
+    "Article": "Type-II superconductor",
+    "Revision": 1383861294,
+    "Sentences": [
+     "In superconductivity, a type-II superconductor is a superconductor that exhibits an intermediate phase of mixed ordinary and superconducting properties at intermediate temperature and fields above the superconducting phases."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Yttrium borides|YB<sub>6</sub>]]\n|Compound\n|8.4"
+   ]
+  },
+  {
+   "Key": "zirconium-nitride",
+   "Name": "Zirconium nitride",
+   "Formula": "ZrN",
+   "Family": "other",
+   "Kelvin": "10",
+   "Of": [
+    "Zr1N1"
+   ],
+   "Material": "zirconium-nitride",
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Zirconium nitride|ZrN]]\n|Compound\n|10"
+   ]
+  },
+  {
+   "Key": "zirconium-dodecaboride",
+   "Name": "Zirconium dodecaboride",
+   "Formula": "ZrB₁₂",
+   "Family": "other",
+   "Kelvin": "6.0",
+   "Of": [
+    "Zr1B12"
+   ],
+   "Words": {
+    "Article": "Type-II superconductor",
+    "Revision": 1383861294,
+    "Sentences": [
+     "In superconductivity, a type-II superconductor is a superconductor that exhibits an intermediate phase of mixed ordinary and superconducting properties at intermediate temperature and fields above the superconducting phases."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|ZrB<sub>12</sub>\n|Compound\n|6.0"
+   ]
+  },
+  {
+   "Key": "uranium-ditelluride",
+   "Name": "Uranium ditelluride",
+   "Formula": "UTe₂",
+   "Family": "other",
+   "Kelvin": "2.10",
+   "Of": [
+    "U1Te2"
+   ],
+   "Words": {
+    "Article": "Uranium ditelluride",
+    "Revision": 1387295590,
+    "Sentences": [
+     "With recent crystal growth techniques a superconducting transition temperature of 2.10 K has been reached as of 2025."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Uranium ditelluride|UTe<sub>2</sub>]]\n|Compound\n|2.10"
+   ]
+  },
+  {
+   "Key": "lbco",
+   "Name": "LBCO",
+   "Formula": "La₁.₈₅Ba₀.₁₅CuO₄",
+   "Family": "cuprate",
+   "Kelvin": "52.5",
+   "Of": [
+    "La*Ba*Cu1O*"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Lanthanum barium copper oxide",
+    "Revision": 1384671716,
+    "Sentences": [
+     "The material was discovered in 1986 and was the first high temperature superconductor.",
+     "This finding led to intense and fruitful efforts to generate other cuprate superconductors."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Lanthanum barium copper oxide|CuBa<sub>0.15</sub>La<sub>1.85</sub>O<sub>4</sub>]]\n|Cuprate\n|52.5"
+   ]
+  },
+  {
+   "Key": "ybco",
+   "Name": "YBCO",
+   "Formula": "YBa₂Cu₃O₇",
+   "Family": "cuprate",
+   "Kelvin": "95",
+   "Of": [
+    "Y1Ba2Cu3O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Yttrium barium copper oxide",
+    "Revision": 1390858096,
+    "Sentences": [
+     "YBCO was the first material found to become superconducting above 77 K, the boiling point of liquid nitrogen, whereas the majority of other superconductors require more expensive cryogens.",
+     "Nonetheless, YBCO and its many related materials have yet to displace superconductors requiring liquid helium for cooling."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Yttrium barium copper oxide|YBCO]]\n|Cuprate\n|95"
+   ]
+  },
+  {
+   "Key": "eubco",
+   "Name": "EuBCO",
+   "Formula": "EuBa₂Cu₃O₇",
+   "Family": "cuprate",
+   "Kelvin": "93",
+   "Of": [
+    "Eu1Ba2Cu3O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|EuBCO\n|Cuprate\n|93"
+   ]
+  },
+  {
+   "Key": "gdbco",
+   "Name": "GdBCO",
+   "Formula": "GdBa₂Cu₃O₇",
+   "Family": "cuprate",
+   "Kelvin": "91",
+   "Of": [
+    "Gd1Ba2Cu3O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|GdBCO\n|Cuprate\n|91"
+   ]
+  },
+  {
+   "Key": "hbcco",
+   "Name": "HBCCO",
+   "Formula": "HgBa₂Ca₂Cu₃O₈",
+   "Family": "cuprate",
+   "Kelvin": "135",
+   "Of": [
+    "Hg1Ba2Ca2Cu3O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "| HBCCO\n|Cuprate\n| 135"
+   ]
+  },
+  {
+   "Key": "samarium-iron-arsenide",
+   "Name": "Samarium iron arsenide",
+   "Formula": "SmFeAs(O,F)",
+   "Family": "iron",
+   "Kelvin": "55",
+   "Of": [
+    "Sm1Fe1As1O*F*"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "| SmFeAs(O,F)\n|Iron-based\n| 55"
+   ]
+  },
+  {
+   "Key": "cerium-iron-arsenide",
+   "Name": "Cerium iron arsenide",
+   "Formula": "CeFeAs(O,F)",
+   "Family": "iron",
+   "Kelvin": "41",
+   "Of": [
+    "Ce1Fe1As1O*F*"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "| CeFeAs(O,F)\n|Iron-based\n| 41"
+   ]
+  },
+  {
+   "Key": "lanthanum-iron-arsenide",
+   "Name": "Lanthanum iron arsenide",
+   "Formula": "LaFeAs(O,F)",
+   "Family": "iron",
+   "Kelvin": "26",
+   "Of": [
+    "La1Fe1As1O*F*"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "| LaFeAs(O,F)\n|Iron-based\n| 26"
+   ]
+  },
+  {
+   "Key": "lanthanum-iron-silicide",
+   "Name": "Lanthanum iron silicide",
+   "Formula": "LaFeSiH",
+   "Family": "iron",
+   "Kelvin": "11",
+   "Of": [
+    "La1Fe1Si1H1"
+   ],
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|LaFeSiH\n|Iron-based\n|11"
+   ]
+  },
+  {
+   "Key": "lanthanum-iron-phosphide",
+   "Name": "Lanthanum iron phosphide",
+   "Formula": "LaFePO",
+   "Family": "iron",
+   "Kelvin": "4",
+   "Of": [
+    "La1Fe1P1O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "| LaFePO\n|Iron-based\n| 4"
+   ]
+  },
+  {
+   "Key": "iron-selenide-film",
+   "Name": "Iron selenide on a titanate",
+   "Formula": "FeSe:SrTiO₃",
+   "Family": "iron",
+   "Kelvin": "60 to 100",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "| [[Iron(II) selenide|FeSe:SrTiO<sub>3</sub>]]\n|Iron-based\n| 60-100"
+   ]
+  },
+  {
+   "Key": "barium-potassium-iron-arsenide",
+   "Name": "Barium iron arsenide",
+   "Formula": "(Ba,K)Fe₂As₂",
+   "Family": "iron",
+   "Kelvin": "38",
+   "Of": [
+    "Ba*K*Fe2As2"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "| (Ba,K)Fe2As2\n|Iron-based\n| 38"
+   ]
+  },
+  {
+   "Key": "sodium-iron-arsenide",
+   "Name": "Sodium iron arsenide",
+   "Formula": "NaFeAs",
+   "Family": "iron",
+   "Kelvin": "20",
+   "Of": [
+    "Na1Fe1As1"
+   ],
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "| NaFeAs\n|Iron-based\n| 20"
+   ]
+  },
+  {
+   "Key": "lanthanum-nickelate",
+   "Name": "Lanthanum nickelate",
+   "Formula": "La₃Ni₂O₇",
+   "Family": "other",
+   "Kelvin": "80",
+   "Pressure": "over 14 GPa",
+   "Words": {
+    "Article": "Superconductivity",
+    "Revision": 1390699964,
+    "Sentences": [
+     "Superconductivity is a set of physical properties observed in superconductors: materials where electrical resistance is exactly zero and magnetic fields are expelled from the material.",
+     "Unlike an ordinary metallic conductor, whose resistance decreases gradually as its temperature is lowered, even down to near absolute zero, a superconductor has a characteristic critical temperature below which the resistance drops abruptly to zero."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|La<sub>3</sub>Ni<sub>2</sub>O<sub>7</sub>\n|Oxonickelate\n|80 (>14 GPa)"
+   ]
+  },
+  {
+   "Key": "sulfur-hydride",
+   "Name": "Sulfur hydride",
+   "Formula": "H₃S",
+   "Family": "hydride",
+   "Kelvin": "203",
+   "Pressure": "at 155 GPa",
+   "Of": [
+    "H3S1",
+    "H2S1"
+   ],
+   "Loose": "as H₃S or H₂S",
+   "Words": {
+    "Article": "Hydrogen sulfide",
+    "Revision": 1391693407,
+    "Sentences": [
+     "If hydrogen sulfide is pressurized at higher temperatures, then cooled, the critical temperature reaches 203 K (−70 °C), which was the highest accepted superconducting critical temperature until the discovery of lanthanum decahydride in 2019."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Hydrogen sulfide|H<sub>3</sub>S]] \n|Polyhydride\n|203 (155 GPa)"
+   ]
+  },
+  {
+   "Key": "lanthanum-decahydride",
+   "Name": "Lanthanum decahydride",
+   "Formula": "LaH₁₀",
+   "Family": "hydride",
+   "Kelvin": "250",
+   "Pressure": "at 150 GPa",
+   "Of": [
+    "La1H10"
+   ],
+   "Words": {
+    "Article": "Lanthanum decahydride",
+    "Revision": 1368882953,
+    "Sentences": [
+     "It was the first metal superhydride to be theoretically predicted, synthesized, and experimentally confirmed to superconduct at near room-temperatures.",
+     "The compound exhibits a Meissner effect below the superconducting transition temperature."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|[[Lanthanum decahydride|{{chem2|LaH10}}]]\n|Polyhydride\n|250 (150 GPa)"
+   ]
+  },
+  {
+   "Key": "calcium-hexahydride",
+   "Name": "Calcium hexahydride",
+   "Formula": "CaH₆",
+   "Family": "hydride",
+   "Kelvin": "215",
+   "Pressure": "at 172 GPa",
+   "Words": {
+    "Article": "Superconductivity",
+    "Revision": 1390699964,
+    "Sentences": [
+     "Superconductivity is a set of physical properties observed in superconductors: materials where electrical resistance is exactly zero and magnetic fields are expelled from the material.",
+     "Unlike an ordinary metallic conductor, whose resistance decreases gradually as its temperature is lowered, even down to near absolute zero, a superconductor has a characteristic critical temperature below which the resistance drops abruptly to zero."
+    ]
+   },
+   "Page": "List of superconductors",
+   "Says": [
+    "|{{chem2|CaH6}}\n|Polyhydride\n|215 (172 GPa)"
+   ]
+  },
+  {
+   "Key": "hbcco-quenched",
+   "Name": "HBCCO, pressure quenched",
+   "Formula": "HgBa₂Ca₂Cu₃O₈",
+   "Family": "cuprate",
+   "Kelvin": "151",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "High-temperature superconductivity",
+   "Says": [
+    "| 151\n| −122\n|  \n| HgBa<sub>2</sub>Ca<sub>2</sub>Cu<sub>3</sub>O<sub>8+δ</sub>"
+   ]
+  },
+  {
+   "Key": "lanthanum-scandium-hydride",
+   "Name": "Lanthanum scandium hydride",
+   "Formula": "LaSc₂H₂₄",
+   "Family": "hydride",
+   "Kelvin": "270",
+   "Pressure": "at 195 to 268 GPa",
+   "Words": {
+    "Article": "Superconductivity",
+    "Revision": 1390699964,
+    "Sentences": [
+     "Superconductivity is a set of physical properties observed in superconductors: materials where electrical resistance is exactly zero and magnetic fields are expelled from the material.",
+     "Unlike an ordinary metallic conductor, whose resistance decreases gradually as its temperature is lowered, even down to near absolute zero, a superconductor has a characteristic critical temperature below which the resistance drops abruptly to zero."
+    ]
+   },
+   "Page": "High-temperature superconductivity",
+   "Says": [
+    "| 270\n| −3\n| 195-268 [[GPa]]\n| LaSc<sub>2</sub>H<sub>24</sub>"
+   ]
+  },
+  {
+   "Key": "bi-2201",
+   "Name": "Bi-2201",
+   "Formula": "Bi₂Sr₂CuO₆",
+   "Family": "cuprate",
+   "Kelvin": "20",
+   "Of": [
+    "Bi2Sr2Cu1O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Bismuth strontium calcium copper oxide",
+    "Revision": 1379057059,
+    "Sentences": [
+     "Discovered as a general class in 1988, BSCCO was the first high-temperature superconductor which did not contain a rare-earth element.",
+     "BSCCO was the first HTS material to be used for making practical superconducting wires."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Bi-2201\n|Bi<sub>2</sub>Sr<sub>2</sub>CuO<sub>6</sub>\n|20\n"
+   ]
+  },
+  {
+   "Key": "bi-2212",
+   "Name": "Bi-2212",
+   "Formula": "Bi₂Sr₂CaCu₂O₈",
+   "Family": "cuprate",
+   "Kelvin": "85",
+   "Of": [
+    "Bi2Sr2Ca1Cu2O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Bismuth strontium calcium copper oxide",
+    "Revision": 1379057059,
+    "Sentences": [
+     "Discovered as a general class in 1988, BSCCO was the first high-temperature superconductor which did not contain a rare-earth element.",
+     "BSCCO was the first HTS material to be used for making practical superconducting wires."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Bi-2212\n|Bi<sub>2</sub>Sr<sub>2</sub>CaCu<sub>2</sub>O<sub>8</sub>\n|85\n"
+   ]
+  },
+  {
+   "Key": "bi-2223",
+   "Name": "Bi-2223",
+   "Formula": "Bi₂Sr₂Ca₂Cu₃O₁₀",
+   "Family": "cuprate",
+   "Kelvin": "110",
+   "Of": [
+    "Bi2Sr2Ca2Cu3O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Bismuth strontium calcium copper oxide",
+    "Revision": 1379057059,
+    "Sentences": [
+     "Discovered as a general class in 1988, BSCCO was the first high-temperature superconductor which did not contain a rare-earth element.",
+     "BSCCO was the first HTS material to be used for making practical superconducting wires."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Bi-2223\n|Bi<sub>2</sub>Sr<sub>2</sub>Ca<sub>2</sub>Cu<sub>3</sub>O<sub>10</sub>\n|110\n"
+   ]
+  },
+  {
+   "Key": "tl-2201",
+   "Name": "Tl-2201",
+   "Formula": "Tl₂Ba₂CuO₆",
+   "Family": "cuprate",
+   "Kelvin": "80",
+   "Of": [
+    "Tl2Ba2Cu1O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Tl-2201\n|Tl<sub>2</sub>Ba<sub>2</sub>CuO<sub>6</sub>\n|80\n"
+   ]
+  },
+  {
+   "Key": "tl-2212",
+   "Name": "Tl-2212",
+   "Formula": "Tl₂Ba₂CaCu₂O₈",
+   "Family": "cuprate",
+   "Kelvin": "108",
+   "Of": [
+    "Tl2Ba2Ca1Cu2O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Tl-2212\n|Tl<sub>2</sub>Ba<sub>2</sub>CaCu<sub>2</sub>O<sub>8</sub>\n|108\n"
+   ]
+  },
+  {
+   "Key": "tl-2223",
+   "Name": "Tl-2223",
+   "Formula": "Tl₂Ba₂Ca₂Cu₃O₁₀",
+   "Family": "cuprate",
+   "Kelvin": "125",
+   "Of": [
+    "Tl2Ba2Ca2Cu3O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Tl-2223\n|Tl<sub>2</sub>Ba<sub>2</sub>Ca<sub>2</sub>Cu<sub>3</sub>O<sub>10</sub>\n|125\n"
+   ]
+  },
+  {
+   "Key": "tl-1234",
+   "Name": "Tl-1234",
+   "Formula": "TlBa₂Ca₃Cu₄O₁₁",
+   "Family": "cuprate",
+   "Kelvin": "122",
+   "Of": [
+    "Tl1Ba2Ca3Cu4O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Tl-1234\n|TlBa<sub>2</sub>Ca<sub>3</sub>Cu<sub>4</sub>O<sub>11</sub>\n|122\n"
+   ]
+  },
+  {
+   "Key": "hg-1201",
+   "Name": "Hg-1201",
+   "Formula": "HgBa₂CuO₄",
+   "Family": "cuprate",
+   "Kelvin": "94",
+   "Of": [
+    "Hg1Ba2Cu1O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Hg-1201\n|HgBa<sub>2</sub>CuO<sub>4</sub>\n|94\n"
+   ]
+  },
+  {
+   "Key": "hg-1212",
+   "Name": "Hg-1212",
+   "Formula": "HgBa₂CaCu₂O₆",
+   "Family": "cuprate",
+   "Kelvin": "128",
+   "Of": [
+    "Hg1Ba2Ca1Cu2O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Cuprate superconductor",
+    "Revision": 1384869159,
+    "Sentences": [
+     "At ambient pressure, cuprate superconductors are the highest temperature superconductors known.",
+     "The cuprate superconductors adopt a perovskite structure."
+    ]
+   },
+   "Page": "Cuprate superconductor",
+   "Says": [
+    "|Hg-1212\n|HgBa<sub>2</sub>CaCu<sub>2</sub>O<sub>6</sub>\n|128\n"
+   ]
+  },
+  {
+   "Key": "neodymium-iron-arsenide",
+   "Name": "Neodymium iron arsenide",
+   "Formula": "NdFeAs(O,F)",
+   "Family": "iron",
+   "Kelvin": "52",
+   "Of": [
+    "Nd1Fe1As1O*F*"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "Iron-based superconductor",
+   "Says": [
+    "| NdFeAsO<sub>0.89</sub>F<sub>0.11</sub> \n| 52"
+   ]
+  },
+  {
+   "Key": "praseodymium-iron-arsenide",
+   "Name": "Praseodymium iron arsenide",
+   "Formula": "PrFeAs(O,F)",
+   "Family": "iron",
+   "Kelvin": "52",
+   "Of": [
+    "Pr1Fe1As1O*F*"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "Iron-based superconductor",
+   "Says": [
+    "| PrFeAsO<sub>0.89</sub>F<sub>0.11</sub>\n| 52"
+   ]
+  },
+  {
+   "Key": "gadolinium-iron-arsenide",
+   "Name": "Gadolinium iron arsenide",
+   "Formula": "GdFeAsO",
+   "Family": "iron",
+   "Kelvin": "53.5",
+   "Of": [
+    "Gd1Fe1As1O*"
+   ],
+   "Loose": "with any oxygen",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "Iron-based superconductor",
+   "Says": [
+    "| GdFeAsO<sub>0.85</sub>\n| 53.5"
+   ]
+  },
+  {
+   "Key": "strontium-samarium-iron-arsenide",
+   "Name": "Strontium iron arsenide",
+   "Formula": "Sr₀.₅Sm₀.₅FeAsF",
+   "Family": "iron",
+   "Kelvin": "56",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "Iron-based superconductor",
+   "Says": [
+    "| Sr<sub>0.5</sub>Sm<sub>0.5</sub>FeAsF\n| 56"
+   ]
+  },
+  {
+   "Key": "barium-cobalt-iron-arsenide",
+   "Name": "Barium iron arsenide, cobalt",
+   "Formula": "BaFe₁.₈Co₀.₂As₂",
+   "Family": "iron",
+   "Kelvin": "25.3",
+   "Of": [
+    "Ba1Fe*Co*As2"
+   ],
+   "Loose": "of any make-up",
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "Iron-based superconductor",
+   "Says": [
+    "| BaFe<sub>1.8</sub>Co<sub>0.2</sub>As<sub>2</sub>\n| 25.3"
+   ]
+  },
+  {
+   "Key": "lithium-iron-arsenide",
+   "Name": "Lithium iron arsenide",
+   "Formula": "LiFeAs",
+   "Family": "iron",
+   "Kelvin": "18",
+   "Of": [
+    "Li1Fe1As1"
+   ],
+   "Words": {
+    "Article": "Iron-based superconductor",
+    "Revision": 1392799116,
+    "Sentences": [
+     "Iron-based superconductors (FeSC) are iron-containing chemical compounds whose superconducting properties were discovered in 2006.",
+     "The crystal structure of these compounds displays conducting layers of iron and a pnictogen (typically arsenic (As) and phosphorus (P)) separated by a charge-reservoir block."
+    ]
+   },
+   "Page": "Iron-based superconductor",
+   "Says": [
+    "| LiFeAs \n| 18"
+   ]
+  },
+  {
+   "Key": "carbonaceous-sulfur-hydride",
+   "Name": "Carbonaceous sulfur hydride",
+   "Formula": "C-S-H",
+   "Family": "hydride",
+   "Kelvin": "288",
+   "Pressure": "at 267 GPa",
+   "Retracted": 2020,
+   "Of": [
+    "C1S1"
+   ],
+   "Words": {
+    "Article": "Carbonaceous sulfur hydride",
+    "Revision": 1382720635,
+    "Sentences": [
+     "It was reported to have a superconducting transition temperature of 15 °C (59 °F) at a pressure of 267 GPa (38.7 million psi), which would have made it the highest-temperature superconductor discovered.",
+     "The paper faced criticism due to its non-standard data analysis calling into question its conclusions, and in September 2022 it was retracted by Nature."
+    ]
+   },
+   "Page": "Room-temperature superconductor",
+   "Says": [
+    "In October 2020, they reported room-temperature superconductivity at 288&nbsp;K (at 15&nbsp;°C) in a [[carbonaceous sulfur hydride]] at 267&nbsp;GPa",
+    "This was retracted in 2022"
+   ]
+  },
+  {
+   "Key": "lutetium-hydride",
+   "Name": "Lutetium hydride",
+   "Formula": "Lu-N-H",
+   "Family": "hydride",
+   "Kelvin": "294",
+   "Pressure": "at 1 GPa",
+   "Retracted": 2023,
+   "Of": [
+    "Lu1H1"
+   ],
+   "Words": {
+    "Article": "Room-temperature superconductor",
+    "Revision": 1387747950,
+    "Sentences": [
+     "A room-temperature superconductor is a hypothetical material capable of displaying superconductivity above 0 °C (273 K; 32 °F), operating temperatures which are commonly encountered in everyday settings.",
+     "The lutetium hydride paper was also retracted."
+    ]
+   },
+   "Page": "Room-temperature superconductor",
+   "Says": [
+    "In 2023 he reported superconductivity at 294&nbsp;K and 1&nbsp;GPa in nitrogen-doped [[Lutetium hydride nitride|lutetium hydride]]",
+    "The lutetium hydride paper was also retracted"
+   ]
+  }
+ ]
+}

@@ -31,8 +31,18 @@ func tileView(of application.Solid) view {
 // Material draws one material's page (FR-081 to FR-083). says is what came of
 // asking for its article, empty for nothing.
 func (p *Painter) Material(h application.Head, of application.MaterialPage, says string) Drawn {
-	const inside, foot, captionUp, step, structureStep = 30, 90, 26, 44, 74
 	s, at := p.head(h), p.g.Material
+	s.matter(of)
+	s.press(at.Strip.Buttons[0], CompareMaterial, 1, "Compare")
+	s.press(at.Strip.Buttons[1], Everything, 0, everyFigure, "All figures")
+	s.read(at.Strip.Buttons[2], says)
+	return s.foot(h)
+}
+
+// matter draws all of a material's page but its buttons.
+func (s *sheet) matter(of application.MaterialPage) {
+	const inside, foot, captionUp, step, structureStep = 30, 90, 26, 44, 74
+	at := s.g.Material
 	s.heading(at.Name, of.Name, of.Formula)
 	s.passage(of.Words, image.Pt(at.Name.X, at.WordsY), at.Name.Room, at.Lines)
 	if !of.Drawn {
@@ -71,10 +81,6 @@ func (p *Painter) Material(h application.Head, of application.MaterialPage, says
 		s.label(of.Lacks, at.Lacks, at.Rows.Room, layout.LeastPx, sans, start)
 	}
 	s.steps(at.Strip, of.Place, of.Earlier, of.Later)
-	s.press(at.Strip.Buttons[0], CompareMaterial, 1, "Compare")
-	s.press(at.Strip.Buttons[1], Everything, 0, everyFigure, "All figures")
-	s.read(at.Strip.Buttons[2], says)
-	return s.foot(h)
 }
 
 // Solids draws two materials side by side (FR-082).

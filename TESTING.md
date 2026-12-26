@@ -19,8 +19,9 @@ it.
 
 On macOS and Linux, `./test.sh` runs the same gate through `gate.sh`.
 
-`test.ps1` runs the shared module's `gate.ps1` over this tree. It runs these in
-order, stopping at the first failure:
+`test.ps1` runs the shared module's `gate.ps1` over this tree. The formatting is checked
+first and stops it; the rest run at the same time, each told in this order. Any
+failure fails the gate:
 
 1. `gofmt -l` over `cmd`, `internal`, `testkit` and `tests`: nothing may be
    listed.
@@ -50,6 +51,8 @@ cell of the table with its group, block and shells; a property's bands hold equa
 numbers; a half-life has its band; a decay leaves what it should; a quarter is left
 after two half-lives. Water's figures agree with the check values its authors print and every
 substance boils where its paper says; each structure has the joins and distances it should.
+Hydrogen's lines come out where they are measured; the edges between phases agree with the
+tables their sources print, join where they should and are solid only where a source gives them.
 
 `internal/application`: every way each page changes, its words and what it saves; every
 mark of the source ("more than", "about") is in words on every nuclide; a value the
@@ -81,9 +84,11 @@ and is there after a restart. It counts the requests: none before an article is 
 3,386 nuclides with the region round them, their figures and what they become, the towers together, each of the 118 on its own,
 the chart, the lists, every substance with its states, figures and paths, every material with its
 figures, the families with their rankings and the notes, in both layouts: nothing may be cut.
+So with phase 3: every superconductor, spectrum, crystal, molecule and extreme phase with
+their lists.
 Of the substances drawn by one rule only some of the places on the diagram are taken. The font must hold every letter.
 
-`cmd/screenshot` compares 49 screens in both layouts with their golden images.
+`cmd/screenshot` compares 91 screens in both layouts with their golden images.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

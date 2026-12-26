@@ -18,7 +18,16 @@ The others are [one element](cmd/screenshot/testdata/inkmatter-element-landscape
 [the materials](cmd/screenshot/testdata/inkmatter-materials-landscape.png),
 [semiconductors by band gap](cmd/screenshot/testdata/inkmatter-materials-ranked-landscape.png),
 [one material](cmd/screenshot/testdata/inkmatter-material-landscape.png),
-[what uranium-238 becomes](cmd/screenshot/testdata/inkmatter-nuclide-chain-landscape.png) and
+[what uranium-238 becomes](cmd/screenshot/testdata/inkmatter-nuclide-chain-landscape.png),
+[the superconductors](cmd/screenshot/testdata/inkmatter-superconductors-landscape.png),
+[their reports by year](cmd/screenshot/testdata/inkmatter-superconductor-years-landscape.png),
+[the light each element gives](cmd/screenshot/testdata/inkmatter-spectra-landscape.png),
+[calcium's lines](cmd/screenshot/testdata/inkmatter-spectrum-landscape.png),
+[carbon's forms](cmd/screenshot/testdata/inkmatter-crystals-beside-landscape.png),
+[the magnets](cmd/screenshot/testdata/inkmatter-magnets-landscape.png),
+[the phases of ice](cmd/screenshot/testdata/inkmatter-extremes-ice-landscape.png),
+[the molecules](cmd/screenshot/testdata/inkmatter-molecules-landscape.png),
+[caffeine](cmd/screenshot/testdata/inkmatter-molecule-landscape.png) and
 [a page of notes](cmd/screenshot/testdata/inkmatter-notes-landscape.png).*
 
 Explore the fundamental properties of matter: an atlas for the reMarkable Paper
@@ -66,10 +75,21 @@ likes to wander through chemistry and physics.
   with their figures and the conditions they hold under. The atoms of 101 are drawn from two
   sides; the others say that their structure was not checked. Rank a family by a figure such
   as density or band gap; put two side by side.
-- **Notes by hand:** write with the marker about any element, nuclide, substance or
-  material: nine pens, a highlighter's colours, layers, undo and a selection to move or copy.
-- **Find** an element, nuclide, substance or material by name, symbol or number: "iron", "Fe", "26",
-  "carbon-14" or "14C".
+- **Superconductors:** 111 by the temperature below which their resistance is gone, whole or by
+  family, with 26,171 reports drawn by year. A claim that was retracted says so.
+- **Spectra:** the lines of light 76 elements give, their brightness where it is known and every
+  line held. Type a wavelength to see which elements have a line there.
+- **Crystals:** nine recipes that make several crystals, such as diamond and graphite, side by
+  side. The atoms of 24 of their 26 forms are drawn; the other two say why not.
+- **Electromagnetism:** how much 110 materials resist, from silver to PTFE; how warm the
+  magnetic order of 43 lasts.
+- **Extreme phases:** the ices, superfluid helium, diamond and graphite and the forms of silica by
+  temperature and pressure. A dashed edge is only a sketch; where sources differ, each is drawn.
+- **Molecules:** 170 in 13 families, from water to penicillin, each with its shape from two
+  sides, its structural formula and the lengths of its joins.
+- **Notes by hand:** write with the marker about any one thing in the atlas: nine pens, a highlighter's colours, layers, undo and a selection to move or copy.
+- **Find** anything in the atlas by name, symbol or number: "iron", "Fe", "26", "carbon-14",
+  "14C" or "caffeine".
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.
 - **Bookmarks** keep a page to come back to.
@@ -83,10 +103,6 @@ It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
 this page, as Wikipedia asks.
 
-Six more subjects are planned: superconductivity, spectroscopy, crystals, electronic and
-magnetic materials, advanced phases and molecules.
-[REQUIREMENTS.md](REQUIREMENTS.md) lists them.
-
 ## Built with
 
 | Part | With |
@@ -97,6 +113,12 @@ magnetic materials, advanced phases and molecules.
 | Nuclides | the International Atomic Energy Agency's [LiveChart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) |
 | Phases | the published equation of state of each substance, with [CoolProp](https://github.com/CoolProp/CoolProp)'s coefficients; IAPWS's borders of ice |
 | Materials | Wikipedia's articles and data boxes; three structures from the [Crystallography Open Database](https://www.crystallography.net/cod/) |
+| Superconductors | the [SuperCon Datasheet](https://doi.org/10.48505/nims.4487) of Japan's National Institute for Materials Science; Wikipedia's list |
+| Spectra | the published tables of the United States National Bureau of Standards; hydrogen worked out |
+| Crystals | the Crystallography Open Database; Wikipedia's data boxes |
+| Electromagnetism | Wikipedia's tables |
+| Extreme phases | IAPWS, the National Bureau of Standards and the papers About these figures names |
+| Molecules | shapes and drawings by [PubChem](https://pubchem.ncbi.nlm.nih.gov), of the National Library of Medicine; Wikipedia's data boxes |
 | Words and articles | Wikipedia's own sentences; its MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 

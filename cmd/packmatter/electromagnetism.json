@@ -1,0 +1,871 @@
+{
+ "Pages": {
+  "Electrical resistivity and conductivity": 1390969490,
+  "Curie temperature": 1371456543,
+  "Ferromagnetism": 1370566879,
+  "Ferrimagnetism": 1385327484
+ },
+ "Conductors": [
+  {
+   "Name": "Copper, annealed",
+   "Formula": "Cu",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Annealing (metallurgy)|Annealed]] [[copper]]",
+    "| data-sort-value=\"0.0000000172\"|{{val|1.72|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Brass, 5% zinc",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Brass|Brass (5% Zn)]]\n| data-sort-value=\"0.00000003\"|{{val|3.00|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Brass, 30% zinc",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Brass|Brass (30% Zn)]]\n| data-sort-value=\"0.0000000599\"|{{val|5.99|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Phosphor bronze",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Phosphor bronze|Phosphor Bronze (0.2% P / 5% Sn)]]\n| data-sort-value=\"0.000000112\"|{{val|11.2|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Carbon steel",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Carbon steel]] (1010)\n| data-sort-value=\"0.000000143\"|{{val|14.3|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Galinstan",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Galinstan]]\n| data-sort-value=\"28.9E-8\"|{{val|28.9|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Electrical steel",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | Grain oriented [[electrical steel]]\n| data-sort-value=\"0.000000460\"|{{val|46.0|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Manganin",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Manganin]]\n| data-sort-value=\"0.000000482\"|{{val|48.2|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Constantan",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Constantan]]\n| data-sort-value=\"0.000000490\"|{{val|49.0|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Stainless steel",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Stainless steel]]",
+    "| data-sort-value=\"0.000000690\"|{{val|69.0|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Nichrome",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Nichrome]]‡",
+    "| data-sort-value=\"0.0000011\"|{{val|110|e=-8}}"
+   ]
+  },
+  {
+   "Name": "Graphite across its layers",
+   "Formula": "C",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Graphite|Carbon (graphite)]]<br>perpendicular to basal plane\n| data-sort-value=\"3E-3\"|{{val|3.0|e=-3}}"
+   ]
+  },
+  {
+   "Name": "Amorphous carbon",
+   "Formula": "C",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Amorphous carbon|Carbon (amorphous)]]\n| data-sort-value=\"5E-4\"|{{val|0.5|e=-3}} to {{val|0.8|e=-3}}"
+   ]
+  },
+  {
+   "Name": "Gallium arsenide",
+   "Formula": "GaAs",
+   "Material": "gallium-arsenide",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[GaAs]]\n| data-sort-value=\"0.001\"|{{val|e=-3}} to {{val|e=8}}"
+   ]
+  },
+  {
+   "Name": "Sea water",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Sea water]]",
+    "| data-sort-value=\"2E-1\" |{{val|2.1|e=-1}}"
+   ]
+  },
+  {
+   "Name": "Swimming pool water",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | Swimming pool water‡",
+    "| data-sort-value=\"4E-1\" |{{val|3.3|e=-1}} to {{val|4.0|e=-1}}"
+   ]
+  },
+  {
+   "Name": "Drinking water",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Drinking water]]",
+    "| data-sort-value=\"2E1\"|{{val|2|e=1}} to {{val|2|e=3}}"
+   ]
+  },
+  {
+   "Name": "Bone",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Bone]]\n| data-sort-value=\"1.66E2\"|{{val|1.66|e=2}}"
+   ]
+  },
+  {
+   "Name": "Wood, damp",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Wood]] (damp)\n| data-sort-value=\"1E3\"|{{val|e=3}} to {{val|e=4}}"
+   ]
+  },
+  {
+   "Name": "Deionised water",
+   "Formula": "H₂O",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Deionised water]]‡",
+    "| data-sort-value=\"1.8E5\"|{{val|1.8|e=5}}"
+   ]
+  },
+  {
+   "Name": "Ultrapure water",
+   "Formula": "H₂O",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Ultrapure water#Conductivity/resistivity|Ultrapure water]]\n| data-sort-value=\"1.82E5\"|{{val|1.82|e=5}}"
+   ]
+  },
+  {
+   "Name": "Glass",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Glass]]\n| data-sort-value=\"1E11\"|{{val|e=11}} to {{val|e=15}}"
+   ]
+  },
+  {
+   "Name": "Hard rubber",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Hard rubber]]‡\n| data-sort-value=\"1E13\"|{{val|e=13}}"
+   ]
+  },
+  {
+   "Name": "Air",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Air]]\n| data-sort-value=\"1E9\"|{{val|e=9}} to {{val|e=15}}"
+   ]
+  },
+  {
+   "Name": "Wood, oven dry",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | Wood (oven dry)\n| data-sort-value=\"1E14\"|{{val|e=14}} to {{val|e=16}}"
+   ]
+  },
+  {
+   "Name": "Fused quartz",
+   "Formula": "SiO₂",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Fused quartz]]\n| data-sort-value=\"7.5E17\"|{{val|7.5|e=17}}"
+   ]
+  },
+  {
+   "Name": "PET",
+   "Formula": "",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[Polyethylene terephthalate|PET]]\n| data-sort-value=\"1E21\"|{{val|e=21}}"
+   ]
+  },
+  {
+   "Name": "PTFE",
+   "Formula": "(C₂F₄)ₙ",
+   "Material": "polytetrafluoroethylene",
+   "Page": "Electrical resistivity and conductivity",
+   "Says": [
+    "! scope=\"row\" | [[PTFE]] (teflon)\n| data-sort-value=\"1E23\"|{{val|e=23}} to {{val|e=25}}"
+   ]
+  }
+ ],
+ "Magnets": [
+  {
+   "Name": "Cobalt",
+   "Formula": "Co",
+   "Material": "cobalt",
+   "Lasts": "1388",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Cobalt|Co]]\n| 1388"
+   ]
+  },
+  {
+   "Name": "Iron(III) oxide",
+   "Formula": "Fe₂O₃",
+   "Material": "iron-iii-oxide",
+   "Lasts": "948",
+   "Order": "ferri",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "| [[Iron(III) oxide|Fe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi|Ferrimagnetic material}}\n| 948"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Iron(III) oxide|Fe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi|Ferrimagnetic material}}\n| 948"
+   ]
+  },
+  {
+   "Name": "Nickel ferrite",
+   "Formula": "NiFe₂O₄",
+   "Lasts": "858",
+   "Order": "ferri",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "| [[Trevorite|NiOFe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi}}\n| 858"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Trevorite|NiOFe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi}}\n| 858"
+   ]
+  },
+  {
+   "Name": "Copper ferrite",
+   "Formula": "CuFe₂O₄",
+   "Lasts": "728",
+   "Order": "ferri",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "| [[Cuprospinel|CuOFe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi}}\n| 728"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Cuprospinel|CuOFe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi}}\n| 728"
+   ]
+  },
+  {
+   "Name": "Magnesium ferrite",
+   "Formula": "MgFe₂O₄",
+   "Lasts": "713",
+   "Order": "ferri",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "| [[Magnesioferrite|MgOFe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi}}\n| 713"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Magnesioferrite|MgOFe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi}}\n| 713"
+   ]
+  },
+  {
+   "Name": "Manganese bismuthide",
+   "Formula": "MnBi",
+   "Lasts": "630",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Bismanol|MnBi]]\n| 630"
+   ]
+  },
+  {
+   "Name": "Nickel",
+   "Formula": "Ni",
+   "Material": "nickel",
+   "Lasts": "627",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Nickel|Ni]]\n| 627"
+   ]
+  },
+  {
+   "Name": "Neodymium magnet",
+   "Formula": "Nd₂Fe₁₄B",
+   "Lasts": "593",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[neodymium magnet|Nd<sub>2</sub>Fe<sub>14 </sub>B]] \n| 593"
+   ]
+  },
+  {
+   "Name": "Manganese antimonide",
+   "Formula": "MnSb",
+   "Lasts": "587",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| Mn[[Antimony|Sb]]\n| 587"
+   ]
+  },
+  {
+   "Name": "Manganese ferrite",
+   "Formula": "MnFe₂O₄",
+   "Lasts": "573",
+   "Order": "ferri",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "| [[Jacobsite|MnOFe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi}}\n| 573"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Jacobsite|MnOFe<sub>2</sub>O<sub>3</sub>]]{{efn|name=fi}}\n| 573"
+   ]
+  },
+  {
+   "Name": "Yttrium iron garnet",
+   "Formula": "Y₃Fe₅O₁₂",
+   "Lasts": "560",
+   "Order": "ferri",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "| [[Yttrium iron garnet|Y<sub>3</sub>Fe<sub>5</sub>O<sub>12</sub>]]{{efn|name=fi}}\n| 560"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Yttrium iron garnet|Y<sub>3</sub>Fe<sub>5</sub>O<sub>12</sub>]]{{efn|name=fi}}\n| 560"
+   ]
+  },
+  {
+   "Name": "Chromium(IV) oxide",
+   "Formula": "CrO₂",
+   "Material": "chromium-iv-oxide",
+   "Lasts": "386",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Chromium(IV) oxide|CrO<sub>2</sub>]]\n| 386"
+   ]
+  },
+  {
+   "Name": "Manganese arsenide",
+   "Formula": "MnAs",
+   "Lasts": "318",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Manganese arsenide|MnAs]]\n| 318"
+   ]
+  },
+  {
+   "Name": "Terbium",
+   "Formula": "Tb",
+   "Material": "terbium",
+   "Lasts": "219",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Terbium|Tb]]\n| 219"
+   ]
+  },
+  {
+   "Name": "Dysprosium",
+   "Formula": "Dy",
+   "Material": "dysprosium",
+   "Lasts": "88",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Dysprosium|Dy]]\n| 88"
+   ]
+  },
+  {
+   "Name": "Europium(II) oxide",
+   "Formula": "EuO",
+   "Lasts": "69",
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "Curie temperatures for some crystalline ferromagnetic and ferrimagnetic materials"
+    ]
+   },
+   "Page": "Ferromagnetism",
+   "Says": [
+    "| [[Europium(II) oxide|EuO]]\n| 69"
+   ]
+  },
+  {
+   "Name": "Manganese(II) oxide",
+   "Formula": "MnO",
+   "Material": "manganese-ii-oxide",
+   "Lasts": "116",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Manganese(II) oxide|MnO]]\n| 116"
+   ]
+  },
+  {
+   "Name": "Manganese(II) sulfide",
+   "Formula": "MnS",
+   "Lasts": "160",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Manganese(II) sulfide|MnS]]\n| 160"
+   ]
+  },
+  {
+   "Name": "Manganese(II) telluride",
+   "Formula": "MnTe",
+   "Lasts": "307",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Manganese(II) telluride|MnTe]]\n| 307"
+   ]
+  },
+  {
+   "Name": "Manganese(II) fluoride",
+   "Formula": "MnF₂",
+   "Lasts": "67",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Manganese(II) fluoride|MnF<sub>2</sub>]]\n| 67"
+   ]
+  },
+  {
+   "Name": "Iron(II) fluoride",
+   "Formula": "FeF₂",
+   "Lasts": "79",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Iron(II) fluoride|FeF<sub>2</sub>]]\n| 79"
+   ]
+  },
+  {
+   "Name": "Iron(II) chloride",
+   "Formula": "FeCl₂",
+   "Lasts": "24",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Iron(II) chloride|FeCl<sub>2</sub>]]\n| 24"
+   ]
+  },
+  {
+   "Name": "Iron(II) iodide",
+   "Formula": "FeI₂",
+   "Lasts": "9",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Iron(II) iodide|FeI<sub>2</sub>]]\n| 9"
+   ]
+  },
+  {
+   "Name": "Iron(II) oxide",
+   "Formula": "FeO",
+   "Material": "iron-ii-oxide",
+   "Lasts": "198",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Iron(II) oxide|FeO]]\n| 198"
+   ]
+  },
+  {
+   "Name": "Iron oxychloride",
+   "Formula": "FeOCl",
+   "Lasts": "80",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Iron oxychloride|FeOCl]]\n| 80"
+   ]
+  },
+  {
+   "Name": "Chromium(II) chloride",
+   "Formula": "CrCl₂",
+   "Lasts": "25",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Chromium(II) chloride|CrCl<sub>2</sub>]]\n| 25"
+   ]
+  },
+  {
+   "Name": "Chromium(II) iodide",
+   "Formula": "CrI₂",
+   "Lasts": "12",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Chromium(II) iodide|CrI<sub>2</sub>]]\n| 12"
+   ]
+  },
+  {
+   "Name": "Cobalt(II) oxide",
+   "Formula": "CoO",
+   "Material": "cobalt-ii-oxide",
+   "Lasts": "291",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Cobalt(II) oxide|CoO]]\n| 291"
+   ]
+  },
+  {
+   "Name": "Nickel(II) chloride",
+   "Formula": "NiCl₂",
+   "Lasts": "50",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Nickel(II) chloride|NiCl<sub>2</sub>]]\n| 50"
+   ]
+  },
+  {
+   "Name": "Nickel(II) iodide",
+   "Formula": "NiI₂",
+   "Lasts": "75",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Nickel(II) iodide|NiI<sub>2</sub>]]\n| 75"
+   ]
+  },
+  {
+   "Name": "Nickel(II) oxide",
+   "Formula": "NiO",
+   "Material": "nickel-ii-oxide",
+   "Lasts": "525",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Nickel(II) oxide|NiO]]\n| 525"
+   ]
+  },
+  {
+   "Name": "Potassium ferrite",
+   "Formula": "KFeO₂",
+   "Lasts": "983",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| KFeO<sub>2</sub>\n| 983"
+   ]
+  },
+  {
+   "Name": "Chromium",
+   "Formula": "Cr",
+   "Material": "chromium",
+   "Lasts": "308",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Chromium|Cr]]\n| 308"
+   ]
+  },
+  {
+   "Name": "Chromium(III) oxide",
+   "Formula": "Cr₂O₃",
+   "Material": "chromium-iii-oxide",
+   "Lasts": "307",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Chromium(III) oxide|Cr<sub>2</sub>O<sub>3</sub>]]\n| 307"
+   ]
+  },
+  {
+   "Name": "Neodymium germanide",
+   "Formula": "Nd₅Ge₃",
+   "Lasts": "50",
+   "Order": "antiferro",
+   "Kind": {
+    "Page": "Curie temperature",
+    "Says": [
+     "! Néel temperature ([[kelvin|K]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| Nd<sub>5</sub>Ge<sub>3</sub>\n|50"
+   ]
+  },
+  {
+   "Name": "Magnetite",
+   "Formula": "Fe₃O₄",
+   "Material": "magnetite",
+   "Lasts": "858",
+   "Order": "ferri",
+   "Kind": {
+    "Page": "Ferrimagnetism",
+    "Says": [
+     "[[magnetite]] (Fe<sub>3</sub>O<sub>4</sub>), is ferrimagnetic"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Iron(II,III) oxide]] (FeOFe<sub>2</sub>O<sub>3</sub>)\n| 858"
+   ]
+  },
+  {
+   "Name": "Alnico",
+   "Formula": "Al, Ni, Co",
+   "Lasts": "700 to 860",
+   "Celsius": true,
+   "Order": "ferro",
+   "Kind": {
+    "Page": "Ferromagnetism",
+    "Says": [
+     "made from hard ferromagnetic materials (such as [[alnico]])"
+    ]
+   },
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Alnico]]\n| {{convert|700|-|860|C|K|disp=number|comma=off}}"
+   ]
+  },
+  {
+   "Name": "Samarium-cobalt magnet",
+   "Formula": "Sm, Co",
+   "Lasts": "720 to 800",
+   "Celsius": true,
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Samarium–cobalt magnet]]s\n| {{convert|720|-|800|C|K|disp=number|comma=off}}"
+   ]
+  },
+  {
+   "Name": "Strontium ferrite",
+   "Formula": "Sr, Fe, O",
+   "Lasts": "450",
+   "Celsius": true,
+   "Page": "Curie temperature",
+   "Says": [
+    "| [[Strontium ferrite]]\n| {{convert|450|C|K|disp=number|comma=off}}"
+   ]
+  }
+ ]
+}

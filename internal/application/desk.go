@@ -9,11 +9,17 @@ import (
 	"remarkablepro-common/application/notebook"
 	"remarkablepro-common/domain/ink"
 
+	"inkmatter/internal/domain/crystals"
+	"inkmatter/internal/domain/electromagnetism"
 	"inkmatter/internal/domain/elements"
+	"inkmatter/internal/domain/extremes"
 	"inkmatter/internal/domain/fluids"
 	"inkmatter/internal/domain/materials"
+	"inkmatter/internal/domain/molecules"
 	"inkmatter/internal/domain/nuclides"
 	"inkmatter/internal/domain/passage"
+	"inkmatter/internal/domain/spectra"
+	"inkmatter/internal/domain/superconductors"
 )
 
 // Logger takes what went wrong.
@@ -46,6 +52,13 @@ type Sources struct {
 	Fluids    []fluids.Substance
 	Materials []materials.Material
 	Book      passage.Book
+
+	Superconductors  superconductors.Atlas
+	Spectra          spectra.Atlas
+	Crystals         crystals.Atlas
+	Electromagnetism electromagnetism.Atlas
+	Extremes         extremes.Atlas
+	Molecules        molecules.Atlas
 }
 
 // Desk is what is showing. Only the run loop uses it.
@@ -62,6 +75,7 @@ type Desk struct {
 	firmest [][2]float64 // the curve of how firmly nuclei are held
 	names   []string
 	named   []int // the row each name leads to
+	things  []Findable
 	// families are the places of each family's materials, by name.
 	families [materials.Families][]int
 	// diagrams are each worked out when first shown.
@@ -86,7 +100,8 @@ func Open(from Sources, store Store, books Notebooks, log Logger) *Desk {
 		notebooks: books, books: map[string]ink.Book{}, wrote: st.Written,
 	}
 	d.kit = notebook.NewKit(st.Tools, func(notebook.Tools) { d.save() }, log)
-	d.names, d.named = namesOf(from)
+	d.things = d.entered()
+	d.names, d.named = namesOf(from, d.things)
 	d.page = d.usable(Page{})
 	for _, m := range st.Bookmarks {
 		if m.Subject > Front && m.Subject < subjects {
@@ -111,6 +126,10 @@ func (d *Desk) Page() Page { return d.page }
 // Show goes to the page a subject opens on (FR-009).
 func (d *Desk) Show(s Subject) {
 	d.page.Subject = s
+	if t := d.topic(s); t != nil {
+		t.open()
+		return
+	}
 	d.page.Materials.View = AllMaterials
 	d.First()
 }
@@ -127,6 +146,10 @@ func (d *Desk) First() {
 		d.page.Phases.View = AllSubstances
 	case Materials:
 		d.page.Materials.first(d.Materials)
+	default:
+		if t := d.topic(d.page.Subject); t != nil {
+			t.first()
+		}
 	}
 }
 
@@ -158,6 +181,10 @@ func (d *Desk) Move(n int) {
 		}
 	case Materials:
 		d.moveMaterial(n)
+	default:
+		if t := d.topic(d.page.Subject); t != nil {
+			t.move(n)
+		}
 	}
 }
 
@@ -178,6 +205,9 @@ func (d *Desk) moveNuclide(n int) {
 // Article is the title of the article about what is showing; empty when there is
 // none.
 func (d *Desk) Article() string {
+	if t := d.topic(d.page.Subject); t != nil {
+		return t.article()
+	}
 	switch d.page.Subject {
 	case Elements:
 		return d.Book.Elements[d.chosen().Symbol].Article

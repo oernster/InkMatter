@@ -35,6 +35,15 @@ func front(boxes ...image.Rectangle) Front {
 	return f
 }
 
+// rows are boxes that fill r, so many in each row.
+func rows(r image.Rectangle, across ...int) (out []image.Rectangle) {
+	h := (r.Dy() - (len(across)-1)*between) / len(across)
+	for i, n := range across {
+		out = append(out, row(r.Min.X, r.Min.Y+i*(h+between), r.Dx(), h, n)...)
+	}
+	return out
+}
+
 // Cells is a periodic table: its corner, the size of a cell and the space over
 // the two rows beneath it.
 type Cells struct {
@@ -231,7 +240,7 @@ func (r *Region) arrows(middle, top int) {
 
 func landscape() Geometry {
 	g := base(surface.Landscape)
-	g.Front = front(grid(rect(40, 250, 2080, 1196), 2, 2, between)...)
+	g.Front = front(rows(rect(40, 250, 2080, 1196), 4, 3, 3)...)
 	g.Table = Table{
 		Cells: Cells{Left: 40, Top: 150, Wide: 2080.0 / elements.Columns, Tall: 96, Gap: 22, Number: 31, Symbol: 46, Low: 82}, KeyStep: 54, KeyPx: KeyPx,
 		Strip: Column{X: 40, TitleY: 1128, Room: 1020}, Buttons: buttons(1110, 1070, 1010, 100), Note: image.Pt(1110, 1348), NoteRoom: 1010,
@@ -274,7 +283,7 @@ func landscape() Geometry {
 func portrait() Geometry {
 	g := base(surface.Portrait)
 	const room = sideRoom
-	g.Front = front(grid(rect(40, 250, 1540, 1744), 2, 2, between)...)
+	g.Front = front(rows(rect(40, 250, 1540, 1744), 2, 2, 3, 3)...)
 	g.Table = Table{
 		Cells: Cells{Left: 40, Top: 150, Wide: 1540.0 / elements.Columns, Tall: 118, Gap: 22, Number: 31, Symbol: 40, Low: 109}, KeyStep: 64, KeyPx: AppNamePx,
 		Strip: Column{X: Side, TitleY: 1392, Room: room}, Buttons: buttons(Side, 1690, room, 100), Note: image.Pt(Side, 1274), NoteRoom: room,
