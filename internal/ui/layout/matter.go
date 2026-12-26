@@ -4,8 +4,6 @@ import (
 	"image"
 
 	"remarkablepro-common/ui/keys"
-
-	"inkmatter/internal/application"
 )
 
 // Strip is the arrows between the pages of a sort with the place between them
@@ -20,7 +18,12 @@ type Strip struct {
 func strip(wide bool, n int) Strip {
 	s := Strip{Earlier: rect(40, 1284, 150, 100), Later: rect(610, 1284, 150, 100), Place: image.Pt(400, 1350)}
 	if wide {
-		s.Buttons = row(810, 1284, 1310, 100, n)
+		// The last opens the article: what comes of asking stands in it.
+		const x, y, room, tall, reads, apart = 810, 1284, 1310, 100, 400, 24
+		s.Buttons = row(x, y, room, tall, n)
+		if s.Buttons[n-1].Dx() < reads {
+			s.Buttons = append(row(x, y, room-reads-apart, tall, n-1), rect(x+room-reads, y, reads, tall))
+		}
 		return s
 	}
 	s.Earlier, s.Later, s.Place = rect(Side, 1726, 130, 96), rect(480, 1726, 130, 96), image.Pt(335, 1790)
@@ -88,15 +91,6 @@ type Path struct {
 	UpWordsDown int // the name of the axis up the side, from the plot's top
 }
 
-// Shelves is the page of every material: Tiles by family, each under its name.
-type Shelves struct {
-	Names  []image.Point
-	Tiles  [][]image.Rectangle
-	NamePx int
-	Asks   image.Point
-	Room   int
-}
-
 // Material is one material's page. Views has it from a corner and square on.
 type Material struct {
 	Name          Column
@@ -137,11 +131,11 @@ const (
 
 func (g *Geometry) matterWide() {
 	const left, side, sideWide = 40, 1320, 800
-	g.Phases = Phases{Key: Column{X: left, Room: g.Room(), TitleY: 186}, Apart: 110, Hint: true, Tiles: grid(rect(left, 212, 2080, 1186), 3, 2, 20)}
+	g.Phases = Phases{Key: Column{X: left, Room: g.Room(), TitleY: 186}, Apart: 110, Hint: true, Tiles: grid(image.Rect(left, 212, left+2080, listFoot(g)), 3, 2, 20)}
 	g.Substance = Substance{
 		Name: Column{X: side, Room: sideWide, TitleY: underHead}, Plot: rect(170, 160, 1090, 1030), Band: rect(side, 246, sideWide, 84),
 		Boxes: Column{X: side, Room: sideWide, TitleY: 356}, One: Column{X: side, Room: sideWide, TitleY: 726}, Two: Column{X: side, Room: sideWide, TitleY: 716},
-		OneStep: 72, TwoStep: 72, OneNote: Column{X: side, Room: sideWide}, TwoNote: Column{X: side, Room: sideWide}, Lowest: 1264, Strip: strip(true, 2),
+		OneStep: 72, TwoStep: 72, OneNote: Column{X: side, Room: sideWide}, TwoNote: Column{X: side, Room: sideWide}, Lowest: 1264, Strip: strip(true, 3),
 	}
 	foot := row(left, 1284, 2080, 100, 2)
 	g.Setting = Setting{
@@ -154,11 +148,10 @@ func (g *Geometry) matterWide() {
 		Figures: grid(rect(side, 482, sideWide, 284), 2, 3, 16), FiguresPx: LabelPx, Rows: Column{X: side, Room: sideWide, TitleY: 846}, WarmRows: 536, Step: 74,
 		Note: Column{X: side, Room: sideWide}, NotePx: KeyPx, Lowest: 1264, Strip: strip(true, 2), UpWordsDown: 200,
 	}
-	g.Shelves = shelves(rect(left, 142, 2080, 1266), SmallPx)
 	g.Material = Material{
 		Name: Column{X: 1110, Room: 1010, TitleY: underHead}, WordsY: 290, Lines: 6, Views: [2]image.Rectangle{rect(left, drawingsTop, 505, 640), rect(left+525, drawingsTop, 505, 640)},
 		Structure: Column{X: left, Room: 1030, TitleY: 850}, Atoms: image.Pt(left, 1010), AtomsApart: true, Note: Column{X: left, Room: 1030, TitleY: 1076}, NoteLines: 4,
-		Rows: Column{X: 1110, Room: 1010, TitleY: 640}, RowStep: 84, Lacks: image.Pt(1110, 1252), RowsFoot: 1200, Strip: strip(true, 2),
+		Rows: Column{X: 1110, Room: 1010, TitleY: 640}, RowStep: 84, Lacks: image.Pt(1110, 1252), RowsFoot: 1200, Strip: strip(true, 3),
 	}
 	g.Solids = Solids{Left: left, Label: 500, Each: 790, Drawing: 330, Step: 84, WhyTall: 124, Buttons: row(left, 1284, 2080, 100, 3)}
 	g.Notes = notes(rect(left, drawingsTop, 2080, 1120), 280, 1284)
@@ -166,11 +159,11 @@ func (g *Geometry) matterWide() {
 
 func (g *Geometry) matterTall() {
 	const left, half, second = Side, 730, 830
-	g.Phases = Phases{Key: Column{X: left, Room: sideRoom, TitleY: 186}, Apart: 70, Tiles: grid(rect(left, 212, sideRoom, 1726), 2, 3, 20)}
+	g.Phases = Phases{Key: Column{X: left, Room: sideRoom, TitleY: 186}, Apart: 70, Tiles: grid(image.Rect(left, 212, left+sideRoom, listFoot(g)), 2, 3, 20)}
 	g.Substance = Substance{
 		Name: Column{X: left, Room: sideRoom, TitleY: 215}, Plot: rect(190, 250, 1370, 730), Band: rect(left, 1052, sideRoom, 84),
 		Boxes: Column{X: left, Room: half, TitleY: 1168}, One: Column{X: second, Room: half, TitleY: 1226}, Two: Column{X: second, Room: half, TitleY: 1188},
-		OneStep: 80, TwoStep: 112, UnitUnder: true, OneNote: Column{X: left, Room: half, TitleY: 1518}, TwoNote: Column{X: left, Room: half, TitleY: 1514}, Lowest: 1716, Strip: strip(false, 2),
+		OneStep: 80, TwoStep: 112, UnitUnder: true, OneNote: Column{X: left, Room: half, TitleY: 1518}, TwoNote: Column{X: left, Room: half, TitleY: 1514}, Lowest: 1716, Strip: strip(false, 3),
 	}
 	foot := row(left, 1842, sideRoom, 100, 2)
 	g.Setting = Setting{
@@ -183,11 +176,10 @@ func (g *Geometry) matterTall() {
 		Figures: grid(rect(left, 1410, sideRoom, 90), 6, 1, 16), FiguresPx: KeyPx, Rows: Column{X: left, Room: sideRoom, TitleY: 1556}, WarmRows: 1530, Step: 66,
 		Note: Column{X: second, Room: half, TitleY: 1182}, NotePx: AxisPx, Lowest: 1396, Strip: strip(false, 2), UpWordsDown: 170,
 	}
-	g.Shelves = shelves(rect(left, 142, sideRoom, 1796), AxisPx)
 	g.Material = Material{
 		Name: Column{X: left, Room: sideRoom, TitleY: underHead}, WordsY: 290, Lines: 4, Views: [2]image.Rectangle{rect(left, 500, 740, 560), rect(left+760, 500, 740, 560)},
 		Atoms: image.Pt(left, 1118), Note: Column{X: left, Room: sideRoom, TitleY: 1118}, NoteLines: 3,
-		Rows: Column{X: left, Room: sideRoom, TitleY: 1194}, RowStep: 64, Lacks: image.Pt(left, 1706), RowsFoot: 1668, Strip: strip(false, 2),
+		Rows: Column{X: left, Room: sideRoom, TitleY: 1194}, RowStep: 64, Lacks: image.Pt(left, 1706), RowsFoot: 1668, Strip: strip(false, 3),
 	}
 	g.Solids = Solids{Left: left, Label: 330, Each: 585, Drawing: 420, Step: 108, WhyTall: 180, Buttons: row(left, 1842, sideRoom, 100, 3)}
 	g.Notes = notes(rect(left, drawingsTop, sideRoom, 1680), 330, 1842)
@@ -200,19 +192,6 @@ func grid(r image.Rectangle, across, down, apart int) (out []image.Rectangle) {
 		out = append(out, rect(r.Min.X+i%across*(w+apart), r.Min.Y+i/across*(h+apart), w, h))
 	}
 	return out
-}
-
-func shelves(r image.Rectangle, px int) Shelves {
-	const across, apart, head, nameDown, under = 4, 14, 52, 42, 12
-	down := len(application.FamilyNames)
-	s := Shelves{NamePx: px, Asks: image.Pt(r.Max.X, r.Min.Y+nameDown), Room: r.Dx()}
-	tall := r.Dy() / down
-	for i := range down {
-		y := r.Min.Y + i*tall
-		s.Names = append(s.Names, image.Pt(r.Min.X, y+nameDown))
-		s.Tiles = append(s.Tiles, grid(rect(r.Min.X, y+head, r.Dx(), tall-head-under), across, 1, apart))
-	}
-	return s
 }
 
 func notes(r image.Rectangle, step, foot int) Notes {

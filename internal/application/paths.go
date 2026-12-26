@@ -88,7 +88,12 @@ func (d *Desk) ThePath() PathPage {
 }
 
 // inside is a substance's name within a sentence.
-func inside(s *fluids.Substance) string { return strings.ToLower(s.Name) }
+func inside(s *fluids.Substance) string {
+	if s.Key == "R134a" {
+		return s.Name
+	}
+	return strings.ToLower(s.Name)
+}
 
 // figureInside is a figure's name within a sentence.
 func figureInside(f fluids.Figure) string {
@@ -102,7 +107,7 @@ func up(f fluids.Figure) string { return "Up: " + figureInside(f) + ", " + phase
 
 func (d *Desk) heated(p *PathPage, pressure float64) {
 	s, f := d.substance(), d.page.Phases.Figure
-	scale, of := scales[s.Key], phaseFigures[f]
+	scale, of := scaleOf(s), phaseFigures[f]
 	h := s.Heat(pressure, scale.Cold, scale.Hot, pathPoints)
 	p.Across = Axis{From: scale.Cold, To: scale.Hot}
 	p.Across.even(" K")
@@ -137,7 +142,7 @@ func (d *Desk) heated(p *PathPage, pressure float64) {
 	} else {
 		liquid, vapour := h.Lines[0], h.Lines[1][0]
 		last := liquid[len(liquid)-1]
-		p.Rows = []Row{row("Boils at", figures.Near(h.Boils, workedTo).String()+" K"), row("Liquid", figured(f, last.Of)+" "+of.unit), row("Vapour", figured(f, vapour.Of)+" "+of.unit)}
+		p.Rows = []Row{row("Boils at", reckoned(h.Boils)+" K"), row("Liquid", figured(f, last.Of)+" "+of.unit), row("Vapour", figured(f, vapour.Of)+" "+of.unit)}
 		p.Note = "The line is broken where " + inside(s) + " boils: its " + figureInside(f) + " jumps there."
 	}
 	if from := h.Lines[0][0].T; from > s.Range.Least {
@@ -148,7 +153,6 @@ func (d *Desk) heated(p *PathPage, pressure float64) {
 func (d *Desk) squeezed(p *PathPage, t float64) {
 	const (
 		under, over = 2, 1 // powers of ten about the critical pressure
-		mega        = 1e6
 	)
 	s := d.substance()
 	middle := math.Floor(math.Log10(s.Critical.P))

@@ -20,8 +20,12 @@ func (a *App) phases(p Painter) paint.Drawn {
 		return p.Substance(desk.Head(), desk.TheSubstance(), a.says())
 	case application.OnePath:
 		return p.Path(desk.Head(), desk.ThePath(), a.says())
+	case application.AllDiagrams:
+		return p.Diagrams(desk.Head(), desk.Diagrams(), desk.Page().Phases.ByName, a.view.page)
+	case application.AllOfSubstance:
+		return p.Sheet(desk.Head(), desk.TheSubstanceSheet(), a.view.page, a.says())
 	}
-	return p.Substances(desk.Head(), desk.Substances())
+	return p.Substances(desk.Head(), desk.TheSubstances(), a.view.page)
 }
 
 func (a *App) materials(p Painter) paint.Drawn {
@@ -31,8 +35,14 @@ func (a *App) materials(p Painter) paint.Drawn {
 		return p.Material(desk.Head(), desk.TheMaterial(), a.says())
 	case application.TwoMaterials:
 		return p.Solids(desk.Head(), desk.MaterialsCompared())
+	case application.OneFamily:
+		return p.Family(desk.Head(), desk.TheFamily(), a.view.page)
+	case application.RankedMaterials:
+		return p.Ranked(desk.Head(), desk.TheRanking(), a.view.page)
+	case application.AllOfMaterial:
+		return p.Sheet(desk.Head(), desk.TheMaterialSheet(), a.view.page, a.says())
 	}
-	return p.Shelves(desk.Head(), desk.Shelves())
+	return p.Families(desk.Head(), desk.TheFamilies())
 }
 
 // matter answers a tap on a page of the substances or of the materials.
@@ -41,8 +51,16 @@ func (a *App) matter(s paint.Spot, at image.Point) {
 	switch s.Act {
 	case paint.OpenSubstance:
 		desk.OpenSubstance(s.At)
+		a.view = view{}
 	case paint.Diagram:
 		desk.OpenSubstance(desk.Page().Phases.Of)
+		a.view = view{}
+	case paint.ListAs:
+		desk.List(s.At > 0)
+		a.view = view{}
+	case paint.Sort:
+		desk.Sort()
+		a.view = view{}
 	case paint.Point:
 		desk.Point(float64(at.X-s.Box.Min.X)/float64(s.Box.Dx()), float64(s.Box.Max.Y-at.Y)/float64(s.Box.Dy()))
 	case paint.Graph:
@@ -64,8 +82,24 @@ func (a *App) matter(s paint.Spot, at image.Point) {
 		if asks {
 			a.view = view{kind: onTyping, entry: next}
 		}
-	case paint.OpenMaterial:
+	case paint.OpenFamily:
 		if v.kind == onShelf {
+			v.kind, v.family = onFamily, s.At
+			return
+		}
+		desk.OpenFamily(s.At)
+		a.view = view{}
+	case paint.ToFamilies:
+		desk.First()
+		a.view = view{}
+	case paint.Rank:
+		desk.Rank(s.At > 0)
+		a.view = view{}
+	case paint.RankBy:
+		desk.RankBy(s.At)
+		a.view = view{}
+	case paint.OpenMaterial:
+		if v.kind == onFamily {
 			desk.BesideMaterial(int(v.want), s.At)
 		} else {
 			desk.OpenMaterial(s.At)
@@ -73,6 +107,7 @@ func (a *App) matter(s paint.Spot, at image.Point) {
 		a.view = view{}
 	case paint.AboutMaterial:
 		desk.OpenMaterial(s.At)
+		a.view = view{}
 	case paint.CompareMaterial:
 		a.view = view{kind: onShelf, want: wanted(s.At)}
 	}

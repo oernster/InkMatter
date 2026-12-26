@@ -68,12 +68,30 @@ var table = pinned.Source{Name: "iaea.csv", Address: sources.TableAddress, Sum: 
 
 // sums are the SHA-256 of CoolProp's file of each fluid in the release named.
 var sums = map[string]string{
-	"Water":         "ff60833097520652c10216120ca700caad9aea33d129ee7f734399931164c880",
-	"Nitrogen":      "61ca33dc2453b5abaa9d8dc8044139263408e42bc0d91946b4ab9256d9b0a5b6",
-	"Oxygen":        "4861b048297387cf33a060c3b37316cce6097ccdebe2cc1784a40cd78d290f9c",
-	"Argon":         "75d37680d8e2314ae66c1297e4e7120963fc2108e5318d572c671b3a681fb83a",
-	"CarbonDioxide": "c1848b2ad0031bffde751a40592c687bd2c4a8da32046b6ed72c7d3c6e251339",
-	"Helium":        "4498d6ed40e0abe27b9c38c54329c52c4e3d6b739130fb3085de85b991b8eb9d",
+	"Water":          "ff60833097520652c10216120ca700caad9aea33d129ee7f734399931164c880",
+	"Nitrogen":       "61ca33dc2453b5abaa9d8dc8044139263408e42bc0d91946b4ab9256d9b0a5b6",
+	"Oxygen":         "4861b048297387cf33a060c3b37316cce6097ccdebe2cc1784a40cd78d290f9c",
+	"Argon":          "75d37680d8e2314ae66c1297e4e7120963fc2108e5318d572c671b3a681fb83a",
+	"CarbonDioxide":  "c1848b2ad0031bffde751a40592c687bd2c4a8da32046b6ed72c7d3c6e251339",
+	"Helium":         "4498d6ed40e0abe27b9c38c54329c52c4e3d6b739130fb3085de85b991b8eb9d",
+	"HeavyWater":     "1ef041cada349de2efcf3ae43ef72ddb7e929b20cdde50ecdcf0bb7dffb2855d",
+	"Ammonia":        "f947ecad7845f69585face01153b72124140909f56b142e4e3677003d4823526",
+	"CarbonMonoxide": "439436e4b00cf6e0c0cf60056630d8ff6ac9e8003a9e654ee2b61ca3094ec24e",
+	"SulfurDioxide":  "ce861b9eb1990268e359565aeda513e4691a47ed654129e38130ab0c822ebae3",
+	"NitrousOxide":   "372835ea4237d3e11d049903f6adcbb481f4788da695636e932bf3c85fcdf767",
+	"Hydrogen":       "15c894c48b80abc7439a412f4f4f27edf17009b124efe391ef6c3513d9df8006",
+	"Neon":           "4be1eea1c8ae005f2073ac2da2ae83fdf57222c17fd2a1c3df3a82924947ac3d",
+	"Krypton":        "02268e3726c5980bd5ae7548f98418e59a2fb1014717757298ac6f22625a0d7c",
+	"Xenon":          "f5691a37dae2fefa13d54ba6f19f1335f91b0c7bdaa2968701487e61c89bf03a",
+	"Fluorine":       "78235441a16ccebb0fa516d66005673cc0711648a4f5868911aa76ded269759a",
+	"Chlorine":       "0ba52065fec4c121913126c619a0d1652060cb34038a925b96c47422d3aabde0",
+	"Methane":        "0ae393ffb6ebf52aa52a0314940d22e20aaea88c5b06325fd2536f149787a97f",
+	"Ethane":         "0289687d76eb9c17b781fc564f5c11a220e274386c58bf4e51a977a2bad43656",
+	"n-Propane":      "28444613a9b0c198fda92f1d915343d712ac3afb9f5bf05434b3c68a71379a61",
+	"Methanol":       "c0e276cb208ddabfef469c4e6a216fb34336143868f8bb320fd00d6c229ff322",
+	"Ethanol":        "04612c0392999cb4e7ce2b5d8f72bc17608044fd57957c036c1cb7245c4aff0e",
+	"Benzene":        "0072ef5f059e7648ecdfb3d6bc76289547e02d02adbb25843ce06a59fad5bfc3",
+	"R134a":          "894c575a2d76baeadaa95694d2b9f62b349c696d5876f54d3040bb741f76e890",
 }
 
 // pages are the revisions of Wikipedia's pages the elements are made from.
@@ -85,6 +103,17 @@ var pages []byte
 //
 //go:embed materials.json
 var written []byte
+
+// boxed are those whose figures are read out of their articles' data boxes.
+//
+//go:embed boxed.json
+var boxed []byte
+
+// flows are the equations of viscosity and conductivity that CoolProp keeps in its
+// program (TransportRoutines.cpp of the release named), as formulas.
+//
+//go:embed flows.json
+var flows []byte
 
 // rules are the pace each source is asked at.
 var rules = pace.Rules{Gap: 300 * time.Millisecond, Limit: time.Minute, Patience: time.Minute, Rest: time.Minute}
@@ -176,7 +205,11 @@ func nuclides(ctx context.Context, from string, newer bool) error {
 
 // fluids makes the equations of state from CoolProp's files (FR-060).
 func fluids(ctx context.Context) error {
-	all, err := sources.ReadFluids(ctx, sums)
+	var written sources.Formulas
+	if err := json.Unmarshal(flows, &written); err != nil {
+		return err
+	}
+	all, err := sources.ReadFluids(ctx, sums, written)
 	if err != nil {
 		return err
 	}
@@ -192,7 +225,12 @@ const crystals = "http://www.crystallography.net/cod/"
 // (FR-080 to FR-083).
 func materials(ctx context.Context, client *http.Client, wiki wikipedia.Source) error {
 	var in sources.Written
-	if err := json.Unmarshal(written, &in); err != nil {
+	var more struct{ Materials []sources.Boxed }
+	if err := errors.Join(json.Unmarshal(written, &in), json.Unmarshal(boxed, &more)); err != nil {
+		return err
+	}
+	kept, err := packed.Read(os.DirFS(target))
+	if err != nil {
 		return err
 	}
 	boxes, err := revisions()
@@ -200,6 +238,9 @@ func materials(ctx context.Context, client *http.Client, wiki wikipedia.Source) 
 		return err
 	}
 	maps.Copy(in.Pages, boxes)
+	for _, m := range more.Materials {
+		in.Pages[m.Words.Article] = m.Words.Revision
+	}
 	texts, err := sources.Pages(ctx, client, wikipedia.API, in.Pages)
 	if err != nil {
 		return err
@@ -215,10 +256,15 @@ func materials(ctx context.Context, client *http.Client, wiki wikipedia.Source) 
 		}
 		files[file] = string(body)
 	}
-	all, err := sources.Materials(in, texts, files)
-	if err != nil {
+	all, unread, err := sources.Materials(in, texts, files, kept.Elements)
+	others, passed, faults := sources.FromBoxes(more.Materials, texts, kept.Elements)
+	if err := errors.Join(err, faults); err != nil {
 		return err
 	}
+	metals, undrawn := sources.Metals(kept.Elements, all)
+	all = append(append(all, others...), metals...)
+	fmt.Println("What the boxes say that is no figure:", errors.Join(unread, passed))
+	fmt.Println("Metals whose atoms are not drawn:", undrawn)
 	if err := sources.Check(ctx, wiki, sources.Passages(all)); err != nil {
 		return err
 	}

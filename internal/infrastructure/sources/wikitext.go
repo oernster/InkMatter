@@ -110,8 +110,10 @@ func plain(s string, use func(name string, given []string) string) string {
 // comments on it.
 func written(name string, given []string) string {
 	switch name {
-	case "nowrap", "nobr", "chem2", "Chem2", "circa":
+	case "nowrap", "nobr", "chem2", "Chem2", "circa", "abbr":
 		return strings.TrimPrefix(given[0], "1=")
+	case "sup":
+		return figures.Raise(given[0])
 	case "=":
 		return "="
 	case "e":
@@ -123,6 +125,8 @@ func written(name string, given []string) string {
 			switch {
 			case named && key == "e":
 				power = "×10" + figures.Raise(value)
+			case named && key == "1":
+				figure = strings.TrimSpace(value)
 			case named:
 			case figure == "":
 				figure = strings.TrimSpace(g)

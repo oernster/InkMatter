@@ -2,6 +2,7 @@ package sources
 
 import (
 	"errors"
+	"inkmatter/internal/domain/elements"
 	"strings"
 	"testing"
 )
@@ -11,7 +12,7 @@ const said = "| density = 2.170 g/cm<sup>3</sup> and {{val|1.0e11}} at {{convert
 // one is a list of one material with a figure said on a page.
 func one(change func(*WrittenMaterial)) Written {
 	m := WrittenMaterial{
-		Key: "salt", Name: "Salt", Family: "compounds",
+		Key: "salt", Name: "Salt", Family: "salts",
 		Structure: WrittenStructure{Kind: "halite", Atoms: []string{"Na", "Cl"}, Edge: "2.17", Said: Said{"Salt", []string{"density = 2.170 g"}}},
 		Figures:   []WrittenFigure{{Of: "density", Value: "2,170", Unit: "kg/m³", Said: Said{"Salt", []string{"density = 2.170 g"}}}},
 	}
@@ -31,7 +32,7 @@ func TestAMaterialIsHeldToItsSource(t *testing.T) {
 			m.Figures[0].Note, m.Figures[0].Says = "at 20 °C", []string{"density = 2.170 g", "convert|20|C"}
 		},
 	} {
-		if _, err := Materials(one(change), pages, nil); err != nil {
+		if _, _, err := Materials(one(change), pages, nil, &elements.Table{}); err != nil {
 			t.Errorf("%s is refused: %v", name, err)
 		}
 	}
@@ -50,7 +51,7 @@ func TestAMaterialIsHeldToItsSource(t *testing.T) {
 		"apart by no number":    func(m *WrittenMaterial) { m.Structure.Apart = "far" },
 		"no crystal":            func(m *WrittenMaterial) { m.Structure.Crystal = "1.cif" },
 	} {
-		if _, err := Materials(one(change), pages, nil); err == nil {
+		if _, _, err := Materials(one(change), pages, nil, &elements.Table{}); err == nil {
 			t.Errorf("%s is taken", name)
 		}
 	}
@@ -82,7 +83,7 @@ func TestACrystalIsRead(t *testing.T) {
 	t.Parallel()
 	in := one(func(m *WrittenMaterial) { m.Structure = WrittenStructure{Crystal: "1.cif"} })
 	read := func(body string) (atoms string, edge string, err error) {
-		all, err := Materials(in, map[string]string{"Salt": said}, map[string]string{"1.cif": body})
+		all, _, err := Materials(in, map[string]string{"Salt": said}, map[string]string{"1.cif": body}, &elements.Table{})
 		for _, a := range all[0].Structure.Atoms {
 			atoms += a.Element
 		}
@@ -119,7 +120,7 @@ func TestAFluidWithSomethingNew(t *testing.T) {
 		simon   = `"type":"Simon","parts":[{"T_0":1,"T_min":1,"T_max":2,"p_0":5,"a":7,"c":2}]`
 	)
 	read := func(of Fluid, r, i, m string) (float64, float64, error) {
-		s, err := ReadFluid(of, []byte(strings.NewReplacer("%r", r, "%i", i, "%m", m).Replace(whole)))
+		s, err := ReadFluid(of, []byte(strings.NewReplacer("%r", r, "%i", i, "%m", m).Replace(whole)), nil)
 		base := 0.0
 		if len(s.Melts) > 0 {
 			base = s.Melts[0].Base
@@ -142,10 +143,10 @@ func TestAFluidWithSomethingNew(t *testing.T) {
 			t.Errorf("%s is taken: %v", name, err)
 		}
 	}
-	if _, err := ReadFluid(Fluid{}, []byte("{}")); !errors.Is(err, ErrFluid) {
+	if _, err := ReadFluid(Fluid{}, []byte("{}"), nil); !errors.Is(err, ErrFluid) {
 		t.Errorf("a file with no equation: %v", err)
 	}
-	if _, err := ReadFluid(Fluid{}, []byte("no")); err == nil {
+	if _, err := ReadFluid(Fluid{}, []byte("no"), nil); err == nil {
 		t.Error("a file that is not one is taken")
 	}
 }

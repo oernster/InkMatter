@@ -48,17 +48,17 @@ func (d *Desk) about() (t thing, ok bool) {
 	switch at.Subject {
 	case Elements:
 		t = thing{fmt.Sprintf(elementKey, at.Elements.Element), d.chosen().Name, "Element", at}
-		ok = at.Elements.View == OneElement
+		ok = at.Elements.View == OneElement || at.Elements.View == AllOfElement
 	case Nuclides:
 		n := at.Nuclides
 		t = thing{fmt.Sprintf(nuclideKey, n.Z, n.N), d.name(n.Z, n.N), "Nuclide", at}
-		ok = n.View == OneNuclide
+		ok = n.View == OneNuclide || n.View == AllOfNuclide || n.View == ItsChain
 	case Phases:
 		t = thing{substanceKey + d.substance().Key, d.substance().Name, "Substance", at}
-		ok = at.Phases.View != AllSubstances
+		ok = at.Phases.View != AllSubstances && at.Phases.View != AllDiagrams
 	case Materials:
 		t = thing{materialKey + d.material().Key, d.material().Name, "Material", at}
-		ok = at.Materials.View == OneMaterial
+		ok = at.Materials.View == OneMaterial || at.Materials.View == AllOfMaterial
 	}
 	return t, ok
 }

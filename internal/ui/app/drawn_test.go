@@ -89,8 +89,24 @@ func (p drawn) Nuclide(h application.Head, of application.NuclidePage, says stri
 	return p.said(p.Painter.Nuclide(h, of, says), "nuclide %s, %s: %s", of.Name, passed, says)
 }
 
-func (p drawn) Substances(h application.Head, of []application.SubstanceTile) paint.Drawn {
-	return p.said(p.Painter.Substances(h, of), "substances")
+func (p drawn) Nucleus(h application.Head, of application.NucleusPage) paint.Drawn {
+	return p.said(p.Painter.Nucleus(h, of), "nucleus %s", of.Name)
+}
+
+func (p drawn) Chain(h application.Head, of application.ChainPage) paint.Drawn {
+	return p.said(p.Painter.Chain(h, of), "chain: %s", of.Title)
+}
+
+func (p drawn) Sheet(h application.Head, of application.SheetPage, page int, says string) paint.Drawn {
+	return p.said(p.Painter.Sheet(h, of, page, says), "sheet %s: %s", of.Name, says)
+}
+
+func (p drawn) Substances(h application.Head, of application.SubstancesPage, page int) paint.Drawn {
+	return p.said(p.Painter.Substances(h, of, page), "substances from %s", of.Of[0].Name)
+}
+
+func (p drawn) Diagrams(h application.Head, of []application.SubstanceTile, byName bool, page int) paint.Drawn {
+	return p.said(p.Painter.Diagrams(h, of, byName, page), "diagrams from %s, page %d", of[0].Name, page)
 }
 
 func (p drawn) Substance(h application.Head, of application.SubstancePage, says string) paint.Drawn {
@@ -111,8 +127,16 @@ func (p drawn) Path(h application.Head, of application.PathPage, says string) pa
 	return p.said(p.Painter.Path(h, of, says), "path of %s, warm %v, %s: %s", of.Name, of.Warm, of.Up.Words, says)
 }
 
-func (p drawn) Shelves(h application.Head, of application.ShelvesPage) paint.Drawn {
-	return p.said(p.Painter.Shelves(h, of), "shelves: %s", of.Asks)
+func (p drawn) Families(h application.Head, of application.FamiliesPage) paint.Drawn {
+	return p.said(p.Painter.Families(h, of), "families: %s", of.Asks)
+}
+
+func (p drawn) Family(h application.Head, of application.FamilyPage, page int) paint.Drawn {
+	return p.said(p.Painter.Family(h, of, page), "family %s: %s", of.Name, of.Asks)
+}
+
+func (p drawn) Ranked(h application.Head, of application.RankedPage, page int) paint.Drawn {
+	return p.said(p.Painter.Ranked(h, of, page), "ranking: %s", of.Title)
 }
 
 func (p drawn) Material(h application.Head, of application.MaterialPage, says string) paint.Drawn {

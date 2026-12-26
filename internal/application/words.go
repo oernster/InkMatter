@@ -1,6 +1,7 @@
 package application
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 
@@ -87,7 +88,7 @@ func (d *Desk) Kind() string {
 			unsure++
 		}
 	}
-	if d.page.Elements.View == OneElement && unsure > sure {
+	if v := d.page.Elements.View; (v == OneElement || v == AllOfElement) && unsure > sure {
 		return estimated
 	}
 	return measured
@@ -101,24 +102,45 @@ func (d *Desk) Credit() string {
 		coolprop  = "Coefficients: CoolProp, MIT licence."
 	)
 	switch {
-	case d.page.Subject == Phases && d.page.Phases.View == AllSubstances:
+	case d.page.Subject == Phases && (d.page.Phases.View == AllSubstances || d.page.Phases.View == AllDiagrams):
 		return "Equations of state from the papers named on each page. " + coolprop
+	case d.page.Subject == Phases && d.page.Phases.View == AllOfSubstance:
+		return "By " + d.papers() + ". " + coolprop
 	case d.page.Subject == Phases:
 		return "Equation of state: " + d.substance().Paper + ". " + coolprop
 	case d.page.Subject == Materials && d.page.Materials.View == AllMaterials:
 		return "Structures: their authors are named on each material's page."
-	case d.page.Subject == Materials && d.page.Materials.View == TwoMaterials:
+	case d.page.Subject == Materials && d.page.Materials.View == RankedMaterials:
+		return "Figures: " + wikipedia + " Each figure's conditions are on its material's page."
+	case d.page.Subject == Materials && d.page.Materials.View != OneMaterial:
 		return "Figures: " + wikipedia
 	case d.page.Subject == Materials:
-		return "Structure: " + d.material().Structure.By + ". Figures and words: " + wikipedia
-	case d.page.Subject == Elements && d.page.Elements.View == OneElement:
+		if by := d.material().Structure.By; by != "" {
+			return "Structure: " + by + ". Figures and words: " + wikipedia
+		}
+		return "Figures and words: " + wikipedia
+	case d.page.Subject == Elements && (d.page.Elements.View == OneElement || d.page.Elements.View == AllOfElement):
 		return "Figures and words: " + wikipedia + " Shares in nature: IAEA."
 	case d.page.Subject == Elements:
 		return "Figures: " + wikipedia
+	case d.page.Nuclides.View == AllOfNuclide || d.page.Nuclides.View == ItsChain:
+		return "Figures: " + iaea + d.Dated + "."
 	case d.page.Nuclides.View == OneNuclide:
 		return "Figures: " + iaea + d.Dated + ". Words: " + wikipedia
 	}
 	return "Nuclides: " + iaea + d.Dated + "."
+}
+
+// papers are those the figures of the substance chosen are by, each once.
+func (d *Desk) papers() string {
+	s := d.substance()
+	all := []string{s.Paper}
+	for _, by := range []string{s.Viscosity.Paper, s.Conductivity.Paper} {
+		if by != "" && !slices.Contains(all, by) {
+			all = append(all, by)
+		}
+	}
+	return strings.Join(all, "; ")
 }
 
 // FrontPage is what the front page's tiles show: the towers, water's phases and a
@@ -184,6 +206,8 @@ func (d *Desk) nameOf(m Page) string {
 		switch at.View {
 		case OneElement:
 			return one
+		case AllOfElement:
+			return allOf(one)
 		case TwoElements:
 			return one + " beside " + d.Table.Of(at.Also).Lower()
 		}
@@ -197,17 +221,28 @@ func (d *Desk) nameOf(m Page) string {
 		return "The whole chart"
 	case Closer:
 		return "The chart round " + d.lower(at.Z, at.N)
+	case AllOfNuclide:
+		return allOf(d.name(at.Z, at.N))
+	case ItsChain:
+		return "What " + d.lower(at.Z, at.N) + " becomes"
 	case OneTower:
 		return d.Table.Of(at.Z).Name + "'s tower"
 	}
 	return d.name(at.Z, at.N)
 }
 
+// allOf is what a bookmark of every figure of a thing is called.
+func allOf(name string) string { return name + ", every figure" }
+
 func (d *Desk) nameOfPhases(at PhasesAt) string {
 	s := &d.Fluids[at.Of]
 	switch {
 	case at.View == AllSubstances:
+		return "Where each can be a liquid"
+	case at.View == AllDiagrams:
 		return "The phase diagrams"
+	case at.View == AllOfSubstance:
+		return allOf(s.Name)
 	case at.View == OneSubstance:
 		return s.Name + " at a state"
 	case at.Warm:
@@ -223,6 +258,13 @@ func (d *Desk) nameOfMaterials(at MaterialsAt) string {
 		return "The materials"
 	case TwoMaterials:
 		return one + " beside " + within(&d.Materials[at.Also])
+	case OneFamily:
+		return families[at.Family].name
+	case AllOfMaterial:
+		return allOf(one)
+	case RankedMaterials:
+		at := Desk{Sources: d.Sources, families: d.families, page: Page{Materials: at}}
+		return at.TheRanking().Title
 	}
 	return one
 }

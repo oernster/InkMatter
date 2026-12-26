@@ -18,6 +18,8 @@ type Nuclide struct {
 	Spin   string // with its parity; empty when not known
 	Mass   Measure
 	Share  Measure // of the element in nature, in hundredths
+	More   [Figures]Measure
+	Found  int // the year it was; 0 where the source gives none
 }
 
 // A is the mass number.

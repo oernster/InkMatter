@@ -21,6 +21,8 @@ var (
 	Note  = shared.Red
 	Idle  = shared.Idle
 	Line  = shared.Idle
+	// Unheld is where a substance's solid may be and its border is not held.
+	Unheld = shared.Idle
 )
 
 // The parts of the drawings: an atom's middle, its electrons and their shells;
@@ -34,7 +36,10 @@ var (
 	Pair     = [2]color.RGBA{shared.Orange, shared.Cyan}
 	Left     = shared.Cyan
 	Marker   = shared.Red
-	Blank    = shared.White // an element with no value given
+	// Bar is a material in a ranking; Seen the energies of light we can see.
+	Bar   = shared.Blue
+	Seen  = shared.Yellow
+	Blank = shared.White // an element with no value given
 )
 
 var families = [elements.FamilyCount]color.RGBA{
@@ -70,6 +75,15 @@ var lives = [nuclides.BandCount]color.RGBA{
 	shared.Black, shared.Purple, shared.Blue, shared.Cyan, shared.Green, shared.Yellow, shared.Orange, shared.Red, shared.Idle,
 }
 
+// sorts are the colours of what a nuclide of a chain does.
+var sorts = [nuclides.Sorts]color.RGBA{
+	nuclides.Settled: shared.Black, nuclides.Alpha: shared.Yellow, nuclides.BetaMinus: shared.Blue, nuclides.Capture: shared.Cyan,
+	nuclides.Another: shared.Orange, nuclides.Lost: shared.White,
+}
+
+// Sort is the colour of a sort of decay.
+func Sort(s nuclides.Sort) color.RGBA { return sorts[s] }
+
 // Life is the colour of a band of half-lives.
 func Life(band int) color.RGBA { return lives[band] }
 
@@ -93,10 +107,18 @@ var (
 	Dome       = shared.Green
 )
 
-// atoms are the colours of the elements in the materials.
+// atoms are the colours of the elements in the materials, no two alike in one
+// compound.
 var atoms = map[string]color.RGBA{
-	"C": shared.Black, "Si": shared.Orange, "Ge": shared.Green, "Ga": shared.Purple, "As": shared.Yellow, "N": shared.Blue, "Cu": shared.Orange,
-	"Al": shared.Idle, "Fe": shared.Red, "Ti": shared.Cyan, "Na": shared.Purple, "Cl": shared.Green, "Mg": shared.Yellow, "O": shared.Red,
+	"C":  shared.Black,
+	"Si": shared.Orange, "Cu": shared.Orange, "P": shared.Orange, "Se": shared.Orange, "B": shared.Orange, "I": shared.Orange, "Be": shared.Orange, "Rb": shared.Orange, "Os": shared.Orange,
+	"Ge": shared.Green, "Cl": shared.Green, "F": shared.Green, "Ni": shared.Green, "Pr": shared.Green,
+	"Ga": shared.Purple, "Na": shared.Purple, "In": shared.Purple, "Te": shared.Purple, "Li": shared.Purple, "K": shared.Purple, "Co": shared.Purple, "V": shared.Purple, "Mn": shared.Purple, "Nd": shared.Purple, "Eu": shared.Purple, "Ho": shared.Purple,
+	"As": shared.Yellow, "Mg": shared.Yellow, "S": shared.Yellow, "Cd": shared.Yellow, "Cs": shared.Yellow, "Ce": shared.Yellow, "Th": shared.Yellow, "Ca": shared.Yellow, "Ba": shared.Yellow, "Au": shared.Yellow,
+	"N": shared.Blue, "Ta": shared.Blue, "Nb": shared.Blue, "Rh": shared.Blue, "Ir": shared.Blue,
+	"Fe": shared.Red, "O": shared.Red, "Sb": shared.Red, "Br": shared.Red, "Er": shared.Red,
+	"Ti": shared.Cyan, "Zn": shared.Cyan, "Sn": shared.Cyan, "Zr": shared.Cyan, "U": shared.Cyan, "Sr": shared.Cyan, "W": shared.Cyan, "Hf": shared.Cyan, "Y": shared.Cyan, "Pa": shared.Cyan, "Sc": shared.Cyan,
+	"Al": shared.Idle, "Pb": shared.Idle, "Ag": shared.Idle, "Cr": shared.Idle, "Mo": shared.Idle, "Pd": shared.Idle, "Pt": shared.Idle, "Re": shared.Idle, "Ru": shared.Idle, "Tl": shared.Idle, "La": shared.Idle, "Gd": shared.Idle, "Tb": shared.Idle, "Dy": shared.Idle, "Tm": shared.Idle, "Yb": shared.Idle, "Lu": shared.Idle,
 }
 
 // Atom is the colour of an element's atoms; false for one that has none yet.

@@ -10,6 +10,7 @@ import (
 
 	"inkmatter/internal/application"
 	"inkmatter/internal/domain/elements"
+	"inkmatter/internal/domain/materials"
 )
 
 var both = []Geometry{Landscape, Portrait}
@@ -107,12 +108,14 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 			set := slices.Concat([]image.Rectangle{g.Icon, g.Setting.Typed, g.Setting.Leave, g.Setting.Set}, units[:], then[:], boxes(g.Setting.Keys(signed)))
 			apart(t, name+" setting", page, set...)
 		}
-		apart(t, name+" shelves", page, append(slices.Concat(g.Shelves.Tiles...), g.Icon)...)
+		apart(t, name+" families", page, append(slices.Clone(g.Families.Tiles), g.Icon, g.Families.Rank)...)
+		apart(t, name+" family", page, append(slices.Clone(g.Family.Tiles), g.Icon, g.Pager.Earlier, g.Pager.Later, g.Pager.Rest)...)
+		apart(t, name+" ranking", page, append(slices.Clone(g.Ranked.Choices), g.Icon, g.Ranked.Bars, g.Pager.Earlier, g.Pager.Later, g.Pager.Rest)...)
 		apart(t, name+" material", page, append(strips(g.Material.Strip), g.Material.Views[:]...)...)
 		apart(t, name+" solids", page, append(slices.Clone(g.Solids.Buttons), g.Icon)...)
 		apart(t, name+" notes", page, append(slices.Clone(g.Notes.Rows), g.Icon, g.Notes.Earlier, g.Notes.Later)...)
-		if len(g.Phases.Tiles) != 6 || len(slices.Concat(g.Shelves.Tiles...)) != 16 {
-			t.Errorf("%s: %d substances and %d materials have a tile", name, len(g.Phases.Tiles), len(slices.Concat(g.Shelves.Tiles...)))
+		if len(g.Phases.Tiles) != 6 || len(g.Families.Tiles) != int(materials.Families) {
+			t.Errorf("%s: %d substances and %d families have a tile", name, len(g.Phases.Tiles), len(g.Families.Tiles))
 		}
 		if len(g.Lists.Shades) != int(elements.Properties) {
 			t.Errorf("%s: %d buttons for %d properties", name, len(g.Lists.Shades), elements.Properties)

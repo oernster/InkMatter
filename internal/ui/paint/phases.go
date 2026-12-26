@@ -21,8 +21,8 @@ var (
 	together = dashes{26, 16}
 )
 
-// Substances draws every substance's small diagram (FR-060).
-func (p *Painter) Substances(h application.Head, of []application.SubstanceTile) Drawn {
+// Diagrams draws a page of the substances' small diagrams (FR-060).
+func (p *Painter) Diagrams(h application.Head, of []application.SubstanceTile, byName bool, page int) Drawn {
 	const (
 		w, hi, up, toWords, letterY          = 72, 54, 42, 88, 2
 		inside, nameDown, top, foot, linesUp = 24, 58, 84, 116, 44
@@ -39,7 +39,10 @@ func (p *Painter) Substances(h application.Head, of []application.SubstanceTile)
 	if at.Hint {
 		s.StyledText("Tap one to open it.", at.Key.X+at.Key.Room, at.Key.TitleY, layout.LongPx, canvas.Sans, theme.Black, canvas.End)
 	}
-	for i, t := range of {
+	each := len(at.Tiles)
+	pages := (len(of) + each - 1) / each
+	page = min(page, pages-1)
+	for i, t := range of[page*each : min(len(of), (page+1)*each)] {
 		r := at.Tiles[i]
 		room := r.Dx() - inside - inside
 		s.Panel(r, 0, screens.ButtonEdge, theme.White, theme.Black)
@@ -51,8 +54,9 @@ func (p *Painter) Substances(h application.Head, of []application.SubstanceTile)
 		for n, words := range t.Notes {
 			s.shrunk(words, image.Pt(r.Min.X+inside, r.Max.Y-(len(t.Notes)-n)*linesUp+linesUp/2), room, canvas.Sans, canvas.Start, layout.AxisPx, layout.LeastPx)
 		}
-		s.Spot(r, OpenSubstance, i)
+		s.Spot(r, OpenSubstance, t.At)
 	}
+	s.turning(page, pages, "As a list", 0, byName)
 	return s.foot(h)
 }
 
@@ -100,6 +104,9 @@ func (s *sheet) diagram(r image.Rectangle, d application.Diagram, radius float64
 	if !d.Superfluid {
 		melt = append(stroke{triple}, melt...)
 	}
+	if d.NoMelt {
+		melt = append(melt, point{triple[0], top}) // to fill beside, never drawn
+	}
 	// The melting line in two: what of it is colder than the critical point and
 	// what is not.
 	cold := melt
@@ -127,6 +134,14 @@ func (s *sheet) diagram(r image.Rectangle, d application.Diagram, radius float64
 		s.Fill(image.Rect(r.Min.X, r.Min.Y, int(triple[0]), r.Max.Y), theme.Superfluid)
 		s.Polygon(append(stroke{{triple[0], top}, {end[0], top}}, back(melt)...), theme.Phase(fluids.Solid))
 		s.dashed(stroke{{triple[0], foot}, {triple[0], top}}, screens.ButtonEdge, unset, theme.Black)
+	} else if d.NoFrost {
+		s.Polygon(append(append(stroke{{left, triple[1]}}, melt...), point{end[0], top}, point{left, top}), theme.Phase(fluids.Solid))
+		grey, side := triple[1], stroke{{left, triple[1]}, triple, {triple[0], foot}}
+		if d.NoMelt {
+			grey, side = top, stroke{{triple[0], top}, {triple[0], foot}}
+		}
+		s.Fill(image.Rect(r.Min.X, int(grey), int(triple[0]), r.Max.Y), theme.Unheld)
+		s.dashed(side, screens.ButtonEdge, unset, theme.Black)
 	} else {
 		frost := line(d.Frost)
 		s.Polygon(append(append(append(stroke{{left, foot}}, frost...), melt...), point{end[0], top}, point{left, top}), theme.Phase(fluids.Solid))
@@ -135,7 +150,10 @@ func (s *sheet) diagram(r image.Rectangle, d application.Diagram, radius float64
 		}
 		screens.Strokes(s.Canvas, theme.Black, thick, frost)
 	}
-	screens.Strokes(s.Canvas, theme.Black, thick, melt, boil)
+	screens.Strokes(s.Canvas, theme.Black, thick, boil)
+	if !d.NoMelt {
+		screens.Strokes(s.Canvas, theme.Black, thick, melt)
+	}
 	s.dashed(stroke{{critical[0], roof}, critical, {right, critical[1]}}, edge, faint, theme.Black)
 	s.outline(r, screens.ButtonEdge, theme.Black)
 	for _, p := range []point{triple, critical} {
@@ -172,7 +190,7 @@ func (p *Painter) Substance(h application.Head, of application.SubstancePage, sa
 		s.pin(stands(at.Plot, of.Diagram.Scale, *of.Pin))
 	}
 	s.Spot(at.Plot, Point, 0)
-	s.band(at.Band, of.Phases)
+	s.band(at.Band, of.Phases, of.Nothing)
 	s.quantities(at.Boxes, of.Boxes)
 	switch {
 	case len(of.Rows) > 0:
@@ -186,7 +204,8 @@ func (p *Painter) Substance(h application.Head, of application.SubstancePage, sa
 	}
 	s.steps(at.Strip, of.Place, of.Earlier, of.Later)
 	s.press(at.Strip.Buttons[0], Graph, 0, "Draw a path")
-	s.read(at.Strip.Buttons[1], says)
+	s.press(at.Strip.Buttons[1], Everything, 0, everyFigure)
+	s.read(at.Strip.Buttons[2], says)
 	return s.foot(h)
 }
 
@@ -235,12 +254,13 @@ func (s *sheet) pin(at point) {
 	s.dot(at, inner, thin, theme.Marker, theme.Black)
 }
 
-// band names the phases, side by side where two stand together.
-func (s *sheet) band(r image.Rectangle, of []application.Region) {
+// band names the phases, side by side where two stand together; nothing is what it
+// says where there is none.
+func (s *sheet) band(r image.Rectangle, of []application.Region, nothing string) {
 	const px = layout.KindPx
 	if len(of) == 0 {
 		s.Panel(r, 0, screens.ButtonEdge, theme.Idle, theme.Black)
-		s.StyledText(application.Outside, r.Min.X+r.Dx()/2, r.Min.Y+r.Dy()/2+screens.LabelDrop(px), px, canvas.SansBold, theme.Black, canvas.Middle)
+		s.StyledText(nothing, r.Min.X+r.Dx()/2, r.Min.Y+r.Dy()/2+screens.LabelDrop(px), px, canvas.SansBold, theme.Black, canvas.Middle)
 		return
 	}
 	each := r.Dx() / len(of)

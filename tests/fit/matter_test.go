@@ -2,12 +2,14 @@ package fit
 
 import (
 	"fmt"
+	"image/color"
 	"testing"
 
 	"remarkablepro-common/ui/scrawl"
 
 	"inkmatter/internal/application"
 	"inkmatter/internal/domain/fluids"
+	"inkmatter/internal/ui/paint"
 	"inkmatter/internal/ui/theme"
 	"inkmatter/testkit"
 )
@@ -15,21 +17,48 @@ import (
 // steps are how finely a diagram is tapped, across and up.
 const steps = 12
 
+// hand is the last substance with a diagram laid out by hand.
+const hand = 5
+
+// few is how many places one is taken of where all would say the same.
+const few = 6
+
 // FR-060 to FR-065: every substance's page at states all over its diagram.
 func TestTheSubstancesFit(t *testing.T) {
 	const parts = 3
 	shared(t, parts, func(r rig, part int) {
 		r.Show(application.Phases)
-		r.fits("substances", r.p.Substances(r.Head(), r.Substances()))
+		for by := range 2 {
+			if part != by {
+				continue
+			}
+			for page := range 4 {
+				r.fits(fmt.Sprint("substances ", by, page), r.p.Substances(r.Head(), r.TheSubstances(), page))
+				r.List(true)
+				r.fits(fmt.Sprint("diagrams ", by, page), r.p.Diagrams(r.Head(), r.Diagrams(), by > 0, page))
+				r.List(false)
+			}
+			r.Sort()
+		}
 		for i := range r.Fluids {
 			if i%parts != part {
 				continue
 			}
 			for at := range steps * steps {
+				if i > hand && (at+i)%few != 0 { // drawn by one rule: some each
+					continue
+				}
 				r.OpenSubstance(i)
 				r.Point((float64(at%steps)+0.5)/steps, (float64(at/steps)+0.5)/steps)
 				page := r.TheSubstance()
 				r.fits(fmt.Sprint(page.Name, " at place ", at), r.p.Substance(r.Head(), page, says[at%len(says)]))
+				if at%few != i%few { // each place is on some substance's sheet
+					continue
+				}
+				r.Everything()
+				for n := range 2 {
+					r.fits(fmt.Sprint(page.Name, ", every figure at place ", at, " page ", n), r.p.Sheet(r.Head(), r.TheSubstanceSheet(), n, says[at%len(says)]))
+				}
 			}
 		}
 	})
@@ -61,50 +90,85 @@ func TestTheSettingsFit(t *testing.T) {
 func TestThePathsFit(t *testing.T) {
 	const parts = 6
 	shared(t, parts, func(r rig, part int) {
-		r.OpenSubstance(part)
-		for _, at := range [][2]float64{{0.3, 0.3}, {0.6, 0.6}, {0.9, 0.95}, {0.05, 0.1}} {
-			r.OpenSubstance(part)
-			r.Point(at[0], at[1])
-			for f := range fluids.FigureCount {
-				r.Follow(f)
-				for _, warm := range []bool{false, true} {
-					r.Path(warm)
-					page := r.ThePath()
-					r.fits(fmt.Sprint(page.Name, " along a path, warm ", warm, ", figure ", f, " from ", at), r.p.Path(r.Head(), page, says[int(f)%len(says)]))
+		for i := part; i < len(r.Fluids); i += parts {
+			for n, at := range [][2]float64{{0.3, 0.3}, {0.6, 0.6}, {0.9, 0.95}, {0.05, 0.1}} {
+				r.OpenSubstance(i)
+				r.Point(at[0], at[1])
+				for f := range fluids.FigureCount {
+					if i > hand && (int(f)+n)%2 != 0 {
+						continue
+					}
+					r.Follow(f)
+					for _, warm := range []bool{false, true} {
+						r.Path(warm)
+						page := r.ThePath()
+						r.fits(fmt.Sprint(page.Name, " along a path, warm ", warm, ", figure ", f, " from ", at), r.p.Path(r.Head(), page, says[int(f)%len(says)]))
+					}
 				}
 			}
 		}
 	})
 }
 
-// FR-080 to FR-083: every material, alone and beside every other, with a colour
-// for each of its elements.
+// besides is how many others each material is set beside: every one of the first
+// few and some all through the list.
+const besides = 12
+
+// FR-080 to FR-083, FR-201, FR-202: every material, alone, with every figure of it
+// and beside others, with a colour for each of its elements and no two of them alike.
 func TestTheMaterialsFit(t *testing.T) {
 	const parts = 4
 	shared(t, parts, func(r rig, part int) {
-		r.Show(application.Materials)
-		r.fits("materials", r.p.Shelves(r.Head(), r.Shelves()))
-		for i := range r.Materials {
+		many := len(r.Materials)
+		for i := part; i < many; i += parts {
 			r.OpenMaterial(i)
 			page := r.TheMaterial()
+			r.letters(page.Name, page.Words)
+			colours := map[color.RGBA]string{}
 			for _, a := range page.Atoms {
-				if _, ok := theme.Atom(a.Symbol); !ok {
-					r.Errorf("%s: %s has no colour", page.Name, a.Symbol)
+				c, ok := theme.Atom(a.Symbol)
+				if other := colours[c]; !ok || other != "" {
+					r.Errorf("%s: the colour of %s is that of %q", page.Name, a.Symbol, other)
 				}
+				colours[c] = a.Symbol
 			}
 			r.fits(page.Name, r.p.Material(r.Head(), page, says[i%len(says)]))
-			for j := range r.Materials {
-				if j <= i || (i+j)%parts != part {
-					continue
-				}
+			r.sheet(r.TheMaterialSheet())
+			for n := range besides {
 				r.BesideMaterial(0, i)
-				r.BesideMaterial(1, j)
+				r.BesideMaterial(1, (i+1+n*(many/besides+1))%many)
 				two := r.MaterialsCompared()
 				r.fits(fmt.Sprint(two.Solids[0].Name, " beside ", two.Solids[1].Name), r.p.Solids(r.Head(), two))
 			}
 			r.OpenMaterial(i)
-			r.fits("asking beside "+page.Name, r.p.Shelves(r.Head(), r.ShelvesAsking(1)))
+			r.fits("asking beside "+page.Name, r.p.Families(r.Head(), r.FamiliesAsking(1)))
+			r.fits("a family beside "+page.Name, r.p.Family(r.Head(), r.FamilyAsking(0, 1), 0))
 		}
+	})
+}
+
+// FR-201, FR-204: the families, every page of each one's list and every page of
+// each ranking.
+func TestTheFamiliesFit(t *testing.T) {
+	over(t, func(r rig) {
+		r.Show(application.Materials)
+		families := r.TheFamilies()
+		r.fits("families", r.p.Families(r.Head(), families))
+		ranked := func() {
+			for _, c := range r.TheRanking().By {
+				r.RankBy(c.By)
+				of := r.TheRanking()
+				r.pages(of.Title, func(page int) paint.Drawn { return r.p.Ranked(r.Head(), of, page) })
+			}
+		}
+		for f, tile := range families.Tiles {
+			r.OpenFamily(f)
+			r.pages(tile.Name, func(page int) paint.Drawn { return r.p.Family(r.Head(), r.TheFamily(), page) })
+			r.Rank(false)
+			ranked()
+		}
+		r.Rank(true)
+		ranked()
 	})
 }
 

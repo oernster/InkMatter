@@ -6,6 +6,8 @@ package elements
 import (
 	"math"
 	"strings"
+
+	"inkmatter/internal/domain/facts"
 )
 
 // Count is how many elements there are.
@@ -22,6 +24,8 @@ type Element struct {
 	Figures [Properties]Value
 	// Sublimes is where a solid turns to gas with no liquid between.
 	Sublimes Value
+	// More are the rest of its source's figures (FR-200).
+	More []facts.Fact
 }
 
 // Lower is the element's name as written inside a sentence.

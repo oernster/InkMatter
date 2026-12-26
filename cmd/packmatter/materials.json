@@ -10,7 +10,8 @@
   "Quartz": 1389174944,
   "Ice": 1390796643,
   "Material properties of diamond": 1373926247,
-  "List of thermal conductivities": 1391462148
+  "List of thermal conductivities": 1391462148,
+  "Graphite": 1392815360
  },
  "Crystals": {
   "1010168.cif": "5e3c6dc3cbb82b3af3e0f761b52f9db9294e099cf6dc90d05639e6e3c04328e1",
@@ -30,6 +31,7 @@
      "Diamond has the highest hardness and thermal conductivity of any natural material, properties that are used in major industrial applications such as cutting and polishing tools."
     ]
    },
+   "Box": "Diamond",
    "Structure": {
     "Kind": "diamond",
     "Name": "cubic",
@@ -122,6 +124,7 @@
      "Graphite occurs naturally and is the most stable form of carbon under standard conditions."
     ]
    },
+   "Box": "Graphite",
    "Structure": {
     "Kind": "graphite",
     "Name": "hexagonal",
@@ -279,6 +282,7 @@
      "It has a cage-like fused-ring structure (truncated icosahedron) made of twenty hexagons and twelve pentagons, and resembles an association football."
     ]
    },
+   "Box": "Buckminsterfullerene",
    "Structure": {
     "Kind": "football",
     "Name": "molecule",
@@ -515,6 +519,7 @@
      "Gallium arsenide (GaAs) is a III-V direct band gap semiconductor with a zinc blende crystal structure."
     ]
    },
+   "Box": "Gallium arsenide",
    "Structure": {
     "Kind": "zinc blende",
     "Name": "cubic",
@@ -608,6 +613,7 @@
      "The compound is a very hard material that has a Wurtzite crystal structure."
     ]
    },
+   "Box": "Gallium nitride",
    "Structure": {
     "Crystal": "1010168.cif",
     "Name": "hexagonal",
@@ -1001,7 +1007,7 @@
    "Key": "sodium-chloride",
    "Name": "Sodium chloride",
    "Formula": "NaCl",
-   "Family": "compounds",
+   "Family": "salts",
    "Words": {
     "Article": "Sodium chloride",
     "Revision": 1386764108,
@@ -1010,6 +1016,7 @@
      "In its edible form, common table salt, it is commonly used as a condiment and food preservative."
     ]
    },
+   "Box": "Sodium chloride",
    "Structure": {
     "Kind": "halite",
     "Name": "cubic",
@@ -1076,7 +1083,7 @@
    "Key": "magnesium-oxide",
    "Name": "Magnesium oxide",
    "Formula": "MgO",
-   "Family": "compounds",
+   "Family": "oxides",
    "Words": {
     "Article": "Magnesium oxide",
     "Revision": 1389725693,
@@ -1085,6 +1092,7 @@
      "Because of its stability, MgO is used as a model system for investigating vibrational properties of crystals."
     ]
    },
+   "Box": "Magnesium oxide",
    "Structure": {
     "Kind": "halite",
     "Name": "cubic",
@@ -1157,7 +1165,7 @@
    "Key": "quartz",
    "Name": "Quartz",
    "Formula": "SiO₂",
-   "Family": "compounds",
+   "Family": "minerals",
    "Words": {
     "Article": "Quartz",
     "Revision": 1389174944,
@@ -1165,6 +1173,7 @@
      "Its atoms are linked in a continuous framework of SiO₄ silicon–oxygen tetrahedra, with each oxygen atom being shared between two tetrahedra, giving an overall chemical formula of SiO₂."
     ]
    },
+   "Box": "Quartz",
    "Structure": {
     "Crystal": "1011097.cif",
     "Name": "trigonal",
@@ -1244,7 +1253,7 @@
    "Key": "ice",
    "Name": "Ice",
    "Formula": "H₂O",
-   "Family": "compounds",
+   "Family": "minerals",
    "Words": {
     "Article": "Ice",
     "Revision": 1390796643,
@@ -1253,6 +1262,7 @@
      "Depending on temperature and pressure, at least nineteen phases (packing geometries) can exist."
     ]
    },
+   "Box": "Ice",
    "Structure": {
     "Crystal": "1538173.cif",
     "Name": "hexagonal",

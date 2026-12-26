@@ -30,7 +30,8 @@ func (p *Painter) Element(h application.Head, of application.ElementPage, says s
 	s.steps(at.Strip, of.Place, of.Earlier, of.Later)
 	s.press(at.Strip.Buttons[0], Beneath, 0, "Nuclides")
 	s.press(at.Strip.Buttons[1], Compare, 1, "Compare")
-	s.read(at.Strip.Buttons[2], says)
+	s.press(at.Strip.Buttons[2], Everything, 0, everyFigure, "All")
+	s.read(at.Strip.Buttons[3], says)
 	return s.foot(h)
 }
 

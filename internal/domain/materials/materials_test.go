@@ -51,6 +51,39 @@ func TestTheStructures(t *testing.T) {
 	}
 }
 
+// FR-203: a cell with one edge of another length is drawn so. A material whose
+// atoms were not checked has nothing drawn.
+func TestATetragonalCellAndNone(t *testing.T) {
+	t.Parallel()
+	tetragonal, undrawn := 0, 0
+	for _, m := range testkit.Sources().Materials {
+		s := m.Structure
+		model := s.Model()
+		switch s.Shape {
+		case materials.Undrawn:
+			undrawn++
+			if len(model.Balls)+len(model.Edges)+len(model.Joins) != 0 {
+				t.Errorf("%s is drawn", m.Name)
+			}
+		case materials.Tetragonal:
+			tetragonal++
+			var far materials.Point
+			for _, edge := range model.Edges {
+				for i := range far {
+					far[i] = max(far[i], edge[0][i], edge[1][i])
+				}
+			}
+			a, c := s.A.Float(), s.C.Float()
+			if want := (materials.Point{a, a, c}); a == c || apart(far, want) > .01 {
+				t.Errorf("%s reaches %v, not %v", m.Name, far, want)
+			}
+		}
+	}
+	if tetragonal == 0 || undrawn == 0 {
+		t.Errorf("%d tetragonal, %d undrawn", tetragonal, undrawn)
+	}
+}
+
 // The three cells read from the open database fill their space: every silicon of
 // quartz has four oxygens at about 161 pm, an oxygen of ice four others at about
 // 276 and gallium four nitrogens at about 194.

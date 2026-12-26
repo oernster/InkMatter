@@ -112,12 +112,13 @@ func listed[T any](raw []byte, into *[]T) error {
 }
 
 // magic is the first line of the packed nuclides, which names the format.
-const magic = "InkMatter nuclides 1\n"
+const magic = "InkMatter nuclides 2\n"
 
 // More than any one number of the file is.
 const (
 	mostEach  = 200 // protons or neutrons
 	mostWays  = 9
+	mostYear  = 2100
 	mostPlace = 60 // powers of ten either way of a figure's last digit
 )
 
@@ -196,6 +197,10 @@ func EncodeNuclides(dated string, all []nuclides.Nuclide) ([]byte, error) {
 		w.Text(n.Spin)
 		measure(&w, n.Mass)
 		measure(&w, n.Share)
+		for _, m := range n.More {
+			measure(&w, m)
+		}
+		w.Count(n.Found)
 		w.Count(len(n.Decays))
 		for _, d := range n.Decays {
 			w.Text(d.Code)
@@ -223,6 +228,10 @@ func DecodeNuclides(file []byte) (*nuclides.Chart, string, error) {
 			n.Life.Lasts = math.Float64frombits(uint64(r.Signed()))
 		}
 		n.Spin, n.Mass, n.Share = r.Text(), readMeasure(r), readMeasure(r)
+		for f := range n.More {
+			n.More[f] = readMeasure(r)
+		}
+		n.Found = r.Count(mostYear)
 		for range r.Count(mostWays) {
 			d := nuclides.Decay{Code: r.Text(), Share: readMeasure(r)}
 			if !nuclides.KnownWay(d.Code) {

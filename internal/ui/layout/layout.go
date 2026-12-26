@@ -102,15 +102,22 @@ type Geometry struct {
 	Region  Region
 	Nuclide Nuclide
 	Lists   Lists
+	Sheet   Sheet
+	Nucleus Nucleus
+	Chain   Chain
+	Pager   Pager
 
-	Phases    Phases
-	Substance Substance
-	Setting   Setting
-	Path      Path
-	Shelves   Shelves
-	Material  Material
-	Solids    Solids
-	Notes     Notes
+	Phases     Phases
+	Substances Substances
+	Substance  Substance
+	Setting    Setting
+	Path       Path
+	Families   Families
+	Family     Family
+	Ranked     Ranked
+	Material   Material
+	Solids     Solids
+	Notes      Notes
 }
 
 // Wide reports whether g is the landscape layout.
@@ -147,6 +154,10 @@ func base(l surface.Layout) Geometry {
 	g.Icon = rect(headLeft, headTop, headSide, headSide)
 	g.Reader = g.Paged(Margin, g.NavRule-barUp, 0)
 	g.lists()
+	g.sheets()
+	g.substances()
+	g.families()
+	g.nuclei()
 	return g
 }
 

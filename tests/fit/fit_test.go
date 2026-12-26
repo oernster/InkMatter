@@ -4,6 +4,7 @@ package fit
 
 import (
 	"fmt"
+	"slices"
 	"testing"
 
 	commonkit "remarkablepro-common/testkit"
@@ -83,6 +84,29 @@ func (r rig) whole(what string, d paint.Drawn) {
 	}
 }
 
+// sheet holds every page of a thing's figures to its place and the font (FR-200).
+func (r rig) sheet(of application.SheetPage) {
+	r.Helper()
+	for _, g := range of.Groups {
+		for _, row := range g.Rows {
+			r.letters(of.Name, row.Label+row.Note+row.Value+row.Short)
+		}
+	}
+	r.pages("every figure of "+of.Name, func(page int) paint.Drawn { return r.p.Sheet(r.Head(), of, page, says[page%len(says)]) })
+}
+
+// pages holds each page of a list to its place, for as long as one leads to the next.
+func (r rig) pages(what string, draw func(page int) paint.Drawn) {
+	r.Helper()
+	for page := 0; ; page++ {
+		d := draw(page)
+		r.fits(fmt.Sprintf("%s, page %d", what, page+1), d)
+		if !slices.ContainsFunc(d.Spots, func(s paint.Spot) bool { return s.Act == paint.Turn && s.At > page }) {
+			return
+		}
+	}
+}
+
 // says are the words an article's page may add.
 var says = []string{"", reader.SaysFetching, reader.SaysOffline, reader.SaysRefused, reader.SaysNone}
 
@@ -147,6 +171,27 @@ func TestTheElementsFit(t *testing.T) {
 			r.OpenElement(z)
 			page := r.TheElement()
 			r.fits(page.Name, r.p.Element(r.Head(), page, says[z%len(says)]))
+			r.Everything()
+			r.sheet(r.TheElementSheet())
+		}
+	})
+}
+
+// FR-205 to FR-207: every nuclide's figures and what it becomes.
+func TestEveryNucleusFits(t *testing.T) {
+	const parts = 6
+	shared(t, parts, func(r rig, part int) {
+		r.Show(application.Nuclides)
+		for i := part; i < len(r.Sources.Chart.All); i += parts {
+			n := r.Sources.Chart.All[i]
+			r.Ring(n.Z, n.N)
+			r.Everything()
+			page := r.TheNucleus()
+			r.fits("every figure of "+page.Name, r.p.Nucleus(r.Head(), page))
+			r.Becomes()
+			chain := r.TheChain()
+			r.letters(chain.Title, chain.Note)
+			r.fits(chain.Title, r.p.Chain(r.Head(), chain))
 		}
 	})
 }

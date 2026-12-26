@@ -97,18 +97,24 @@ func (s *sheet) shrunk(words string, at image.Point, room int, st canvas.Style, 
 	return s.label(words, at, room, s.fitting(words, room, st, from, to), st, a)
 }
 
-// para draws a passage in at most most lines; it answers the next baseline.
-func (s *sheet) para(words string, at image.Point, room, most, px, step int) int {
-	row, lines := "", []string(nil)
+// broken is words in lines no longer than room.
+func (s *sheet) broken(words string, room, px int, st canvas.Style) (lines []string) {
+	row := ""
 	for _, w := range strings.Fields(words) {
 		longer := strings.TrimSpace(row + " " + w)
-		if row != "" && s.width(longer, px, canvas.Sans) > room {
+		if row != "" && s.width(longer, px, st) > room {
 			lines = append(lines, row)
 			longer = w
 		}
 		row = longer
 	}
-	if lines = append(lines, row); len(lines) > most {
+	return append(lines, row)
+}
+
+// para draws a passage in at most most lines; it answers the next baseline.
+func (s *sheet) para(words string, at image.Point, room, most, px, step int) int {
+	lines := s.broken(words, room, px, canvas.Sans)
+	if len(lines) > most {
 		s.Cut = append(s.Cut, words)
 	}
 	for _, l := range lines {
@@ -166,13 +172,21 @@ func (s *sheet) press(r image.Rectangle, act Act, at int, labels ...string) {
 // for it, when something did (FR-010, FR-012).
 func (s *sheet) read(r image.Rectangle, says string) {
 	if says == "" {
-		s.press(r, Read, 0, "Read about it")
+		s.press(r, Read, 0, "Read about it", "Read")
 		return
 	}
-	const px, step, inside = layout.AxisPx, 40, 12
+	const inside, apart, most = 8, 4, 2 // apart is between lines, over their size
 	screens.Boxed(s.Canvas, r, screens.ButtonEdge)
-	s.Fit(says, r.Dx()-inside-inside, 2, px, canvas.SansBold)
-	lines := s.Wrapped(says, r.Dx()-inside-inside, 2, px, canvas.SansBold)
+	px, room := layout.AxisPx, r.Dx()-inside-inside
+	lines := s.broken(says, room, px, canvas.SansBold)
+	if len(lines) > most { // a narrow button has smaller words and one line more
+		px = layout.LeastPx
+		lines = s.broken(says, room, px, canvas.SansBold)
+	}
+	step := px + apart
+	if len(lines)*step > r.Dy() {
+		s.Cut = append(s.Cut, says)
+	}
 	y := r.Min.Y + r.Dy()/2 - (len(lines)-1)*step/2 + screens.LabelDrop(px)
 	for _, l := range lines {
 		s.SolidText(l, r.Min.X+r.Dx()/2, y, px, canvas.SansBold, theme.Note, canvas.Middle)

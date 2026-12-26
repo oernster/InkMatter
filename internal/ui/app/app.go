@@ -33,6 +33,8 @@ type Painter interface {
 	Front(of application.FrontPage) paint.Drawn
 	Table(h application.Head, of application.TablePage) paint.Drawn
 	Element(h application.Head, of application.ElementPage, says string) paint.Drawn
+	// Sheet is a page of every figure of a thing.
+	Sheet(h application.Head, of application.SheetPage, page int, says string) paint.Drawn
 	Compared(h application.Head, of application.ComparePage) paint.Drawn
 	Towers(h application.Head, of application.TowersPage) paint.Drawn
 	// TowerAt is the element whose tower is at a place on the page of them.
@@ -44,13 +46,18 @@ type Painter interface {
 	// ChartAt is the protons and neutrons at a place on the whole chart.
 	ChartAt(at image.Point) (z, n int)
 	Region(h application.Head, of application.RegionPage) paint.Drawn
+	Nucleus(h application.Head, of application.NucleusPage) paint.Drawn
+	Chain(h application.Head, of application.ChainPage) paint.Drawn
 	Nuclide(h application.Head, of application.NuclidePage, says string) paint.Drawn
 
-	Substances(h application.Head, of []application.SubstanceTile) paint.Drawn
+	Substances(h application.Head, of application.SubstancesPage, page int) paint.Drawn
+	Diagrams(h application.Head, of []application.SubstanceTile, byName bool, page int) paint.Drawn
 	Substance(h application.Head, of application.SubstancePage, says string) paint.Drawn
 	Setting(h application.Head, of application.SettingPage) paint.Drawn
 	Path(h application.Head, of application.PathPage, says string) paint.Drawn
-	Shelves(h application.Head, of application.ShelvesPage) paint.Drawn
+	Families(h application.Head, of application.FamiliesPage) paint.Drawn
+	Family(h application.Head, of application.FamilyPage, page int) paint.Drawn
+	Ranked(h application.Head, of application.RankedPage, page int) paint.Drawn
 	Material(h application.Head, of application.MaterialPage, says string) paint.Drawn
 	Solids(h application.Head, of application.MaterialsPage) paint.Drawn
 
@@ -105,7 +112,8 @@ const (
 	onShow   // the properties the table can be coloured by
 	onPick   // the table, asking for an element
 	onTyping // a quantity
-	onShelf  // the materials, asking for one
+	onShelf  // the families, asking for a material
+	onFamily // one family, asking for one
 	onNotes  // the list of them
 	onArticle
 )
@@ -127,7 +135,9 @@ type view struct {
 	note  string // said until the next tap
 	typed string
 	want  wanted
-	entry application.Entry
+	// family is the one opened while a material is asked for.
+	family int
+	entry  application.Entry
 }
 
 // App runs one session. Only the run loop's goroutine touches it; the work
@@ -201,7 +211,9 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 	case onTyping:
 		return p.Setting(desk.Head(), desk.SettingOf(v.entry))
 	case onShelf:
-		return p.Shelves(desk.Head(), desk.ShelvesAsking(int(v.want)))
+		return p.Families(desk.Head(), desk.FamiliesAsking(int(v.want)))
+	case onFamily:
+		return p.Family(desk.Head(), desk.FamilyAsking(v.family, int(v.want)), v.page)
 	case onNotes:
 		return p.Notes(desk.Notes(), v.page)
 	case onArticle:
@@ -234,6 +246,8 @@ func (a *App) elements(p Painter) paint.Drawn {
 	switch desk.Page().Elements.View {
 	case application.OneElement:
 		return p.Element(desk.Head(), desk.TheElement(), a.says())
+	case application.AllOfElement:
+		return p.Sheet(desk.Head(), desk.TheElementSheet(), a.view.page, a.says())
 	case application.TwoElements:
 		return p.Compared(desk.Head(), desk.Compared())
 	}
@@ -249,6 +263,10 @@ func (a *App) nuclides(p Painter) paint.Drawn {
 		return p.Region(desk.Head(), desk.Region())
 	case application.OneNuclide:
 		return p.Nuclide(desk.Head(), desk.TheNuclide(), a.says())
+	case application.AllOfNuclide:
+		return p.Nucleus(desk.Head(), desk.TheNucleus())
+	case application.ItsChain:
+		return p.Chain(desk.Head(), desk.TheChain())
 	case application.OneTower:
 		return p.OneTower(desk.Head(), desk.TheTower())
 	}

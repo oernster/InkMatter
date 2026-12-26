@@ -8,6 +8,8 @@ const (
 	near = 0.9999
 	// settled is when a density counts as found, as a part of itself.
 	settled = 1e-11
+	// cautious is the most a step takes of what lies between liquid and vapour.
+	cautious = .25
 	// tries is more than any search takes.
 	tries = 100
 )
@@ -31,7 +33,7 @@ func (g Guess) at(over float64) float64 {
 // none to be told apart.
 func (s *Substance) boiling(t float64) (p, liquid, vapour float64, ok bool) {
 	over := t / s.Critical.T
-	if over > near {
+	if t > near*s.Critical.T {
 		return 0, 0, 0, false
 	}
 	tau := s.Reduce.T / t
@@ -45,6 +47,10 @@ func (s *Substance) boiling(t float64) (p, liquid, vapour float64, ok bool) {
 		det := jvd*kld - jld*kvd
 		dl := ((kv-kl)*jvd - (jv-jl)*kvd) / det
 		dv := ((kv-kl)*jld - (jv-jl)*kld) / det
+		// Close to the critical point a whole step can carry the two past each other.
+		if bold := max(math.Abs(dl), math.Abs(dv)) / (l - v); bold > cautious {
+			dl, dv = dl*cautious/bold, dv*cautious/bold
+		}
 		l, v = l+dl, v+dv
 		if math.Abs(dl) < settled*l && math.Abs(dv) < settled*v {
 			break

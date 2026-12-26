@@ -40,6 +40,19 @@ func TestTheChartBuiltIn(t *testing.T) {
 	}
 }
 
+// FR-201 and FR-208: how many materials and substances there are at least.
+func TestHowManyAreBuiltIn(t *testing.T) {
+	t.Parallel()
+	const materials, substances = 200, 24
+	d := loaded(t)
+	if n := len(d.Materials); n < materials {
+		t.Errorf("%d materials", n)
+	}
+	if n := len(d.Fluids); n < substances {
+		t.Errorf("%d substances", n)
+	}
+}
+
 // FR-029: every element's shells hold as many electrons as it has protons.
 func TestTheShellsAddUp(t *testing.T) {
 	t.Parallel()

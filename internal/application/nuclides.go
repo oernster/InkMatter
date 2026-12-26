@@ -1,6 +1,7 @@
 package application
 
 import (
+	"cmp"
 	"fmt"
 	"slices"
 	"strings"
@@ -223,7 +224,7 @@ func (d *Desk) TheNuclide() NuclidePage {
 	case n.Life.Curved():
 		page.Curve = d.marker(n.Life)
 	case n.Life.Kind == nuclides.Stable:
-		page.Still = page.Name + " is stable: no decay of it has been seen."
+		page.Still = d.stays(n.Z, n.N)
 	case n.Life.Kind == nuclides.Unknown:
 		page.Still = "The half-life of " + d.lower(n.Z, n.N) + " is not known, so what is left cannot be drawn."
 	default:
@@ -280,18 +281,18 @@ func (d *Desk) facts(n nuclides.Nuclide) []Row {
 	} else {
 		for _, way := range n.Decays {
 			name := way.Name()
-			r := row(strings.ToUpper(name[:1])+name[1:]+share(way), "splits in many ways")
+			r := row(capital(name)+share(way), "splits in many ways")
 			if z, of, ok := n.Leaves(way); ok {
 				r = row(r.Label, "leaves "+d.lower(z, of))
 			}
 			out = append(out, r)
 		}
 	}
-	spin := strings.ReplaceAll(n.Spin, "-", figures.Minus)
-	if spin == "" {
-		spin = notKnown
-	}
-	return append(out, row("Spin and parity", spin), row("Mass", mass(n.Mass)), row("Share in nature", inNature(n.Share)))
+	return append(out, row("Spin and parity", spinOf(n)), row("Mass", mass(n.Mass)), row("Share in nature", inNature(n.Share)))
+}
+
+func spinOf(n nuclides.Nuclide) string {
+	return cmp.Or(strings.ReplaceAll(n.Spin, "-", figures.Minus), notKnown)
 }
 
 func share(way nuclides.Decay) string {

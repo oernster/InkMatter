@@ -99,6 +99,9 @@ func (a *App) explore(s paint.Spot, at image.Point) {
 			z = desk.Page().Elements.Element
 		}
 		desk.OpenElement(z)
+	case paint.Everything:
+		desk.Everything()
+		a.view = view{}
 	case paint.Compare:
 		a.view = view{kind: onPick, want: wanted(s.At)}
 	case paint.Pick:
@@ -126,6 +129,8 @@ func (a *App) explore(s paint.Spot, at image.Point) {
 		desk.Shift(paint.Shifted(s.At))
 	case paint.OpenNuclide:
 		desk.OpenNuclide()
+	case paint.Becomes:
+		desk.Becomes()
 	case paint.OnChart:
 		desk.OnChart()
 	case paint.Pass:
@@ -152,6 +157,10 @@ func (a *App) cell(z int) {
 	a.view = view{}
 }
 
+// lastLookedAt is the page of a family's list that has the material last looked
+// at.
+const lastLookedAt = -1
+
 // navigate answers a control along the foot of a page.
 func (a *App) navigate(ctx context.Context, control int) (gone bool) {
 	a.view = view{}
@@ -160,6 +169,7 @@ func (a *App) navigate(ctx context.Context, control int) (gone bool) {
 		a.d.Desk.Show(application.Front)
 	case layout.NavFirst:
 		a.d.Desk.First()
+		a.view.page = lastLookedAt
 	case layout.NavFind:
 		a.view.kind = onFind
 	case layout.NavNotes:

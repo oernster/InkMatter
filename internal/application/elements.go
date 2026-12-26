@@ -217,11 +217,7 @@ func (d *Desk) TheElement() ElementPage {
 	page.Rows = append(page.Rows, d.weight(e), electrons(e), row("Group, period, block", place(e.Z)))
 	page.Rows = append(page.Rows, turns(e)...)
 	page.Rows = append(page.Rows, figure(e, elements.Density), figure(e, elements.Negativity), figure(e, elements.Ionisation))
-	states := e.States
-	if states == "" {
-		states = notKnown
-	}
-	page.Rows = append(page.Rows, row("Oxidation states", states), figure(e, elements.Year))
+	page.Rows = append(page.Rows, d.oxidation(e), figure(e, elements.Year))
 	return page
 }
 

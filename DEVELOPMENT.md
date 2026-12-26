@@ -111,7 +111,7 @@ go run ./cmd/screenshot -out build
 
 `internal/infrastructure/packed/data` is made by a command, never by hand. It reads
 Wikipedia's pages at the revisions of `cmd/packmatter/pages.json`, downloads the IAEA's
-table of ground states, CoolProp's files of six fluids and three files of the
+table of ground states, CoolProp's files of 24 fluids and three files of the
 Crystallography Open Database, checks each against the SHA-256 written down for it, then
 checks every sentence against its article's revision:
 
@@ -138,8 +138,10 @@ It prints the new SHA-256. Write that and the day into `cmd/packmatter/main.go`.
 counts in the tests belong to the table they were made from, so they fail over another
 until they are brought up to date.
 
-The materials are written by hand in `cmd/packmatter/materials.json`, each figure with the
-words of its source. The command stops at one whose words are not in the page it names.
+Most materials are read from the data boxes `cmd/packmatter/boxed.json` names. The others
+are written by hand in `cmd/packmatter/materials.json`, each figure with the words of its
+source. The command stops at one whose words are not in the page it names. What a box says
+in a way the command cannot read is told and left out.
 
 One part can be made alone: `elements`, `nuclides`, `fluids`, `materials` or `words`:
 

@@ -16,57 +16,6 @@ import (
 // ErrFluid is a fluid's file that says something this does not know.
 var ErrFluid = errors.New("a fluid file with something new in it")
 
-// Fluid is what a fluid's file does not say: its paper, the range that paper
-// gives its equation and the line along which its solid turns to vapour.
-type Fluid struct {
-	File, Name, Formula, Paper string
-	Range                      fluids.Range
-	Superfluid                 bool
-	Frosts                     []fluids.Term
-	FrostFrom                  float64
-	FrostRatio                 bool
-	// OwnZero leaves out what the file adds to move the zero of enthalpy and
-	// entropy from where the paper has it, so that both agree with its tables.
-	OwnZero bool
-	// Meets puts right a pressure at which parts of the melting line meet: the
-	// paper's by the file's.
-	Meets map[float64]float64
-}
-
-// Fluids are the substances in the order they are shown. The ranges are those of
-// the papers named; the lines of frost are Lemmon's for nitrogen (1999) and
-// oxygen (2003), Tegeler, Span and Wagner's for argon (1999), Span and Wagner's
-// for carbon dioxide (1996) and the IAPWS's for water (R14-08, 2011, equation 6).
-var Fluids = []Fluid{
-	{
-		File: "Water", Name: "Water", Formula: "H₂O", Paper: "Wagner and Pruß, 2002", Range: fluids.Range{Least: 251.165, Most: 1273, Pressure: 1e9},
-		Frosts: []fluids.Term{{N: -21.2144006, T: 0.00333333333}, {N: 27.3203819, T: 1.20666667}, {N: -6.10598130, T: 1.70333333}}, FrostFrom: 611.657, FrostRatio: true,
-		// Two figures of the file are the wrong way round: R14-08 has 632.4 MPa,
-		// which its check value at 320 K needs.
-		Meets: map[float64]float64{623.4e6: 632.4e6},
-	},
-	{
-		File: "Nitrogen", Name: "Nitrogen", Formula: "N₂", Paper: "Span and others, 2000", Range: fluids.Range{Least: 63.151, Most: 1000, Pressure: 2.2e9},
-		Frosts: []fluids.Term{{N: -13.088692, T: 1}}, FrostFrom: 12523,
-	},
-	{
-		File: "Oxygen", Name: "Oxygen", Formula: "O₂", Paper: "Schmidt and Wagner, 1985", Range: fluids.Range{Least: 54.361, Most: 300, Pressure: 8e7},
-		Frosts: []fluids.Term{{N: -20.714, T: 1.06}}, FrostFrom: 146.28,
-	},
-	{
-		File: "Argon", Name: "Argon", Formula: "Ar", Paper: "Tegeler, Span and Wagner, 1999", Range: fluids.Range{Least: 83.8058, Most: 700, Pressure: 1e9},
-		Frosts: []fluids.Term{{N: -11.391604, T: 1}, {N: -0.39513431, T: 2.7}}, FrostFrom: 68891, OwnZero: true,
-	},
-	{
-		File: "CarbonDioxide", Name: "Carbon dioxide", Formula: "CO₂", Paper: "Span and Wagner, 1996", Range: fluids.Range{Least: 216.592, Most: 1100, Pressure: 8e8},
-		Frosts: []fluids.Term{{N: -14.740846, T: 1}, {N: 2.4327015, T: 1.9}, {N: -5.3061778, T: 2.9}}, FrostFrom: 517950, OwnZero: true,
-	},
-	{
-		File: "Helium", Name: "Helium-4", Formula: "He", Paper: "Ortiz Vega and others, 2023", Range: fluids.Range{Least: 2.1768, Most: 1500, Pressure: 2e9},
-		Superfluid: true,
-	},
-}
-
 // numbers takes one number as a list of one.
 type numbers []float64
 
@@ -113,6 +62,8 @@ type conditions struct {
 type coolprop struct {
 	EOS []struct {
 		Gas    float64 `json:"gas_constant"`
+		Most   float64 `json:"T_max"`
+		High   float64 `json:"p_max"`
 		Molar  float64 `json:"molar_mass"`
 		Alphar []term
 		Alpha0 []term
@@ -129,7 +80,12 @@ type coolprop struct {
 			Type  string
 			Parts []melting
 		} `json:"melting_line"`
+		Surface struct {
+			A, N numbers
+			Over float64 `json:"Tc"`
+		} `json:"surface_tension"`
 	}
+	Transport struct{ Viscosity, Conductivity oneOf }
 }
 
 type guess struct {
@@ -150,7 +106,7 @@ type melting struct {
 }
 
 // ReadFluid is a substance from CoolProp's file of it.
-func ReadFluid(of Fluid, body []byte) (fluids.Substance, error) {
+func ReadFluid(of Fluid, body []byte, written Formulas) (fluids.Substance, error) {
 	var in coolprop
 	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&in); err != nil {
 		return fluids.Substance{}, err
@@ -160,11 +116,15 @@ func ReadFluid(of Fluid, body []byte) (fluids.Substance, error) {
 	}
 	eos, states, near := in.EOS[0], in.States, in.Ancillaries
 	s := fluids.Substance{
-		Key: of.File, Name: of.Name, Formula: of.Formula, Paper: of.Paper, Range: of.Range, Superfluid: of.Superfluid,
+		Key: of.File, Listed: of.Listed, Name: of.Name, Formula: of.Formula, Paper: of.Paper, Range: of.Range, Superfluid: of.Superfluid,
 		Frosts: of.Frosts, FrostFrom: of.FrostFrom, FrostRatio: of.FrostRatio, Gas: eos.Gas, Molar: eos.Molar,
-		Reduce:   fluids.Reduce{T: eos.States.Reducing.T, Rho: eos.States.Reducing.Rhomolar},
+		Reduce:   fluids.Reduce{T: eos.States.Reducing.T, Rho: eos.States.Reducing.Rhomolar, P: eos.States.Reducing.P},
 		Critical: fluids.Point{T: states.Critical.T, P: states.Critical.P}, Triple: fluids.Point{T: states.Triple.T, P: states.Triple.P},
 		Liquid: near.RhoL.read(), Vapour: near.RhoV.read(),
+		Tension: paired(near.Surface.A, near.Surface.N), TensionOver: near.Surface.Over,
+	}
+	if of.Range == (fluids.Range{}) {
+		s.Range = fluids.Range{Least: s.Triple.T, Most: eos.Most, Pressure: eos.High}
 	}
 	for _, t := range eos.Alphar {
 		if err := residual(&s, t); err != nil {
@@ -180,6 +140,9 @@ func ReadFluid(of Fluid, body []byte) (fluids.Substance, error) {
 		}
 	}
 	for _, m := range near.Melting.Parts {
+		if of.NoMelting {
+			break
+		}
 		if p, ok := of.Meets[m.Base]; ok {
 			m.Base = p
 		}
@@ -189,7 +152,12 @@ func ReadFluid(of Fluid, body []byte) (fluids.Substance, error) {
 		}
 		s.Melts = append(s.Melts, one)
 	}
-	return s, nil
+	var err error
+	if s.Viscosity, err = in.Transport.Viscosity.read("viscosity", s.Reduce, written); err != nil {
+		return s, err
+	}
+	s.Conductivity, err = in.Transport.Conductivity.read("conductivity", s.Reduce, written)
+	return s, err
 }
 
 func (g guess) read() fluids.Guess {
@@ -203,56 +171,17 @@ func paired(n, t numbers) (out []fluids.Term) {
 	return out
 }
 
-func residual(s *fluids.Substance, t term) error {
-	if len(t.of("n")) == 0 {
-		return fmt.Errorf("%w: %s with no terms", ErrFluid, t.kind())
-	}
-	for i, n := range t.of("n") {
-		of := func(name string) float64 { return t.of(name).at(i) }
-		switch t.kind() {
-		case "ResidualHelmholtzPower":
-			s.Powers = append(s.Powers, fluids.Power{N: n, D: of("d"), T: of("t"), L: of("l")})
-		case "ResidualHelmholtzGaussian":
-			s.Bells = append(s.Bells, fluids.Bell{N: n, D: of("d"), T: of("t"), Eta: of("eta"), Eps: of("epsilon"), Beta: of("beta"), Gamma: of("gamma")})
-		case "ResidualHelmholtzNonAnalytic":
-			s.Nears = append(s.Nears, fluids.Near{N: n, SmallA: of("a"), SmallB: of("b"), Beta: of("beta"), A: of("A"), B: of("B"), C: of("C"), D: of("D")})
-		default:
-			return fmt.Errorf("%w: %s", ErrFluid, t.kind())
-		}
-	}
-	return nil
-}
-
-func ideal(to *fluids.Ideal, t term) error {
-	switch t.kind() {
-	case "IdealGasHelmholtzLead", "IdealGasHelmholtzEnthalpyEntropyOffset":
-		to.Lead += t.of("a1").at(0)
-		to.Slope += t.of("a2").at(0)
-	case "IdealGasHelmholtzLogTau":
-		to.LogTau += t.of("a").at(0)
-	case "IdealGasHelmholtzPower":
-		to.Powers = append(to.Powers, paired(t.of("n"), t.of("t"))...)
-	case "IdealGasHelmholtzPlanckEinstein":
-		to.Shakes = append(to.Shakes, paired(t.of("n"), t.of("t"))...)
-	case "IdealGasHelmholtzPlanckEinsteinFunctionT":
-		warm := t.of("v")
-		for i := range warm {
-			warm[i] /= t.of("Tcrit").at(0)
-		}
-		to.Shakes = append(to.Shakes, paired(t.of("n"), warm)...)
-	default:
-		return fmt.Errorf("%w: %s", ErrFluid, t.kind())
-	}
-	return nil
-}
-
 // read is part of a melting line as a sum. The file writes 1 + Σ a(rᵗ − 1), 1 +
-// Σ a(r − 1)ᵗ; for one of Simon's, p₀ + a rᶜ.
+// Σ a(r − 1)ᵗ; for one of Simon's, p₀ + a(rᶜ − 1) about a temperature and the
+// paper's own p₀ + a Tᶜ about 1 K. Only so does each start at its triple point.
 func (m melting) read(kind string) (fluids.Melt, error) {
 	out := fluids.Melt{From: min(m.From, m.To), To: max(m.From, m.To), Over: m.Over, Base: m.Base}
 	switch kind {
 	case "Simon":
 		out.Terms = []fluids.Term{{N: m.A.at(0), T: m.C}}
+		if m.Over != 1 {
+			out.Base -= m.A.at(0)
+		}
 		return out, nil
 	case "polynomial_in_Theta":
 		out.Gap = true
@@ -276,7 +205,7 @@ func (m melting) read(kind string) (fluids.Melt, error) {
 const coolpropFiles = "https://raw.githubusercontent.com/CoolProp/CoolProp/v8.1.0/dev/fluids/"
 
 // ReadFluids are the substances from their files, each held to its SHA-256.
-func ReadFluids(ctx context.Context, sums map[string]string) (all []fluids.Substance, err error) {
+func ReadFluids(ctx context.Context, sums map[string]string, written Formulas) (all []fluids.Substance, err error) {
 	for _, f := range Fluids {
 		name := f.File + ".json"
 		body, err := pinned.Source{Name: name, Address: coolpropFiles + name}.Read(ctx, "")
@@ -286,7 +215,10 @@ func ReadFluids(ctx context.Context, sums map[string]string) (all []fluids.Subst
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}
-		one, err := ReadFluid(f, body)
+		one, err := ReadFluid(f, body, written)
+		if err == nil {
+			err = flowing(&one)
+		}
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}

@@ -15,11 +15,17 @@ const (
 	water    = 0
 	helium   = 5
 	carbonic = 4
+	ammonia  = 7
+	methane  = 17
 
 	diamond  = 0
 	graphene = 2
 	coppery  = 8
 	quartz   = 14
+	zincite  = 27  // zinc oxide
+	beryl    = 153 // whose atoms are not drawn
+
+	semiconductors = 1 // of the families
 )
 
 type adds = func(name string, of paint.Drawn)
@@ -42,15 +48,22 @@ func set(d *application.Desk, q application.Quantity, words string, worked appli
 // matter draws the substances and the materials.
 func matter(add adds, p *paint.Painter, d *application.Desk) {
 	d.Show(application.Phases)
-	add("phases", p.Substances(d.Head(), d.Substances()))
+	add("phases-many", p.Substances(d.Head(), d.TheSubstances(), 0))
+	d.List(true)
+	add("phases", p.Diagrams(d.Head(), d.Diagrams(), false, 0))
+	add("phases-later", p.Diagrams(d.Head(), d.Diagrams(), true, 2))
 	substance := func(name string) { add(name, p.Substance(d.Head(), d.TheSubstance(), "")) }
 	d.OpenSubstance(water)
 	substance("substance")
+	sheet := func(name string) { d.Everything(); add(name, p.Sheet(d.Head(), d.TheSubstanceSheet(), 0, "")) }
+	sheet("substance-figures")
+	d.OpenSubstance(water)
 	d.Keep()
 	add("set", p.Setting(d.Head(), d.SettingOf(d.Setting(application.Temperature))))
 	set(d, application.Pressure, "101325", application.Volume)
 	set(d, application.Temperature, "373.124", application.Volume)
 	substance("boiling")
+	sheet("boiling-figures")
 	path := func(name string, warm bool) {
 		d.Path(warm)
 		add(name, p.Path(d.Head(), d.ThePath(), ""))
@@ -62,20 +75,35 @@ func matter(add adds, p *paint.Painter, d *application.Desk) {
 	substance("substance-ice")
 	d.OpenSubstance(helium)
 	substance("substance-helium")
+	d.OpenSubstance(ammonia)
+	d.Point(.05, .5)
+	substance("substance-borderless")
+	sheet("substance-untold")
+	d.OpenSubstance(methane)
+	substance("substance-half-held")
 
 	d.Show(application.Materials)
-	add("materials", p.Shelves(d.Head(), d.Shelves()))
+	add("materials", p.Families(d.Head(), d.TheFamilies()))
+	d.OpenFamily(semiconductors)
+	add("materials-family", p.Family(d.Head(), d.TheFamily(), 0))
+	d.Rank(false)
+	add("materials-ranked", p.Ranked(d.Head(), d.TheRanking(), 0))
 	material := func(name string, i int) {
 		d.OpenMaterial(i)
 		add(name, p.Material(d.Head(), d.TheMaterial(), ""))
 	}
 	material("material-quartz", quartz)
+	material("material-undrawn", beryl)
+	d.OpenMaterial(zincite)
+	d.Everything()
+	add("material-figures", p.Sheet(d.Head(), d.TheMaterialSheet(), 0, ""))
 	material("material", diamond)
 	d.Keep()
 	d.BesideMaterial(0, coppery)
 	d.BesideMaterial(1, graphene)
 	add("materials-compared", p.Solids(d.Head(), d.MaterialsCompared()))
-	add("materials-asks", p.Shelves(d.Head(), d.ShelvesAsking(1)))
+	add("materials-asks", p.Families(d.Head(), d.FamiliesAsking(1)))
+	add("materials-family-asks", p.Family(d.Head(), d.FamilyAsking(semiconductors, 1), 0))
 }
 
 // notebooks keeps what is written for the pictures.

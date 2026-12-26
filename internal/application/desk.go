@@ -59,8 +59,11 @@ type Desk struct {
 	// search reads.
 	towers  []Tower
 	squares []Square
+	firmest [][2]float64 // the curve of how firmly nuclei are held
 	names   []string
 	named   []int // the row each name leads to
+	// families are the places of each family's materials, by name.
+	families [materials.Families][]int
 	// diagrams are each worked out when first shown.
 	diagrams []*Diagram
 
@@ -79,7 +82,7 @@ func Open(from Sources, store Store, books Notebooks, log Logger) *Desk {
 		log.Printf("the bookmarks: %v", err)
 	}
 	d := &Desk{
-		Sources: from, store: store, log: log, towers: towersOf(from), squares: squaresOf(from), diagrams: make([]*Diagram, len(from.Fluids)),
+		Sources: from, store: store, log: log, towers: towersOf(from), squares: squaresOf(from), firmest: firmestOf(from), diagrams: make([]*Diagram, len(from.Fluids)), families: byFamily(from.Materials),
 		notebooks: books, books: map[string]ink.Book{}, wrote: st.Written,
 	}
 	d.kit = notebook.NewKit(st.Tools, func(notebook.Tools) { d.save() }, log)
@@ -108,11 +111,12 @@ func (d *Desk) Page() Page { return d.page }
 // Show goes to the page a subject opens on (FR-009).
 func (d *Desk) Show(s Subject) {
 	d.page.Subject = s
+	d.page.Materials.View = AllMaterials
 	d.First()
 }
 
 // First goes to the page its subject opens on: the table or the towers,
-// the substances or the materials.
+// the substances or the families of materials; a material's is its family's list.
 func (d *Desk) First() {
 	switch d.page.Subject {
 	case Elements:
@@ -122,7 +126,7 @@ func (d *Desk) First() {
 	case Phases:
 		d.page.Phases.View = AllSubstances
 	case Materials:
-		d.page.Materials.View = AllMaterials
+		d.page.Materials.first(d.Materials)
 	}
 }
 
@@ -146,15 +150,14 @@ func (d *Desk) Move(n int) {
 	case Nuclides:
 		d.moveNuclide(n)
 	case Phases:
-		if i := d.page.Phases.Of + n; i >= 0 && i < len(d.Fluids) {
+		of := d.inOrder()
+		if i := slices.Index(of, d.page.Phases.Of) + n; i >= 0 && i < len(of) {
 			view, warm := d.page.Phases.View, d.page.Phases.Warm
-			d.OpenSubstance(i)
+			d.OpenSubstance(of[i])
 			d.page.Phases.View, d.page.Phases.Warm = view, warm
 		}
 	case Materials:
-		if i := d.page.Materials.Of + n; i >= 0 && i < len(d.Materials) {
-			d.page.Materials.Of = i
-		}
+		d.moveMaterial(n)
 	}
 }
 

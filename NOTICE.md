@@ -13,7 +13,7 @@ for each element and its tables of electron affinities and oxidation states, und
 - **By:** Wikipedia's contributors. `cmd/packmatter/pages.json` names each page with
   the number of the revision used; the page's history names who wrote it.
 - **Changed here:** only the figures shown are kept. Densities are turned to kg/m³.
-  Where a page gives several forms of an element, the first is kept and named.
+  Where a page gives several forms of an element, each figure names its form.
 
 You may use the file under CC BY-SA 4.0 alone, without the GPL.
 
@@ -31,15 +31,19 @@ InkMatter is not connected with the Agency and uses no emblem of its.
 
 ## Phases
 
-`internal/infrastructure/packed/data/fluids.json` is made from the files of six fluids in
+`internal/infrastructure/packed/data/fluids.json` is made from the files of 24 fluids in
 [CoolProp](https://github.com/CoolProp/CoolProp), release 8.1.0, which is
 © 2012-2018 Ian H. Bell and other CoolProp developers, under
 [the MIT licence](internal/infrastructure/packed/LICENSE-CoolProp.txt).
 
-- **The equations are by:** Wagner and Pruß, 2002 (water); Span and others, 2000 (nitrogen);
-  Schmidt and Wagner, 1985 (oxygen); Tegeler, Span and Wagner, 1999 (argon); Span and
-  Wagner, 1996 (carbon dioxide); Ortiz Vega and others, 2023 (helium-4).
-- **Changed here:** only what the app works with is kept.
+- **The equations are by** the authors the file names beside each substance; the app names
+  them on its pages.
+- **Changed here:** only what the app works with is kept. The equations of viscosity and
+  conduction that CoolProp has in its program rather than its files are written out in
+  `cmd/packmatter/flows.json`, under the same licence.
+
+`internal/domain/fluids/testdata/coolprop.json` holds figures CoolProp 8.1.0 worked out,
+for the tests to compare with.
 
 The borders of ice are those of the International Association for the Properties of Water and
 Steam, IAPWS R14-08(2011), which may be published in whole or in part with this
@@ -51,8 +55,8 @@ acknowledgement.
 Wikipedia's articles and data boxes, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-- **By:** Wikipedia's contributors. `cmd/packmatter/materials.json` names each page with the
-  number of the revision used.
+- **By:** Wikipedia's contributors. `cmd/packmatter/materials.json` and
+  `cmd/packmatter/boxed.json` name each page with the number of the revision used.
 - **Changed here:** only the figures shown are kept; units may differ by a power of ten.
 
 You may use the file under CC BY-SA 4.0 alone, without the GPL.

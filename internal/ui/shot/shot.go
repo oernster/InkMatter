@@ -37,6 +37,9 @@ const (
 	tin     = 50
 	mercury = 80
 
+	uranium, inUranium238   = 92, 146
+	nihonium, inNihonium278 = 113, 165 // nothing has more steps
+
 	heavy  = 8 // the neutrons of carbon-14
 	passed = 2.0 / application.HalfLives
 
@@ -68,6 +71,9 @@ func Draw(from application.Sources, about screens.About, log logging.Logger) ([]
 		d.OpenElement(carbon)
 		add("element", p.Element(d.Head(), d.TheElement(), ""))
 		d.Keep()
+		d.OpenElement(iron)
+		d.Everything()
+		add("element-figures", p.Sheet(d.Head(), d.TheElementSheet(), 0, ""))
 		d.OpenElement(tin)
 		add("element-tin", p.Element(d.Head(), d.TheElement(), ""))
 		d.Beside(0, copper)
@@ -93,6 +99,13 @@ func Draw(from application.Sources, about screens.About, log logging.Logger) ([]
 		d.Along(passed)
 		add("nuclide", p.Nuclide(d.Head(), d.TheNuclide(), ""))
 		d.Keep()
+		d.Ring(uranium, inUranium238)
+		d.Everything()
+		add("nuclide-figures", p.Nucleus(d.Head(), d.TheNucleus()))
+		d.Becomes()
+		add("nuclide-chain", p.Chain(d.Head(), d.TheChain()))
+		d.Ring(nihonium, inNihonium278)
+		add("nuclide-chain-long", p.Chain(d.Head(), d.TheChain()))
 
 		matter(add, p, d)
 		written(add, p, d)

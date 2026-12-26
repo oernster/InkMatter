@@ -76,8 +76,11 @@ Out of scope (decided, not deferred):
 - WildFolio: REQUIREMENTS.md, its handwriting notebook
 - The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): `-FRONT`,
   `-TABLE`, `-PROPERTY`, `-ELEMENT`, `-COMPARE`, `-TOWERS`, `-TOWER-CARBON`,
-  `-TOWER-IRON`, `-TOWER-MERCURY`, `-CHART`, `-REGION`, `-NUCLIDE`. Those of phase 2 were
-  approved from the app's own drawings, which are its golden images
+  `-TOWER-IRON`, `-TOWER-MERCURY`, `-CHART`, `-REGION`, `-NUCLIDE`; those of section 3.7:
+  `-MATERIALS-FAMILIES`, `-MATERIALS-FAMILY`, `-MATERIALS-RANKED`, `-MATERIAL-FIGURES`,
+  `-ELEMENT-FIGURES`, `-NUCLIDE-FIGURES`, `-NUCLIDE-CHAIN`, `-PHASES-MANY`,
+  `-SUBSTANCE-FIGURES`. The rest of phase 2 was approved from the app's own drawings,
+  which are its golden images
 
 ## 2. Overall description
 
@@ -189,7 +192,7 @@ new layout.
 **FR-009 Start on the front page** (Must, phase 1)
 When InkMatter starts, it shall show the front page. When the reader taps a subject's
 tile, InkMatter shall show the page that subject opens on: the table for Elements, the
-towers for Nuclides, the six substances for Phases, the shelves for Materials. Until it is closed, the element chosen and the table's colouring stay
+towers for Nuclides, the list of substances for Phases, the families for Materials. Until it is closed, the element chosen and the table's colouring stay
 as they were left.
 Decision (the user, 2026-12-26): a tile leads to its subject's first page, never to the
 page inside it that was left.
@@ -439,10 +442,10 @@ Acceptance: no line joins the density of water to that of steam at 101,325 Pa.
 ### 3.5 Phase 2: Materials
 
 **FR-080 The materials** (Must)
-InkMatter shall hold 12 to 20 materials in families, among them diamond, graphite,
+InkMatter shall hold materials in families (FR-201 says how many), among them diamond, graphite,
 graphene, a fullerene, silicon, germanium, copper, aluminium, iron, sodium chloride and
 ice, each with its words, structure and figures.
-Acceptance: the count is in that range; each has a source for every figure.
+Acceptance: each has a source for every figure.
 
 **FR-081 Conditions beside every figure** (Must)
 InkMatter shall show with each figure its temperature, pressure, direction in the crystal
@@ -489,8 +492,8 @@ Acceptance: with the folder read-only, the words are shown and the ink stays.
 
 ### 3.7 Fuller figures
 
-The user, 2026-12-26: what is reported "is really limited". Drawn in both layouts and not
-yet approved, so nothing here is built. The counts are those of the sources as read that day.
+The user, 2026-12-26: what is reported "is really limited". Drawn in both layouts and
+approved that day. The counts are those of the sources as read then.
 
 **FR-200 Every figure of an element** (Must)
 When the reader asks for all the figures of an element, InkMatter shall show each figure of
@@ -502,7 +505,7 @@ Acceptance: iron shows a Young's modulus of 211 GPa and a Curie point of 1,043 K
 
 **FR-201 Materials in families** (Must)
 InkMatter shall hold at least 200 materials in families, opening on the families; a tap on
-one lists what is in it. This replaces the number in FR-080.
+one lists what is in it.
 Rationale: of 212 candidates asked for, 183 have a data box; 76 metals can be taken from the
 elements.
 Acceptance: the count is reached and each figure has a source.
@@ -547,8 +550,9 @@ Acceptance: a test follows every nuclide and none goes round for ever.
 **FR-208 More substances** (Must)
 InkMatter shall hold at least 24 substances in Phases, each checked against the reference
 values of its equation (NFR-ACCURATE-002), shown by the range in which each can be a liquid.
-Where no border of the solid is published, the diagram shall say so and draw none.
-Rationale: the fluid files hold 137 substances, 30 of them with a melting line.
+Where no border of the solid is held, the diagram shall say so and draw none.
+Rationale: the fluid files hold 137 substances, 30 of them with a melting line. Hydrogen's
+is left out: it misses the triple point by about 24 MPa.
 Acceptance: water, ammonia, methane, hydrogen and xenon are among them.
 
 **FR-209 Every figure of a state** (Must)
@@ -730,17 +734,26 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-064 | `application`: `TestOnTheBoilingLine` |
 | FR-065 | `domain/fluids`: `TestOutsideTheRange`; `application`: `TestWhyThereAreNoFigures`, `TestAStateThatCannotBe`, `TestTooNearTheCriticalPoint` |
 | FR-066 | `domain/fluids`: `TestHeating`, `TestSqueezing`; `application`: `TestAPathAtOnePressure`, `TestAPathAtOneTemperature`, `TestEveryPath`; `ui/app`: `TestThePaths` |
-| FR-080, FR-081 | `application`: `TestTheShelves`, `TestOneMaterial`; `infrastructure/sources`: `TestAMaterialIsHeldToItsSource`; `ui/app`: `TestTheMaterials` |
+| FR-080, FR-081 | `application`: `TestTheFamilies`, `TestOneMaterial`; `infrastructure/sources`: `TestAMaterialIsHeldToItsSource`; `ui/app`: `TestTheMaterials` |
 | FR-082 | `application`: `TestTwoMaterials` |
 | FR-083 | `domain/materials`: `TestTheStructures`, `TestTheCrystalsReadFromFiles`; `infrastructure/sources`: `TestACrystalIsRead`; the golden images |
 | FR-100 | `application`: `TestNotes`, `TestSeveralPagesOfNotes`, `TestThePenIsKept`; `ui/app`: `TestTheNotes` |
 | FR-103 | `application`: `TestNotes`; `ui/app`: `TestTheNotes` |
 | FR-101 | WildFolio's own gate over the shared notebook |
 | FR-102 | the shared `ui/writing`: `TestInkThatCannotBeSaved` |
-| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.04 to 1.51 seconds |
+| FR-200 | `application`: `TestEveryFigureOfAnElement`; `infrastructure/sources`: `TestABoxIsRead` |
+| FR-201 | `infrastructure/packed`: `TestHowManyAreBuiltIn`; `application`: `TestTheFamilies`; `tests/fit`: `TestTheFamiliesFit` |
+| FR-202 | `application`: `TestEveryFigureOfAMaterial`; `ui/app`: `TestTheFiguresOfTheMaterials` |
+| FR-203 | `infrastructure/sources`: `TestACellIsHeldToItsDensity`; `application`: `TestTwoThatAreNotDrawn` |
+| FR-204 | `application`: `TestRankedByAFigure` |
+| FR-205 | `application`: `TestTheNucleus`; `domain/nuclides`: `TestWhatADecayLetsGo`; `tests/fit`: `TestEveryNucleusFits` |
+| FR-206, FR-207 | `domain/nuclides`: `TestAChain`; `application`: `TestWhatANuclideBecomes`, `TestWhyAChainStops`, `TestEveryNuclideHasItsPages` |
+| FR-208 | `infrastructure/packed`: `TestHowManyAreBuiltIn`; `domain/fluids`: `TestEverySubstanceAgreesWithItsReferenceValues`, `TestEveryBoilingLineRises`; `application`: `TestTheSubstancesAreListed`, `TestABorderThatIsNotHeld` |
+| FR-209 | `domain/fluids`: `TestWaterAtARoomsTemperature`, `TestEverySubstanceAgreesWithItsReferenceValues`; `application`: `TestEveryFigureOfASubstance`; `infrastructure/sources`: `TestAnEquationOfFlow` |
+| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.05 to 1.23 seconds on every page but the towers together. **Not yet met there:** 0.68 seconds with the processor at full speed, up to 2.42 when it runs slowly to save power |
 | NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: 0.05 seconds to read the data, 1.06 to draw the first page |
 | NFR-ACCURATE-001 | making the data again; `infrastructure/sources`: `TestAFigureAsItIsWritten` |
-| NFR-ACCURATE-002 | `domain/fluids`: `TestWaterAgreesWithItsCheckValues`, `TestBoilingAgreesWithThePapers` |
+| NFR-ACCURATE-002 | `domain/fluids`: `TestEverySubstanceAgreesWithItsReferenceValues`, `TestWaterAgreesWithItsCheckValues`, `TestBoilingAgreesWithThePapers` |
 | NFR-DIGITS-001 | `domain/figures`: `TestANumberKeepsItsDigits`; `domain/elements`: `TestACellsFigureIsShort` |
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys`; `tests/structural`: `TestTheTreeKeepsEveryInvariant` |
 | NFR-COLOUR-002 to NFR-COLOUR-004 | the shared `ui/theme` and `qtfb` tests; the golden images |

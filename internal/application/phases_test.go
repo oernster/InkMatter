@@ -68,11 +68,15 @@ func TestTheDiagrams(t *testing.T) {
 	d := opened()
 	d.Show(Phases)
 	same(t, "the view", d.Page().Phases.View, AllSubstances)
-	all := d.Substances()
-	same(t, "the substances", labels(all, func(s SubstanceTile) string { return s.Name }), "Water; Nitrogen; Oxygen; Argon; Carbon dioxide; Helium-4")
-	same(t, "water's notes", strings.Join(all[water].Notes[:], "; "), "Triple point 273.16 K; Critical point 647.096 K")
-	same(t, "helium's", all[helium].Notes[0], "Superfluid below 2.1768 K: not held")
-	same(t, "the tile", len(d.TheFront().Diagram.Boiling), len(all[water].Diagram.Boiling))
+	all := d.Diagrams()
+	same(t, "the substances", len(all), 24)
+	of := map[string]SubstanceTile{}
+	for _, s := range all {
+		of[s.Name] = s
+	}
+	same(t, "water's notes", of["Water"].Notes[0]+"; "+of["Water"].Notes[1], "Triple point 273.16 K; Critical point 647.096 K")
+	same(t, "helium's", of["Helium-4"].Notes[0], "Superfluid below 2.1768 K: not held")
+	same(t, "the tile", len(d.TheFront().Diagram.Boiling), len(of["Water"].Diagram.Boiling))
 	for _, s := range all {
 		g := s.Diagram
 		on := func(p fluids.Point) bool {
@@ -93,7 +97,7 @@ func TestTheDiagrams(t *testing.T) {
 		}
 		meet("the start of its boiling line", g.Boiling[0], g.Triple)
 		meet("its end", g.Boiling[len(g.Boiling)-1], g.Critical)
-		if !g.Superfluid {
+		if !g.NoFrost {
 			meet("the end of its frost line", g.Frost[len(g.Frost)-1], g.Triple)
 		}
 		for _, r := range append(g.Letters, g.Names...) {
@@ -110,9 +114,9 @@ func TestTheDiagrams(t *testing.T) {
 func TestThePhasesAreNamedWhereTheyAre(t *testing.T) {
 	t.Parallel()
 	d := opened()
-	for i, s := range d.Substances() {
+	for _, s := range d.Diagrams() {
 		for _, r := range append(s.Diagram.Letters, s.Diagram.Names...) {
-			d.OpenSubstance(i)
+			d.OpenSubstance(s.At)
 			d.Point(r.Across, r.Up)
 			page := d.TheSubstance()
 			got := labels(page.Phases, func(r Region) string { return r.Words })
@@ -129,7 +133,7 @@ func TestOneSubstance(t *testing.T) {
 	d := opened()
 	d.OpenSubstance(water)
 	p := d.TheSubstance()
-	same(t, "the page", p.Name+", "+p.Formula+", "+p.Place, "Water, H₂O, 1 of 6")
+	same(t, "the page", p.Name+", "+p.Formula+", "+p.Place, "Water, H₂O, 1 of 24")
 	same(t, "arrows", p.Earlier, false)
 	same(t, "on", p.Later, true)
 	same(t, "the boxes", boxes(p), "298.15 K; 100,000 Pa; 1.00296 l/kg worked out")
@@ -145,15 +149,16 @@ func TestOneSubstance(t *testing.T) {
 	same(t, "none before", d.TheSubstance().Name, "Water")
 	d.Path(true)
 	d.Move(1)
-	same(t, "the next, on the same page", d.ThePath().Name, "Nitrogen")
+	same(t, "the next, on the same page", d.ThePath().Name, "Heavy water")
 	same(t, "of the same kind", d.ThePath().Warm, true)
 	d.OpenSubstance(helium)
 	p = d.TheSubstance()
 	same(t, "helium's first point", p.Points[0].Name, "Superfluid below")
 	same(t, "in kilopascals", d.helium(), "Critical point 5.1953 K, 228.33 kPa")
-	has(t, p.Note, "a zero the equation sets")
+	has(t, p.Note, "Only differences in enthalpy")
+	d.OpenSubstance(coolant)
 	d.Move(1)
-	same(t, "none after", d.TheSubstance().Name, "Helium-4")
+	same(t, "none after", d.TheSubstance().Name, "R-134a")
 }
 
 func (d desk) helium() string {

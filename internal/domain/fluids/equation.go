@@ -4,11 +4,16 @@
 // kelvin, pascals, moles and metres and answers by the kilogram.
 package fluids
 
-import "math"
+import (
+	"math"
+
+	"inkmatter/internal/domain/formula"
+)
 
 // Substance is a fluid as its papers give it.
 type Substance struct {
 	Key, Name, Formula string
+	Listed             int    // its place among the substances as they are shown at first
 	Paper              string // of the equation of state, by its authors and year
 	Gas                float64
 	Molar              float64 // kg/mol
@@ -22,6 +27,7 @@ type Substance struct {
 
 	Powers []Power
 	Bells  []Bell
+	Dents  []Dent
 	Nears  []Near
 	Ideal  Ideal
 
@@ -32,10 +38,23 @@ type Substance struct {
 	Frosts     []Term
 	FrostFrom  float64
 	FrostRatio bool // the terms are powers of T over the triple point's, not of 1 less that
+
+	// Viscosity and Conductivity are published apart from the equation of state;
+	// Tension are the terms of the surface tension by 1 − T/TensionOver.
+	Viscosity, Conductivity Flow
+	Tension                 []Term
+	TensionOver             float64
 }
 
-// Reduce is a temperature with a density in mol/m³.
-type Reduce struct{ T, Rho float64 }
+// Flow is an equation as a sum of parts: a thin gas's first. It has no parts
+// where none is held.
+type Flow struct {
+	Paper string
+	Parts []formula.Formula
+}
+
+// Reduce is a temperature with a density in mol/m³ and the pressure they have.
+type Reduce struct{ T, Rho, P float64 }
 
 // Point is a temperature with a pressure.
 type Point struct{ T, P float64 }
@@ -46,8 +65,11 @@ type Range struct{ Least, Most, Pressure float64 }
 // Term is a factor with a power.
 type Term struct{ N, T float64 }
 
-// Power is one term N δ^D τ^T, times exp(−δ^L) where L is not 0.
-type Power struct{ N, D, T, L float64 }
+// Power is one term N δ^D τ^T exp(−Fade δ^L − Cool τ).
+type Power struct{ N, D, T, L, Fade, Cool float64 }
+
+// Dent is one term N δ^D τ^T exp(Eta(δ−Eps)² + 1/(Beta(τ−Gamma)² + B)).
+type Dent struct{ N, D, T, Eta, Eps, Beta, Gamma, B float64 }
 
 // Bell is one term N δ^D τ^T exp(−Eta(δ−Eps)² − Beta(τ−Gamma)²).
 type Bell struct{ N, D, T, Eta, Eps, Beta, Gamma float64 }
@@ -81,11 +103,11 @@ func (s *Substance) residual(delta, tau float64) (sum helmholtz) {
 	for i := range s.Powers {
 		e := &s.Powers[i]
 		var dl float64
-		if e.L > 0 {
-			dl = math.Exp(e.L * ld)
+		if e.Fade > 0 {
+			dl = e.Fade * math.Exp(e.L*ld)
 		}
-		d := e.D - e.L*dl
-		sum.add(e.N*math.Exp(e.D*ld+e.T*lt-dl), d, d*(d-1)-e.L*e.L*dl, e.T, e.T*(e.T-1), delta, tau)
+		d, b := e.D-e.L*dl, e.T-e.Cool*tau
+		sum.add(e.N*math.Exp(e.D*ld+e.T*lt-dl-e.Cool*tau), d, d*(d-1)-e.L*e.L*dl, b, b*b-e.T, delta, tau)
 	}
 	for i := range s.Bells {
 		e := &s.Bells[i]
@@ -93,6 +115,16 @@ func (s *Substance) residual(delta, tau float64) (sum helmholtz) {
 		v := e.N * math.Exp(e.D*ld+e.T*lt-e.Eta*x*x-e.Beta*y*y)
 		a, b := e.D-2*e.Eta*delta*x, e.T-2*e.Beta*tau*y
 		sum.add(v, a, a*a-e.D-2*e.Eta*delta*delta, b, b*b-e.T-2*e.Beta*tau*tau, delta, tau)
+	}
+	for i := range s.Dents {
+		e := &s.Dents[i]
+		x, y := delta-e.Eps, tau-e.Gamma
+		u := 1 / (e.Beta*y*y + e.B)
+		v := e.N * math.Exp(e.D*ld+e.T*lt+e.Eta*x*x+u)
+		slope := -2 * e.Beta * y * u * u // of u by τ
+		a, b := e.D+2*e.Eta*delta*x, e.T+tau*slope
+		bend := 2*slope*slope/u - 2*e.Beta*u*u
+		sum.add(v, a, a*a-e.D+2*e.Eta*delta*delta, b, b*b-e.T+tau*tau*bend, delta, tau)
 	}
 	for i := range s.Nears {
 		sum.near(&s.Nears[i], delta, tau)
@@ -165,8 +197,13 @@ func (s *Substance) ideal(delta, tau float64) (h helmholtz) {
 }
 
 // Properties are the figures of one phase by the kilogram: Pa, kg/m³, J/kg and
-// J/(kg K).
-type Properties struct{ P, Rho, H, S, Cv, Cp float64 }
+// J/(kg K); then the speed of sound in m/s, how much it grows for each kelvin and
+// shrinks for each pascal as parts of itself; Z is its volume over an ideal gas's.
+type Properties struct {
+	P, Rho, H, S, Cv, Cp, U float64
+	Sound, Grows, Shrinks   float64
+	Z                       float64
+}
 
 // Volume is the volume of a kilogram.
 func (p Properties) Volume() float64 { return 1 / p.Rho }
@@ -179,8 +216,11 @@ func (s *Substance) at(t, rho float64) Properties {
 	dr := delta * r.d
 	cv := -tau * tau * (o.tt + r.tt)
 	up := 1 + dr - delta*tau*r.dt
+	stiff := 1 + 2*dr + delta*delta*r.dd
+	cp, u := cv+up*up/stiff, tau*(o.t+r.t)
 	return Properties{
-		P: rho * s.Gas * t * (1 + dr), Rho: rho * s.Molar, H: gas * t * (1 + tau*(o.t+r.t) + dr),
-		S: gas * (tau*(o.t+r.t) - o.f - r.f), Cv: gas * cv, Cp: gas * (cv + up*up/(1+2*dr+delta*delta*r.dd)),
+		P: rho * s.Gas * t * (1 + dr), Rho: rho * s.Molar, H: gas * t * (1 + u + dr), U: gas * t * u,
+		S: gas * (u - o.f - r.f), Cv: gas * cv, Cp: gas * cp, Z: 1 + dr,
+		Sound: math.Sqrt(gas * t * stiff * cp / cv), Grows: up / (t * stiff), Shrinks: 1 / (rho * s.Gas * t * stiff),
 	}
 }

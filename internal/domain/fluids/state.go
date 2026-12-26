@@ -25,6 +25,7 @@ const (
 	High                     // over its most pressure
 	Frozen                   // solid, which the equation does not cover
 	Impossible               // no such state: no pressure or volume at all
+	Untold                   // by a border of the solid that is not held
 )
 
 // State is what is known of a substance under two conditions. A pressure,
@@ -50,9 +51,16 @@ func on(t, p float64, line func(float64) float64) bool {
 	return math.Abs(p-line(t)) <= math.Abs(line(t-step)-line(t))
 }
 
+// told reports whether what is held says how the substance is at a pressure under
+// its triple point: where its solid turns to vapour is not needed over the triple
+// point's own pressure as long as where it melts is held.
+func (s *Substance) told(p float64) bool {
+	return len(s.Frosts) > 0 || !s.Superfluid && len(s.Melts) > 0 && p > s.Triple.P
+}
+
 // phases are what stands at a temperature and a pressure.
 func (s *Substance) phases(t, p float64) []Phase {
-	if s.Superfluid && t < s.Triple.T {
+	if t < s.Triple.T && !s.told(p) {
 		return nil
 	}
 	if t < s.Triple.T-step {
@@ -112,8 +120,11 @@ func (s *Substance) ByPressure(t, p float64) State {
 		return st
 	}
 	st.Phases = s.phases(t, p)
-	if len(st.Phases) > 0 && st.Phases[0] == Solid {
+	switch {
+	case len(st.Phases) > 0 && st.Phases[0] == Solid:
 		st.Why = Frozen
+	case len(st.Phases) == 0 && st.Why == Held:
+		st.Why = Untold
 	}
 	if st.Why != Held {
 		return st
@@ -141,11 +152,13 @@ func (s *Substance) ByVolume(t, v float64) State {
 	}
 	rho := 1 / (v * s.Molar)
 	if t < s.Triple.T {
-		if frost, _ := s.Frost(t); rho <= s.solve(t, frost) {
+		if frost, ok := s.Frost(t); ok && rho <= s.solve(t, frost) {
 			return s.found(st, rho)
 		}
 		if least, _, ok := s.melting(t); !ok || rho < s.solve(t, least) {
-			st.Phases, st.Why = []Phase{Solid}, Frozen
+			if st.Why = Untold; len(s.Frosts) > 0 {
+				st.Phases, st.Why = []Phase{Solid}, Frozen
+			}
 			return st
 		}
 	} else if p, l, g, ok := s.boiling(t); ok && rho < l && rho > g {

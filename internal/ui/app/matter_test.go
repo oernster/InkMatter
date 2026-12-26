@@ -10,16 +10,19 @@ import (
 	"remarkablepro-common/ui/writing"
 
 	"inkmatter/internal/application"
+	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/fluids"
+	"inkmatter/internal/domain/materials"
 	"inkmatter/internal/ui/layout"
 	"inkmatter/internal/ui/paint"
 )
 
 // places among what is built in.
 const (
-	water   = 0
-	diamond = 0
-	bronze  = 8 // copper
+	water      = 0
+	heavyWater = 6
+	diamond    = 0
+	bronze     = 8 // copper
 )
 
 // sets types a quantity on the page it is typed on.
@@ -61,9 +64,21 @@ func TestThePhases(t *testing.T) {
 	r.along(paint.Point, 0.1)
 	r.sees("substance Water at ")
 	r.does(paint.Move, 1)
-	r.sees("substance Nitrogen")
+	r.sees("substance Heavy water")
+	r.does(paint.Everything, 0)
+	r.sees("sheet Heavy water")
+	r.does(paint.Diagram, heavyWater)
+	r.sees("substance Heavy water")
 	r.does(paint.Go, layout.NavFirst)
-	r.sees("substances")
+	r.sees("substances from Water")
+	r.does(paint.Sort, 0)
+	r.sees("substances from Ammonia")
+	r.does(paint.ListAs, 1)
+	r.sees("diagrams from Ammonia, page 0")
+	r.does(paint.Turn, 1)
+	r.sees("diagrams from Ammonia, page 1")
+	r.does(paint.ListAs, 0)
+	r.sees("substances from Ammonia")
 }
 
 // A quantity that the state cannot tell is asked for as well.
@@ -105,35 +120,75 @@ func TestThePaths(t *testing.T) {
 	r.sees("substance Water")
 }
 
-// FR-080 to FR-083: a material opened, two side by side and either changed, with
-// a way out of the question.
+// beside answers the question which material stands beside one: its family, then
+// the material.
+func (r *rig) beside(asks string, family materials.Family, at int) {
+	r.t.Helper()
+	r.sees("families: " + asks)
+	r.does(paint.OpenFamily, int(family))
+	r.sees("family ", asks)
+	r.does(paint.OpenMaterial, at)
+}
+
+// FR-080 to FR-083, FR-201: a material opened from its family, two side by side and
+// either changed, with a way out of the question.
 func TestTheMaterials(t *testing.T) {
 	t.Parallel()
+	const asks = "Which material beside graphite?"
 	r := opened(t, application.Materials)
+	r.does(paint.OpenFamily, int(materials.Carbon))
+	r.sees("family Carbon: ")
 	r.does(paint.OpenMaterial, diamond)
 	r.sees("material Diamond")
 	r.does(paint.Move, 1)
+	r.sees("material Graphene")
+	r.does(paint.Move, 1)
 	r.sees("material Graphite")
 	r.does(paint.CompareMaterial, 1)
-	r.sees("shelves: Which material beside graphite?")
+	r.sees("families: " + asks)
 	r.does(paint.Go, layout.NavBack)
 	r.sees("material Graphite")
 	r.does(paint.CompareMaterial, 1)
-	r.sees("shelves: Which material beside graphite?")
-	r.does(paint.OpenMaterial, bronze)
+	r.beside(asks, materials.Metals, bronze)
 	r.sees("solids Graphite and Copper")
 	r.does(paint.CompareMaterial, 1)
-	r.sees("shelves: Which material beside graphite?")
-	r.does(paint.OpenMaterial, diamond)
+	r.beside(asks, materials.Carbon, diamond)
 	r.sees("solids Graphite and Diamond")
-	r.does(paint.CompareMaterial, 1)
-	r.sees("shelves")
-	r.does(paint.OpenMaterial, bronze)
-	r.sees("solids Graphite and Copper")
-	r.does(paint.AboutMaterial, bronze)
-	r.sees("material Copper")
+	r.does(paint.AboutMaterial, diamond)
+	r.sees("material Diamond")
 	r.does(paint.Go, layout.NavFirst)
-	r.sees("shelves: ")
+	r.sees("family Carbon: ")
+	r.does(paint.Go, layout.NavFirst)
+	r.sees("families: ")
+}
+
+// FR-202, FR-204: every figure of a material and the way back; a family ranked, then
+// every material, by one figure and by another, a page at a time.
+func TestTheFiguresOfTheMaterials(t *testing.T) {
+	t.Parallel()
+	r := opened(t, application.Materials)
+	r.does(paint.OpenFamily, int(materials.Metals))
+	r.sees("family Metals: ")
+	r.does(paint.Turn, 1)
+	r.sees("family Metals: ")
+	r.does(paint.Turn, 0)
+	r.sees("family Metals: ")
+	r.does(paint.Rank, 0)
+	r.sees("ranking: Metals by melting point")
+	r.does(paint.RankBy, int(facts.Density))
+	r.sees("ranking: Metals by density")
+	r.does(paint.Rank, 1)
+	r.sees("ranking: All materials by melting point")
+	r.does(paint.ToFamilies, 0)
+	r.sees("families: ")
+	r.does(paint.OpenFamily, int(materials.Carbon))
+	r.sees("family Carbon: ")
+	r.does(paint.OpenMaterial, diamond)
+	r.sees("material Diamond")
+	r.does(paint.Everything, 0)
+	r.sees("sheet Diamond")
+	r.does(paint.AboutMaterial, diamond)
+	r.sees("material Diamond")
 }
 
 // FR-100 to FR-102: a page of a thing's notebook written, kept, listed and opened
@@ -144,7 +199,9 @@ func TestTheNotes(t *testing.T) {
 	r.does(paint.Go, layout.NavBookmarks)
 	r.sees("bookmarks 0", "notes false")
 	r.does(paint.Back, 0)
-	r.sees("shelves")
+	r.sees("families")
+	r.does(paint.OpenFamily, int(materials.Carbon))
+	r.sees("family")
 	r.does(paint.OpenMaterial, diamond)
 	r.sees("material Diamond")
 	r.does(paint.Go, layout.NavNotes)

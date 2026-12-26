@@ -42,6 +42,7 @@ func (p *Painter) Nuclide(h application.Head, of application.NuclidePage, says s
 	if of.Element != "" {
 		s.press(at.Element, About, of.Z, of.Element, "The element")
 	}
+	s.press(at.All, Everything, 0, everyFigure)
 	s.read(at.Read, says)
 	return s.foot(h)
 }

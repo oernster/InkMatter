@@ -2,6 +2,7 @@ package application
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -16,6 +17,8 @@ const (
 	AllSubstances PhasesView = iota
 	OneSubstance
 	OnePath
+	AllDiagrams
+	AllOfSubstance
 	phasesViews
 )
 
@@ -33,7 +36,7 @@ const (
 // PhasesAt is where the reader is among the substances. Set are the temperature
 // in kelvin, the pressure in pascals and the volume in litres for each kilogram;
 // the one Worked out is not used. Warm is a path at one temperature, else it is at
-// one pressure and shows Figure.
+// one pressure and shows Figure. ByName lists the substances by their names.
 type PhasesAt struct {
 	View   PhasesView
 	Of     int
@@ -41,6 +44,7 @@ type PhasesAt struct {
 	Worked Quantity
 	Warm   bool
 	Figure fluids.Figure
+	ByName bool
 }
 
 const (
@@ -51,6 +55,7 @@ const (
 	// shown is how many of them are written.
 	closely, shown = 12, 7
 	workedTo       = 6 // digits of a quantity worked out
+	longest        = 9 // the power of ten from which it is written with one
 	digits         = 5 // digits of a figure
 	places         = 4 // the most after its point
 )
@@ -99,7 +104,9 @@ func told(s fluids.State) [Quantities]float64 {
 // OpenSubstance shows a substance as it was last set.
 func (d *Desk) OpenSubstance(i int) {
 	if d.page.Phases.Of != i {
+		by := d.page.Phases.ByName
 		d.page.Phases = startPhases()
+		d.page.Phases.ByName = by
 	}
 	d.page.Subject, d.page.Phases.Of, d.page.Phases.View = Phases, i, OneSubstance
 }
@@ -109,29 +116,9 @@ func (d *Desk) OpenSubstance(i int) {
 func (d *Desk) Point(across, up float64) {
 	const temperature, pressure = 4, 3 // digits a finger can tell
 	at := &d.page.Phases
-	t, p := scales[d.substance().Key].at(across, up)
+	t, p := scaleOf(d.substance()).at(across, up)
 	at.Set = [Quantities]figures.Decimal{Temperature: figures.Near(t, temperature), Pressure: figures.Near(p, pressure)}
 	at.Worked, at.View = Volume, OneSubstance
-}
-
-// SubstanceTile is a substance on the page of all of them.
-type SubstanceTile struct {
-	Name, Formula string
-	Diagram       Diagram
-	Notes         [2]string
-}
-
-// Substances is the page of the substances' small diagrams.
-func (d *Desk) Substances() (out []SubstanceTile) {
-	for i := range d.Fluids {
-		s := &d.Fluids[i]
-		first := "Triple point " + plain(s.Triple.T) + " K"
-		if s.Superfluid {
-			first = "Superfluid below " + plain(s.Triple.T) + " K: not held"
-		}
-		out = append(out, SubstanceTile{s.Name, s.Formula, d.diagram(i), [2]string{first, "Critical point " + plain(s.Critical.T) + " K"}})
-	}
-	return out
 }
 
 // plain is a figure as its source writes it.
@@ -164,13 +151,17 @@ type SubstancePage struct {
 	Boxes          []Box
 	Rows           []Row  // of one phase
 	Pairs          []Pair // of two
+	Nothing        string // what the band says where no phase is named
 	Note           string
 	Place          string
 	Earlier, Later bool
 }
 
 // Outside stands where no phase can be named.
-const Outside = "Outside the equation"
+const (
+	Outside    = "Outside the equation"
+	Borderless = "Its border is not held"
+)
 
 // Pinned is a point of the diagram with its name and figures.
 type Pinned struct{ Name, Figures string }
@@ -182,10 +173,12 @@ func (d *Desk) TheSubstance() SubstancePage {
 	if s.Superfluid {
 		name = "Superfluid below"
 	}
+	of := d.inOrder()
+	place := slices.Index(of, i)
 	page := SubstancePage{
 		Name: s.Name, Formula: s.Formula, Diagram: d.diagram(i), Boxes: d.boxes(st),
 		Points: [2]Pinned{pinned(name, s.Triple), pinned("Critical point", s.Critical)},
-		Place:  fmt.Sprintf("%d of %d", i+1, len(d.Fluids)), Earlier: i > 0, Later: i < len(d.Fluids)-1,
+		Place:  fmt.Sprintf("%d of %d", place+1, len(of)), Earlier: place > 0, Later: place < len(of)-1, Nothing: Outside,
 	}
 	if at := (fluids.Point{T: st.T, P: st.P}); st.T > 0 && st.P > 0 && page.Diagram.Scale.holds(at) {
 		page.Pin = &at
@@ -196,7 +189,11 @@ func (d *Desk) TheSubstance() SubstancePage {
 	switch {
 	case len(st.Of) == 1:
 		page.Rows = ofOne(st.Of[0])
-		page.Note = "Tap the diagram to go there. Cp and Cv: heat capacity at set pressure and at set volume. " + zero(s)
+		says := "Cp and Cv: heat capacity at set pressure and at set volume. " + zero(s)
+		if words := unheld(s); words != "" { // the page of every figure says what they are
+			says = zero(s) + " " + words
+		}
+		page.Note = "Tap the diagram to go there. " + says
 	case len(st.Of) > 1:
 		page.Pairs = ofTwo(st.Of)
 		page.Note = "Both phases stand together here. Temperature and pressure cannot tell how much there is of each. Set the volume to find out."
@@ -205,6 +202,9 @@ func (d *Desk) TheSubstance() SubstancePage {
 		}
 	default:
 		page.Note = d.why(st)
+		if st.Why == fluids.Untold || st.Why == fluids.Cold && unheld(s) != "" {
+			page.Nothing = Borderless
+		}
 	}
 	return page
 }
@@ -214,7 +214,7 @@ func zero(s *fluids.Substance) string {
 	if s.Key == "Water" {
 		return "Enthalpy and entropy count from the liquid at the triple point."
 	}
-	return "Enthalpy and entropy count from a zero the equation sets: only their differences mean anything."
+	return "Only differences in enthalpy and in entropy mean anything."
 }
 
 func weighed(of float64) string {
@@ -223,15 +223,16 @@ func weighed(of float64) string {
 }
 
 func pinned(name string, p fluids.Point) Pinned {
-	const million, kilo, digits = 1e6, 1e3, 5
-	words := figures.Near(p.P, digits).String() + " Pa"
-	switch {
-	case p.P >= million:
-		words = figures.Near(p.P/million, digits).String() + " MPa"
-	case p.P >= kilo*10:
-		words = figures.Near(p.P/kilo, digits).String() + " kPa"
+	return Pinned{name, plain(p.T) + " K, " + pressed(p.P)}
+}
+
+// reckoned is a quantity worked out, with a power of ten where it would be long.
+func reckoned(v float64) string {
+	d := figures.Near(v, workedTo)
+	if p := d.Power(); p >= longest {
+		return d.Shift(-p).String() + tenTo(p)
 	}
-	return Pinned{name, plain(p.T) + " K, " + words}
+	return d.String()
 }
 
 var quantities = [Quantities]struct{ label, unit string }{{"Temperature", " K"}, {"Pressure", " Pa"}, {"Volume", " l/kg"}}
@@ -245,7 +246,7 @@ func (d *Desk) boxes(st fluids.State) (out []Box) {
 		b.Value = at.Set[q].Round(shown).String() + quantities[q].unit
 		if q == at.Worked {
 			b.How, b.Sets = "worked out", false
-			b.Value = figures.Near(told(st)[q], workedTo).String() + quantities[q].unit
+			b.Value = reckoned(told(st)[q]) + quantities[q].unit
 			if told(st)[q] == 0 {
 				b.Value, b.How = "Not known", "not from these two"
 				b.Sets = len(st.Phases) > 1
@@ -308,11 +309,16 @@ func (d *Desk) why(st fluids.State) string {
 		if s.Superfluid {
 			return "Under " + plain(s.Triple.T) + " K helium-4 turns superfluid, which the equation does not cover. " + held
 		}
+		if words := unheld(s); words != "" {
+			held = words + " " + held
+		}
 		return "That is colder than the equation goes. " + held
 	case fluids.Hot:
 		return "That is hotter than the equation goes. " + held
 	case fluids.High:
 		return "That is a higher pressure than the equation goes to. " + held
+	case fluids.Untold:
+		return "It is too cold here for the liquid alone. " + unheld(s) + " " + held
 	case fluids.Impossible:
 		return "There is no such state: temperature, pressure and volume are more than 0."
 	}

@@ -119,7 +119,7 @@ func (s *Substance) Squeeze(t, from, to float64, points int) (q Squeezed) {
 func (s *Substance) Dome(points int) (line []Bulk) {
 	var right []Bulk
 	for i := range points {
-		t := s.Triple.T + (near*s.Critical.T-s.Triple.T)*float64(i)/float64(points-1)
+		t := min(near*s.Critical.T, s.Triple.T+(near*s.Critical.T-s.Triple.T)*float64(i)/float64(points-1))
 		p, l, g, _ := s.boiling(t)
 		line, right = append(line, Bulk{1 / (l * s.Molar), p}), append(right, Bulk{1 / (g * s.Molar), p})
 	}

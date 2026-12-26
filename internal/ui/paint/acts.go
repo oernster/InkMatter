@@ -16,6 +16,7 @@ const (
 	Show                           // the list of properties
 	Shade                          // the property
 	About                          // the page of the element chosen
+	Everything                     // every figure of what is showing
 	Compare                        // whose place the next element tapped takes: 0 or 1
 	Beneath                        // the nuclides of the element chosen
 	Tower                          // the towers, where they are tapped
@@ -27,10 +28,13 @@ const (
 	Ring                           // the nuclide: Ringed tells which
 	Shift                          // the way the region moves: Shifted tells which
 	OpenNuclide                    // the page of the nuclide chosen
+	Becomes                        // what the nuclide chosen becomes
 	OnChart                        // the region round it
 	Pass                           // -1 for a half-life back, 1 for one on
 	Along                          // the place along the curve
 	OpenSubstance                  // the substance
+	ListAs                         // 0 for a list of the substances, 1 for their diagrams
+	Sort                           // by name, else as first shown
 	Point                          // its diagram, where it is tapped
 	Diagram                        // back to it
 	Set                            // the quantity to type
@@ -40,6 +44,10 @@ const (
 	Put                            // what was typed
 	Graph                          // 0 for a path at one pressure, 1 for one at one temperature
 	Follow                         // the figure a path shows
+	OpenFamily                     // the family, unless the page asks for a material
+	ToFamilies                     // the page of them all
+	Rank                           // 0 for the family alone, 1 for every material
+	RankBy                         // the kind of figure
 	OpenMaterial                   // the material, unless the page asks for one
 	AboutMaterial                  // the material
 	CompareMaterial                // whose place the next material tapped takes: 0 or 1

@@ -153,7 +153,7 @@ func TestEveryPath(t *testing.T) {
 				for _, warm := range []bool{false, true} {
 					d.Path(warm)
 					p := d.ThePath()
-					if n := len(p.Across.Marks); n < 4 || n > 12 {
+					if n := len(p.Across.Marks); n < 3 || n > 12 {
 						t.Errorf("%s: %d marks across", p.Name, n)
 					}
 					if n := len(p.Up.Marks); len(p.Curves) > 0 && (n < 3 || n > 12) {

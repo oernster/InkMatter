@@ -1,65 +1,45 @@
 // Package materials is some familiar solids: where their atoms lie, by the edges
 // and places their sources give, with what was measured of each (REQUIREMENTS.md
-// FR-080 to FR-083).
+// FR-080 to FR-083, FR-201 to FR-203).
 package materials
 
 import (
 	"math"
 
+	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/passage"
 )
 
-// Family is what a material is listed under.
+// Family is what a material is listed under, in the order of the page. What is kept
+// has its number.
 type Family int
 
 const (
-	Carbon Family = iota
+	Metals Family = iota
 	Semiconductors
-	Metals
-	Compounds
+	Oxides
+	Salts
+	Ceramics // carbides, nitrides and borides
+	Minerals
+	Carbon
+	Plastics
 	Families
 )
 
 // Shape is what repeats: a cell with square corners, one on a rhombus, a sheet
-// one atom thick or a single molecule.
+// one atom thick or a single molecule; Undrawn is a structure that was not checked.
 type Shape int
 
 const (
-	Cubic Shape = iota
+	Undrawn Shape = iota
+	Cubic
 	Hexagonal
+	Tetragonal
 	Sheet
 	Molecule
 	Shapes
 )
-
-// Measure is something measured of a material. What is kept has its number.
-type Measure int
-
-const (
-	Density Measure = iota
-	Hardness
-	Melting
-	Conductivity
-	Gap
-	Refraction
-	Resistivity
-	Mobility
-	Stiffness
-	Absorbs
-	AbsorbsFrom
-	Curie
-	Across
-	Measures
-)
-
-// Figure is what a source has for a measure: Note is the form, the direction or
-// the conditions it holds for, empty when its source gives none.
-type Figure struct {
-	Of          Measure
-	Value, Unit string
-	Note        string
-}
 
 // Atom is one of a cell, at parts of its three edges.
 type Atom struct {
@@ -87,7 +67,7 @@ type Material struct {
 	Name, Formula string
 	Family        Family
 	Structure     Structure
-	Figures       []Figure
+	Figures       []facts.Fact
 	// Element is the symbol of the element whose words are its own; else Words
 	// are.
 	Element string
@@ -121,8 +101,11 @@ const tiny = 1e-6
 // place is where parts of the edges lie.
 func (s *Structure) place(at [3]float64) Point {
 	a, c := s.A.Float(), s.C.Float()
-	if s.Shape == Cubic {
+	switch s.Shape {
+	case Cubic:
 		return Point{at[0] * a, at[1] * a, at[2] * a}
+	case Tetragonal:
+		return Point{at[0] * a, at[1] * a, at[2] * c}
 	}
 	// The second edge is at 120 degrees to the first.
 	return Point{(at[0] - at[1]/2) * a, at[1] * a * math.Sqrt(3) / 2, at[2] * c}
@@ -131,6 +114,8 @@ func (s *Structure) place(at [3]float64) Point {
 // Model lays the atoms out: those of the cells with the ones on their faces.
 func (s *Structure) Model() (m Model) {
 	switch s.Shape {
+	case Undrawn:
+		return m
 	case Molecule:
 		m.Balls = football(s.Atoms[0].Element, s.A.Float())
 	case Sheet:

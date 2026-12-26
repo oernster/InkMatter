@@ -25,6 +25,10 @@ const (
 	heavy  = 8 // the neutrons of carbon-14
 	// the tallest towers are like this one
 	mercury = 80
+	iron    = 26
+	// uranium-238, whose decay goes on longest of what nature holds
+	uranium  = 92
+	heaviest = 146
 )
 
 // NFR-SPEED-001: from a tap to the frame handed to AppLoad.
@@ -48,12 +52,20 @@ func BenchmarkPages(b *testing.B) {
 		{"chart", func() { d.Whole() }, func(p *paint.Painter) paint.Drawn { return p.Chart(d.Head(), d.TheChart()) }},
 		{"region", func() { d.Near(carbon, heavy) }, func(p *paint.Painter) paint.Drawn { return p.Region(d.Head(), d.Region()) }},
 		{"nuclide", func() { d.OpenNuclide() }, func(p *paint.Painter) paint.Drawn { return p.Nuclide(d.Head(), d.TheNuclide(), "") }},
-		{"phases", func() { d.Show(application.Phases) }, func(p *paint.Painter) paint.Drawn { return p.Substances(d.Head(), d.Substances()) }},
+		{"phases", func() { d.Show(application.Phases) }, func(p *paint.Painter) paint.Drawn { return p.Substances(d.Head(), d.TheSubstances(), 0) }},
+		{"diagrams", func() { d.List(true) }, func(p *paint.Painter) paint.Drawn { return p.Diagrams(d.Head(), d.Diagrams(), false, 0) }},
+		{"substance-figures", func() { d.OpenSubstance(0); d.Everything() }, func(p *paint.Painter) paint.Drawn { return p.Sheet(d.Head(), d.TheSubstanceSheet(), 0, "") }},
 		{"substance", func() { d.OpenSubstance(0) }, func(p *paint.Painter) paint.Drawn { return p.Substance(d.Head(), d.TheSubstance(), "") }},
 		{"path", func() { d.Path(false) }, func(p *paint.Painter) paint.Drawn { return p.Path(d.Head(), d.ThePath(), "") }},
 		{"isotherm", func() { d.Path(true) }, func(p *paint.Painter) paint.Drawn { return p.Path(d.Head(), d.ThePath(), "") }},
-		{"materials", func() { d.Show(application.Materials) }, func(p *paint.Painter) paint.Drawn { return p.Shelves(d.Head(), d.Shelves()) }},
+		{"materials", func() { d.Show(application.Materials) }, func(p *paint.Painter) paint.Drawn { return p.Families(d.Head(), d.TheFamilies()) }},
 		{"material", func() { d.OpenMaterial(0) }, func(p *paint.Painter) paint.Drawn { return p.Material(d.Head(), d.TheMaterial(), "") }},
+		{"element-figures", func() { d.OpenElement(iron); d.Everything() }, func(p *paint.Painter) paint.Drawn { return p.Sheet(d.Head(), d.TheElementSheet(), 0, "") }},
+		{"nuclide-figures", func() { d.Near(uranium, heaviest); d.OpenNuclide(); d.Everything() }, func(p *paint.Painter) paint.Drawn { return p.Nucleus(d.Head(), d.TheNucleus()) }},
+		{"nuclide-chain", func() { d.Becomes() }, func(p *paint.Painter) paint.Drawn { return p.Chain(d.Head(), d.TheChain()) }},
+		{"family", func() { d.OpenFamily(0) }, func(p *paint.Painter) paint.Drawn { return p.Family(d.Head(), d.TheFamily(), 0) }},
+		{"ranked", func() { d.Rank(true) }, func(p *paint.Painter) paint.Drawn { return p.Ranked(d.Head(), d.TheRanking(), 0) }},
+		{"material-figures", func() { d.OpenMaterial(0); d.Everything() }, func(p *paint.Painter) paint.Drawn { return p.Sheet(d.Head(), d.TheMaterialSheet(), 0, "") }},
 		{"solids", func() { d.BesideMaterial(1, 1) }, func(p *paint.Painter) paint.Drawn { return p.Solids(d.Head(), d.MaterialsCompared()) }},
 		{"find", func() {}, func(p *paint.Painter) paint.Drawn { return p.Find(d.Find("14"), 0) }},
 	}

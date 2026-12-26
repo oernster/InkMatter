@@ -141,7 +141,7 @@ func TestBookmarksOfSubstancesAndMaterials(t *testing.T) {
 	after := opened(d.kept.State.Bookmarks...)
 	all, _ := after.Bookmarks()
 	same(t, "their names", labels(all, func(l Listed) string { return l.Name }),
-		"Graphene beside C₆₀ fullerene; Graphene; The materials; Argon at one pressure; Argon at one temperature; Argon at a state; The phase diagrams")
+		"Graphene beside C₆₀ fullerene; Graphene; The materials; Argon at one pressure; Argon at one temperature; Argon at a state; Where each can be a liquid")
 	after.Return(4)
 	same(t, "the path kept", after.ThePath().Warm, true)
 }
@@ -216,7 +216,7 @@ func TestFind(t *testing.T) {
 		}
 		same(t, "opening "+typed, got, want)
 	}
-	same(t, "what each is", labels(d.Find("silicon").Rows, func(l Listed) string { return l.Under }), "Si, element 14; Material, Si")
+	same(t, "what each is", labels(d.Find("silicon").Rows, func(l Listed) string { return l.Under }), "Si, element 14; Material, Si; Material, SiC; Material, SiO₂; Material, Si₃N₄")
 	same(t, "a substance", labels(d.Find("he").Rows[:1], func(l Listed) string { return l.Name }), "Helium")
 	same(t, "a formula with figures", d.Find("h2o").Rows[0].Under, "Phases of H₂O")
 	if s := d.Find(""); len(s.Rows) != 0 || s.None != "" {

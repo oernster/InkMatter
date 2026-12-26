@@ -89,7 +89,7 @@ func TestNotesThatCannotBeShown(t *testing.T) {
 	d.OpenElement(26)
 	d.writes(t)
 	b, _ := d.books.Read("element-26")
-	for _, key := range []string{"element-999", "nuclide-1-99", "substance-Xenon", "material-lead", "planet-3", "element-26x"} {
+	for _, key := range []string{"element-999", "nuclide-1-99", "substance-Phlogiston", "material-spice", "planet-3", "element-26x"} {
 		if err := d.books.Write(key, b); err != nil {
 			t.Fatal(err)
 		}

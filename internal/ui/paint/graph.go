@@ -34,7 +34,7 @@ func (s *sheet) dashed(line stroke, width float64, d dashes, col color.Color) {
 			if !drawing {
 				long = d.off
 			}
-			if along+left < long {
+			if !(along+left >= long) { // a point that is no number ends the line too
 				along += left
 				if drawing {
 					piece = append(piece, to)

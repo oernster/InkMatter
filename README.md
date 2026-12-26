@@ -11,11 +11,14 @@ The others are [one element](cmd/screenshot/testdata/inkmatter-element-landscape
 [the whole chart](cmd/screenshot/testdata/inkmatter-chart-landscape.png),
 [a closer look](cmd/screenshot/testdata/inkmatter-region-landscape.png),
 [one nuclide](cmd/screenshot/testdata/inkmatter-nuclide-landscape.png),
-[six substances](cmd/screenshot/testdata/inkmatter-phases-landscape.png),
+[six of the substances](cmd/screenshot/testdata/inkmatter-phases-landscape.png),
 [one of them](cmd/screenshot/testdata/inkmatter-substance-landscape.png),
+[its every figure](cmd/screenshot/testdata/inkmatter-substance-figures-landscape.png),
 [its density as it boils](cmd/screenshot/testdata/inkmatter-path-landscape.png),
 [the materials](cmd/screenshot/testdata/inkmatter-materials-landscape.png),
-[one material](cmd/screenshot/testdata/inkmatter-material-landscape.png) and
+[semiconductors by band gap](cmd/screenshot/testdata/inkmatter-materials-ranked-landscape.png),
+[one material](cmd/screenshot/testdata/inkmatter-material-landscape.png),
+[what uranium-238 becomes](cmd/screenshot/testdata/inkmatter-nuclide-chain-landscape.png) and
 [a page of notes](cmd/screenshot/testdata/inkmatter-notes-landscape.png).*
 
 Explore the fundamental properties of matter: an atlas for the reMarkable Paper
@@ -43,21 +46,26 @@ likes to wander through chemistry and physics.
 
 - **Elements:** the periodic table of all 118. Colour it by family, block or any of 11
   more properties, from atomic weight to the year of discovery. Tap an element for its
-  figures, the electrons in its shells and the nuclides found in nature.
+  figures, the electrons in its shells and the nuclides found in nature. Every figure its
+  source gives is a button away, from its crystal to its hardness.
 - **Compare** puts two elements side by side.
 - **Nuclides:** 3,383 nuclides standing as towers on the periodic table, coloured by
   half-life. Tap a tower to see it on its own, each slab named with its half-life. The flat
   chart of all 3,386 is a button away; three of them have no proton, so they belong to no
   element.
 - **One nuclide:** its half-life, how it decays and what that leaves, with a curve of how
-  much is left as time passes.
-- **Phases:** water, nitrogen, oxygen, argon, carbon dioxide and helium-4, each drawn by
-  temperature and pressure. Set any two of temperature, pressure and volume: the app works
+  much is left as time passes. Its figures show how firmly it is held together; another
+  page follows its decay step by step down to a stable nuclide.
+- **Phases:** 24 substances, from water and ammonia to methane and xenon, listed by where
+  each can be a liquid and each drawn by temperature and pressure. Set any two of temperature, pressure and volume: the app works
   out the third with the phase, density, enthalpy, entropy and heat capacities. Follow a
-  figure as the substance is heated or squeezed.
-- **Materials:** 16 solids, from diamond and graphene to copper, quartz and ice, each with
-  its atoms drawn from two sides and its figures with the conditions they hold under. Two
-  can stand side by side.
+  figure as the substance is heated or squeezed. A page of every figure adds the speed of
+  sound; where a published equation gives them it has viscosity, conduction of heat and
+  surface tension too.
+- **Materials:** 250 solids in eight families, from diamond and copper to quartz and ice,
+  with their figures and the conditions they hold under. The atoms of 101 are drawn from two
+  sides; the others say that their structure was not checked. Rank a family by a figure such
+  as density or band gap; put two side by side.
 - **Notes by hand:** write with the marker about any element, nuclide, substance or
   material: nine pens, a highlighter's colours, layers, undo and a selection to move or copy.
 - **Find** an element, nuclide, substance or material by name, symbol or number: "iron", "Fe", "26",

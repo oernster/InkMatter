@@ -124,12 +124,23 @@ func TestTemplatesAreWorkedOut(t *testing.T) {
 	}
 }
 
-const header = "z,n,symbol,abundance,unc_a,jp,half_life,operator_hl,unc_hl,unit_hl,half_life_sec,unc_hls,decay_1,decay_1_%,decay_2,decay_2_%,decay_3,decay_3_%,atomic_mass,unc_am,me_systematics\n"
+const header = "z,n,symbol,abundance,unc_a,jp,half_life,operator_hl,unc_hl,unit_hl,half_life_sec,unc_hls,decay_1,decay_1_%,decay_2,decay_2_%,decay_3,decay_3_%,atomic_mass,unc_am,me_systematics"
+
+// tabled is a table of nuclides with some rows, whose further figures are blank but
+// for the year each was found.
+func tabled(rows string) []byte {
+	columns, blanks := header+",discovery", ",1940"
+	for _, m := range moreOf {
+		columns += "," + m.name + "," + m.off
+		blanks += ",,"
+	}
+	return []byte(columns + "\n" + strings.ReplaceAll(rows, "\n", blanks+"\n"))
+}
 
 // FR-044 and FR-045: marks and gaps are kept.
 func TestTheNuclidesAreRead(t *testing.T) {
 	t.Parallel()
-	all, err := ReadNuclides([]byte(header +
+	all, err := ReadNuclides(tabled("" +
 		"6,8,C,,,0+,5700,,30,Y,179878179600,946727280,B-,100,,,,,14003241.988,0.004,N\n" +
 		"6,6,C,98.94,6,0+,STABLE,,,,,,,,,,,,12000000,0,N\n" +
 		"1,5,H,,,,,,,,,,,,,,,,6044955,273,Y\n"))
@@ -137,7 +148,7 @@ func TestTheNuclidesAreRead(t *testing.T) {
 		t.Fatalf("%d are read: %v", len(all), err)
 	}
 	c := all[0]
-	if c.Life.Kind != nuclides.Timed || c.Life.Of.Of.String() != "5,700" || c.Life.Of.Up.String() != "30" || c.Decays[0].Name() != "beta minus" || c.Mass.Of.String() != "14.003241988" {
+	if c.Life.Kind != nuclides.Timed || c.Life.Of.Of.String() != "5,700" || c.Life.Of.Up.String() != "30" || c.Decays[0].Name() != "beta minus" || c.Found != 1940 || c.Mass.Of.String() != "14.003241988" {
 		t.Errorf("carbon-14 is %+v", c)
 	}
 	if all[1].Life.Kind != nuclides.Stable || all[1].Share.Of.String() != "98.94" || all[2].Life.Kind != nuclides.Unknown {
@@ -153,7 +164,7 @@ func TestTheNuclidesAreRead(t *testing.T) {
 		"no protons":         "x,8,C,,,0+,STABLE,,,,,,,,,,,,1,0,N\n",
 		"a strange mass":     "6,8,C,,,0+,STABLE,,,,,,,,,,,,heavy,0,N\n",
 	} {
-		if _, err := ReadNuclides([]byte(header + row)); !errors.Is(err, ErrSource) {
+		if _, err := ReadNuclides(tabled(row)); !errors.Is(err, ErrSource) {
 			t.Errorf("%s: %v", what, err)
 		}
 	}

@@ -28,31 +28,6 @@ func tileView(of application.Solid) view {
 	return fromCorner
 }
 
-// Shelves draws every material by family, else with the question that the next one
-// tapped answers (FR-080).
-func (p *Painter) Shelves(h application.Head, of application.ShelvesPage) Drawn {
-	const side, top, foot, nameUp, inside, apart = 14, 10, 64, 18, 8, 40
-	s, at := p.head(h), p.g.Shelves
-	for i, shelf := range of.Shelves {
-		from := at.Names[i]
-		end := s.StyledText(shelf.Name, from.X, from.Y, layout.LabelPx, canvas.SansBold, theme.Black, start)
-		if i == 0 && of.Asks != "" {
-			s.shrunk(of.Asks, at.Asks, at.Asks.X-end-apart, canvas.SansBold, canvas.End, layout.FigurePx, layout.LongPx)
-		}
-		for j, m := range shelf.Of {
-			r := at.Tiles[i][j]
-			s.Panel(r, 0, screens.ButtonEdge, theme.White, theme.Black)
-			s.shrunk(m.Name, image.Pt(r.Min.X+r.Dx()/2, r.Max.Y-nameUp), r.Dx()-inside-inside, sans, canvas.Middle, at.NamePx, layout.AxisPx)
-			s.solid(image.Rect(r.Min.X+side, r.Min.Y+top, r.Max.X-side, r.Max.Y-foot), m, tileView(m))
-			s.Spot(r, OpenMaterial, m.At)
-		}
-	}
-	if of.Asks != "" {
-		return s.controls(h, contents, goBack)
-	}
-	return s.foot(h)
-}
-
 // Material draws one material's page (FR-081 to FR-083). says is what came of
 // asking for its article, empty for nothing.
 func (p *Painter) Material(h application.Head, of application.MaterialPage, says string) Drawn {
@@ -60,7 +35,15 @@ func (p *Painter) Material(h application.Head, of application.MaterialPage, says
 	s, at := p.head(h), p.g.Material
 	s.heading(at.Name, of.Name, of.Formula)
 	s.passage(of.Words, image.Pt(at.Name.X, at.WordsY), at.Name.Room, at.Lines)
+	if !of.Drawn {
+		r := at.Views[0].Union(at.Views[1])
+		s.Panel(r, 0, screens.ButtonEdge, theme.White, theme.Black)
+		s.shape(r.Inset(inside), of.Solid, fromCorner)
+	}
 	for v, caption := range [2]string{fromCorner: "From a corner", squareOn: "Square on"} {
+		if !of.Drawn {
+			break
+		}
 		r := at.Views[v]
 		s.Panel(r, 0, screens.ButtonEdge, theme.White, theme.Black)
 		s.solid(image.Rect(r.Min.X+inside, r.Min.Y+inside, r.Max.X-inside, r.Max.Y-foot), of.Solid, view(v))
@@ -89,7 +72,8 @@ func (p *Painter) Material(h application.Head, of application.MaterialPage, says
 	}
 	s.steps(at.Strip, of.Place, of.Earlier, of.Later)
 	s.press(at.Strip.Buttons[0], CompareMaterial, 1, "Compare")
-	s.read(at.Strip.Buttons[1], says)
+	s.press(at.Strip.Buttons[1], Everything, 0, everyFigure, "All figures")
+	s.read(at.Strip.Buttons[2], says)
 	return s.foot(h)
 }
 
@@ -103,9 +87,9 @@ func (p *Painter) Solids(h application.Head, of application.MaterialsPage) Drawn
 	s, at := p.head(h), p.g.Solids
 	left := func(i int) int { return at.Left + at.Label + i*at.Each }
 	for i, m := range of.Solids {
-		s.solid(screens.Rect(left(i)+inset, top, at.Each-inset-inset, at.Drawing), m, tileView(m))
+		s.shape(screens.Rect(left(i)+inset, top, at.Each-inset-inset, at.Drawing), m, tileView(m))
 		mid := left(i) + at.Each/2
-		s.shrunk(m.Name, image.Pt(mid, top+at.Drawing+nameDown), at.Each-inside, canvas.SansBold, canvas.Middle, layout.TilePx, layout.LongPx)
+		s.shrunk(m.Name, image.Pt(mid, top+at.Drawing+nameDown), at.Each-inside, canvas.SansBold, canvas.Middle, layout.TilePx, layout.AxisPx)
 		s.label(of.Sorts[i], image.Pt(mid, top+at.Drawing+sortDown), at.Each-inside, layout.SmallPx, sans, canvas.Middle)
 	}
 	y, right := top+at.Drawing+ruleDown, left(2)
@@ -152,6 +136,14 @@ func (p *Painter) Solids(h application.Head, of application.MaterialsPage) Drawn
 func (s *sheet) beneathComma(words string, at image.Point, room, step int) {
 	const under, needs = 38, 84
 	figure, condition, conditioned := strings.Cut(words, ", ")
+	const elsewhere = "conditions on its page"
+	beside := s.width(words, layout.LeastPx, canvas.SansBold) <= room
+	if conditioned && !beside && s.width(condition, layout.LeastPx, sans) > room {
+		condition = elsewhere
+	}
+	if conditioned && !beside && step < needs {
+		words = figure
+	}
 	if s.width(words, layout.AxisPx, canvas.SansBold) <= room || !conditioned || step < needs {
 		s.shrunk(words, at, room, canvas.SansBold, canvas.Middle, layout.LongPx, layout.LeastPx)
 		return

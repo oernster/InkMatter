@@ -33,9 +33,11 @@ internal/domain/
   elements                  the 118 elements: their cells, families, blocks and shells;
                             a property spread over seven bands
   nuclides                  the nuclides, their half-lives and bands, what a decay
-                            leaves, how much is left after a time
+                            leaves, how much is left after a time, what it becomes in the end
+  facts                     a figure of any thing with its unit and what is said beside it
+  formula                   a written equation worked out, for viscosity and conduction
   fluids                    equations of state: a substance's phase and figures from two
-                            of temperature, pressure and volume; its borders and paths
+                            of temperature, pressure and volume; its borders, paths and flow
   materials                 a solid's figures with their conditions; its cell, sheet or
                             molecule laid out as balls and joins
   passage                   sentences of an article with its revision
@@ -74,18 +76,21 @@ of ground states is checked against its SHA-256; its limits, estimates and missi
 are kept as they are. The sentences are read against the articles they name.
 
 The equations are CoolProp's files of one release, each checked by its SHA-256. A term this
-app does not know stops the command. The materials are written by hand in
-`cmd/packmatter/materials.json`, each figure with the source's own words, which the command
-looks for in the page before it takes the figure. Three crystals are read from files of the
+app does not know stops the command. Its equations of viscosity and
+conduction are written out in `cmd/packmatter/flows.json` where CoolProp has them in its
+program only. Most materials come from Wikipedia's data boxes, at the revisions
+`cmd/packmatter/boxed.json` names; 64 metals take their element's figures; 16 are written by hand in `cmd/packmatter/materials.json`,
+each figure with the source's own words, which the command looks for in the page before it
+takes the figure. A cell is drawn only where its atoms give the material's own density. Three crystals are read from files of the
 Crystallography Open Database, checked likewise.
 
 | File | Holds | Size |
 |---|---|---|
-| `elements.json` | 118 elements | 0.20 MB |
-| `nuclides.bin` | 3,386 nuclides with the day the table was taken | 0.08 MB |
+| `elements.json` | 118 elements | 0.46 MB |
+| `nuclides.bin` | 3,386 nuclides with the day the table was taken | 0.27 MB |
 | `words.json` | 175 passages: 118 of elements, 57 of nuclides | 0.04 MB |
-| `fluids.json` | the equations of six substances | 0.03 MB |
-| `materials.json` | 16 materials with their words and the places of their atoms | 0.02 MB |
+| `fluids.json` | the equations of 24 substances | 0.18 MB |
+| `materials.json` | 250 materials with their words, 101 of them with the places of their atoms | 0.60 MB |
 
 `packed.Load` reads them at the start and trusts nothing in them: every count is
 capped before memory is set aside.

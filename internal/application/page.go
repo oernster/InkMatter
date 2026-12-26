@@ -29,6 +29,7 @@ const (
 	TheTable ElementsView = iota
 	OneElement
 	TwoElements
+	AllOfElement
 	elementsViews
 )
 
@@ -41,6 +42,8 @@ const (
 	Closer
 	OneNuclide
 	OneTower
+	AllOfNuclide
+	ItsChain
 	nuclidesViews
 )
 

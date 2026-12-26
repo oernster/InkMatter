@@ -122,7 +122,10 @@ func element(b map[string]string) (e elements.Element, err error) {
 	if m := history.FindStringSubmatch(b["history comment"]); found == "" && m != nil && strings.HasPrefix(b["history comment label"], "Discover") {
 		found = m[1]
 	}
-	e.Figures[elements.Year], err = year(found)
+	if e.Figures[elements.Year], err = year(found); err != nil {
+		return e, err
+	}
+	e.More, err = further(b)
 	return e, err
 }
 

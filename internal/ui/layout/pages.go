@@ -190,7 +190,7 @@ type Nuclide struct {
 	RowsFoot       int
 	RowStep        int
 	Chart, Element image.Rectangle
-	Read           image.Rectangle
+	All, Read      image.Rectangle // every figure and its article
 }
 
 // Plot is where the curve goes inside its box.
@@ -239,7 +239,7 @@ func landscape() Geometry {
 	g.Table.Key = g.Table.Cells.keyRoom()
 	g.Element = Element{
 		Name: Column{X: 810, Room: 1310, TitleY: 214}, WordsY: 286, Lines: 4, Drawing: rect(40, 150, 720, 660), Outer: 300,
-		NoteAt: image.Pt(40, 860), NoteRoom: 720, Nature: Column{X: 40, Room: 720, TitleY: 1010}, RowsTop: 544, RowsFoot: 1262, Strip: strip(true, 3),
+		NoteAt: image.Pt(40, 860), NoteRoom: 720, Nature: Column{X: 40, Room: 720, TitleY: 1010}, RowsTop: 544, RowsFoot: 1262, Strip: strip(true, 4),
 	}
 	g.Compare = Compare{Left: 40, Top: 160, Label: 640, Each: 700, Apart: 20, Step: 110, BarDown: 14, RemarkDown: 28, RemarkLines: 1, UnitBeside: true, Note: image.Pt(40, 1210), NoteRoom: 2080, Buttons: row(40, 1280, 2080, 100, 3)}
 	g.Towers = Towers{
@@ -262,10 +262,10 @@ func landscape() Geometry {
 		About: rect(1540, 570, 580, 100), Whole: rect(1540, 1190, 580, 100), Key: image.Pt(130, 1320), KeyTo: 1530,
 	}
 	g.Region.arrows(1845, 740)
-	pair := row(1270, 1280, 850, 100, 2)
+	pair, more := row(1270, 1280, 850, 100, 2), row(1270, 1100, 850, 100, 2)
 	g.Nuclide = Nuclide{
 		Name: Column{X: 1270, Room: 850, TitleY: 214}, WordsY: 286, Lines: 5, Curve: rect(40, 150, 1180, 860), Mover: rect(40, 1036, 1180, 100), Turns: rect(40, 1280, 1180, 100), ArrowW: 150,
-		ChanceY: 1204, Rows: Column{X: 1270, Room: 850, TitleY: 490}, RowsFoot: 1080, RowStep: 74, Read: rect(1270, 1100, 850, 100), Chart: pair[0], Element: pair[1],
+		ChanceY: 1204, Rows: Column{X: 1270, Room: 850, TitleY: 490}, RowsFoot: 1080, RowStep: 74, All: more[0], Read: more[1], Chart: pair[0], Element: pair[1],
 	}
 	g.matterWide()
 	return g
@@ -282,7 +282,7 @@ func portrait() Geometry {
 	g.Table.Key = g.Table.Cells.keyRoom()
 	g.Element = Element{
 		Name: Column{X: Side, Room: room, TitleY: 214}, WordsY: 284, Lines: 4, Drawing: rect(Side, 500, 640, 540), Outer: 250,
-		NoteAt: image.Pt(750, 890), NoteRoom: 810, Nature: Column{X: 750, Room: 810, TitleY: 546}, RowsTop: 1094, RowsFoot: 1706, Strip: strip(false, 3),
+		NoteAt: image.Pt(750, 890), NoteRoom: 810, Nature: Column{X: 750, Room: 810, TitleY: 546}, RowsTop: 1094, RowsFoot: 1706, Strip: strip(false, 4),
 	}
 	g.Compare = Compare{Left: Side, Top: 170, Label: 400, Each: 545, Apart: 10, Step: 164, BarDown: 18, RemarkDown: 46, RemarkLines: 2, Note: image.Pt(Side, 1690), NoteRoom: room, Buttons: row(Side, 1810, room, 100, 3)}
 	g.Towers = Towers{
@@ -305,10 +305,10 @@ func portrait() Geometry {
 		About: rect(Side, 1672, 418, 100), Whole: rect(502, 1672, 418, 100), Key: image.Pt(Side, 1830), KeyTo: 1560,
 	}
 	g.Region.arrows(1260, 1290)
-	three := row(Side, 1814, room, 96, 3)
+	four := row(Side, 1814, room, 96, 4)
 	g.Nuclide = Nuclide{
 		Name: Column{X: Side, Room: room, TitleY: 214}, WordsY: 286, Lines: 3, Curve: rect(Side, 440, room, 600), Mover: rect(Side, 1062, room, 100), Turns: rect(Side, 1700, room, 90), ArrowW: 150,
-		ChanceY: 1214, Rows: Column{X: Side, Room: room, TitleY: 1294}, RowsFoot: 1682, RowStep: 66, Chart: three[0], Element: three[1], Read: three[2],
+		ChanceY: 1214, Rows: Column{X: Side, Room: room, TitleY: 1294}, RowsFoot: 1682, RowStep: 66, Chart: four[0], Element: four[1], All: four[2], Read: four[3],
 	}
 	g.matterTall()
 	return g

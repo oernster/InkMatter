@@ -81,7 +81,7 @@ func opened(t *testing.T, s application.Subject) *rig {
 	r.sees("front")
 	if s != application.Front {
 		r.does(paint.Open, r.tile(s))
-		r.sees(map[application.Subject]string{application.Elements: "table", application.Nuclides: "towers", application.Phases: "substances", application.Materials: "shelves"}[s])
+		r.sees(map[application.Subject]string{application.Elements: "table", application.Nuclides: "towers", application.Phases: "substances", application.Materials: "families"}[s])
 	}
 	return r
 }

@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 
+	"inkmatter/internal/domain/elements"
+	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/materials"
 	"inkmatter/internal/domain/passage"
@@ -37,8 +39,11 @@ type Written struct {
 type WrittenMaterial struct {
 	Key, Name, Formula, Family, Element string
 	Words                               passage.Passage
-	Structure                           WrittenStructure
-	Figures                             []WrittenFigure
+	// Box is the page whose data box has the figures of other kinds; an element's
+	// are its own.
+	Box       string
+	Structure WrittenStructure
+	Figures   []WrittenFigure
 }
 
 // WrittenStructure is where its atoms are: Kind is a structure in kinds with Atoms
@@ -62,15 +67,19 @@ type WrittenFigure struct {
 }
 
 var (
-	families = []string{"carbon", "semiconductors", "metals", "compounds"}
-	measures = []string{
-		"density", "hardness", "melting", "conductivity", "gap", "refraction", "resistivity", "mobility", "stiffness", "absorbs", "absorbs from", "curie", "across",
+	families = []string{"metals", "semiconductors", "oxides", "salts", "ceramics", "minerals", "carbon", "plastics"}
+	measures = map[string]facts.Kind{
+		"density": facts.Density, "hardness": facts.Hardness, "melting": facts.Melting, "conductivity": facts.Conductivity, "gap": facts.Gap, "refraction": facts.Refraction,
+		"resistivity": facts.Resistivity, "mobility": facts.Mobility, "stiffness": facts.Stiffness, "absorbs": facts.Absorbs, "absorbs from": facts.AbsorbsFrom, "curie": facts.Curie, "across": facts.Across,
 	}
 )
 
 // centred are the places of a cell with an atom at each corner and in the middle
 // of each face.
 var centred = [][3]float64{{0, 0, 0}, {0, .5, .5}, {.5, 0, .5}, {.5, .5, 0}}
+
+// quarters are the middles of the eight smaller cubes of a cell.
+var quarters = append(moved(centred, .25), [][3]float64{{.75, .75, .75}, {.75, .25, .25}, {.25, .75, .25}, {.25, .25, .75}}...)
 
 func moved(places [][3]float64, by float64) (out [][3]float64) {
 	for _, p := range places {
@@ -85,20 +94,27 @@ var kinds = map[string]struct {
 	shape  materials.Shape
 	places [][][3]float64
 }{
-	"face-centred": {materials.Cubic, [][][3]float64{centred}},
-	"body-centred": {materials.Cubic, [][][3]float64{{{0, 0, 0}, {.5, .5, .5}}}},
-	"diamond":      {materials.Cubic, [][][3]float64{append(slices.Clone(centred), moved(centred, .25)...)}},
-	"zinc blende":  {materials.Cubic, [][][3]float64{centred, moved(centred, .25)}},
-	"halite":       {materials.Cubic, [][][3]float64{centred, {{.5, 0, 0}, {.5, .5, .5}, {0, 0, .5}, {0, .5, 0}}}},
-	"close-packed": {materials.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, .5}}}},
-	"graphite":     {materials.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, 0}, {0, 0, .5}, {2. / 3, 1. / 3, .5}}}},
-	"sheet":        {materials.Sheet, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, 0}}}},
-	"football":     {materials.Molecule, [][][3]float64{{{0, 0, 0}}}},
+	"face-centred":            {materials.Cubic, [][][3]float64{centred}},
+	"body-centred":            {materials.Cubic, [][][3]float64{{{0, 0, 0}, {.5, .5, .5}}}},
+	"diamond":                 {materials.Cubic, [][][3]float64{append(slices.Clone(centred), moved(centred, .25)...)}},
+	"zinc blende":             {materials.Cubic, [][][3]float64{centred, moved(centred, .25)}},
+	"halite":                  {materials.Cubic, [][][3]float64{centred, {{.5, 0, 0}, {.5, .5, .5}, {0, 0, .5}, {0, .5, 0}}}},
+	"fluorite":                {materials.Cubic, [][][3]float64{centred, quarters}},
+	"caesium chloride":        {materials.Cubic, [][][3]float64{{{0, 0, 0}}, {{.5, .5, .5}}}},
+	"cuprite":                 {materials.Cubic, [][][3]float64{moved(centred, .25), {{0, 0, 0}, {.5, .5, .5}}}},
+	"tungsten carbide":        {materials.Hexagonal, [][][3]float64{{{0, 0, 0}}, {{1. / 3, 2. / 3, .5}}}},
+	"diboride":                {materials.Hexagonal, [][][3]float64{{{0, 0, 0}}, {{1. / 3, 2. / 3, .5}, {2. / 3, 1. / 3, .5}}}},
+	"body-centred tetragonal": {materials.Tetragonal, [][][3]float64{{{0, 0, 0}, {.5, .5, .5}}}},
+	"double close-packed":     {materials.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, .25}, {0, 0, .5}, {2. / 3, 1. / 3, .75}}}},
+	"close-packed":            {materials.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, .5}}}},
+	"graphite":                {materials.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, 0}, {0, 0, .5}, {2. / 3, 1. / 3, .5}}}},
+	"sheet":                   {materials.Sheet, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, 0}}}},
+	"football":                {materials.Molecule, [][][3]float64{{{0, 0, 0}}}},
 }
 
 // Materials are the materials written down, each figure held to its source: pages
 // are the wikitexts by title and crystals the files by number.
-func Materials(in Written, pages, crystals map[string]string) (out []materials.Material, faults error) {
+func Materials(in Written, pages, crystals map[string]string, table *elements.Table) (out []materials.Material, unread, faults error) {
 	for _, w := range in.Materials {
 		m := materials.Material{Key: w.Key, Name: w.Name, Formula: w.Formula, Element: w.Element, Words: w.Words}
 		fault := func(what string, err error) {
@@ -115,16 +131,28 @@ func Materials(in Written, pages, crystals map[string]string) (out []materials.M
 		m.Structure, err = w.Structure.read(pages, crystals)
 		fault("structure", err)
 		for _, f := range w.Figures {
-			at := slices.Index(measures, f.Of)
-			if at < 0 {
+			of, known := measures[f.Of]
+			if !known {
 				fault(f.Of, ErrMaterial)
 			}
 			fault(f.Of, f.holds(pages, f.Value, f.Note))
-			m.Figures = append(m.Figures, materials.Figure{Of: materials.Measure(at), Value: f.Value, Unit: f.Unit, Note: f.Note})
+			m.Figures = append(m.Figures, facts.Fact{Of: of, Value: f.Value, Unit: f.Unit, Note: f.Note})
+		}
+		for _, e := range table.All {
+			if e.Symbol == w.Element && m.Family != materials.Carbon {
+				m = completed(m, ofElement(e))
+			}
+		}
+		if w.Box != "" {
+			all, passed := boxed(boxOf(pages[w.Box]))
+			if passed != nil {
+				unread = errors.Join(unread, fmt.Errorf("%s: %w", w.Name, passed))
+			}
+			m = completed(m, all)
 		}
 		out = append(out, m)
 	}
-	return out, faults
+	return out, unread, faults
 }
 
 // Passages are what is said of the materials with words of their own, by name.
