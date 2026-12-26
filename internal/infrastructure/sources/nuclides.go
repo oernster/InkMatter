@@ -9,7 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/nuclides"
 )
 

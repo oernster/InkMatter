@@ -5,6 +5,8 @@ import (
 	"slices"
 	"testing"
 
+	"remarkablepro-common/ui/atlas"
+
 	"inkmatter/internal/domain/superconductors"
 )
 
@@ -14,9 +16,9 @@ func TestTheListsOnAScaleStayApart(t *testing.T) {
 	t.Parallel()
 	for _, g := range both {
 		name := string(g.Layout)
-		page := image.Rect(Side, 0, g.Width-Margin, g.Foot())
+		page := image.Rect(atlas.Side, 0, g.Width-atlas.Margin, g.Foot())
 		if g.Wide() {
-			page.Min.X = Margin
+			page.Min.X = atlas.Margin
 		}
 		rows := func(s Scaled) (out []image.Rectangle) {
 			for i := range s.Rows {

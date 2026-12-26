@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"inkmatter/internal/domain/elements"
+
+	"remarkablepro-common/infrastructure/wikibox"
 )
 
 // The pages the figures of the elements are on besides each one's own box.
@@ -193,7 +195,7 @@ const molecules = "Molecules"
 // what is said of it. Of several isotopes the first counts.
 func affinities(wikitext string) map[int][2]string {
 	out := map[int][2]string{}
-	wikitext, _, _ = strings.Cut(notes.ReplaceAllString(comments.ReplaceAllString(wikitext, ""), ""), molecules)
+	wikitext, _, _ = strings.Cut(wikibox.Unnoted(wikitext), molecules)
 	for _, row := range rows.Split(wikitext, -1) {
 		m := first.FindStringSubmatch(row)
 		if m == nil {

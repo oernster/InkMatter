@@ -7,8 +7,9 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/elements"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/nuclides"
 )
 

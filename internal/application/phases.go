@@ -6,7 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/fluids"
 )
 
@@ -149,9 +151,9 @@ type SubstancePage struct {
 	Pin            *fluids.Point
 	Phases         []Region
 	Boxes          []Box
-	Rows           []Row  // of one phase
-	Pairs          []Pair // of two
-	Nothing        string // what the band says where no phase is named
+	Rows           []atlas.Row // of one phase
+	Pairs          []Pair      // of two
+	Nothing        string      // what the band says where no phase is named
 	Note           string
 	Place          string
 	Earlier, Later bool
@@ -282,10 +284,10 @@ func figured(f fluids.Figure, of fluids.Properties) string {
 	return n.String()
 }
 
-func ofOne(of fluids.Properties) (rows []Row) {
+func ofOne(of fluids.Properties) (rows []atlas.Row) {
 	for _, f := range phaseFigures {
 		if f.of != fluids.Volume { // which has its box
-			rows = append(rows, row(f.label, figured(f.of, of)+" "+f.unit))
+			rows = append(rows, atlas.Plain(f.label, figured(f.of, of)+" "+f.unit))
 		}
 	}
 	return rows

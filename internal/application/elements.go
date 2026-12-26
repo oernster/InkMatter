@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+
 	"inkmatter/internal/domain/elements"
 )
 
@@ -46,7 +48,7 @@ type TablePage struct {
 	Name     string
 	Symbol   string
 	Lower    string
-	Rows     []Row
+	Rows     []atlas.Row
 	Note     string
 	Asks     string
 }
@@ -140,15 +142,15 @@ func (t *TablePage) shade(of *elements.Table) {
 
 // strip is what is said of the element chosen under the table: the property
 // shown and what tells it apart (FR-025).
-func (d *Desk) strip(e elements.Element, p elements.Property) []Row {
-	rows := []Row{d.weight(e), electrons(e), row(properties[elements.Families].label, Families[elements.FamilyOf(e.Z)].Name)}
+func (d *Desk) strip(e elements.Element, p elements.Property) []atlas.Row {
+	rows := []atlas.Row{d.weight(e), electrons(e), atlas.Plain(properties[elements.Families].label, Families[elements.FamilyOf(e.Z)].Name)}
 	switch p {
 	case elements.Families, elements.Weight:
 		return rows
 	case elements.Blocks:
-		return []Row{row(properties[p].label, elements.Block(e.Z)), rows[0], rows[1]}
+		return []atlas.Row{atlas.Plain(properties[p].label, elements.Block(e.Z)), rows[0], rows[1]}
 	}
-	return []Row{figure(e, p), rows[0], rows[1]}
+	return []atlas.Row{figure(e, p), rows[0], rows[1]}
 }
 
 // chosen is the element ringed on the table or shown on a page of its own.
@@ -197,7 +199,7 @@ type ElementPage struct {
 	Name, Symbol, Words string
 	Shells              []int
 	Natural             []Part
-	Rows                []Row
+	Rows                []atlas.Row
 	Place               string
 	Earlier, Later      bool
 }
@@ -214,7 +216,7 @@ func (d *Desk) TheElement() ElementPage {
 			page.Natural = append(page.Natural, Part{d.symbol(n.Z, n.N), share.String() + "%", share.Float() / 100})
 		}
 	}
-	page.Rows = append(page.Rows, d.weight(e), electrons(e), row("Group, period, block", place(e.Z)))
+	page.Rows = append(page.Rows, d.weight(e), electrons(e), atlas.Plain("Group, period, block", place(e.Z)))
 	page.Rows = append(page.Rows, turns(e)...)
 	page.Rows = append(page.Rows, figure(e, elements.Density), figure(e, elements.Negativity), figure(e, elements.Ionisation))
 	page.Rows = append(page.Rows, d.oxidation(e), figure(e, elements.Year))
@@ -231,14 +233,14 @@ func place(z int) string {
 
 // turns are where an element melts and boils; one whose solid turns to gas with
 // no liquid between says that in place of what it lacks (FR-028).
-func turns(e elements.Element) []Row {
+func turns(e elements.Element) []atlas.Row {
 	melts, boils := figure(e, elements.Melting), figure(e, elements.Boiling)
 	melts.Label, boils.Label = "Melts at", "Boils at"
 	if !e.Sublimes.Known() {
-		return []Row{melts, boils}
+		return []atlas.Row{melts, boils}
 	}
-	out := []Row{written("Sublimes at", e.Sublimes, kelvin)}
-	for i, r := range []Row{melts, boils} {
+	out := []atlas.Row{written("Sublimes at", e.Sublimes, kelvin)}
+	for i, r := range []atlas.Row{melts, boils} {
 		if e.Figures[elements.Melting+elements.Property(i)].Known() {
 			out = append(out, r)
 		}
@@ -248,7 +250,7 @@ func turns(e elements.Element) []Row {
 
 // figure is an element's value for a property with its unit, form and
 // conditions; not known where the source has none (FR-005).
-func figure(e elements.Element, p elements.Property) Row {
+func figure(e elements.Element, p elements.Property) atlas.Row {
 	r := written(properties[p].label, e.Figures[p], properties[p].unit)
 	if p == elements.Negativity && r.Note == "" && e.Figures[p].Known() {
 		r.Note = scale
@@ -259,11 +261,11 @@ func figure(e elements.Element, p elements.Property) Row {
 // scale is the one electronegativity is given on.
 const scale = "Pauling's scale"
 
-func written(label string, v elements.Value, unit string) Row {
+func written(label string, v elements.Value, unit string) atlas.Row {
 	if !v.Known() {
-		return row(label, notKnown)
+		return atlas.Plain(label, atlas.NotKnown)
 	}
-	r := Row{Label: label, Note: about(v), Value: v.String() + unit, Short: v.String() + unit}
+	r := atlas.Row{Label: label, Note: about(v), Value: v.String() + unit, Short: v.String() + unit}
 	if n, off, ok := strings.Cut(v.Text, " ± "); ok && off != "" {
 		r.Short = n + unit
 	}
@@ -283,17 +285,17 @@ func about(v elements.Value) string {
 
 // weight is the standard atomic weight, else the mass number of the nuclide that
 // lasts longest in brackets, said to be one (FR-027).
-func (d *Desk) weight(e elements.Element) Row {
+func (d *Desk) weight(e elements.Element) atlas.Row {
 	if e.Figures[elements.Weight].Known() {
 		return figure(e, elements.Weight)
 	}
-	r := row("Mass number", fmt.Sprintf("(%d)", d.Chart.All[d.Chart.Longest(e.Z)].A()))
+	r := atlas.Plain("Mass number", fmt.Sprintf("(%d)", d.Chart.All[d.Chart.Longest(e.Z)].A()))
 	r.Note = "of its longest-lived nuclide"
 	return r
 }
 
-func electrons(e elements.Element) Row {
-	r := row("Electrons", e.Config)
+func electrons(e elements.Element) atlas.Row {
+	r := atlas.Plain("Electrons", e.Config)
 	if e.Guessed {
 		r.Value += ", predicted"
 	}
@@ -304,7 +306,7 @@ func electrons(e elements.Element) Row {
 // is beside the longer.
 type Two struct {
 	Label, Unit string
-	Values      [2]Row
+	Values      [2]atlas.Row
 	Bars        [2]float64
 }
 
@@ -352,7 +354,7 @@ func (d *Desk) Compared() ComparePage {
 }
 
 // beside is a value on the page of two: its unit is said once for the row.
-func (d *Desk) beside(e elements.Element, p elements.Property) Row {
+func (d *Desk) beside(e elements.Element, p elements.Property) atlas.Row {
 	v := e.Figures[p]
 	switch {
 	case v.Known():
@@ -364,9 +366,9 @@ func (d *Desk) beside(e elements.Element, p elements.Property) Row {
 	case p == elements.Weight:
 		return d.weight(e)
 	case p == elements.Melting && e.Sublimes.Known():
-		r := row("", "sublimes")
+		r := atlas.Plain("", "sublimes")
 		r.Note = "at " + e.Sublimes.String() + kelvin
 		return r
 	}
-	return row("", notKnown)
+	return atlas.Plain("", atlas.NotKnown)
 }

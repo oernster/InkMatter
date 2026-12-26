@@ -3,7 +3,7 @@ package application
 import (
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // Entry is a quantity being typed (FR-061 to FR-063). Fresh is what stood there

@@ -3,23 +3,27 @@ package app
 import (
 	"image"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/ui/atlas"
+	"remarkablepro-common/ui/atlas/loop"
+
 	"inkmatter/internal/application"
 	"inkmatter/internal/ui/paint"
 )
 
 // electromagnetismPainter draws the pages of electromagnetism.
 type electromagnetismPainter interface {
-	Conductors(h application.Head, of application.ScaledPage, apart string, page int) paint.Drawn
-	Magnets(h application.Head, of application.ScaledPage, page int) paint.Drawn
+	Conductors(h worded.Head, of application.ScaledPage, apart string, page int) atlas.Drawn
+	Magnets(h worded.Head, of application.ScaledPage, page int) atlas.Drawn
 }
 
 // electromagnetism draws the list showing, at the row a search led to until the
 // reader turns from it.
-func (a *App) electromagnetism(p Painter) paint.Drawn {
-	desk, page := a.d.Desk, a.view.page
+func (a *pages) electromagnetism(p Painter) atlas.Drawn {
+	desk, page := a.desk, a.view.page
 	at := desk.Page().Electromagnetism
 	if at.Found > 0 {
-		page = lastLookedAt
+		page = loop.LastLookedAt
 	}
 	if at.View == application.Magnetism {
 		return p.Magnets(desk.Head(), desk.TheScale(), page)
@@ -28,8 +32,8 @@ func (a *App) electromagnetism(p Painter) paint.Drawn {
 }
 
 // electromagnetismTap answers a tap on one of them.
-func (a *App) electromagnetismTap(s paint.Spot, _ image.Point) {
-	desk := a.d.Desk
+func (a *pages) electromagnetismTap(p Painter, s atlas.Spot, _ image.Point) {
+	desk := a.desk
 	a.view = view{}
 	switch s.Act {
 	case paint.ShowMagnetism:

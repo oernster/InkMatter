@@ -4,7 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/nuclides"
 )
 
@@ -68,7 +70,7 @@ func unitOf(d figures.Decimal, u nuclides.Unit) string {
 func halfLife(l nuclides.Life) (whole, short, note string) {
 	switch l.Kind {
 	case nuclides.Unknown:
-		return notKnown, notKnown, ""
+		return atlas.NotKnown, atlas.NotKnown, ""
 	case nuclides.Stable:
 		return "stable", "stable", ""
 	case nuclides.ByWidth:

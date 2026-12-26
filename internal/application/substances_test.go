@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "inkmatter/internal/application"
 	"inkmatter/internal/domain/fluids"
 	"inkmatter/internal/domain/formula"
@@ -104,11 +106,11 @@ func TestEveryFigureOfASubstance(t *testing.T) {
 	d.Everything()
 	page := d.TheSubstanceSheet()
 	same(t, "the page", page.Name+" "+page.Symbol+" "+page.Under, "Water H₂O At 298.15 K and 100,000 Pa")
-	same(t, "the headings", labels(page.Groups, func(g Group) string { return g.Title }), "Where it stands; Energy; Flow; Sound and squeezing; Always the same")
+	same(t, "the headings", labels(page.Groups, func(g atlas.Group) string { return g.Title }), "Where it stands; Energy; Flow; Sound and squeezing; Always the same")
 	has(t, sheet(page.Groups), "Phase: liquid", "Boils: 372.756 K at this pressure", "Vapour pressure: 3.1699 kPa at this temperature", "Internal energy: 104.82 kJ/kg",
 		"Heat to boil it: 2,257.4 kJ/kg at this pressure", "Viscosity: 0.8900 mPa·s", "Conducts heat: 0.6065 W/(m·K)", "Prandtl number: 6.136", "Surface tension: 72.06 mN/m beside its vapour",
 		"Speed of sound: 1,496.7 m/s", "Shrinks when squeezed: 0.4525 /GPa", "Molar mass: 18.0153 g/mol", "Critical point: 647.096 K, 22.064 MPa")
-	has(t, d.Credit(), "Wagner and Pruß, 2002; Huber, 2009; Huber, 2012")
+	has(t, d.Head().Credit, "Wagner and Pruß, 2002; Huber, 2009; Huber, 2012")
 	same(t, "its bookmark", d.keptAs(), "Water, every figure")
 	d.Move(1)
 	same(t, "the next's", d.TheSubstanceSheet().Name, "Heavy water")

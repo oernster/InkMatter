@@ -7,8 +7,9 @@ import (
 	"math"
 	"slices"
 
-	"inkmatter/internal/domain/figures"
-	"inkmatter/internal/domain/passage"
+	"remarkablepro-common/domain/figures"
+
+	"remarkablepro-common/domain/passage"
 )
 
 // Source is where an element's lines are from.

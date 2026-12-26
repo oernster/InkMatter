@@ -1,13 +1,17 @@
 package layout
 
-import "image"
+import (
+	"image"
+
+	"remarkablepro-common/ui/atlas"
+)
 
 // Crystals is where the parts of that subject's pages sit. The list's rows fill
 // List, whose first Names are the compositions'. Forms fill Boxes side by side with
 // what the figures are called at their left, else, where Over says so, over the
 // figures; the words end at WordsFoot.
 type Crystals struct {
-	Title, Name Column
+	Title, Name atlas.Column
 	List, Boxes image.Rectangle
 	Names       int
 	NamePx      int
@@ -20,16 +24,16 @@ type Crystals struct {
 
 func (g *Geometry) crystals() {
 	const title, name, top = 194, 206, 226
-	x, w := Margin, g.Room()
-	g.Crystals = Crystals{Names: 450, NamePx: LabelPx, Labels: 340, Step: 72, Boxes: rect(x+340, 236, w-340, 400)}
+	x, w := atlas.Margin, g.Room()
+	g.Crystals = Crystals{Names: 450, NamePx: atlas.LabelPx, Labels: 340, Step: 72, Boxes: rect(x+340, 236, w-340, 400)}
 	if !g.Wide() {
-		x, w = Side, sideRoom
-		g.Crystals = Crystals{Names: 390, NamePx: AxisPx, Folds: true, Over: true, Step: 118, Boxes: rect(x, 240, w, 560)}
+		x, w = atlas.Side, atlas.SideRoom
+		g.Crystals = Crystals{Names: 390, NamePx: atlas.AxisPx, Folds: true, Over: true, Step: 118, Boxes: rect(x, 240, w, 560)}
 	}
 	c := &g.Crystals
-	c.Title, c.Name = Column{X: x, Room: w, TitleY: title}, Column{X: x, Room: w, TitleY: name}
-	c.List = image.Rect(x, top, x+w, listFoot(g))
-	c.WordsFoot = listFoot(g) - tail
+	c.Title, c.Name = atlas.Column{X: x, Room: w, TitleY: title}, atlas.Column{X: x, Room: w, TitleY: name}
+	c.List = image.Rect(x, top, x+w, g.ListFoot())
+	c.WordsFoot = g.ListFoot() - tail
 }
 
 // tail is what the letters of a last line reach under it.
@@ -66,7 +70,7 @@ func (c Crystals) Lines(forms []int) (out []Line) {
 			tall, down = each*both, 2
 		}
 		r := image.Rect(c.List.Min.X+c.Names, int(y), c.List.Max.X, int(y+tall))
-		out = append(out, Line{Name: image.Rect(c.List.Min.X, r.Min.Y, r.Min.X-near, r.Max.Y), Forms: grid(r, (n+down-1)/down, down, near)[:n]})
+		out = append(out, Line{Name: image.Rect(c.List.Min.X, r.Min.Y, r.Min.X-near, r.Max.Y), Forms: atlas.Grid(r, (n+down-1)/down, down, near)[:n]})
 		y += tall + apart
 	}
 	return out

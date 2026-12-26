@@ -1,38 +1,36 @@
 package app
 
 import (
-	"context"
 	"image"
 
-	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/keys"
-	"remarkablepro-common/ui/writing"
 
 	"inkmatter/internal/application"
 	"inkmatter/internal/domain/fluids"
 	"inkmatter/internal/ui/paint"
 )
 
-func (a *App) phases(p Painter) paint.Drawn {
-	desk := a.d.Desk
+func (a *pages) phases(p Painter, says string) atlas.Drawn {
+	desk := a.desk
 	switch desk.Page().Phases.View {
 	case application.OneSubstance:
-		return p.Substance(desk.Head(), desk.TheSubstance(), a.says())
+		return p.Substance(desk.Head(), desk.TheSubstance(), says)
 	case application.OnePath:
-		return p.Path(desk.Head(), desk.ThePath(), a.says())
+		return p.Path(desk.Head(), desk.ThePath(), says)
 	case application.AllDiagrams:
 		return p.Diagrams(desk.Head(), desk.Diagrams(), desk.Page().Phases.ByName, a.view.page)
 	case application.AllOfSubstance:
-		return p.Sheet(desk.Head(), desk.TheSubstanceSheet(), a.view.page, a.says())
+		return p.Figures(desk.Head(), desk.TheSubstanceSheet(), a.view.page, says)
 	}
 	return p.Substances(desk.Head(), desk.TheSubstances(), a.view.page)
 }
 
-func (a *App) materials(p Painter) paint.Drawn {
-	desk := a.d.Desk
+func (a *pages) materials(p Painter, says string) atlas.Drawn {
+	desk := a.desk
 	switch desk.Page().Materials.View {
 	case application.OneMaterial:
-		return p.Material(desk.Head(), desk.TheMaterial(), a.says())
+		return p.Material(desk.Head(), desk.TheMaterial(), says)
 	case application.TwoMaterials:
 		return p.Solids(desk.Head(), desk.MaterialsCompared())
 	case application.OneFamily:
@@ -40,14 +38,14 @@ func (a *App) materials(p Painter) paint.Drawn {
 	case application.RankedMaterials:
 		return p.Ranked(desk.Head(), desk.TheRanking(), a.view.page)
 	case application.AllOfMaterial:
-		return p.Sheet(desk.Head(), desk.TheMaterialSheet(), a.view.page, a.says())
+		return p.Figures(desk.Head(), desk.TheMaterialSheet(), a.view.page, says)
 	}
 	return p.Families(desk.Head(), desk.TheFamilies())
 }
 
 // matter answers a tap on a page of the substances or of the materials.
-func (a *App) matter(s paint.Spot, at image.Point) {
-	desk, v := a.d.Desk, &a.view
+func (a *pages) matter(p Painter, s atlas.Spot, at image.Point) {
+	desk, v := a.desk, &a.view
 	switch s.Act {
 	case paint.OpenSubstance:
 		desk.OpenSubstance(s.At)
@@ -70,7 +68,7 @@ func (a *App) matter(s paint.Spot, at image.Point) {
 	case paint.Set:
 		a.view = view{kind: onTyping, entry: desk.Setting(application.Quantity(s.At))}
 	case paint.Digit:
-		k := a.painter().Geometry().Setting.Keys(desk.SettingOf(v.entry).Signed)[s.At]
+		k := p.Geometry().Setting.Keys(desk.SettingOf(v.entry).Signed)[s.At]
 		v.entry = v.entry.Type(k.Types, k.Does == keys.Delete)
 	case paint.Degrees:
 		v.entry = v.entry.Shown(s.At > 0)
@@ -111,17 +109,4 @@ func (a *App) matter(s paint.Spot, at image.Point) {
 	case paint.CompareMaterial:
 		a.view = view{kind: onShelf, want: wanted(s.At)}
 	}
-}
-
-// write opens the notebook of what is showing to be written in until the reader
-// leaves it (FR-100).
-func (a *App) write(ctx context.Context) (gone bool) {
-	n := a.d.Desk.Write()
-	gone = writing.Pad{
-		Screen: a.d.Screen, Session: a.session(), Menu: a.menu,
-		Drawer: func(l surface.Layout) writing.Drawer { return a.d.Painters.For(l).Pad() },
-		Fault:  func(detail string) *image.RGBA { return a.painter().Message(InternalFault, detail).Frame },
-	}.Run(ctx, n)
-	a.d.Desk.Wrote()
-	return gone
 }

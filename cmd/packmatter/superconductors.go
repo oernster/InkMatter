@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 
 	"remarkablepro-common/infrastructure/pinned"
+	"remarkablepro-common/infrastructure/wikibox"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"inkmatter/internal/infrastructure/packed"
@@ -54,7 +55,7 @@ func (m maker) superconductors(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	pages, err := sources.Pages(ctx, m.client, wikipedia.API, in.Pages)
+	pages, err := wikibox.Pages(ctx, m.client, wikipedia.API, in.Pages)
 	if err != nil {
 		return err
 	}
@@ -70,7 +71,7 @@ func (m maker) superconductors(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	if err := sources.Check(ctx, m.wiki, sources.SuperPassages(all)); err != nil {
+	if err := wikibox.Check(ctx, m.wiki, sources.SuperPassages(all)); err != nil {
 		return err
 	}
 	fmt.Println(len(all.All), "superconductors;", all.Many(), "reports by year")

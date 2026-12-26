@@ -4,12 +4,13 @@ package fit
 
 import (
 	"fmt"
-	"slices"
 	"testing"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
-	"remarkablepro-common/ui/canvas"
-	"remarkablepro-common/ui/reader"
+	"remarkablepro-common/testkit/atlaskit"
+	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/screens"
 
 	"inkmatter/internal/application"
@@ -21,21 +22,9 @@ import (
 
 // rig is a painter of one layout over what is built in.
 type rig struct {
-	*testing.T
+	atlaskit.Fit
 	*application.Desk
-	p     *paint.Painter
-	fonts *canvas.Fonts
-	has   func(rune) bool
-}
-
-// letters holds words to the letters the font has.
-func (r rig) letters(what, words string) {
-	r.Helper()
-	for _, l := range words {
-		if !r.has(l) {
-			r.Errorf("%s: the font has no %q", what, l)
-		}
-	}
+	p *paint.Painter
 }
 
 // over runs a test over what is built in, in each layout, beside the others.
@@ -43,91 +32,36 @@ func over(t *testing.T, test func(rig)) { shared(t, 1, func(r rig, _ int) { test
 
 // shared is over with the work of each layout cut into parts done at once.
 func shared(t *testing.T, parts int, test func(r rig, part int)) {
-	t.Parallel()
-	for i := range 2 * parts {
-		g := []layout.Geometry{layout.Landscape, layout.Portrait}[i%2]
-		t.Run(fmt.Sprint(g.Layout, i/2), func(t *testing.T) {
-			t.Parallel()
-			fonts, err := canvas.NewFonts()
-			if err != nil {
-				t.Fatal(err)
-			}
-			d := application.Open(testkit.Sources(), &testkit.Kept{}, &commonkit.Notebooks[string]{}, &commonkit.Log{})
-			test(rig{t, d, paint.New(g, fonts, screens.About{Title: "InkMatter"}), fonts, paint.Has(fonts)}, i/2)
-		})
-	}
-}
-
-// fits holds a page to saying all of its words with every place to tap on it
-// and none over another.
-func (r rig) fits(what string, d paint.Drawn) {
-	r.Helper()
-	r.whole(what, d)
-	for i, s := range d.Spots {
-		for _, o := range d.Spots[:i] {
-			if s.Box.Overlaps(o.Box) {
-				r.Errorf("%s: %d at %v and %d at %v overlap", what, s.Act, s.Box, o.Act, o.Box)
-			}
-		}
-	}
-}
-
-// whole holds a page to saying all of its words with every place to tap on it. The
-// frame is then drawn on again.
-func (r rig) whole(what string, d paint.Drawn) {
-	r.Helper()
-	for _, words := range d.Cut {
-		r.Errorf("%s cuts %q", what, words)
-	}
-	for _, s := range d.Spots {
-		if s.Box.Empty() || !s.Box.In(d.Frame.Bounds()) {
-			r.Errorf("%s: %v of %d leaves the frame", what, s.Box, s.Act)
-		}
-	}
-	r.fonts.Again(d.Frame)
+	atlaskit.Over(t, parts, func(f atlaskit.Fit, l surface.Layout, part int) {
+		d := application.Open(testkit.Sources(), shots.Nowhere[application.Page]{}, &shots.Notebooks{}, &commonkit.Log{})
+		test(rig{f, d, paint.New(layout.For(l), f.Fonts, screens.About{Title: "InkMatter"})}, part)
+	})
 }
 
 // sheet holds every page of a thing's figures to its place and the font (FR-200).
-func (r rig) sheet(of application.SheetPage) {
+func (r rig) sheet(of worded.Figures) {
 	r.Helper()
-	for _, g := range of.Groups {
-		for _, row := range g.Rows {
-			r.letters(of.Name, row.Label+row.Note+row.Value+row.Short)
-		}
-	}
-	r.pages("every figure of "+of.Name, func(page int) paint.Drawn { return r.p.Sheet(r.Head(), of, page, says[page%len(says)]) })
-}
-
-// pages holds each page of a list to its place, for as long as one leads to the next.
-func (r rig) pages(what string, draw func(page int) paint.Drawn) {
-	r.Helper()
-	for page := 0; ; page++ {
-		d := draw(page)
-		r.fits(fmt.Sprintf("%s, page %d", what, page+1), d)
-		if !slices.ContainsFunc(d.Spots, func(s paint.Spot) bool { return s.Act == paint.Turn && s.At > page }) {
-			return
-		}
-	}
+	r.EveryFigure(r.p.Painter, r.Head(), of)
 }
 
 // says are the words an article's page may add.
-var says = []string{"", reader.SaysFetching, reader.SaysOffline, reader.SaysRefused, reader.SaysNone}
+var says = atlaskit.Coming
 
 // The font has every letter of what is said.
 func TestTheFontHasEveryLetter(t *testing.T) {
 	over(t, func(r rig) {
 		for name, p := range r.Book.Elements {
-			r.letters(name, p.Text())
+			r.Letters(name, p.Text())
 		}
 		for name, p := range r.Book.Nuclides {
-			r.letters(name, p.Text())
+			r.Letters(name, p.Text())
 		}
 		for _, e := range r.Table.All {
 			r.OpenElement(e.Z)
 			page := r.TheElement()
-			r.letters(e.Name, page.Name+page.Symbol)
+			r.Letters(e.Name, page.Name+page.Symbol)
 			for _, row := range page.Rows {
-				r.letters(e.Name, row.Label+row.Note+row.Value+row.Short)
+				r.Letters(e.Name, row.Label+row.Note+row.Value+row.Short)
 			}
 		}
 	})
@@ -140,11 +74,11 @@ func TestTheTableFits(t *testing.T) {
 		for i := range elements.Properties {
 			p := elements.Property(i)
 			r.Colour(p)
-			r.fits(fmt.Sprint("properties at ", p), r.p.Properties(r.Choices()))
+			r.Fits(fmt.Sprint("properties at ", p), r.p.Properties(r.Choices()))
 			// Every element's strip, a different ninth of them for each property.
 			for z := 1 + int(p)%every; z <= elements.Count; z += every {
 				r.Choose(z)
-				r.fits(fmt.Sprintf("the table by %d with %d", p, z), r.p.Table(r.Head(), r.TheTable()))
+				r.Fits(fmt.Sprintf("the table by %d with %d", p, z), r.p.Table(r.Head(), r.TheTable()))
 			}
 		}
 	})
@@ -160,10 +94,10 @@ func TestEveryQuestionFits(t *testing.T) {
 		r.Show(application.Elements)
 		for z := 1; z <= elements.Count; z++ {
 			r.OpenElement(z)
-			r.fits(fmt.Sprint("asking beside ", z), r.p.Table(r.Head(), r.Asking(r.CompareWith(1))))
+			r.Fits(fmt.Sprint("asking beside ", z), r.p.Table(r.Head(), r.Asking(r.CompareWith(1))))
 		}
 		r.Show(application.Nuclides)
-		r.fits("asking whose nuclides", r.p.Table(r.Head(), r.Asking(application.PickRegion)))
+		r.Fits("asking whose nuclides", r.p.Table(r.Head(), r.Asking(application.PickRegion)))
 	})
 }
 
@@ -173,7 +107,7 @@ func TestTheElementsFit(t *testing.T) {
 		for z := 1; z <= elements.Count; z++ {
 			r.OpenElement(z)
 			page := r.TheElement()
-			r.fits(page.Name, r.p.Element(r.Head(), page, says[z%len(says)]))
+			r.Fits(page.Name, r.p.Element(r.Head(), page, says[z%len(says)]))
 			r.Everything()
 			r.sheet(r.TheElementSheet())
 		}
@@ -190,11 +124,11 @@ func TestEveryNucleusFits(t *testing.T) {
 			r.Ring(n.Z, n.N)
 			r.Everything()
 			page := r.TheNucleus()
-			r.fits("every figure of "+page.Name, r.p.Nucleus(r.Head(), page))
+			r.Fits("every figure of "+page.Name, r.p.Nucleus(r.Head(), page))
 			r.Becomes()
 			chain := r.TheChain()
-			r.letters(chain.Title, chain.Note)
-			r.fits(chain.Title, r.p.Chain(r.Head(), chain))
+			r.Letters(chain.Title, chain.Note)
+			r.Fits(chain.Title, r.p.Chain(r.Head(), chain))
 		}
 	})
 }
@@ -207,7 +141,7 @@ func TestTheComparisonsFit(t *testing.T) {
 			for _, other := range []int{z%elements.Count + 1, elements.Count + 1 - z} {
 				r.Beside(0, z)
 				r.Beside(1, other)
-				r.fits(fmt.Sprint(z, " beside ", other), r.p.Compared(r.Head(), r.Compared()))
+				r.Fits(fmt.Sprint(z, " beside ", other), r.p.Compared(r.Head(), r.Compared()))
 			}
 		}
 	})
@@ -216,12 +150,12 @@ func TestTheComparisonsFit(t *testing.T) {
 // FR-039 and FR-040: the towers and the whole chart.
 func TestTheTowersAndTheChartFit(t *testing.T) {
 	over(t, func(r rig) {
-		r.fits("front", r.p.Front(r.TheFront()))
+		r.Fits("front", r.p.Front(r.TheFront()))
 		r.Show(application.Nuclides)
 		// The buttons lie over the corner of the towers' own place.
-		r.whole("towers", r.p.Towers(r.Head(), r.TheTowers()))
+		r.Worded("towers", r.p.Towers(r.Head(), r.TheTowers()))
 		r.Whole()
-		r.fits("chart", r.p.Chart(r.Head(), r.TheChart()))
+		r.Fits("chart", r.p.Chart(r.Head(), r.TheChart()))
 	})
 }
 
@@ -231,7 +165,7 @@ func TestEveryTowerFits(t *testing.T) {
 		for z := 1; z <= elements.Count; z++ {
 			r.OpenTower(z)
 			page := r.TheTower()
-			r.fits(page.Name+"'s tower", r.p.OneTower(r.Head(), page))
+			r.Fits(page.Name+"'s tower", r.p.OneTower(r.Head(), page))
 		}
 	})
 }
@@ -249,7 +183,7 @@ func TestTheRegionsFit(t *testing.T) {
 				continue
 			}
 			seen[corner] = true
-			r.fits(r.Region().Name, r.p.Region(r.Head(), r.Region()))
+			r.Fits(r.Region().Name, r.p.Region(r.Head(), r.Region()))
 		}
 	})
 }
@@ -269,7 +203,7 @@ func TestTheNuclidesFit(t *testing.T) {
 				r.Pass(1)
 			}
 			page := r.TheNuclide()
-			r.fits(page.Name, r.p.Nuclide(r.Head(), page, says[i%len(says)]))
+			r.Fits(page.Name, r.p.Nuclide(r.Head(), page, says[i%len(says)]))
 		}
 	})
 }
@@ -277,7 +211,7 @@ func TestTheNuclidesFit(t *testing.T) {
 // FR-006 and FR-014: the bookmarks and the search.
 func TestTheListsFit(t *testing.T) {
 	over(t, func(r rig) {
-		r.fits("no bookmarks", r.p.Bookmarks(nil, false, true, "", 0))
+		r.Fits("no bookmarks", r.p.Bookmarks(nil, false, true, "", 0))
 		for z := 1; z <= elements.Count; z++ {
 			r.OpenElement(z)
 			r.Keep()
@@ -286,12 +220,12 @@ func TestTheListsFit(t *testing.T) {
 		}
 		rows, keeps := r.Bookmarks()
 		for page := range 3 {
-			r.fits("bookmarks", r.p.Bookmarks(rows, keeps, true, application.NoteNotKept, page))
+			r.Fits("bookmarks", r.p.Bookmarks(rows, keeps, true, worded.NoteNotKept, page))
 		}
 		for _, typed := range []string{"", "c", "u23", "14", "carbon-14", "zzzzzzzzzzzzzzzzzzzzzzzz"} {
 			found := r.Find(typed)
 			for page := range min(3, 1+len(found.Rows)) {
-				r.fits("find "+typed, r.p.Find(found, page))
+				r.Fits("find "+typed, r.p.Find(found, page))
 			}
 		}
 	})

@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+
 	"inkmatter/internal/domain/electromagnetism"
 	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/materials"
@@ -39,10 +41,10 @@ var (
 	magnetKeys    = []ScaleKey{electromagnetism.Ferro: {"", "ferro"}, electromagnetism.Ferri: {"", "ferri"}, electromagnetism.Antiferro: {"", "antiferro"}, electromagnetism.Unknown: {"", "kind not known"}}
 )
 
-func (t electromagnetismTopic) title() string { return Electromagnetism.String() }
-func (t electromagnetismTopic) kind() string  { return measured }
+func (t electromagnetismTopic) Heading() string { return Electromagnetism.String() }
+func (t electromagnetismTopic) Basis() string   { return measured }
 
-func (t electromagnetismTopic) credit() string {
+func (t electromagnetismTopic) Credits() string {
 	const from = "Figures: Wikipedia, CC BY-SA 4.0."
 	if t.page.Electromagnetism.View == Conducting {
 		return from + " Near 20 °C unless a word beside the bar says otherwise."
@@ -50,14 +52,14 @@ func (t electromagnetismTopic) credit() string {
 	return from
 }
 
-func (t electromagnetismTopic) article() string {
+func (t electromagnetismTopic) Reading() string {
 	if t.page.Electromagnetism.View == Magnetism {
 		return "Curie temperature"
 	}
 	return "Electrical resistivity and conductivity"
 }
 
-func (t electromagnetismTopic) usable(p *Page) {
+func (t electromagnetismTopic) Mend(p *Page) {
 	at := &p.Electromagnetism
 	many := len(t.Electromagnetism.Conductors)
 	if at.View == Magnetism {
@@ -68,11 +70,11 @@ func (t electromagnetismTopic) usable(p *Page) {
 	}
 }
 
-func (t electromagnetismTopic) open()    { t.page.Electromagnetism = ElectromagnetismAt{} }
-func (t electromagnetismTopic) first()   { t.open() }
-func (t electromagnetismTopic) move(int) {}
+func (t electromagnetismTopic) Enter()   { t.page.Electromagnetism = ElectromagnetismAt{} }
+func (t electromagnetismTopic) Lead()    { t.Enter() }
+func (t electromagnetismTopic) Step(int) {}
 
-func (t electromagnetismTopic) name() string {
+func (t electromagnetismTopic) Called() string {
 	at := t.page.Electromagnetism
 	page, row := "How much materials resist", ""
 	if at.View == Magnetism {
@@ -84,15 +86,15 @@ func (t electromagnetismTopic) name() string {
 	return page + row
 }
 
-func (t electromagnetismTopic) about() (key, name, sort string, ok bool) { return "", "", "", false }
+func (t electromagnetismTopic) Matter() (atlas.Thing, bool) { return atlas.Thing{}, false }
 
-// entries are the materials of the lists that are found nowhere else.
-func (t electromagnetismTopic) entries() (out []Findable) {
+// Entries are the materials of the lists that are found nowhere else.
+func (t electromagnetismTopic) Entries() (out []atlas.Findable[Page]) {
 	add := func(view ElectromagnetismView, i int, of electromagnetism.Named, under string) {
 		if of.Material != "" || of.Element != "" {
 			return
 		}
-		e := Findable{Name: of.Name, Under: under, Page: Page{Subject: Electromagnetism, Electromagnetism: ElectromagnetismAt{view, i + 1}}}
+		e := atlas.Findable[Page]{Name: of.Name, Under: under, Page: Page{Subject: Electromagnetism, Electromagnetism: ElectromagnetismAt{view, i + 1}}}
 		if of.Formula != "" {
 			e.Also = []string{of.Formula}
 		}
@@ -107,7 +109,7 @@ func (t electromagnetismTopic) entries() (out []Findable) {
 	return out
 }
 
-func (t electromagnetismTopic) figures() (heading string, words []string) {
+func (t electromagnetismTopic) Behind() (heading string, words []string) {
 	return "Electromagnetism: measured", []string{
 		"Resistivities: Wikipedia's Electrical resistivity and conductivity with its data boxes of the elements and materials, under CC BY-SA 4.0, each at a recorded revision. Where a material's own page here has a figure, the list has the same one.",
 		"A resistivity is for 20 °C or about that. Those of most rare earths are for room temperature; a figure for another temperature says so beside its bar, as does one worked out rather than measured.",
@@ -226,7 +228,7 @@ const (
 func (d *Desk) magnets() ScaledPage {
 	page := ScaledPage{Title: "How warm its magnetic order lasts", Keys: magnetKeys, Marks: []Tick{{warmRoom / magnetsTo, "20 °C"}}, Last: d.page.Electromagnetism.Found - 1}
 	for k := 0; k <= magnetsTo; k += magnetsEach {
-		page.Ticks = append(page.Ticks, Tick{float64(k) / magnetsTo, Count(k) + kelvin})
+		page.Ticks = append(page.Ticks, Tick{float64(k) / magnetsTo, atlas.Count(k) + kelvin})
 	}
 	for i, m := range d.Electromagnetism.Magnets {
 		page.Rows = append(page.Rows, ScaledRow{At: d.leadsTo(i, m.Named), Name: m.Name, Formula: m.Formula, Aside: magnetKeys[m.Order].Name, Of: int(m.Order),

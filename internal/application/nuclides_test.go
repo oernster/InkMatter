@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "inkmatter/internal/application"
 	"inkmatter/internal/domain/nuclides"
 	"inkmatter/testkit"
@@ -160,7 +162,7 @@ func TestANuclide(t *testing.T) {
 }
 
 // name is a nuclide as the tests write it.
-func (d desk) name(z, n int) string { return d.Table.Of(z).Name + "-" + Count(z+n) }
+func (d desk) name(z, n int) string { return d.Table.Of(z).Name + "-" + atlas.Count(z+n) }
 
 // FR-044 and FR-045: every mark of the source is in words, stable and not known
 // stand only where the source has them.

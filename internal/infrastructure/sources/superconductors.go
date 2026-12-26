@@ -10,10 +10,11 @@ import (
 	"strconv"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/elements"
-	"inkmatter/internal/domain/figures"
-	"inkmatter/internal/domain/passage"
 	"inkmatter/internal/domain/superconductors"
+	"remarkablepro-common/domain/passage"
 )
 
 // SuperConAddress is where NIMS serves the oxides and metals of its SuperCon

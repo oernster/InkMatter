@@ -62,6 +62,8 @@ const file = `#------
 # All data on this site have been placed in the public domain by the
 # contributors.
 #
+_cell_angle_alpha                90
+_cell_angle_beta                 90
 _cell_angle_gamma                120
 _cell_length_a                   4.913(2)
 _cell_length_b                   4.913(2)
@@ -73,9 +75,18 @@ x,y,z
 y-x,-x,2/3+z
 loop_
 _atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_attached_hydrogens
+_atom_site_calc_flag
 Si1 Si4+ 3 a 0.465(4) 0. 0.3333 1. 0 d
 O1 O2- 6 c 0.417(13) 0.278 0.222 1. 0 d
-H1 H+1 0.1 0.1 0.1 1 0.0
+H1 H1+ 6 c 0.1 0.1 0.1 0.5 0 d
 `
 
 // FR-080: a crystal's file gives every place its atoms have.

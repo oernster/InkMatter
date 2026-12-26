@@ -42,7 +42,7 @@ passed.
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through a hand-written store |
 | `internal/infrastructure` | none | measured at 97% and 98%; the lines left are failures that files built into the binary do not give |
-| `internal/ui` | none | the run loop measures 95%; the drawing is proved by the golden images and `tests/fit`, which other packages hold |
+| `internal/ui` | none | `internal/ui/app` measures 99%; the drawing is proved by the golden images and `tests/fit`, which other packages hold |
 
 ## What each suite proves
 
@@ -74,6 +74,8 @@ of the buttons and each of its slabs answers a tap where it is drawn.
 
 `internal/ui/theme`: every colour is a pure hue, black, white or a grey; no two sets of
 a key share one.
+
+`cmd/inkmatter` reads a state file as version 1.2 wrote it and writes it again byte for byte.
 
 `internal/ui/app` runs the real loop on a fake screen that taps, turns and closes:
 every control, each screen turned and then tapped, a restart, an article fetched,

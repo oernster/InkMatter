@@ -6,7 +6,9 @@ import (
 	"slices"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/nuclides"
 )
 
@@ -52,7 +54,7 @@ type RegionPage struct {
 	Squares        []Small
 	Z, N           int
 	Name, Made     string
-	Rows           []Row
+	Rows           []atlas.Row
 	Ways           Ways
 }
 
@@ -67,12 +69,12 @@ func (d *Desk) Region() RegionPage {
 		}
 	}
 	_, short, _ := halfLife(n.Life)
-	page.Rows = []Row{row("Half-life", short)}
+	page.Rows = []atlas.Row{atlas.Plain("Half-life", short)}
 	if len(n.Decays) > 0 {
 		first := n.Decays[0]
-		page.Rows = append(page.Rows, row("Decays by", first.Name()))
+		page.Rows = append(page.Rows, atlas.Plain("Decays by", first.Name()))
 		if z, of, ok := n.Leaves(first); ok {
-			page.Rows = append(page.Rows, row("Leaves", d.lower(z, of)))
+			page.Rows = append(page.Rows, atlas.Plain("Leaves", d.lower(z, of)))
 		}
 	}
 	page.Ways = Ways{Up: d.leads(1, 0), Down: d.leads(-1, 0), Left: d.leads(0, -1), Right: d.leads(0, 1)}
@@ -194,7 +196,7 @@ type Marker struct {
 type NuclidePage struct {
 	Z              int
 	Name, Words    string
-	Rows           []Row
+	Rows           []atlas.Row
 	Curve          *Marker
 	Still          string
 	Element        string   // empty where no proton makes it one
@@ -269,30 +271,30 @@ func (d *Desk) Along(part float64) {
 
 // facts are a nuclide's figures. One way of decay has a row for its name and one
 // for what it leaves; several have a row each.
-func (d *Desk) facts(n nuclides.Nuclide) []Row {
+func (d *Desk) facts(n nuclides.Nuclide) []atlas.Row {
 	whole, short, note := halfLife(n.Life)
-	out := []Row{{Label: "Half-life", Note: note, Value: whole, Short: short}}
+	out := []atlas.Row{{Label: "Half-life", Note: note, Value: whole, Short: short}}
 	if len(n.Decays) == 1 {
 		way := n.Decays[0]
-		out = append(out, row("Decays by", way.Name()+share(way)))
+		out = append(out, atlas.Plain("Decays by", way.Name()+share(way)))
 		if z, of, ok := n.Leaves(way); ok {
-			out = append(out, row("Leaves", d.lower(z, of)))
+			out = append(out, atlas.Plain("Leaves", d.lower(z, of)))
 		}
 	} else {
 		for _, way := range n.Decays {
 			name := way.Name()
-			r := row(capital(name)+share(way), "splits in many ways")
+			r := atlas.Plain(capital(name)+share(way), "splits in many ways")
 			if z, of, ok := n.Leaves(way); ok {
-				r = row(r.Label, "leaves "+d.lower(z, of))
+				r = atlas.Plain(r.Label, "leaves "+d.lower(z, of))
 			}
 			out = append(out, r)
 		}
 	}
-	return append(out, row("Spin and parity", spinOf(n)), row("Mass", mass(n.Mass)), row("Share in nature", inNature(n.Share)))
+	return append(out, atlas.Plain("Spin and parity", spinOf(n)), atlas.Plain("Mass", mass(n.Mass)), atlas.Plain("Share in nature", inNature(n.Share)))
 }
 
 func spinOf(n nuclides.Nuclide) string {
-	return cmp.Or(strings.ReplaceAll(n.Spin, "-", figures.Minus), notKnown)
+	return cmp.Or(strings.ReplaceAll(n.Spin, "-", figures.Minus), atlas.NotKnown)
 }
 
 func share(way nuclides.Decay) string {
@@ -305,7 +307,7 @@ func share(way nuclides.Decay) string {
 func mass(m nuclides.Measure) string {
 	switch {
 	case !m.Known:
-		return notKnown
+		return atlas.NotKnown
 	case m.Guessed:
 		return m.Of.String() + " u, estimated"
 	}

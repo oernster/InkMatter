@@ -4,7 +4,9 @@ import (
 	"math"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/fluids"
 )
 
@@ -49,7 +51,7 @@ type PathPage struct {
 	Across, Up     Axis
 	Curves         []Curve
 	Dome           [][2]float64
-	Rows           []Row
+	Rows           []atlas.Row
 	Note           string
 	Place          string
 	Earlier, Later bool
@@ -142,7 +144,7 @@ func (d *Desk) heated(p *PathPage, pressure float64) {
 	} else {
 		liquid, vapour := h.Lines[0], h.Lines[1][0]
 		last := liquid[len(liquid)-1]
-		p.Rows = []Row{row("Boils at", reckoned(h.Boils)+" K"), row("Liquid", figured(f, last.Of)+" "+of.unit), row("Vapour", figured(f, vapour.Of)+" "+of.unit)}
+		p.Rows = []atlas.Row{atlas.Plain("Boils at", reckoned(h.Boils)+" K"), atlas.Plain("Liquid", figured(f, last.Of)+" "+of.unit), atlas.Plain("Vapour", figured(f, vapour.Of)+" "+of.unit)}
 		p.Note = "The line is broken where " + inside(s) + " boils: its " + figureInside(f) + " jumps there."
 	}
 	if from := h.Lines[0][0].T; from > s.Range.Least {
@@ -190,7 +192,7 @@ func (d *Desk) squeezed(p *PathPage, t float64) {
 		a, b := q.Flat[0], q.Flat[1]
 		p.Curves = append(p.Curves, Curve{Flat: true, Points: [][2]float64{part(a), part(b)}})
 		volume := func(v float64) string { return figures.Near(v, digits).String() + " m³/kg" }
-		p.Rows = []Row{row("Boils at", figures.Near(a.P/mega, digits).String()+" MPa"), row("Liquid", volume(a.V)), row("Vapour", volume(b.V))}
+		p.Rows = []atlas.Row{atlas.Plain("Boils at", figures.Near(a.P/mega, digits).String()+" MPa"), atlas.Plain("Liquid", volume(a.V)), atlas.Plain("Vapour", volume(b.V))}
 		p.Note = "Between the two dots the pressure stays the same while liquid turns to vapour. The edge of the green is where that starts and ends at every temperature."
 	}
 }

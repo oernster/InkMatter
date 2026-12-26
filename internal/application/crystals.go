@@ -5,8 +5,10 @@ import (
 	"fmt"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/crystals"
-	"inkmatter/internal/domain/materials"
 )
 
 // CrystalsView is a page about crystals.
@@ -34,10 +36,10 @@ type CrystalsTile struct{ Halves [2]Solid }
 // crystalsTopic is the desk as this subject uses it.
 type crystalsTopic struct{ *Desk }
 
-func (t crystalsTopic) title() string { return Crystals.String() }
-func (t crystalsTopic) kind() string  { return measured }
+func (t crystalsTopic) Heading() string { return Crystals.String() }
+func (t crystalsTopic) Basis() string   { return measured }
 
-func (t crystalsTopic) credit() string {
+func (t crystalsTopic) Credits() string {
 	const (
 		wikipedia = "Wikipedia, CC BY-SA 4.0."
 		database  = "Crystallography Open Database"
@@ -54,7 +56,7 @@ func (t crystalsTopic) credit() string {
 	return "Figures and words: " + wikipedia
 }
 
-func (t crystalsTopic) article() string {
+func (t crystalsTopic) Reading() string {
 	c, f, _ := t.form(t.page.Crystals.Form)
 	switch t.page.Crystals.View {
 	case SideBySide:
@@ -65,16 +67,16 @@ func (t crystalsTopic) article() string {
 	return ""
 }
 
-func (t crystalsTopic) usable(p *Page) {
+func (t crystalsTopic) Mend(p *Page) {
 	if at := &p.Crystals; at.View < 0 || at.View >= crystalsViews || at.Form < 0 || at.Form >= t.forms() {
 		*at = CrystalsAt{}
 	}
 }
 
-func (t crystalsTopic) open()  { t.page.Crystals.View = AllCrystals }
-func (t crystalsTopic) first() { t.open() }
+func (t crystalsTopic) Enter() { t.page.Crystals.View = AllCrystals }
+func (t crystalsTopic) Lead()  { t.Enter() }
 
-func (t crystalsTopic) move(n int) {
+func (t crystalsTopic) Step(n int) {
 	at := &t.page.Crystals
 	switch at.View {
 	case SideBySide:
@@ -94,7 +96,7 @@ const (
 	allStructures   = "All structures"
 )
 
-func (t crystalsTopic) name() string {
+func (t crystalsTopic) Called() string {
 	c, f, _ := t.form(t.page.Crystals.Form)
 	switch t.page.Crystals.View {
 	case SideBySide:
@@ -109,33 +111,33 @@ func (t crystalsTopic) name() string {
 	return severalCrystals
 }
 
-func (t crystalsTopic) about() (key, name, sort string, ok bool) {
+func (t crystalsTopic) Matter() (atlas.Thing, bool) {
 	c, f, _ := t.form(t.page.Crystals.Form)
 	switch t.page.Crystals.View {
 	case SideBySide:
-		return "composition/" + c.Key, c.Name, "Substance of several crystals", true
+		return atlas.Thing{Key: "composition/" + c.Key, Name: c.Name, Sort: "Substance of several crystals"}, true
 	case OneForm, AllOfForm:
-		return "form/" + f.Key, f.Name, "Crystal", true
+		return atlas.Thing{Key: "form/" + f.Key, Name: f.Name, Sort: "Crystal"}, true
 	}
-	return "", "", "", false
+	return atlas.Thing{}, false
 }
 
-func (t crystalsTopic) entries() (all []Findable) {
+func (t crystalsTopic) Entries() (all []atlas.Findable[Page]) {
 	at := 0
 	page := func(v CrystalsView, i int) Page {
 		return Page{Subject: Crystals, Crystals: CrystalsAt{View: v, Form: i}}
 	}
 	for _, c := range t.Crystals.Compositions {
-		all = append(all, Findable{Name: c.Name, Under: fmt.Sprintf("Crystals: %d forms of %s", len(c.Forms), c.Formula), Also: []string{c.Formula}, Page: page(SideBySide, at)})
+		all = append(all, atlas.Findable[Page]{Name: c.Name, Under: fmt.Sprintf("Crystals: %d forms of %s", len(c.Forms), c.Formula), Also: []string{c.Formula}, Page: page(SideBySide, at)})
 		for _, f := range c.Forms {
-			all = append(all, Findable{Name: f.Name, Under: "Crystals: a form of " + strings.ToLower(c.Name), Also: []string{c.Formula}, Page: page(OneForm, at)})
+			all = append(all, atlas.Findable[Page]{Name: f.Name, Under: "Crystals: a form of " + strings.ToLower(c.Name), Also: []string{c.Formula}, Page: page(OneForm, at)})
 			at++
 		}
 	}
 	return all
 }
 
-func (t crystalsTopic) figures() (heading string, words []string) {
+func (t crystalsTopic) Behind() (heading string, words []string) {
 	return Crystals.String(), []string{
 		"The figures of each crystal are from Wikipedia's articles, under CC BY-SA 4.0.",
 		"Where the atoms are is from files of the Crystallography Open Database that are in the public domain by their own notice. The page of a crystal names its entry and its authors.",
@@ -172,7 +174,7 @@ func (d *Desk) forms() int { return d.firstForm(len(d.Crystals.Compositions)) }
 func ways(c *crystals.Composition) string {
 	counted := map[int]string{2: "two", 3: "three", 4: "four", 5: "five"}
 	n := len(c.Forms)
-	return fmt.Sprintf("%s, %s ways", c.Name, cmp.Or(counted[n], Count(n)))
+	return fmt.Sprintf("%s, %s ways", c.Name, cmp.Or(counted[n], atlas.Count(n)))
 }
 
 // formSolid is a form ready to be drawn.
@@ -183,7 +185,7 @@ func (d *Desk) formSolid(i int) Solid {
 	case f.Structure != nil:
 		of.Shape = f.Structure.Shape
 	case f.Cell != nil:
-		of.Shape = materials.Cubic // which is drawn as any box is
+		of.Shape = solid.Cubic // which is drawn as any box is
 	}
 	return of
 }

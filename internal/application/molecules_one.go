@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strconv"
 
+	"remarkablepro-common/application/atlas"
+
 	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/molecules"
 )
@@ -15,7 +17,7 @@ type MoleculePage struct {
 	Caption string // of its shape
 	Why     string // no shape is drawn
 	Key     []AtomKind
-	Groups  []Group
+	Groups  []atlas.Group
 	Note    string // of the structural formula
 	Place   string
 
@@ -51,18 +53,18 @@ func (d *Desk) TheMolecule() MoleculePage {
 	if !page.Skeleton.Whole {
 		page.Note = cornersNote
 	}
-	page.Groups = []Group{{"Molecule", append(counted(m), row("Family", familySaid(m.Family)))}}
+	page.Groups = []atlas.Group{{Title: "Molecule", Rows: append(counted(m), atlas.Plain("Family", familySaid(m.Family)))}}
 	if lengths := d.lengths(m, mostLengths); len(lengths) > 0 {
-		page.Groups = append(page.Groups, Group{lengthsTitle, lengths})
+		page.Groups = append(page.Groups, atlas.Group{Title: lengthsTitle, Rows: lengths})
 	}
-	page.Groups = append(page.Groups, Group{"Figures", usualFigures(m)})
+	page.Groups = append(page.Groups, atlas.Group{Title: "Figures", Rows: usualFigures(m)})
 	return page
 }
 
 // counted is what a molecule is made of.
-func counted(m *molecules.Molecule) []Row {
+func counted(m *molecules.Molecule) []atlas.Row {
 	mass := m.Mass.String() + " g/mol"
-	return []Row{{Label: "Molar mass", Note: "worked out", Value: mass, Short: mass}, row("Atoms", Count(len(m.Atoms))), row("Joins", Count(len(m.Joins)))}
+	return []atlas.Row{{Label: "Molar mass", Note: "worked out", Value: mass, Short: mass}, atlas.Plain("Atoms", atlas.Count(len(m.Atoms))), atlas.Plain("Joins", atlas.Count(len(m.Joins)))}
 }
 
 const (
@@ -74,7 +76,7 @@ var orders = map[int]string{1: "single", 2: "double", 3: "triple"}
 
 // lengths are those of every sort of join, at most most rows of them: the last says
 // where the others are.
-func (d *Desk) lengths(m *molecules.Molecule, most int) (rows []Row) {
+func (d *Desk) lengths(m *molecules.Molecule, most int) (rows []atlas.Row) {
 	all := m.Lengths()
 	shown := all
 	if len(all) > most {
@@ -82,19 +84,19 @@ func (d *Desk) lengths(m *molecules.Molecule, most int) (rows []Row) {
 	}
 	for _, l := range shown {
 		long := inWhole(l.Least, l.Most) + picometres
-		rows = append(rows, Row{Label: d.elementCalled(l.A).Name + " to " + d.elementCalled(l.B).Lower(), Note: orders[l.Order], Value: long, Short: long})
+		rows = append(rows, atlas.Row{Label: d.elementCalled(l.A).Name + " to " + d.elementCalled(l.B).Lower(), Note: orders[l.Order], Value: long, Short: long})
 	}
 	if more := len(all) - len(shown); more > 0 {
-		rows = append(rows, row(fmt.Sprintf("%d sorts more", more), "with every figure"))
+		rows = append(rows, atlas.Plain(fmt.Sprintf("%d sorts more", more), "with every figure"))
 	}
 	return rows
 }
 
 // usualFigures are how heavy it is, where it melts and where it boils; where it does
 // not boil, what it does instead.
-func usualFigures(m *molecules.Molecule) (rows []Row) {
+func usualFigures(m *molecules.Molecule) (rows []atlas.Row) {
 	for _, of := range [][]facts.Kind{{facts.Density}, {facts.Melting}, {facts.Boiling, facts.Sublimes, facts.BreaksUp}} {
-		found := row(kinds[of[0]].label, notKnown)
+		found := atlas.Plain(kinds[of[0]].label, atlas.NotKnown)
 		for _, k := range slices.Backward(of) {
 			if f, ok := facts.Find(m.Figures, k); ok {
 				found = stated(f)
@@ -106,16 +108,16 @@ func usualFigures(m *molecules.Molecule) (rows []Row) {
 }
 
 // TheMoleculeSheet is every figure of the molecule chosen.
-func (d *Desk) TheMoleculeSheet() SheetPage {
+func (d *Desk) TheMoleculeSheet() atlas.Figures {
 	at, m := d.page.Molecules.Of, d.molecule()
-	var own [headings][]Row
-	own[ofName] = []Row{row("Family", familySaid(m.Family)), row("PubChem's number", strconv.Itoa(m.Compound))}
+	var own [headings][]atlas.Row
+	own[ofName] = []atlas.Row{atlas.Plain("Family", familySaid(m.Family)), atlas.Plain("PubChem's number", strconv.Itoa(m.Compound))}
 	if m.Conformer != "" {
-		own[ofName] = append(own[ofName], row("Its shape's number", m.Conformer))
+		own[ofName] = append(own[ofName], atlas.Plain("Its shape's number", m.Conformer))
 	}
-	groups := []Group{{"Molecule", counted(m)}}
+	groups := []atlas.Group{{Title: "Molecule", Rows: counted(m)}}
 	if lengths := d.lengths(m, len(m.Joins)); len(lengths) > 0 {
-		groups = append(groups, Group{lengthsTitle, lengths})
+		groups = append(groups, atlas.Group{Title: lengthsTitle, Rows: lengths})
 	}
-	return SheetPage{Name: m.Name, Symbol: m.Formula, Under: everyFigure, Groups: append(groups, grouped(own, m.Figures)...), Back: "Its shape", At: at}
+	return atlas.Figures{Name: m.Name, Symbol: m.Formula, Under: everyFigure, Groups: append(groups, grouped(own, m.Figures)...), Back: "Its shape", At: at}
 }

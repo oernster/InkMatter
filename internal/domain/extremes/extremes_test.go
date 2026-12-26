@@ -7,8 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/domain/figures"
+
 	. "inkmatter/internal/domain/extremes"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/testkit"
 )
 

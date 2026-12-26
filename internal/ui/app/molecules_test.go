@@ -3,30 +3,32 @@ package app
 import (
 	"testing"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/solid"
+	"remarkablepro-common/ui/atlas"
+
 	"inkmatter/internal/application"
-	"inkmatter/internal/domain/materials"
 	"inkmatter/internal/domain/molecules"
-	"inkmatter/internal/ui/layout"
 	"inkmatter/internal/ui/paint"
 	"inkmatter/testkit"
 )
 
-func (p drawn) Molecules(h application.Head, of application.MoleculesPage, leafOf func([]int) ([]application.MoleculeDrawn, []application.AtomKind), page int) paint.Drawn {
-	return p.said(p.Painter.Molecules(h, of, leafOf, page), "molecules: %s, page %d", of.Title, page)
+func (p drawn) Molecules(h worded.Head, of application.MoleculesPage, leafOf func([]int) ([]application.MoleculeDrawn, []application.AtomKind), page int) atlas.Drawn {
+	return p.Said(p.Painter.Molecules(h, of, leafOf, page), "molecules: %s, page %d", of.Title, page)
 }
 
-func (p drawn) MoleculesBy(h application.Head, title string, of []application.MoleculeFamily) paint.Drawn {
-	return p.said(p.Painter.MoleculesBy(h, title, of), "families of %d: %s", len(of), title)
+func (p drawn) MoleculesBy(h worded.Head, title string, of []application.MoleculeFamily) atlas.Drawn {
+	return p.Said(p.Painter.MoleculesBy(h, title, of), "families of %d: %s", len(of), title)
 }
 
-func (p drawn) Molecule(h application.Head, of application.MoleculePage, says string) paint.Drawn {
-	return p.said(p.Painter.Molecule(h, of, says), "molecule %s, its last atom at %.0f: %s", of.Name, last(of), says)
+func (p drawn) Molecule(h worded.Head, of application.MoleculePage, says string) atlas.Drawn {
+	return p.Said(p.Painter.Molecule(h, of, says), "molecule %s, its last atom at %.0f: %s", of.Name, last(of), says)
 }
 
 // last is where the last atom of a molecule stands, the middle for no shape.
-func last(of application.MoleculePage) materials.Point {
+func last(of application.MoleculePage) solid.Point {
 	if len(of.Model.Balls) == 0 {
-		return materials.Point{}
+		return solid.Point{}
 	}
 	return of.Model.Balls[len(of.Model.Balls)-1].At
 }
@@ -36,27 +38,27 @@ func last(of application.MoleculePage) materials.Point {
 func TestTheMolecules(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Molecules)
-	r.does(paint.Turn, 1)
-	r.sees("molecules: Molecules to know, page 1")
-	r.does(paint.MoleculeFamilies, 0)
-	r.sees("families of 14")
-	r.does(paint.OpenMolecules, int(molecules.Hydrocarbons))
-	r.sees("molecules: Hydrocarbons, page")
+	r.Does(atlas.Turn, 1)
+	r.Sees("molecules: Molecules to know, page 1")
+	r.Does(paint.MoleculeFamilies, 0)
+	r.Sees("families of 14")
+	r.Does(paint.OpenMolecules, int(molecules.Hydrocarbons))
+	r.Sees("molecules: Hydrocarbons, page")
 	of := testkit.Sources().Molecules
 	at := of.Of(molecules.Hydrocarbons)
 	one, two := of.All[at[0]].Name, of.All[at[1]].Name
-	r.does(paint.OpenMolecule, at[0])
-	was := r.sees("molecule " + one)
-	r.does(paint.TurnMolecule, 0)
-	if now := r.sees("molecule " + one); now == was {
+	r.Does(paint.OpenMolecule, at[0])
+	was := r.Sees("molecule " + one)
+	r.Does(paint.TurnMolecule, 0)
+	if now := r.Sees("molecule " + one); now == was {
 		t.Errorf("another view is the same one: %v", now)
 	}
-	r.does(paint.Move, 1)
-	r.sees("molecule " + two)
-	r.does(paint.MoleculeFigures, 0)
-	r.sees("sheet " + two)
-	r.does(paint.OpenMolecule, at[1])
-	r.sees("molecule " + two)
-	r.does(paint.Go, layout.NavFirst)
-	r.sees("molecules: Hydrocarbons, page")
+	r.Does(atlas.Move, 1)
+	r.Sees("molecule " + two)
+	r.Does(paint.MoleculeFigures, 0)
+	r.Sees("sheet " + two)
+	r.Does(paint.OpenMolecule, at[1])
+	r.Sees("molecule " + two)
+	r.Does(atlas.Go, atlas.NavFirst)
+	r.Sees("molecules: Hydrocarbons, page")
 }

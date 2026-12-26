@@ -1,16 +1,20 @@
 package layout
 
-import "image"
+import (
+	"image"
+
+	"remarkablepro-common/ui/atlas"
+)
 
 // Scaled is a page of bars on a scale: its title, how many rows go between its top
 // and its foot, the names' column with where the formulas start, how far across the
 // bars go and where the values end. Under is whether a row has a second line for the
 // formula and what else there is; where it has none, FormulaX is 0 for no formula.
 type Scaled struct {
-	Title       Column
+	Title       atlas.Column
 	Rows        int
 	Top, Bottom int
-	Name        Column
+	Name        atlas.Column
 	FormulaX    int
 	From, To    int
 	End         int

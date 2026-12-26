@@ -6,7 +6,7 @@ import (
 	"cmp"
 	"slices"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // Range is a figure as its source gives it, in one unit; Low and High are the same

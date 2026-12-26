@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 func timed(seconds float64) Life { return Life{Kind: Timed, Lasts: seconds} }

@@ -3,6 +3,8 @@ package layout
 import (
 	"image"
 	"testing"
+
+	"remarkablepro-common/ui/atlas"
 )
 
 // mostNuclides is more than any element has.
@@ -22,7 +24,7 @@ func towers(test func(g Geometry, n int, of OneTower)) {
 func TestATowerStandsInItsPlace(t *testing.T) {
 	t.Parallel()
 	towers(func(g Geometry, n int, of OneTower) {
-		page := image.Rect(Margin, HeadRule, g.Width-Margin, g.Foot())
+		page := image.Rect(atlas.Margin, atlas.HeadRule, g.Width-atlas.Margin, g.Foot())
 		places := []image.Rectangle{of.Words.Earlier, of.Words.Later, of.Words.Chart, of.Words.Element}
 		slabs := 0
 		for _, p := range of.Pieces {

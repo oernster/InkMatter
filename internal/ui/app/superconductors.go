@@ -3,34 +3,37 @@ package app
 import (
 	"image"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/ui/atlas"
+
 	"inkmatter/internal/application"
 	"inkmatter/internal/ui/paint"
 )
 
 // superconductorsPainter draws the pages of superconductors.
 type superconductorsPainter interface {
-	Superconductors(h application.Head, of application.ScaledPage, family, page int) paint.Drawn
-	SuperconductorYears(h application.Head, of application.YearsPage) paint.Drawn
-	Superconductor(h application.Head, of application.SuperconductorPage, says string) paint.Drawn
+	Superconductors(h worded.Head, of application.ScaledPage, family, page int) atlas.Drawn
+	SuperconductorYears(h worded.Head, of application.YearsPage) atlas.Drawn
+	Superconductor(h worded.Head, of application.SuperconductorPage, says string) atlas.Drawn
 }
 
-func (a *App) superconductors(p Painter) paint.Drawn {
-	desk := a.d.Desk
+func (a *pages) superconductors(p Painter, says string) atlas.Drawn {
+	desk := a.desk
 	switch desk.Page().Superconductors.View {
 	case application.SuperconductorYears:
 		return p.SuperconductorYears(desk.Head(), desk.TheYears())
 	case application.OneSuperconductor:
-		return p.Superconductor(desk.Head(), desk.TheSuperconductor(), a.says())
+		return p.Superconductor(desk.Head(), desk.TheSuperconductor(), says)
 	case application.SuperconductorReports:
-		return p.Sheet(desk.Head(), desk.TheReports(), a.view.page, a.says())
+		return p.Figures(desk.Head(), desk.TheReports(), a.view.page, says)
 	}
 	of, family := desk.TheSuperconductors()
 	return p.Superconductors(desk.Head(), of, family, a.view.page)
 }
 
 // superconductorsTap answers a tap on one of them.
-func (a *App) superconductorsTap(s paint.Spot, _ image.Point) {
-	desk := a.d.Desk
+func (a *pages) superconductorsTap(p Painter, s atlas.Spot, _ image.Point) {
+	desk := a.desk
 	switch s.Act {
 	case paint.OpenSuperconductor:
 		desk.OpenSuperconductor(s.At)

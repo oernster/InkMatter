@@ -4,9 +4,10 @@ import (
 	"math"
 	"testing"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/crystals"
-	"inkmatter/internal/domain/figures"
-	"inkmatter/internal/domain/materials"
 	"inkmatter/testkit"
 )
 
@@ -14,7 +15,7 @@ import (
 // kind of crystal has, as far off as its source's cell puts them.
 func TestTheNeighbours(t *testing.T) {
 	t.Parallel()
-	want := map[string]crystals.Around{
+	want := map[string]solid.Around{
 		"diamond": {Fewest: 4, Most: 4, Nearest: 154, Farthest: 154}, "graphite": {Fewest: 3, Most: 3, Nearest: 142, Farthest: 142},
 		"quartz": {Fewest: 4, Most: 4, Nearest: 161, Farthest: 162}, "stishovite": {Fewest: 6, Most: 6, Nearest: 176, Farthest: 181},
 		"calcite": {Fewest: 6, Most: 6, Nearest: 236, Farthest: 236}, "aragonite": {Fewest: 9, Most: 9, Nearest: 242, Farthest: 265},
@@ -33,6 +34,9 @@ func TestTheNeighbours(t *testing.T) {
 					t.Errorf("%s has %d atoms and says %q", f.Name, len(m.Balls), f.Note)
 				}
 				continue
+			}
+			if m := f.Model(); len(m.Balls) == 0 || f.Metal != (len(m.Joins) == 0) {
+				t.Errorf("%s has %d atoms and %d joins", f.Name, len(m.Balls), len(m.Joins))
 			}
 			if got.Fewest < 3 || got.Nearest > got.Farthest {
 				t.Errorf("%s has %+v", f.Name, got)
@@ -59,13 +63,13 @@ func decimals(a, b, c int64) [3]figures.Decimal {
 // on its faces, which are drawn on both sides.
 func TestACellOfAnyShape(t *testing.T) {
 	t.Parallel()
-	c := &crystals.Cell{Edges: decimals(300, 400, 500), Angles: decimals(80, 95, 110), Atoms: []materials.Atom{{Element: "Fe"}, {Element: "S", At: [3]float64{.5, .5, .5}}}, Times: [3]int{1, 1, 1}}
+	c := &solid.Cell{Edges: decimals(300, 400, 500), Angles: decimals(80, 95, 110), Atoms: []solid.Atom{{Element: "Fe"}, {Element: "S", At: [3]float64{.5, .5, .5}}}, Times: [3]int{1, 1, 1}}
 	cos := func(degrees float64) float64 { return math.Cos(degrees * math.Pi / 180) }
 	x, y, z := cos(80), cos(95), cos(110)
 	if want := 300 * 400 * 500 * math.Sqrt(1-x*x-y*y-z*z+2*x*y*z); math.Abs(c.Volume()/want-1) > 1e-9 {
 		t.Errorf("it holds %v, not %v", c.Volume(), want)
 	}
-	f := crystals.Form{Cell: c, Pairs: []crystals.Pair{{A: "S", B: "Fe", Within: 360}}}
+	f := crystals.Form{Cell: c, Pairs: []solid.Pair{{A: "S", B: "Fe", Within: 360}}}
 	m := f.Model()
 	if len(m.Balls) != 9 || len(m.Edges) != 12 {
 		t.Errorf("%d atoms and %d edges", len(m.Balls), len(m.Edges))

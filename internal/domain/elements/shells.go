@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // shellLetters is how a configuration writes the shells within a shell.

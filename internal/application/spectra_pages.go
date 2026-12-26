@@ -6,7 +6,9 @@ import (
 	"math"
 	"slices"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/spectra"
 )
 
@@ -121,9 +123,9 @@ func spectrumLine(l spectra.Line, bright bool) StatedLine {
 	s := StatedLine{At: l.At.String(), Hue: spectra.HueOf(l.At.Float())}
 	s.Note = l.Letter
 	if bright {
-		s.Value = notKnown
+		s.Value = atlas.NotKnown
 		if l.Brightness > 0 {
-			s.Value = Count(l.Brightness)
+			s.Value = atlas.Count(l.Brightness)
 		}
 	}
 	return s
@@ -315,7 +317,7 @@ func (d *Desk) TheMatches(page int) MatchPage {
 	}
 	p.Says = "One element has a line within"
 	if len(all) > 1 {
-		p.Says = Count(len(all)) + " elements have a line within"
+		p.Says = atlas.Count(len(all)) + " elements have a line within"
 	}
 	p.Says += fmt.Sprintf(" %v nm", spectra.Within)
 	p.Page, p.Pages = spectraPaged(len(all), MatchesEach, page)
@@ -328,7 +330,7 @@ func (d *Desk) TheMatches(page int) MatchPage {
 func (d *Desk) matchRow(m spectra.Match) MatchRow {
 	r := MatchRow{Z: m.Z, Name: d.Table.Of(m.Z).Name, At: m.Line.At.String() + nm, Hue: spectra.HueOf(m.Line.At.Float())}
 	if m.Line.Brightness > 0 {
-		r.At += ", brightness " + Count(m.Line.Brightness)
+		r.At += ", brightness " + atlas.Count(m.Line.Brightness)
 	}
 	switch off := m.Off; {
 	case off.Digits == 0:
@@ -342,13 +344,13 @@ func (d *Desk) matchRow(m spectra.Match) MatchRow {
 	return r
 }
 
-func (t spectraTopic) figures() (heading string, words []string) {
+func (t spectraTopic) Behind() (heading string, words []string) {
 	held, lines := t.Spectra.Elements(), 0
 	for _, z := range held {
 		lines += len(t.Spectra.Of(z).Lines)
 	}
 	return "Spectra: measured (hydrogen's worked out)", []string{
-		fmt.Sprintf("%s lines of %d elements are held. The wavelengths are those in air, as each source writes them.", Count(lines), len(held)),
+		fmt.Sprintf("%s lines of %d elements are held. The wavelengths are those in air, as each source writes them.", atlas.Count(lines), len(held)),
 		"Most are from W. F. Meggers, C. H. Corliss and B. F. Scribner, Tables of Spectral-Line Intensities, NBS Monograph 145, 1975, a work of the United States government. Its brightness is the power given off by a copper arc with one atom of the element among a thousand. It is on one scale for every element, to two figures; it may be off by a quarter.",
 		"That book was read from scanned pages. It prints each line in two tables. A line is held when it was found in both or when it was read alike twice and is as the atom's own energy levels have it. The rest are left out, so a line missing here is not one the element lacks. A brightness not read twice alike is not known. Bands that belong to an oxide are left out too.",
 		"Helium: W. C. Martin, Journal of Research of the National Bureau of Standards 64A, 19, 1960, whose brightness is on a scale of its own. Neon, argon, krypton and xenon: W. F. Meggers and C. J. Humphreys, the same journal 13, 293, 1934, which gives no brightness and measured only lines it chose.",

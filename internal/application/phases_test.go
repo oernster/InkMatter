@@ -5,8 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	. "inkmatter/internal/application"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/fluids"
 	"inkmatter/testkit"
 )
@@ -43,8 +45,8 @@ func labels[T any](all []T, of func(T) string) string {
 	return strings.Join(out, "; ")
 }
 
-func rows(all []Row) string {
-	return labels(all, func(r Row) string { return strings.TrimSpace(r.Label + " " + r.Value) })
+func rows(all []atlas.Row) string {
+	return labels(all, func(r atlas.Row) string { return strings.TrimSpace(r.Label + " " + r.Value) })
 }
 
 func boxes(p SubstancePage) string {

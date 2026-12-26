@@ -106,13 +106,16 @@ const (
 	RegionTall = 8
 )
 
-// alone is p with nothing of the subject not showing.
-func (p Page) alone() Page {
-	return Page{Subject: p.Subject}.with(p)
+// Of is the subject showing; At the page with another in its place.
+func (p Page) Of() Subject { return p.Subject }
+
+func (p Page) At(s Subject) Page {
+	p.Subject = s
+	return p
 }
 
-// with is p with the place in its subject that from has.
-func (p Page) with(from Page) Page {
+// With is p gone to from's subject at the place from has in it.
+func (p Page) With(from Page) Page {
 	switch p.Subject = from.Subject; p.Subject {
 	case Elements:
 		p.Elements = from.Elements
@@ -138,41 +141,6 @@ func (p Page) with(from Page) Page {
 	return p
 }
 
-// usable is p with whatever does not hold replaced by where its subject opens
-// the first time.
-func (d *Desk) usable(p Page) Page {
-	e, n := &p.Elements, &p.Nuclides
-	if !d.Table.Has(e.Element) {
-		*e = ElementsAt{Element: iron}
-	}
-	if !d.Table.Has(e.Also) {
-		e.Also = 0
-	}
-	if e.Property < 0 || e.Property >= elements.Properties {
-		e.Property = elements.Families
-	}
-	if e.View < 0 || e.View >= elementsViews || e.View == TwoElements && e.Also == 0 {
-		e.View = TheTable
-	}
-	if _, ok := d.Chart.At(n.Z, n.N); !ok || (n.Z == 0 && n.N == 0) {
-		*n = NuclidesAt{Z: carbon, N: inCarbon14, PassedTenths: firstHalfLives * tenths}
-		n.centre(d.Chart)
-	}
-	if n.View < 0 || n.View >= nuclidesViews || n.View == OneTower && n.Z == 0 {
-		n.View = Towers
-	}
-	n.PassedTenths = min(max(0, n.PassedTenths), mostHalfLives*tenths)
-	n.LeastZ, n.LeastN = n.held(d.Chart, n.LeastZ, n.LeastN)
-	if !n.showing(n.Z, n.N) {
-		n.centre(d.Chart)
-	}
-	p.Phases, p.Materials = d.usablePhases(p.Phases), d.usableMaterials(p.Materials)
-	for _, s := range further {
-		d.topic(s).usable(&p)
-	}
-	return p
-}
-
 // centre puts the region about the nuclide chosen, as near as the chart's edges
 // let it.
 func (n *NuclidesAt) centre(c *nuclides.Chart) {
@@ -187,9 +155,4 @@ func (n *NuclidesAt) held(c *nuclides.Chart, leastZ, leastN int) (z, of int) {
 // showing reports whether the region holds z protons and n neutrons.
 func (n *NuclidesAt) showing(z, of int) bool {
 	return z >= n.LeastZ && z < n.LeastZ+RegionTall && of >= n.LeastN && of < n.LeastN+RegionWide
-}
-
-// Return shows the bookmark in place i.
-func (d *Desk) Return(i int) {
-	d.page = d.page.with(d.marks[i])
 }

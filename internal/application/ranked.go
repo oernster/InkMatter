@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/materials"
 )
@@ -56,7 +58,7 @@ const (
 // rank is a material's first figure of a kind to rank it by, as the source has it
 // and in the kind's unit; false where there is none.
 func rank(m *materials.Material, by facts.Kind) (f facts.Fact, size float64, ok bool) {
-	if m.Structure.Shape == materials.Sheet {
+	if m.Structure.Shape == solid.Sheet {
 		return f, 0, false
 	}
 	for _, f = range m.Figures {
@@ -143,7 +145,7 @@ func (d *Desk) TheRanking() RankedPage {
 		switch _, has := facts.Find(m.Figures, at.By); {
 		case ok:
 			page.Bars = append(page.Bars, Bar{i, m.Name, f.String(), size})
-		case has && m.Structure.Shape == materials.Sheet:
+		case has && m.Structure.Shape == solid.Sheet:
 			sheets++
 		default:
 			without++

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 
+	"remarkablepro-common/infrastructure/wikibox"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"inkmatter/internal/infrastructure/packed"
@@ -27,7 +28,7 @@ func (m maker) extremes(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	texts, err := sources.Pages(ctx, m.client, wikipedia.API, sources.ExtremesPages(in))
+	texts, err := wikibox.Pages(ctx, m.client, wikipedia.API, sources.ExtremesPages(in))
 	if err != nil {
 		return err
 	}

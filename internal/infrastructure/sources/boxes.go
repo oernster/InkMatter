@@ -8,27 +8,18 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/infrastructure/wikibox"
+
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 )
 
 var (
 	index   = regexp.MustCompile(` (n[αβγωε₁₂₃ₑₒ] ?=)`)
 	another = regexp.MustCompile(` or ([\x{2212}\d][\d.,]*[ °])`)
 	beside  = regexp.MustCompile(`\), ([\x{2212}\d])`)
-	// dashed is a dash between words.
-	dashed   = regexp.MustCompile(` \x{2013} ([^\d ])`)
-	between  = regexp.MustCompile(`(\d)\x{2013}(\d)`)
-	common   = regexp.MustCompile(`\b[A-Z][a-z]{2,}`)
-	leftLink = regexp.MustCompile(`\[\[(?:[^\[\]|]*\|)?|\]\]`)
 	// charge is that of an ion however a box writes it.
 	charge = regexp.MustCompile(`([A-Z][a-z]?)(\(?)([0-9₀-₉²³⁴-⁹]?)([+⁺⁻\x{2212}-])(\)?)(\)|,|$)`)
-	// addressed is a space group written as the address of a page about it.
-	// joined is a name run on to the one before it.
-	joined    = regexp.MustCompile(`,([A-Z][a-z])`)
-	addressed = regexp.MustCompile(`#[A-Za-z]`)
-	// barred is a figure under a bar.
-	barred = regexp.MustCompile(`<[uU] [^<>]*>(\d)</[uU]>`)
 )
 
 // measuredIn are the fields that hold a figure: their kind, the unit of one that
@@ -81,7 +72,6 @@ var (
 	cellEdge = regexp.MustCompile(`\b([abc]) ?= ?([\d.]+)(?:\((\d+)\))? ?(Å|nm|pm)`)
 	cellTurn = regexp.MustCompile(`([αβγ]) ?= ?([\d.]+)(?:\((\d+)\))? ?°`)
 	cellHas  = regexp.MustCompile(`Z ?= ?(\d+)`)
-	inwards  = regexp.MustCompile(` {2,}`)
 	// ways are the directions of light a box names a figure for.
 	ways = strings.NewReplacer("nω", "the ordinary ray", "nₒ", "the ordinary ray", "no", "the ordinary ray", "nε", "the extraordinary ray", "nₑ", "the extraordinary ray", "ne", "the extraordinary ray",
 		"nα", "the least of three", "nβ", "the middle of three", "nγ", "the greatest of three", "nₐ", "the least of three", "n₁", "one way", "n₂", "another way", "n₃", "a third way",
@@ -104,12 +94,9 @@ func boxed(b map[string]string) (out []facts.Fact, passed error) {
 		}
 	}
 	for _, w := range wordsIn {
-		text := spaced(b[w.key])
+		text := wikibox.Spaced(b[w.key])
 		if w.of == facts.SpaceGroup {
-			text = strings.ReplaceAll(barred.ReplaceAllString(text, "$1\u0305"), "#", "No. ")
-			if addressed.MatchString(b[w.key]) {
-				text = ""
-			}
+			text = wikibox.SpaceGroup(b[w.key])
 		}
 		if w.of == facts.Neighbours {
 			text = charge.ReplaceAllStringFunc(text, func(m string) string {
@@ -121,9 +108,9 @@ func boxed(b map[string]string) (out []facts.Fact, passed error) {
 			})
 		}
 		if w.of != facts.AlsoCalled && w.of != facts.SpaceGroup {
-			text = common.ReplaceAllStringFunc(text, strings.ToLower)
+			text = wikibox.Uncapped(text)
 		}
-		text = joined.ReplaceAllString(text, ", $1")
+		text = wikibox.Unjoined(text)
 		if slices.Contains([]string{"see text", "n/a", "none"}, text) {
 			text = ""
 		}
@@ -145,12 +132,12 @@ func boxed(b map[string]string) (out []facts.Fact, passed error) {
 			case m.key == "gravity":
 				d, fault := scaled(f.Value, ofWater)
 				pass(m.key, fault)
-				f.Value, f.Unit, f.Note = d, "kg/m³", remarksOf(byGravity, f.Note)
+				f.Value, f.Unit, f.Note = d, "kg/m³", wikibox.Remarks(byGravity, f.Note)
 			case m.key == "mohs":
 				f.Unit = onMohs
 			case strings.HasPrefix(m.key, "LattConst_"):
 				_, letter, _ := strings.Cut(m.key, "_")
-				f.Note = remarksOf(cmp.Or(greek[letter], letter), f.Note)
+				f.Note = wikibox.Remarks(cmp.Or(greek[letter], letter), f.Note)
 			}
 			out = append(out, f)
 		}
@@ -174,9 +161,9 @@ func boxed(b map[string]string) (out []facts.Fact, passed error) {
 			if m[3][0] == '0' { // how far apart two of them are
 				continue
 			}
-			f := facts.Fact{Of: facts.Refraction, Value: strings.Replace(m[2], "~", "about ", 1) + m[3], Note: remarksOf(ways.Replace(m[1]), m[6])}
+			f := facts.Fact{Of: facts.Refraction, Value: strings.Replace(m[2], "~", "about ", 1) + m[3], Note: wikibox.Remarks(ways.Replace(m[1]), m[6])}
 			if m[5] != "" {
-				f.Value += upTo + m[5]
+				f.Value += wikibox.UpTo + m[5]
 			}
 			out = append(out, f)
 		}
@@ -238,7 +225,7 @@ func cell(text string) (out []facts.Fact) {
 		if off != "" {
 			by, _ := figures.Parse(off)
 			by.Places = d.Places
-			f.Value += offBy + by.Shift(shift).String()
+			f.Value += wikibox.OffBy + by.Shift(shift).String()
 		}
 		out = append(out, f)
 	}
@@ -277,7 +264,7 @@ func turning(b map[string]string, key string, of facts.Kind, pass func(string, e
 			continue
 		}
 		if i == 0 {
-			f.Note = remarksOf(f.Note, strings.ReplaceAll(remark, "\n", ", "))
+			f.Note = wikibox.Remarks(f.Note, strings.ReplaceAll(remark, "\n", ", "))
 		}
 		low := strings.ToLower(f.Note)
 		if m := breaksAt.FindStringSubmatch(low); m != nil { // a figure of its own, past this one
@@ -296,7 +283,7 @@ func turning(b map[string]string, key string, of facts.Kind, pass func(string, e
 		}
 		for _, one := range split(f) {
 			if of == facts.Boiling && one.Of == facts.BreaksUp {
-				one.Note = remarksOf(one.Note, "rather than boil")
+				one.Note = wikibox.Remarks(one.Note, "rather than boil")
 			}
 			out = append(out, one)
 		}
@@ -329,13 +316,4 @@ func split(f facts.Fact) []facts.Fact {
 		last.Note = strings.TrimPrefix(last.Note+", "+a, ", ")
 	}
 	return out
-}
-
-// spaced is the words of a field on one line.
-func spaced(text string) string {
-	text = strings.ReplaceAll(british.Replace(leftLink.ReplaceAllString(text, "")), "\n", ", ")
-	text = dashed.ReplaceAllString(text, ", $1")
-	text = strings.ReplaceAll(between.ReplaceAllString(text, "$1"+upTo+"$2"), "\u2013", figures.Minus)
-	text = strings.NewReplacer(" ,", ",", ",,", ",", ", ,", ",", "( ", "(", " )", ")").Replace(inwards.ReplaceAllString(text, " "))
-	return strings.Trim(text, " ,;.")
 }

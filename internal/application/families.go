@@ -6,6 +6,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/materials"
 )
@@ -145,25 +148,6 @@ func (d *Desk) OpenFamily(f int) {
 	at.View, at.Family = OneFamily, materials.Family(f)
 }
 
-// first is the page that leads to the one showing: a material's is its family's
-// list, every other's the families.
-func (at *MaterialsAt) first(all []materials.Material) {
-	if at.View == OneMaterial || at.View == AllOfMaterial {
-		at.View, at.Family = OneFamily, all[at.Of].Family
-		return
-	}
-	at.View = AllMaterials
-}
-
-// moveMaterial goes n places on in the family of the one showing.
-func (d *Desk) moveMaterial(n int) {
-	at := &d.page.Materials
-	of := d.families[d.material().Family]
-	if i := slices.Index(of, at.Of) + n; i >= 0 && i < len(of) {
-		at.Of = of[i]
-	}
-}
-
 // fewest is how many figures a material's first page has where its source gives as
 // many; atMost is the longest of the fillers, in letters, that has a line to itself;
 // fill are those that make up the number where the usual ones do not.
@@ -203,11 +187,11 @@ func foremost(all []facts.Fact) (out []facts.Fact) {
 }
 
 // TheMaterialSheet is every figure of the material chosen (FR-202).
-func (d *Desk) TheMaterialSheet() SheetPage {
+func (d *Desk) TheMaterialSheet() atlas.Figures {
 	m := d.material()
-	var own [headings][]Row
-	if _, has := facts.Find(m.Figures, facts.Edge); !has && m.Structure.Shape != materials.Undrawn {
+	var own [headings][]atlas.Row
+	if _, has := facts.Find(m.Figures, facts.Edge); !has && m.Structure.Shape != solid.Undrawn {
 		own[ofCrystal] = d.structure(m)
 	}
-	return SheetPage{Name: m.Name, Symbol: m.Formula, Under: everyFigure, Groups: grouped(own, m.Figures), Back: "Its atoms", At: d.page.Materials.Of}
+	return atlas.Figures{Name: m.Name, Symbol: m.Formula, Under: everyFigure, Groups: grouped(own, m.Figures), Back: "Its atoms", At: d.page.Materials.Of}
 }

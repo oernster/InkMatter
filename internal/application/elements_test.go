@@ -7,13 +7,13 @@ import (
 	. "inkmatter/internal/application"
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/nuclides"
-	"inkmatter/internal/domain/passage"
-	"inkmatter/testkit"
+	"inkmatter/internal/domain/words"
+	"remarkablepro-common/application/atlas"
 	commonkit "remarkablepro-common/testkit"
 )
 
 // value is what a page's row says after its label, with its note.
-func value(t *testing.T, rows []Row, label string) string {
+func value(t *testing.T, rows []atlas.Row, label string) string {
 	t.Helper()
 	for _, r := range rows {
 		if r.Label == label {
@@ -57,7 +57,7 @@ func TestTheTable(t *testing.T) {
 			}
 		}
 		none := page.Keys[len(page.Keys)-1]
-		same(t, page.Title+": those with none", none.Words, "None given: "+Count(118-with))
+		same(t, page.Title+": those with none", none.Words, "None given: "+atlas.Count(118-with))
 		same(t, "keys", len(page.Keys), 8)
 	}
 
@@ -188,7 +188,7 @@ func TestAMadeUpTable(t *testing.T) {
 		some = append(some, nuclides.Nuclide{Z: z, N: z})
 	}
 	chart := nuclides.NewChart(some)
-	d := Open(Sources{Table: of, Chart: chart, Book: passage.Book{}}, &testkit.Kept{}, &commonkit.Notebooks[string]{}, nil)
+	d := Open(Sources{Table: of, Chart: chart, Book: words.Book{}}, &commonkit.Kept[atlas.State[Page]]{}, &commonkit.Notebooks[string]{}, nil)
 	d.Show(Elements)
 	d.Colour(elements.Melting)
 	same(t, "the note", d.TheTable().Note, "Each colour holds 1 elements.")

@@ -9,11 +9,11 @@ package main
 import (
 	"flag"
 	"fmt"
-	"image/png"
 	"log"
 	"os"
 	"path/filepath"
 
+	"remarkablepro-common/infrastructure/pngfile"
 	"remarkablepro-common/ui/screens"
 
 	"inkmatter"
@@ -44,22 +44,11 @@ func run(out string) error {
 		return err
 	}
 	for _, sh := range shots {
-		if err := save(filepath.Join(out, sh.Name), sh); err != nil {
+		path := filepath.Join(out, sh.Name)
+		if err := pngfile.Save(path, sh.Image); err != nil {
 			return err
 		}
+		fmt.Println("wrote", path)
 	}
 	return nil
-}
-
-func save(path string, sh shot.Shot) error {
-	f, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	if err := png.Encode(f, sh.Image); err != nil {
-		f.Close()
-		return err
-	}
-	fmt.Println("wrote", path)
-	return f.Close()
 }

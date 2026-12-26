@@ -8,8 +8,10 @@ import (
 	"strconv"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/elements"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/superconductors"
 )
 
@@ -66,12 +68,12 @@ func (d *Desk) TheYears() YearsPage {
 	all := d.Superconductors
 	dots, over, _ := all.Dots(yearsFrom)
 	page := YearsPage{Title: "Reports, by year", Keys: SuperconductorKeys(),
-		Note: fmt.Sprintf("%s reports; %d above the highest upheld for their family are not drawn. Dots that fall together show once.", Count(len(dots)), over)}
+		Note: fmt.Sprintf("%s reports; %d above the highest upheld for their family are not drawn. Dots that fall together show once.", atlas.Count(len(dots)), over)}
 	for y := yearsFrom; y <= yearsTo; y += yearsEach {
 		page.Across = append(page.Across, Tick{theYears(y, 0, 0).Across, strconv.Itoa(y)})
 	}
 	for k := 0; k <= superconductorsTo; k += yearsUp {
-		page.Up = append(page.Up, Tick{theYears(0, float64(k), 0).Up, Count(k) + kelvin})
+		page.Up = append(page.Up, Tick{theYears(0, float64(k), 0).Up, atlas.Count(k) + kelvin})
 	}
 	nitrogen := d.elementCalled("N").Figures[elements.Boiling].Low
 	page.Marks = []Tick{
@@ -137,7 +139,7 @@ type SuperconductorPage struct {
 	At             int
 	Name, Formula  string
 	Words          string
-	Groups         []Group
+	Groups         []atlas.Group
 	Field          *FieldCurve
 	Reported       bool
 	Place          string
@@ -153,29 +155,29 @@ func (d *Desk) TheSuperconductor() SuperconductorPage {
 	in := slices.Index(of, d.page.Superconductors.Of)
 	return SuperconductorPage{
 		At: d.page.Superconductors.Of, Name: o.Name, Formula: o.Formula, Words: d.superconductorWords().Text(), Field: d.fieldOf(o), Reported: len(o.Reports) > 0,
-		Groups: []Group{{"Superconductor", figuresOf(o)}, {"In a field", d.fieldRows(o)}, {"Built as", []Row{row("Kind", cmp.Or(o.Built, notKnown)), row("Family", superconductorFamilies[o.Family].within)}},
-			{"First in the table", []Row{row("Year", firstYear(o))}}},
+		Groups: []atlas.Group{{Title: "Superconductor", Rows: figuresOf(o)}, {Title: "In a field", Rows: d.fieldRows(o)}, {Title: "Built as", Rows: []atlas.Row{atlas.Plain("Kind", cmp.Or(o.Built, atlas.NotKnown)), atlas.Plain("Family", superconductorFamilies[o.Family].within)}},
+			{Title: "First in the table", Rows: []atlas.Row{atlas.Plain("Year", firstYear(o))}}},
 		Place: fmt.Sprintf("%d of %d", in+1, len(of)), Earlier: in > 0, Later: in < len(of)-1,
 	}
 }
 
 // figuresOf are the figures the list has of one, then those of the table's reports.
-func figuresOf(o *superconductors.One) []Row {
+func figuresOf(o *superconductors.One) []atlas.Row {
 	standing := "demonstrated"
 	if o.Retracted != 0 {
 		standing = fmt.Sprintf("retracted claim of %d", o.Retracted)
 	}
-	listed := row("Listed at", spanned(o.Low, o.High, kelvin, inDecimal))
-	rows := []Row{row("Standing", standing), listed, row("Pressure", cmp.Or(strings.TrimPrefix(o.Pressure, "at "), "none given"))}
+	listed := atlas.Plain("Listed at", spanned(o.Low, o.High, kelvin, inDecimal))
+	rows := []atlas.Row{atlas.Plain("Standing", standing), listed, atlas.Plain("Pressure", cmp.Or(strings.TrimPrefix(o.Pressure, "at "), "none given"))}
 	middle, ok := o.Middle()
 	if !ok {
-		return append(rows, row("Reports", "none in the table"))
+		return append(rows, atlas.Plain("Reports", "none in the table"))
 	}
-	ends := row("Resistance ends", middle.Kelvin.String()+kelvin)
+	ends := atlas.Plain("Resistance ends", middle.Kelvin.String()+kelvin)
 	ends.Note = "middle report"
-	many := row("Reports", Count(len(o.Reports)))
+	many := atlas.Plain("Reports", atlas.Count(len(o.Reports)))
 	many.Note = o.Loose
-	return append(rows, ends, row("Lowest report", o.Reports[0].Kelvin.String()+kelvin), row("Highest report", o.Reports[len(o.Reports)-1].Kelvin.String()+kelvin), many)
+	return append(rows, ends, atlas.Plain("Lowest report", o.Reports[0].Kelvin.String()+kelvin), atlas.Plain("Highest report", o.Reports[len(o.Reports)-1].Kelvin.String()+kelvin), many)
 }
 
 // firstYear is the year of the earliest report in the table.
@@ -183,7 +185,7 @@ func firstYear(o *superconductors.One) string {
 	if year := o.First(); year != 0 {
 		return strconv.Itoa(year)
 	}
-	return notKnown
+	return atlas.NotKnown
 }
 
 const tesla = " T"
@@ -193,15 +195,15 @@ func (d *Desk) heliumBoils() float64 { return d.elementCalled("He").Figures[elem
 
 // fieldRows are the field one bears at 0 kelvin, as its reports have it; then in
 // liquid helium.
-func (d *Desk) fieldRows(o *superconductors.One) []Row {
+func (d *Desk) fieldRows(o *superconductors.One) []atlas.Row {
 	field, ok := o.AtZero()
 	if !ok {
-		return []Row{row("Field at 0 K", notKnown)}
+		return []atlas.Row{atlas.Plain("Field at 0 K", atlas.NotKnown)}
 	}
-	rows := []Row{row("Field at 0 K", spanned(o.Fields[0], o.Fields[len(o.Fields)-1], tesla, inDecimal))}
+	rows := []atlas.Row{atlas.Plain("Field at 0 K", spanned(o.Fields[0], o.Fields[len(o.Fields)-1], tesla, inDecimal))}
 	rows[0].Note = plural(len(o.Fields), "report")
 	if at := d.heliumBoils(); o.Bears(at) > 0 {
-		r := row("Field at "+figures.Plain(at, 2).String()+kelvin, figures.Plain(o.Bears(at), max(2, field.Count())).String()+tesla)
+		r := atlas.Plain("Field at "+figures.Plain(at, 2).String()+kelvin, figures.Plain(o.Bears(at), max(2, field.Count())).String()+tesla)
 		r.Note = "worked out"
 		rows = append(rows, r)
 	}
@@ -259,16 +261,16 @@ func scaleTo(v float64) roundScale {
 const inARow = 24
 
 // TheReports is every report of the one chosen (FR-124), by year.
-func (d *Desk) TheReports() SheetPage {
+func (d *Desk) TheReports() atlas.Figures {
 	o := d.superconductor()
 	under := "Every report of it in the table, in kelvin"
 	if o.Loose != "" {
 		under += ", " + o.Loose
 	}
-	page := SheetPage{Name: o.Name, Symbol: o.Formula, Under: under, Back: "Its first page", At: d.page.Superconductors.Of}
+	page := atlas.Figures{Name: o.Name, Symbol: o.Formula, Under: under, Back: "Its first page", At: d.page.Superconductors.Of}
 	of := slices.Clone(o.Reports)
 	slices.SortStableFunc(of, func(a, b superconductors.Report) int { return cmp.Compare(a.Year, b.Year) })
-	var rows []Row
+	var rows []atlas.Row
 	for len(of) > 0 {
 		n := 1
 		for n < len(of) && of[n].Year == of[0].Year {
@@ -284,14 +286,14 @@ func (d *Desk) TheReports() SheetPage {
 				said = append(said, r.Kelvin.String())
 			}
 			value := strings.Join(said, ", ")
-			rows = append(rows, Row{Label: label, Note: many, Value: value, Short: value})
+			rows = append(rows, atlas.Row{Label: label, Note: many, Value: value, Short: value})
 			many = "continued"
 		}
 		of = of[n:]
 	}
-	page.Groups = []Group{{"By year", rows}}
+	page.Groups = []atlas.Group{{Title: "By year", Rows: rows}}
 	if len(rows) == 0 {
-		page.Groups[0].Rows = []Row{row("Reports", "none in the table")}
+		page.Groups[0].Rows = []atlas.Row{atlas.Plain("Reports", "none in the table")}
 	}
 	return page
 }

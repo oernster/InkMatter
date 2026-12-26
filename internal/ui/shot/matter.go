@@ -3,6 +3,7 @@ package shot
 import (
 	"remarkablepro-common/application/notebook"
 	"remarkablepro-common/domain/ink"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/scrawl"
 	"remarkablepro-common/ui/writing"
 
@@ -28,7 +29,7 @@ const (
 	semiconductors = 1 // of the families
 )
 
-type adds = func(name string, of paint.Drawn)
+type adds = func(name string, of atlas.Drawn)
 
 // types enters a quantity a key at a time.
 func types(e application.Entry, words string) application.Entry {
@@ -55,7 +56,7 @@ func matter(add adds, p *paint.Painter, d *application.Desk) {
 	substance := func(name string) { add(name, p.Substance(d.Head(), d.TheSubstance(), "")) }
 	d.OpenSubstance(water)
 	substance("substance")
-	sheet := func(name string) { d.Everything(); add(name, p.Sheet(d.Head(), d.TheSubstanceSheet(), 0, "")) }
+	sheet := func(name string) { d.Everything(); add(name, p.Figures(d.Head(), d.TheSubstanceSheet(), 0, "")) }
 	sheet("substance-figures")
 	d.OpenSubstance(water)
 	d.Keep()
@@ -96,7 +97,7 @@ func matter(add adds, p *paint.Painter, d *application.Desk) {
 	material("material-undrawn", beryl)
 	d.OpenMaterial(zincite)
 	d.Everything()
-	add("material-figures", p.Sheet(d.Head(), d.TheMaterialSheet(), 0, ""))
+	add("material-figures", p.Figures(d.Head(), d.TheMaterialSheet(), 0, ""))
 	material("material", diamond)
 	d.Keep()
 	d.BesideMaterial(0, coppery)
@@ -105,27 +106,6 @@ func matter(add adds, p *paint.Painter, d *application.Desk) {
 	add("materials-asks", p.Families(d.Head(), d.FamiliesAsking(1)))
 	add("materials-family-asks", p.Family(d.Head(), d.FamilyAsking(semiconductors, 1), 0))
 }
-
-// notebooks keeps what is written for the pictures.
-type notebooks struct {
-	kept  map[string]ink.Book
-	names []string
-}
-
-func (n *notebooks) Read(key string) (ink.Book, error) { return n.kept[key], nil }
-
-func (n *notebooks) Write(key string, b ink.Book) error {
-	if n.kept == nil {
-		n.kept = map[string]ink.Book{}
-	}
-	if _, known := n.kept[key]; !known {
-		n.names = append(n.names, key)
-	}
-	n.kept[key] = b
-	return nil
-}
-
-func (n *notebooks) Names() []string { return append([]string(nil), n.names...) }
 
 // written draws a notebook with the list of them all.
 func written(add adds, p *paint.Painter, d *application.Desk) {
@@ -151,7 +131,7 @@ func written(add adds, p *paint.Painter, d *application.Desk) {
 	jot(func() { d.OpenSubstance(water) }, "ice floats, most solids do not")
 	jot(func() { d.OpenMaterial(diamond) }, "cuts all but itself")
 	carbonNotes := jot(func() { d.OpenElement(carbon) }, "Same atoms, two solids", "graphite slides on its sheets,", "diamond has none to slide on")
-	add("notes", paint.Drawn{Frame: p.Pad().Page(carbonNotes, writing.Look{}).Frame})
+	add("notes", atlas.Drawn{Frame: p.Pad().Page(carbonNotes, writing.Look{}).Frame})
 	add("element-notes", p.Element(d.Head(), d.TheElement(), ""))
 	add("all-notes", p.Notes(d.Notes(), 0))
 }

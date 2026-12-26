@@ -3,6 +3,8 @@ package fit
 import (
 	"testing"
 
+	"remarkablepro-common/ui/atlas"
+
 	"inkmatter/internal/application"
 	"inkmatter/internal/ui/paint"
 )
@@ -12,11 +14,11 @@ func TestElectromagnetismFits(t *testing.T) {
 	over(t, func(r rig) {
 		r.Show(application.Electromagnetism)
 		apart := r.Apart()
-		r.letters("the note", apart)
+		r.Letters("the note", apart)
 		of := r.TheScale()
-		r.scale(of, paint.TurnScale, func(page int) paint.Drawn { return r.p.Conductors(r.Head(), of, apart, page) })
+		r.scale(of, paint.TurnScale, func(page int) atlas.Drawn { return r.p.Conductors(r.Head(), of, apart, page) })
 		r.ShowMagnetism(true)
 		magnets := r.TheScale()
-		r.scale(magnets, paint.TurnScale, func(page int) paint.Drawn { return r.p.Magnets(r.Head(), magnets, page) })
+		r.scale(magnets, paint.TurnScale, func(page int) atlas.Drawn { return r.p.Magnets(r.Head(), magnets, page) })
 	})
 }

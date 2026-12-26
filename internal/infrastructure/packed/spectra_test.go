@@ -5,8 +5,8 @@ import (
 	"reflect"
 	"testing"
 
-	"inkmatter/internal/domain/passage"
 	"inkmatter/internal/domain/spectra"
+	"remarkablepro-common/domain/passage"
 )
 
 // FR-140 to FR-142: spectra are read back whole; a part of the file never is, nor

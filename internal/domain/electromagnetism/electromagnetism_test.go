@@ -3,7 +3,7 @@ package electromagnetism
 import (
 	"testing"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 func whole(n, places int64) figures.Decimal {

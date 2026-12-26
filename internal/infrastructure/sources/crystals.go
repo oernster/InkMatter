@@ -9,12 +9,15 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/crystals"
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/materials"
-	"inkmatter/internal/domain/passage"
+	"remarkablepro-common/domain/passage"
+	"remarkablepro-common/infrastructure/wikibox"
 )
 
 // WrittenCrystals is the list of compositions as it is kept by hand. Pages are the
@@ -81,7 +84,7 @@ func CrystalWords(all crystals.Atlas) map[string]passage.Passage {
 
 func (w WrittenForm) read(formula string, held []materials.Material, pages, files map[string]string, table *elements.Table) (f crystals.Form, unread, err error) {
 	f = crystals.Form{Key: w.Key, Name: w.Name, System: w.System, Article: w.Article, By: w.By, Note: w.Note, Metal: w.Metal, Entry: w.Entry}
-	var laid materials.Structure
+	var laid solid.Structure
 	switch at := slices.IndexFunc(held, func(m materials.Material) bool { return m.Key == w.Held }); {
 	case at >= 0:
 		f.Figures, laid = slices.Clone(held[at].Figures), held[at].Structure
@@ -89,7 +92,7 @@ func (w WrittenForm) read(formula string, held []materials.Material, pages, file
 	case w.Held != "":
 		return f, nil, fmt.Errorf("%w: no material %s", ErrMaterial, w.Held)
 	case w.Box != "":
-		f.Figures, unread = boxed(boxOf(pages[w.Box]))
+		f.Figures, unread = boxed(wikibox.Material(pages[w.Box]))
 	}
 	f.Figures = slices.DeleteFunc(f.Figures, func(f facts.Fact) bool {
 		return f.Of == facts.AlsoCalled || f.Of == facts.Number || f.Of == facts.MolarMass
@@ -107,7 +110,7 @@ func (w WrittenForm) read(formula string, held []materials.Material, pages, file
 	switch {
 	case w.File != "":
 		f.Entry = strings.TrimSuffix(w.File, ".cif")
-		f.Cell, err = cellOf(files[w.File])
+		f.Cell, err = cellOf(files[w.File], "")
 		if err != nil {
 			return f, unread, err
 		}
@@ -119,38 +122,26 @@ func (w WrittenForm) read(formula string, held []materials.Material, pages, file
 		fallthrough
 	default:
 		switch laid.Shape {
-		case materials.Undrawn:
+		case solid.Undrawn:
 			if w.Why == "" {
 				return f, unread, fmt.Errorf("%w: no structure and no reason", ErrMaterial)
 			}
 			f.Note = w.Why
 			return f, unread, nil
-		case materials.Sheet, materials.Molecule:
+		case solid.Sheet, solid.Molecule:
 			f.Structure = &laid
 			return f, unread, nil
 		}
-		f.Cell = squared(laid)
+		cell := laid.Cell()
+		f.Cell = &cell
 	}
 	f.Pairs = pairsOf(f.Cell, table)
 	return f, unread, w.check(&f, formula, table)
 }
 
-// squared is a structure's cell with all its edges and angles written out.
-func squared(s materials.Structure) *crystals.Cell {
-	right, wide := figures.Decimal{Digits: 90}, figures.Decimal{Digits: 120}
-	c := crystals.Cell{Edges: [3]figures.Decimal{s.A, s.A, s.C}, Angles: [3]figures.Decimal{right, right, right}, Atoms: s.Atoms, Times: s.Times}
-	switch s.Shape {
-	case materials.Cubic:
-		c.Edges[2] = s.A
-	case materials.Hexagonal:
-		c.Angles[2] = wide
-	}
-	return &c
-}
-
 // pairsOf are the elements of a cell that are joined: two that give their electrons are not and a
 // non-metal is to its like only where the two are a pair, as sulfur in pyrite.
-func pairsOf(c *crystals.Cell, table *elements.Table) (out []crystals.Pair) {
+func pairsOf(c *solid.Cell, table *elements.Table) (out []solid.Pair) {
 	const loose = 1.2 // times the covalent radii, that a stretched join is still one
 	radius := map[string]float64{}
 	var all []string
@@ -173,7 +164,7 @@ func pairsOf(c *crystals.Cell, table *elements.Table) (out []crystals.Pair) {
 				if positive[a] && positive[b] && len(all) > 1 || a != b && carbonate[a] && carbonate[b] {
 					continue
 				}
-				out = append(out, crystals.Pair{A: a, B: b, Within: math.Round((radius[a] + radius[b]) * loose)})
+				out = append(out, solid.Pair{A: a, B: b, Within: math.Round((radius[a] + radius[b]) * loose)})
 			}
 		}
 	}
@@ -192,12 +183,12 @@ var (
 // check holds a form's cell to its formula, its system and its density (FR-203).
 func (w WrittenForm) check(f *crystals.Form, formula string, table *elements.Table) error {
 	want, has := parsed(formula), map[string]int{}
-	grams := 0.0
+	weight := map[string]float64{}
 	for _, a := range f.Cell.Atoms {
 		has[a.Element]++
 		for _, e := range table.All {
 			if e.Symbol == a.Element {
-				grams += middle(e.Figures[elements.Weight])
+				weight[a.Element] = middle(e.Figures[elements.Weight])
 			}
 		}
 	}
@@ -213,39 +204,18 @@ func (w WrittenForm) check(f *crystals.Form, formula string, table *elements.Tab
 	if len(has) != len(want) {
 		return fmt.Errorf("%w: %v to a cell of %s", ErrMaterial, has, formula)
 	}
-	if got := systemOf(f.Cell); !strings.HasPrefix(w.System, got) && (got != "hexagonal" || w.System != "trigonal") {
+	if got := f.Cell.System(); !strings.HasPrefix(w.System, got) && (got != solid.HexagonalCell || w.System != "trigonal") {
 		return fmt.Errorf("%w: a %s cell, not %s", ErrMaterial, got, w.System)
 	}
-	// Grams in a mole over the cube of picometres: Avogadro's number is exact.
-	const toKilograms = 1e-3 / 6.02214076e23 / 1e-36
-	dense := grams * toKilograms / f.Cell.Volume()
+	dense := f.Cell.Density(func(element string) float64 { return weight[element] })
 	least, most := 0.0, 0.0
 	if d, ok := facts.Find(f.Figures, facts.Density); ok {
 		least, most = ends(d)
 	} else if w.Laid == nil { // a cell laid from an article's own edges is that article's
 		return fmt.Errorf("%w: no density to hold it to, it has %.0f", ErrMaterial, dense)
 	}
-	if most > 0 && (dense < least*(1-nearby) || dense > most*(1+nearby)) {
+	if most > 0 && !solid.Agrees(dense, least, most, nearby) {
 		return fmt.Errorf("%w: its cell weighs %.0f kg/m³, not %.0f to %.0f", ErrMaterial, dense, least, most)
 	}
 	return nil
-}
-
-// systemOf is the system the edges and the angles of a cell allow.
-func systemOf(c *crystals.Cell) string {
-	alike := func(a, b figures.Decimal) bool { return math.Abs(a.Float()-b.Float()) < hair*b.Float() }
-	right, wide := figures.Decimal{Digits: 90}, figures.Decimal{Digits: 120}
-	level := alike(c.Angles[0], right) && alike(c.Angles[1], right)
-	square := alike(c.Edges[0], c.Edges[1])
-	switch {
-	case level && square && alike(c.Angles[2], wide):
-		return "hexagonal"
-	case level && alike(c.Angles[2], right) && square && alike(c.Edges[1], c.Edges[2]):
-		return "cubic"
-	case level && alike(c.Angles[2], right) && square:
-		return "tetragonal"
-	case level && alike(c.Angles[2], right):
-		return "orthorhombic"
-	}
-	return "triclinic"
 }

@@ -6,10 +6,13 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/materials"
-	"inkmatter/internal/domain/passage"
+	"remarkablepro-common/domain/passage"
 )
 
 // MaterialsView is a page about the materials.
@@ -58,8 +61,8 @@ func (d *Desk) wordsOf(m *materials.Material) passage.Passage {
 type Solid struct {
 	At            int
 	Name, Formula string
-	Shape         materials.Shape
-	Model         materials.Model
+	Shape         solid.Shape
+	Model         solid.Model
 }
 
 func (d *Desk) solid(i int) Solid {
@@ -98,7 +101,7 @@ type AtomKind struct{ Symbol, Name string }
 type MaterialPage struct {
 	Solid
 	Words          string
-	Built, Rows    []Row // its structure and what was measured of it
+	Built, Rows    []atlas.Row // its structure and what was measured of it
 	Atoms          []AtomKind
 	Note           string // of the drawing
 	Lacks          string // conditions its sources leave out
@@ -120,7 +123,7 @@ func (d *Desk) TheMaterial() MaterialPage {
 	in := slices.Index(of, i)
 	page := MaterialPage{
 		Solid: d.solid(i), Words: d.wordsOf(m).Text(), Built: d.structure(m), Note: ballsNote,
-		Place: fmt.Sprintf("%d of %d", in+1, len(of)), Earlier: in > 0, Later: in < len(of)-1, Drawn: m.Structure.Shape != materials.Undrawn,
+		Place: fmt.Sprintf("%d of %d", in+1, len(of)), Earlier: in > 0, Later: in < len(of)-1, Drawn: m.Structure.Shape != solid.Undrawn,
 	}
 	if !page.Drawn {
 		page.Note = undrawnNote
@@ -134,7 +137,7 @@ func (d *Desk) TheMaterial() MaterialPage {
 	for _, s := range d.madeOf(m) {
 		page.Atoms = append(page.Atoms, AtomKind{s, d.elementCalled(s).Name})
 	}
-	if m.Formula == iceFormula && m.Structure.Shape == materials.Hexagonal {
+	if m.Formula == iceFormula && m.Structure.Shape == solid.Hexagonal {
 		page.Note += " Only the oxygens are drawn: a hydrogen lies between each two, in one of two places."
 	}
 	return page
@@ -163,30 +166,30 @@ func (d *Desk) elementCalled(symbol string) elements.Element {
 const picometres = " pm"
 
 // structure says what repeats and how often.
-func (d *Desk) structure(m *materials.Material) []Row {
+func (d *Desk) structure(m *materials.Material) []atlas.Row {
 	s := &m.Structure
-	if s.Shape == materials.Undrawn {
+	if s.Shape == solid.Undrawn {
 		return builtAs(m)
 	}
-	edge := Row{Label: "Edge", Note: s.Note, Value: d.repeats(m)}
+	edge := atlas.Row{Label: "Edge", Note: s.Note, Value: d.repeats(m)}
 	made := fmt.Sprintf("%s, %d atoms to a cell", s.Name, len(s.Atoms))
 	switch s.Shape {
-	case materials.Cubic:
+	case solid.Cubic:
 		edge.Value += ", all alike"
-	case materials.Hexagonal, materials.Tetragonal:
+	case solid.Hexagonal, solid.Tetragonal:
 		edge.Label = "Edges"
 		if m.Formula == iceFormula {
 			made = fmt.Sprintf("%s, %d molecules to a cell", s.Name, len(s.Atoms))
 		}
-	case materials.Sheet:
+	case solid.Sheet:
 		edge.Label = "Repeats every"
 		made = "a sheet one atom thick"
-	case materials.Molecule:
+	case solid.Molecule:
 		edge.Label = "Neighbours apart"
 		made = fmt.Sprintf("a molecule of %d atoms", len(s.Model().Balls))
 	}
 	edge.Short = edge.Value
-	return []Row{edge, row("Built as", made)}
+	return []atlas.Row{edge, atlas.Plain("Built as", made)}
 }
 
 // longestBuilt is the longest name of a structure, in letters, a first page has.
@@ -194,21 +197,21 @@ const longestBuilt = 60
 
 // builtAs is what a source calls the structure of a material whose atoms are not
 // drawn; one too long for a line is on the page of every figure.
-func builtAs(m *materials.Material) []Row {
+func builtAs(m *materials.Material) []atlas.Row {
 	f, ok := facts.Find(m.Figures, facts.Built)
 	if !ok || utf8.RuneCountInString(f.Value) > longestBuilt {
 		return nil
 	}
-	return []Row{stated(f)}
+	return []atlas.Row{stated(f)}
 }
 
 // repeats is how often a structure does, along each edge that differs.
 func (d *Desk) repeats(m *materials.Material) string {
 	s := &m.Structure
 	switch s.Shape {
-	case materials.Cubic:
+	case solid.Cubic:
 		return s.A.String() + picometres
-	case materials.Hexagonal, materials.Tetragonal:
+	case solid.Hexagonal, solid.Tetragonal:
 		return s.A.String() + " and " + s.C.String() + picometres
 	}
 	return "about " + s.A.String() + picometres

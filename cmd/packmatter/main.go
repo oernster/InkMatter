@@ -52,6 +52,7 @@ import (
 	"remarkablepro-common/infrastructure/answers"
 	"remarkablepro-common/infrastructure/pace"
 	"remarkablepro-common/infrastructure/pinned"
+	"remarkablepro-common/infrastructure/wikibox"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"inkmatter"
@@ -157,7 +158,7 @@ func main() {
 	var err error
 	switch {
 	case *tell != "":
-		err = wikipedia.Tell(ctx, os.Stdout, sources.Pinned{Articles: wiki, Revision: *revision}, *tell)
+		err = wikipedia.Tell(ctx, os.Stdout, wikibox.Pinned{Articles: wiki, Revision: *revision}, *tell)
 	case *only != "" && make[*only] == nil:
 		err = errors.New("there is no part called " + *only)
 	default:
@@ -189,7 +190,7 @@ func elements(ctx context.Context, client *http.Client) error {
 	if err != nil {
 		return err
 	}
-	texts, err := sources.Pages(ctx, client, wikipedia.API, at)
+	texts, err := wikibox.Pages(ctx, client, wikipedia.API, at)
 	if err != nil {
 		return err
 	}
@@ -261,7 +262,7 @@ func materials(ctx context.Context, client *http.Client, wiki wikipedia.Source) 
 	for _, m := range more.Materials {
 		in.Pages[m.Words.Article] = m.Words.Revision
 	}
-	texts, err := sources.Pages(ctx, client, wikipedia.API, in.Pages)
+	texts, err := wikibox.Pages(ctx, client, wikipedia.API, in.Pages)
 	if err != nil {
 		return err
 	}
@@ -285,7 +286,7 @@ func materials(ctx context.Context, client *http.Client, wiki wikipedia.Source) 
 	all = append(append(all, others...), metals...)
 	fmt.Println("What the boxes say that is no figure:", errors.Join(unread, passed))
 	fmt.Println("Metals whose atoms are not drawn:", undrawn)
-	if err := sources.Check(ctx, wiki, sources.Passages(all)); err != nil {
+	if err := wikibox.Check(ctx, wiki, sources.Passages(all)); err != nil {
 		return err
 	}
 	fmt.Println(len(all), "materials")
@@ -298,7 +299,7 @@ func words(ctx context.Context, wiki wikipedia.Source) error {
 	if err != nil {
 		return err
 	}
-	if err := sources.Check(ctx, wiki, d.Book.Elements, d.Book.Nuclides); err != nil {
+	if err := wikibox.Check(ctx, wiki, d.Book.Elements, d.Book.Nuclides); err != nil {
 		return err
 	}
 	fmt.Println(len(d.Book.Elements)+len(d.Book.Nuclides), "passages are as their articles have them")

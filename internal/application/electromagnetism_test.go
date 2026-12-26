@@ -5,6 +5,8 @@ import (
 	"slices"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	"inkmatter/internal/domain/electromagnetism"
 	"inkmatter/internal/domain/facts"
 
@@ -92,7 +94,7 @@ func TestTheMagnets(t *testing.T) {
 	same(t, "the other list", d.TheScale().Rows[0].Name, "Silver")
 	d.Keep()
 	rows, _ := d.Bookmarks()
-	same(t, "their names", labels(rows, func(l Listed) string { return l.Name }), "How much materials resist; How warm magnetic order lasts")
+	same(t, "their names", labels(rows, func(l atlas.Listed) string { return l.Name }), "How much materials resist; How warm magnetic order lasts")
 	d.Return(1)
 	d.First()
 	same(t, "the first list", d.Page().Electromagnetism.View, Conducting)

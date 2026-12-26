@@ -8,8 +8,10 @@ import (
 	"strconv"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/infrastructure/wikibox"
+
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 )
 
 // unit is how the atlas writes one and how many powers of ten larger the source's
@@ -114,41 +116,18 @@ func read(of facts.Kind, line, usual string, wanted ...string) (facts.Fact, erro
 		d, _ := figures.Parse(strings.ReplaceAll(m[digits], ",", ""))
 		by, _ := figures.Parse(m[off])
 		by.Places = d.Places
-		f.Value += offBy + by.Shift(u.shift).String()
+		f.Value += wikibox.OffBy + by.Shift(u.shift).String()
 	}
 	if m[other] != "" {
-		by := upTo
+		by := wikibox.UpTo
 		if m[joint] == "±" {
-			by = offBy
+			by = wikibox.OffBy
 		}
 		f.Value += by + number(m[other])
 	}
 	if m[power] != "" {
 		f.Value += " × 10" + m[power]
 	}
-	f.Note = remarksOf(strings.TrimSpace(m[name]), remark)
+	f.Note = wikibox.Remarks(strings.TrimSpace(m[name]), remark)
 	return f, nil
 }
-
-// colder is a remark that begins with a figure less than nought.
-var colder = regexp.MustCompile(`^\x{2212}\d`)
-
-// remarksOf joins what stands round a figure into one remark.
-func remarksOf(parts ...string) string {
-	var out []string
-	for _, p := range parts {
-		p = strings.Trim(spaced(strings.NewReplacer(") (", ", ", " (", ", ", "(", "", ")", "", "]", "", "[", "", "（", "", "）", "").Replace(p)), " ,;:")
-		if !colder.MatchString(p) {
-			p = strings.TrimPrefix(p, figures.Minus)
-		}
-		p = strings.TrimSuffix(p, figures.Minus)
-		if p != "" && !slices.Contains(out, p) {
-			out = append(out, p)
-		}
-	}
-	return strings.Join(out, ", ")
-}
-
-// british puts a box's words in the atlas's spelling.
-var british = strings.NewReplacer("Colorless", "colourless", "colorless", "colourless", "Color", "Colour", "color", "colour", "Luster", "lustre", "gray", "grey", "Gray", "Grey", "fiber", "fibre", " luster", " lustre",
-	"centered", "centred", "evapor", "evapor", "vapor", "vapour", "odor", "odour", "@", "at ", "r.t.", "room temperature")

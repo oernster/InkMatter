@@ -6,8 +6,10 @@ import (
 	"strconv"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/infrastructure/wikibox"
+
 	"inkmatter/internal/domain/elements"
-	"inkmatter/internal/domain/figures"
 )
 
 // number is a figure as a box writes it, with what may stand round it: the form it
@@ -91,11 +93,11 @@ func figure(text, remark string, shift int) (elements.Value, error) {
 	case m[lastPart] != "":
 		off := read(m[lastPart])
 		off.Places = d.Places
-		v.Text += offBy + off.String()
+		v.Text += wikibox.OffBy + off.String()
 	case m[offPart] != "":
-		v.Text += offBy + read(m[offPart]).String()
+		v.Text += wikibox.OffBy + read(m[offPart]).String()
 	case m[upperPart] != "":
-		v.Text += upTo + read(m[upperPart]).String()
+		v.Text += wikibox.UpTo + read(m[upperPart]).String()
 	}
 	switch {
 	case strings.HasPrefix(m[remarkPart], inState):
@@ -105,11 +107,6 @@ func figure(text, remark string, shift int) (elements.Value, error) {
 	}
 	return v, fault
 }
-
-const (
-	offBy = " ± "
-	upTo  = " to "
-)
 
 var formWords = strings.NewReplacer("gray", "grey", "Low", "low")
 
@@ -141,7 +138,7 @@ func year(text string) (elements.Value, error) {
 	if m[3] != "" {
 		n = -n
 	}
-	return elements.Value{Text: strings.ReplaceAll(text, "\u2013", upTo), Low: float64(n)}, err
+	return elements.Value{Text: strings.ReplaceAll(text, "\u2013", wikibox.UpTo), Low: float64(n)}, err
 }
 
 const century = 100

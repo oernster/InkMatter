@@ -8,11 +8,14 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/materials"
-	"inkmatter/internal/domain/passage"
+	"remarkablepro-common/domain/passage"
+	"remarkablepro-common/infrastructure/wikibox"
 )
 
 // Boxed is a material whose figures are read out of its article's data box. Kind
@@ -43,7 +46,7 @@ func FromBoxes(in []Boxed, texts map[string]string, table *elements.Table) (out 
 			continue
 		}
 		m.Family = materials.Family(family)
-		all, passed := boxed(boxOf(text))
+		all, passed := boxed(wikibox.Material(text))
 		if passed != nil {
 			unread = errors.Join(unread, fmt.Errorf("%s: %w", b.Name, passed))
 		}
@@ -107,7 +110,7 @@ func ofElement(e elements.Element) (out []facts.Fact) {
 	}{{elements.Density, facts.Density, "kg/m³"}, {elements.Melting, facts.Melting, "K"}, {elements.Boiling, facts.Boiling, "K"}, {elements.Conductivity, facts.Conductivity, "W/(m·K)"}} {
 		if v := e.Figures[p.of]; v.Known() {
 			value := strings.TrimSpace(v.Mark + " " + v.Text)
-			out = append(out, facts.Fact{Of: p.kind, Value: value, Unit: p.unit, Note: remarksOf(v.Form, v.When, v.Said)})
+			out = append(out, facts.Fact{Of: p.kind, Value: value, Unit: p.unit, Note: wikibox.Remarks(v.Form, v.When, v.Said)})
 		}
 	}
 	for _, f := range e.More {
@@ -136,18 +139,18 @@ const nearby = 0.05
 // drawn is a structure by its kind with the edges among some figures. A cell whose
 // atoms weigh something other than the material does is refused: the kind, the
 // edges or the density is of another form (FR-203).
-func drawn(kind string, atoms []string, all []facts.Fact, table *elements.Table) (s materials.Structure, err error) {
+func drawn(kind string, atoms []string, all []facts.Fact, table *elements.Table) (s solid.Structure, err error) {
 	k, ok := kinds[kind]
 	if !ok || len(k.places) != len(atoms) {
 		return s, fmt.Errorf("%w: %s of %v", ErrMaterial, kind, atoms)
 	}
-	s = materials.Structure{Shape: k.shape, Name: shapeNames[k.shape], Times: [3]int{1, 1, 1}, Joined: len(atoms) > 1}
-	if k.shape == materials.Hexagonal {
+	s = solid.Structure{Shape: k.shape, Name: shapeNames[k.shape], Times: [3]int{1, 1, 1}, Joined: len(atoms) > 1}
+	if k.shape == solid.Hexagonal {
 		s.Times = [3]int{2, 2, 1}
 	}
 	for i, places := range k.places {
 		for _, at := range places {
-			s.Atoms = append(s.Atoms, materials.Atom{Element: atoms[i], At: at})
+			s.Atoms = append(s.Atoms, solid.Atom{Element: atoms[i], At: at})
 		}
 	}
 	edge := func(name string, into *figures.Decimal) (note string, err error) {
@@ -156,24 +159,24 @@ func drawn(kind string, atoms []string, all []facts.Fact, table *elements.Table)
 			if f.Of != facts.Edge || first != name && f.Note != "" {
 				continue
 			}
-			digits, _, _ := strings.Cut(f.Value, offBy)
+			digits, _, _ := strings.Cut(f.Value, wikibox.OffBy)
 			*into, err = figures.Parse(strings.ReplaceAll(digits, ",", ""))
 			return rest, err
 		}
 		return "", fmt.Errorf("%w: no edge %s", ErrMaterial, name)
 	}
 	if s.Note, err = edge("a", &s.A); err != nil {
-		return materials.Structure{}, err
+		return solid.Structure{}, err
 	}
-	if k.shape != materials.Cubic {
+	if k.shape != solid.Cubic {
 		if _, err = edge("c", &s.C); err != nil {
-			return materials.Structure{}, err
+			return solid.Structure{}, err
 		}
 	}
 	dense, ok := facts.Find(all, facts.Density)
 	least, most := ends(dense)
 	if weighs := weighed(&s, table); !ok || weighs < least*(1-nearby) || weighs > most*(1+nearby) {
-		return materials.Structure{}, fmt.Errorf("%w: a %s cell would weigh %.0f kg/m³, not %s", ErrMaterial, kind, weighs, dense.String())
+		return solid.Structure{}, fmt.Errorf("%w: a %s cell would weigh %.0f kg/m³, not %s", ErrMaterial, kind, weighs, dense.String())
 	}
 	return s, nil
 }
@@ -189,10 +192,10 @@ func ends(f facts.Fact) (least, most float64) {
 	return least, most
 }
 
-var shapeNames = map[materials.Shape]string{materials.Cubic: "cubic", materials.Hexagonal: "hexagonal", materials.Tetragonal: "tetragonal"}
+var shapeNames = map[solid.Shape]string{solid.Cubic: "cubic", solid.Hexagonal: "hexagonal", solid.Tetragonal: "tetragonal"}
 
 // weighed is the density of a structure's cell in kg/m³.
-func weighed(s *materials.Structure, table *elements.Table) float64 {
+func weighed(s *solid.Structure, table *elements.Table) float64 {
 	const (
 		dalton = 1.66053906660e-27 // kg, CODATA 2018
 		pm     = 1e-12             // metres
@@ -207,7 +210,7 @@ func weighed(s *materials.Structure, table *elements.Table) float64 {
 	}
 	a, c := s.A.Float()*pm, s.C.Float()*pm
 	volume := a * a * cmp.Or(c, a)
-	if s.Shape == materials.Hexagonal {
+	if s.Shape == solid.Hexagonal {
 		volume *= math.Sqrt(3) / 2
 	}
 	return total * dalton / volume

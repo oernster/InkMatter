@@ -3,7 +3,7 @@ package molecules
 import (
 	"math"
 
-	"inkmatter/internal/domain/materials"
+	"remarkablepro-common/domain/solid"
 )
 
 // vector is a direction or a place.
@@ -19,7 +19,7 @@ func cross(a, b vector) vector {
 // tipped a little to show its depth. From its side it is turned a quarter round its
 // longest way. It is never mirrored: a molecule and its mirror image are two.
 // Nothing is laid where no shape is held.
-func (m *Molecule) Laid(side bool) (out materials.Model) {
+func (m *Molecule) Laid(side bool) (out solid.Model) {
 	const tilt = 0.45 // radians
 	if m.Lacks != Shaped {
 		return out
@@ -43,7 +43,7 @@ func (m *Molecule) Laid(side bool) (out materials.Model) {
 	sin, cos := math.Sincos(turn)
 	for i, p := range from {
 		up, near := dot(p, y), dot(p, z)
-		out.Balls = append(out.Balls, materials.Ball{Element: m.Atoms[i].Element, At: materials.Point{dot(p, x), up*cos - near*sin, up*sin + near*cos}})
+		out.Balls = append(out.Balls, solid.Ball{Element: m.Atoms[i].Element, At: solid.Point{dot(p, x), up*cos - near*sin, up*sin + near*cos}})
 	}
 	for _, j := range m.Joins {
 		out.Joins, out.Orders = append(out.Joins, [2]int{j.A, j.B}), append(out.Orders, j.Order)

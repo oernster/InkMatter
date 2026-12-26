@@ -31,7 +31,6 @@ phases, the materials and the notes are golden images.
 
 ```
 internal/domain/
-  figures                   a number with the digits it was given to
   elements                  the 118 elements: their cells, families, blocks and shells;
                             a property spread over seven bands
   nuclides                  the nuclides, their half-lives and bands, what a decay
@@ -49,18 +48,18 @@ internal/domain/
   electromagnetism          how much each resists, how warm a magnetic order lasts
   extremes                  the edges and points between phases at high pressure and deep cold
   molecules                 a shape turned, its joins and lengths, its structural formula
-  passage                   sentences of an article with its revision
-internal/application        what the app does: Desk (the page of each subject, the
-                            bookmarks, saved at every change), what is written about each
-                            thing, the lists and every word a page shows
+  words                     the passages of what the atlas tells of, by what each is about
+internal/application        what the app does: Desk (the page of each subject, the lists
+                            and every word a page shows) over the shared atlas's desk,
+                            which each subject's topic is handed to
 internal/infrastructure/
   packed                    the data built in and the format it is written and read in
   sources                   the published pages and table made into that data
 internal/ui/
   theme                     what each pure hue is used for, beside the shared hues
   layout                    where everything sits in each layout; the type sizes
-  paint                     every page and list
-  app                       the run loop
+  paint                     the atlas's own pages, on the shared atlas's painter
+  app                       those pages in the shared run loop: what each tap does
   shot                      one of each screen in both layouts
 cmd/inkmatter               the composition root
 cmd/packmatter              makes the data from the published sources
@@ -118,7 +117,7 @@ capped before memory is set aside.
 
 ### 3.2 The loop
 
-One goroutine, `app.Run`, owns the desk and the screen. A subject's page is at the
+One goroutine, the shared `ui/atlas/loop`, owns the desk and the screen. A subject's page is at the
 bottom; a list, a question or an article opens over it and Back returns to it. Choosing
 an element for a comparison asks the question over the periodic table itself. A page
 records the places on it that answer a tap as it draws them, so what is drawn and
@@ -143,6 +142,8 @@ cannot be read are moved aside and kept.
 
 | Shared piece | Used for |
 |---|---|
+| `domain/figures`, `passage`, `solid`, `hues` | numbers as their sources write them, quoted sentences, the places of atoms, the colours of light |
+| `application/atlas`, `ui/atlas`, `ui/atlas/loop`, `ui/atlas/shots` | everything that is not of matter: the desk's bookmarks, notes and moves, the head and foot of a page, the lists, the search, every figure of a thing, the run loop |
 | `domain/article`, `application/reading`, `infrastructure/shelf`, `ui/reader` | fetching, keeping and showing a Wikipedia article |
 | `domain/letters`, `ui/keys` | finding by letters, the keys |
 | `infrastructure/packing`, `pinned`, `answers`, `wikipedia` | the data's format, its table by SHA-256, the pages' answers kept, checking the sentences |

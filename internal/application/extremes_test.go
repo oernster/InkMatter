@@ -6,11 +6,13 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "inkmatter/internal/application"
 )
 
 // extremeRows are the groups of the page showing, each row in a line.
-func extremeRows(groups []Group) string {
+func extremeRows(groups []atlas.Group) string {
 	var out []string
 	for _, g := range groups {
 		out = append(out, "["+g.Title+"]")
@@ -107,8 +109,8 @@ func TestTheKindOfAnExtreme(t *testing.T) {
 		d.OpenExtreme(key)
 		same(t, key, d.Head().Kind, want)
 		same(t, "the subject over it", d.Head().Title, "Extreme phases")
-		if !strings.Contains(d.Credit(), "Wikipedia") {
-			t.Errorf("%s: %s", key, d.Credit())
+		if !strings.Contains(d.Head().Credit, "Wikipedia") {
+			t.Errorf("%s: %s", key, d.Head().Credit)
 		}
 	}
 	d.OpenExtreme("helium")
@@ -200,7 +202,7 @@ func TestAllThePhasesOfAnExtreme(t *testing.T) {
 		t.Errorf("silica has\n%s", rows)
 	}
 	d.ExtremeShown(true)
-	same(t, "the list's credit", strings.Contains(d.Credit(), FiguresName), true)
+	same(t, "the list's credit", strings.Contains(d.Head().Credit, atlas.FiguresName), true)
 	d.ExtremeShown(false)
 	same(t, "the drawing again", d.Page().Extremes.View, ExtremeDiagram)
 }
@@ -219,7 +221,7 @@ func TestAnExtremeIsKeptAndFound(t *testing.T) {
 	}
 	same(t, "its page", d.TheExtreme().Name, "Silica")
 	same(t, "its article", d.Article(), "Silicon dioxide")
-	same(t, "its notebook", d.NotesLabel(), NotesTitle)
+	same(t, "its notebook", d.NotesLabel(), atlas.NotesTitle)
 	d.ExtremeShown(true)
 	d.Keep()
 	rows, _ = d.Bookmarks()

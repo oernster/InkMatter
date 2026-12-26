@@ -11,6 +11,7 @@ import (
 	"io/fs"
 	"math"
 
+	"remarkablepro-common/domain/figures"
 	"remarkablepro-common/infrastructure/packing"
 
 	"inkmatter/internal/application"
@@ -18,14 +19,13 @@ import (
 	"inkmatter/internal/domain/electromagnetism"
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/extremes"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/fluids"
 	"inkmatter/internal/domain/materials"
 	"inkmatter/internal/domain/molecules"
 	"inkmatter/internal/domain/nuclides"
-	"inkmatter/internal/domain/passage"
 	"inkmatter/internal/domain/spectra"
 	"inkmatter/internal/domain/superconductors"
+	"inkmatter/internal/domain/words"
 )
 
 // The files, in the folder data beside this one.
@@ -54,7 +54,7 @@ type Data struct {
 	Dated     string // the day the table of nuclides was taken
 	Fluids    []fluids.Substance
 	Materials []materials.Material
-	Book      passage.Book
+	Book      words.Book
 
 	Superconductors  superconductors.Atlas
 	Spectra          spectra.Atlas

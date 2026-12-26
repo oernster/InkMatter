@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // Property is something the table can be coloured by.

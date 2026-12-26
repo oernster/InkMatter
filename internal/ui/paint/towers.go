@@ -4,6 +4,8 @@ import (
 	"image"
 	"math"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -40,26 +42,26 @@ func (p *Painter) TowerAt(of application.TowersPage, at image.Point) (z int, ok 
 
 // Towers draws the periodic table with a tower of slabs on each element, one for
 // each of its nuclides (FR-039).
-func (p *Painter) Towers(h application.Head, of application.TowersPage) Drawn {
+func (p *Painter) Towers(h worded.Head, of application.TowersPage) atlas.Drawn {
 	s, at := p.head(h), p.g.Towers
 	const under = 58
-	s.StyledText(application.Count(of.Total)+" nuclides", at.Count.X, at.Count.TitleY, layout.CountPx, canvas.SansBold, theme.Black, canvas.Start)
-	s.StyledText(byLife, at.Count.X, at.Count.TitleY+under, layout.LabelPx, canvas.Sans, theme.Black, canvas.Start)
+	s.StyledText(worded.Count(of.Total)+" nuclides", at.Count.X, at.Count.TitleY, atlas.CountPx, canvas.SansBold, theme.Black, canvas.Start)
+	s.StyledText(byLife, at.Count.X, at.Count.TitleY+under, atlas.LabelPx, canvas.Sans, theme.Black, canvas.Start)
 	s.towers(at.Stand, of.Towers)
 	const first = 5 // of the key are in its first part
 	s.lives(at.Keys[0], 0, first, at.Steps[0], of.Counts)
 	s.lives(at.Keys[1], first, nuclides.BandCount, at.Steps[1], of.Counts)
-	s.passage(application.TowersNote, at.Note, at.NoteRoom, at.Lines)
-	s.press(at.Whole, Whole, 0, "Whole chart")
-	s.press(at.Pick, Pick, 0, "Go to an element")
+	s.Passage(application.TowersNote, at.Note, at.NoteRoom, at.Lines)
+	s.Press(at.Whole, Whole, 0, "Whole chart")
+	s.Press(at.Pick, Pick, 0, "Go to an element")
 	s.Spot(layout.Area(standing(at.Stand, of.Towers)), Tower, 0) // last: the buttons come first
-	return s.foot(h)
+	return s.Finish(h)
 }
 
 const byLife = "coloured by half-life"
 
 // lives draws a part of the key of half-lives with how many have each.
-func (s *sheet) lives(c layout.Column, from, to, step int, counts [nuclides.BandCount]int) {
+func (s *sheet) lives(c atlas.Column, from, to, step int, counts [nuclides.BandCount]int) {
 	for band := from; band < to; band++ {
 		s.life(c, band, counts[band])
 		c.TitleY += step
@@ -67,13 +69,13 @@ func (s *sheet) lives(c layout.Column, from, to, step int, counts [nuclides.Band
 }
 
 // life draws one line of that key.
-func (s *sheet) life(c layout.Column, band, many int) {
+func (s *sheet) life(c atlas.Column, band, many int) {
 	const apart = 16
-	count := application.Count(many)
-	x, y := s.swatch(c.X, c.TitleY, theme.Life(band), ""), c.TitleY
-	room := c.X + c.Room - x - apart - s.width(count, layout.KeyPx, canvas.SansBold)
-	s.label(application.BandWords[band].Long, image.Pt(x, y), room, layout.KeyPx, canvas.Sans, canvas.Start)
-	s.StyledText(count, c.X+c.Room, y, layout.KeyPx, canvas.SansBold, theme.Black, canvas.End)
+	count := worded.Count(many)
+	x, y := s.Swatch(c.X, c.TitleY, theme.Life(band), ""), c.TitleY
+	room := c.X + c.Room - x - apart - s.WidthOf(count, atlas.KeyPx, canvas.SansBold)
+	s.Label(application.BandWords[band].Long, image.Pt(x, y), room, atlas.KeyPx, canvas.Sans, canvas.Start)
+	s.StyledText(count, c.X+c.Room, y, atlas.KeyPx, canvas.SansBold, theme.Black, canvas.End)
 }
 
 // towers draws the towers, the furthest back first, then the symbols on them. The

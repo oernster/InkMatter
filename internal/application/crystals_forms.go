@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+
 	"inkmatter/internal/domain/crystals"
 	"inkmatter/internal/domain/facts"
 )
@@ -52,13 +54,13 @@ func (d *Desk) TheForms() FormsPage {
 	row := func(label string, value func(*crystals.Form) string) FormsRow {
 		r := FormsRow{Label: label}
 		for i := range shown {
-			r.Values = append(r.Values, cmp.Or(value(&shown[i]), notKnown))
+			r.Values = append(r.Values, cmp.Or(value(&shown[i]), atlas.NotKnown))
 		}
 		return r
 	}
 	for _, k := range standing {
 		r := row(k.label, func(f *crystals.Form) string { return ofForm(f.Figures, k.of) })
-		if k.of == facts.Density || slices.ContainsFunc(r.Values, func(v string) bool { return v != notKnown }) {
+		if k.of == facts.Density || slices.ContainsFunc(r.Values, func(v string) bool { return v != atlas.NotKnown }) {
 			page.Rows = append(page.Rows, r)
 		}
 	}
@@ -145,7 +147,7 @@ func (d *Desk) TheForm() MaterialPage {
 		}
 	}
 	if len(page.Rows) == 0 {
-		page.Rows = []Row{row("Density", notKnown)}
+		page.Rows = []atlas.Row{atlas.Plain("Density", atlas.NotKnown)}
 	}
 	for _, b := range page.Model.Balls {
 		if kind := (AtomKind{b.Element, d.elementCalled(b.Element).Name}); !slices.Contains(page.Atoms, kind) {
@@ -159,34 +161,34 @@ func (d *Desk) TheForm() MaterialPage {
 const notDrawn = "Its atoms are not drawn. "
 
 // formBuilt says how a form is built and who found it.
-func (d *Desk) formBuilt(f *crystals.Form) []Row {
-	system := row("Built as", f.System)
+func (d *Desk) formBuilt(f *crystals.Form) []atlas.Row {
+	system := atlas.Plain("Built as", f.System)
 	if !f.Drawn() {
-		return []Row{system}
+		return []atlas.Row{system}
 	}
 	system.Note = f.Note
 	if f.Cell != nil {
 		system.Value += fmt.Sprintf(", %d atoms to a cell", len(f.Cell.Atoms))
 		system.Short = system.Value
 	}
-	by := row("Edges from", f.By)
+	by := atlas.Plain("Edges from", f.By)
 	if f.Entry != "" {
 		by.Label = "By"
 	}
-	return []Row{system, by}
+	return []atlas.Row{system, by}
 }
 
 // TheFormSheet is every figure of the form chosen.
-func (d *Desk) TheFormSheet() SheetPage {
+func (d *Desk) TheFormSheet() atlas.Figures {
 	i := d.page.Crystals.Form
 	c, f, _ := d.form(i)
-	var own [headings][]Row
+	var own [headings][]atlas.Row
 	own[ofCrystal] = d.formBuilt(f)
 	if many, far := around(f, c.Of); many != "" {
-		own[ofCrystal] = append(own[ofCrystal], row("Neighbours of "+c.Of, many), Row{Label: "How far", Note: "worked out", Value: far, Short: far})
+		own[ofCrystal] = append(own[ofCrystal], atlas.Plain("Neighbours of "+c.Of, many), atlas.Row{Label: "How far", Note: "worked out", Value: far, Short: far})
 	}
 	if _, has := facts.Find(f.Figures, facts.Density); !has {
-		own[ofWeight] = []Row{row("Density", notKnown)}
+		own[ofWeight] = []atlas.Row{atlas.Plain("Density", atlas.NotKnown)}
 	}
 	var others []facts.Fact // Built is said already
 	for _, g := range f.Figures {
@@ -194,5 +196,5 @@ func (d *Desk) TheFormSheet() SheetPage {
 			others = append(others, g)
 		}
 	}
-	return SheetPage{Name: f.Name, Symbol: c.Formula, Under: everyFigure, Groups: grouped(own, others), Back: "Its atoms", At: i}
+	return atlas.Figures{Name: f.Name, Symbol: c.Formula, Under: everyFigure, Groups: grouped(own, others), Back: "Its atoms", At: i}
 }

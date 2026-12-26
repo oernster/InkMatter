@@ -9,10 +9,11 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/electromagnetism"
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/materials"
 )
 

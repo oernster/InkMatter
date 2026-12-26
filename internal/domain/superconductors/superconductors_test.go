@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 func kelvin(tenths int64) figures.Decimal { return figures.Decimal{Digits: tenths, Places: 1} }

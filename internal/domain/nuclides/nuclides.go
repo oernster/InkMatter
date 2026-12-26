@@ -7,7 +7,7 @@ import (
 	"math"
 	"slices"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // Nuclide is one sort of nucleus: so many protons and neutrons.

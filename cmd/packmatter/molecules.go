@@ -13,6 +13,7 @@ import (
 
 	"remarkablepro-common/infrastructure/pace"
 	"remarkablepro-common/infrastructure/pinned"
+	"remarkablepro-common/infrastructure/wikibox"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"inkmatter"
@@ -69,7 +70,7 @@ func (m maker) molecules(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	texts, err := sources.Pages(ctx, m.client, wikipedia.API, revisions)
+	texts, err := wikibox.Pages(ctx, m.client, wikipedia.API, revisions)
 	if err != nil {
 		return err
 	}

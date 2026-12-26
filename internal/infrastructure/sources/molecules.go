@@ -11,9 +11,11 @@ import (
 	"strconv"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/infrastructure/wikibox"
+
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 	mol "inkmatter/internal/domain/molecules"
 )
 
@@ -79,7 +81,7 @@ func (w WrittenMolecule) read(shapes []Shape, texts map[string]string, table *el
 		m.Joins = append(m.Joins, mol.Join{A: j[0], B: j[1], Order: j[2]})
 	}
 	if m.Formula == "" {
-		m.Formula = lowerDigits.Replace(s.Formula)
+		m.Formula = wikibox.LowerDigits.Replace(s.Formula)
 	}
 	if got, want := parsed(m.Formula), parsed(s.Formula); !maps.Equal(got, want) {
 		return m, nil, fmt.Errorf("%w: %s is not %s", ErrMolecule, m.Formula, s.Formula)
@@ -197,8 +199,8 @@ var unsure = regexp.MustCompile(`(\{\{val\|[\d.]+)\|\(\d+\)`)
 // names of a substance's.
 func (w WrittenMolecule) box(text string) map[string]string {
 	text = unsure.ReplaceAllString(text, "$1")
-	box := boxOf(text)
-	drug := boxNamed(text, func(name string) bool { return name == "drugbox" || name == "infobox drug" })
+	box := wikibox.Material(text)
+	drug := wikibox.Named(text, func(name string) bool { return name == "drugbox" || name == "infobox drug" })
 	for _, f := range drugFields {
 		v := drug[f.from]
 		if f.from == "melting_point" && v != "" && drug["melting_high"] != "" {

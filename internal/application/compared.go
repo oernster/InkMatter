@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/materials"
 )
@@ -29,14 +31,14 @@ type MaterialsPage struct {
 const notChecked = "not checked"
 
 var (
-	sorts = [materials.Shapes]string{materials.Undrawn: "a solid", materials.Cubic: "a solid", materials.Hexagonal: "a solid", materials.Tetragonal: "a solid", materials.Sheet: "a sheet one atom thick", materials.Molecule: "a molecule"}
-	lies  = [materials.Shapes]string{materials.Undrawn: notChecked, materials.Cubic: "cubes", materials.Sheet: "hexagons", materials.Molecule: "a ball"}
+	sorts = [solid.Shapes]string{solid.Undrawn: "a solid", solid.Cubic: "a solid", solid.Hexagonal: "a solid", solid.Tetragonal: "a solid", solid.Sheet: "a sheet one atom thick", solid.Molecule: "a molecule"}
+	lies  = [solid.Shapes]string{solid.Undrawn: notChecked, solid.Cubic: "cubes", solid.Sheet: "hexagons", solid.Molecule: "a ball"}
 )
 
 // lying is how the atoms are arranged. Quartz's cell has the edges of a
 // hexagonal one though its atoms turn by threes.
 func lying(m *materials.Material) string {
-	if s := m.Structure.Shape; s == materials.Hexagonal || s == materials.Tetragonal {
+	if s := m.Structure.Shape; s == solid.Hexagonal || s == solid.Tetragonal {
 		return m.Structure.Name + " cells"
 	}
 	return lies[m.Structure.Shape]
@@ -52,9 +54,9 @@ func (d *Desk) MaterialsCompared() MaterialsPage {
 		page.Solids[i], page.Sorts[i] = d.solid([2]int{at.Of, at.Also}[i]), sorts[m.Structure.Shape]
 		rows[0].Values[i], rows[1].Values[i], rows[2].Values[i] = d.elementsIn(m), lying(m), d.repeats(m)
 		switch m.Structure.Shape {
-		case materials.Molecule:
+		case solid.Molecule:
 			rows[2].Values[i] = "does not repeat"
-		case materials.Undrawn:
+		case solid.Undrawn:
 			rows[2].Values[i] = notChecked
 		}
 	}
@@ -100,15 +102,15 @@ func both(q facts.Kind, pair [2]*materials.Material) (out []Unlike) {
 
 // unlike says why a sheet's figure and a solid's are not compared.
 func unlike(pair [2]*materials.Material, units bool) string {
-	sheet, solid := pair[0], pair[1]
-	if solid.Structure.Shape == materials.Sheet {
-		sheet, solid = solid, sheet
+	sheet, other := pair[0], pair[1]
+	if other.Structure.Shape == solid.Sheet {
+		sheet, other = other, sheet
 	}
-	if sheet.Structure.Shape != materials.Sheet || solid.Structure.Shape == materials.Sheet {
+	if sheet.Structure.Shape != solid.Sheet || other.Structure.Shape == solid.Sheet {
 		return ""
 	}
 	if units {
-		return fmt.Sprintf("Not compared: %s's is for each cubic metre, %s's for each square metre.", within(solid), within(sheet))
+		return fmt.Sprintf("Not compared: %s's is for each cubic metre, %s's for each square metre.", within(other), within(sheet))
 	}
 	return "Not compared: a sheet's figure rests on a thickness agreed for it, a solid's does not."
 }

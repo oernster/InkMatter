@@ -6,25 +6,11 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
 )
-
-// Group is figures that belong together under a heading.
-type Group struct {
-	Title string
-	Rows  []Row
-}
-
-// SheetPage is everything the source gives of one thing (FR-200, FR-202, FR-209).
-// Back is what the button to its first page says and
-// At what that button needs: the thing's number.
-type SheetPage struct {
-	Name, Symbol, Under string
-	Groups              []Group
-	Back                string
-	At                  int
-}
 
 // The headings figures stand under, in their order on a page.
 const (
@@ -75,8 +61,8 @@ var kinds = [facts.Kinds]factWords{
 }
 
 // stated is a figure as a row.
-func stated(f facts.Fact) Row {
-	r := Row{Label: kinds[f.Of].label, Note: f.Note, Value: f.String(), Short: f.String()}
+func stated(f facts.Fact) atlas.Row {
+	r := atlas.Row{Label: kinds[f.Of].label, Note: f.Note, Value: f.String(), Short: f.String()}
 	if f.Of == facts.VapourPressure {
 		r.Value, r.Short = "at "+r.Value, "at "+r.Short
 	}
@@ -85,7 +71,7 @@ func stated(f facts.Fact) Row {
 
 // grouped puts rows under their headings; the first ones go ahead of the facts
 // under the same heading.
-func grouped(first [headings][]Row, all []facts.Fact) (out []Group) {
+func grouped(first [headings][]atlas.Row, all []facts.Fact) (out []atlas.Group) {
 	of := slices.Clone(all)
 	// A crystal's figures stay as the source has them: an edge is of the form ahead
 	// of it.
@@ -102,7 +88,7 @@ func grouped(first [headings][]Row, all []facts.Fact) (out []Group) {
 	}
 	for h, rows := range first {
 		if len(rows) > 0 {
-			out = append(out, Group{headingNames[h], rows})
+			out = append(out, atlas.Group{Title: headingNames[h], Rows: rows})
 		}
 	}
 	return out
@@ -125,23 +111,23 @@ func (d *Desk) Everything() {
 const everyFigure = "Every figure its source gives"
 
 // TheElementSheet is every figure of the element chosen (FR-200).
-func (d *Desk) TheElementSheet() SheetPage {
+func (d *Desk) TheElementSheet() atlas.Figures {
 	e := d.chosen()
-	var own [headings][]Row
-	add := func(under int, rows ...Row) { own[under] = append(own[under], rows...) }
-	add(ofAtom, d.weight(e), electrons(e), row("Group, period, block", place(e.Z)), figure(e, elements.Negativity), figure(e, elements.Affinity), figure(e, elements.Radius),
+	var own [headings][]atlas.Row
+	add := func(under int, rows ...atlas.Row) { own[under] = append(own[under], rows...) }
+	add(ofAtom, d.weight(e), electrons(e), atlas.Plain("Group, period, block", place(e.Z)), figure(e, elements.Negativity), figure(e, elements.Affinity), figure(e, elements.Radius),
 		figure(e, elements.Ionisation))
 	add(ofWeight, figure(e, elements.Density))
 	add(ofHeat, turns(e)...)
 	add(ofHeat, figure(e, elements.Conductivity))
 	add(ofChemistry, d.oxidation(e))
-	add(ofName, row("Element", fmt.Sprintf("number %d", e.Z)), row("Family", Families[elements.FamilyOf(e.Z)].Name), figure(e, elements.Year))
-	return SheetPage{Name: e.Name, Symbol: fmt.Sprintf("%s · %d", e.Symbol, e.Z), Under: everyFigure, Groups: grouped(own, e.More), Back: "Its first page", At: e.Z}
+	add(ofName, atlas.Plain("Element", fmt.Sprintf("number %d", e.Z)), atlas.Plain("Family", Families[elements.FamilyOf(e.Z)].Name), figure(e, elements.Year))
+	return atlas.Figures{Name: e.Name, Symbol: fmt.Sprintf("%s · %d", e.Symbol, e.Z), Under: everyFigure, Groups: grouped(own, e.More), Back: "Its first page", At: e.Z}
 }
 
-func (d *Desk) oxidation(e elements.Element) Row {
+func (d *Desk) oxidation(e elements.Element) atlas.Row {
 	if e.States == "" {
-		return row("Oxidation states", notKnown)
+		return atlas.Plain("Oxidation states", atlas.NotKnown)
 	}
-	return row("Oxidation states", strings.TrimSpace(e.States))
+	return atlas.Plain("Oxidation states", strings.TrimSpace(e.States))
 }

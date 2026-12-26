@@ -40,5 +40,5 @@ func crystals(add adds, p *paint.Painter, d *application.Desk) {
 	form("crystal-kyanite", kyanite)
 	form("crystal-undrawn", coesite)
 	d.FormFigures()
-	add("crystal-figures", p.Sheet(d.Head(), d.TheFormSheet(), 0, ""))
+	add("crystal-figures", p.Figures(d.Head(), d.TheFormSheet(), 0, ""))
 }

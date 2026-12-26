@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
 	commonkit "remarkablepro-common/testkit"
 
 	. "inkmatter/internal/application"
@@ -16,14 +17,14 @@ var errFull = errors.New("the disk is full")
 
 type desk struct {
 	*Desk
-	kept  *testkit.Kept
+	kept  *commonkit.Kept[atlas.State[Page]]
 	books *commonkit.Notebooks[string]
 	log   *commonkit.Log
 }
 
 // opened is the desk over what is built in, with pages kept from before.
 func opened(marks ...Page) desk {
-	d := desk{kept: &testkit.Kept{State: State{Bookmarks: marks}}, books: &commonkit.Notebooks[string]{}, log: &commonkit.Log{}}
+	d := desk{kept: &commonkit.Kept[atlas.State[Page]]{State: atlas.State[Page]{Bookmarks: marks}}, books: &commonkit.Notebooks[string]{}, log: &commonkit.Log{}}
 	d.Desk = Open(testkit.Sources(), d.kept, d.books, d.log)
 	return d
 }
@@ -90,7 +91,7 @@ func TestBookmarks(t *testing.T) {
 	d.Colour(elements.Melting)
 	d.Keep()
 	d.OpenElement(6)
-	same(t, "keeping", d.Keep(), NoteKept)
+	same(t, "keeping", d.Keep(), atlas.NoteKept)
 	d.Beside(1, 14)
 	d.Keep()
 	d.Show(Nuclides)
@@ -140,7 +141,7 @@ func TestBookmarksOfSubstancesAndMaterials(t *testing.T) {
 	d.Keep()
 	after := opened(d.kept.State.Bookmarks...)
 	all, _ := after.Bookmarks()
-	same(t, "their names", labels(all, func(l Listed) string { return l.Name }),
+	same(t, "their names", labels(all, func(l atlas.Listed) string { return l.Name }),
 		"Graphene beside C₆₀ fullerene; Graphene; The materials; Argon at one pressure; Argon at one temperature; Argon at a state; Where each can be a liquid")
 	after.Return(4)
 	same(t, "the path kept", after.ThePath().Warm, true)
@@ -152,8 +153,8 @@ func TestABookmarkThatCannotBeSaved(t *testing.T) {
 	d := opened(Page{Subject: Elements, Elements: ElementsAt{Element: 6, View: OneElement}})
 	d.kept.Err = errFull
 	d.Show(Elements)
-	same(t, "keeping", d.Keep(), NoteNotKept)
-	same(t, "removing", d.Drop(0), NoteNotKept)
+	same(t, "keeping", d.Keep(), atlas.NoteNotKept)
+	same(t, "removing", d.Drop(0), atlas.NoteNotKept)
 	if rows, _ := d.Bookmarks(); len(rows) != 1 || !d.log.Says("keeping the bookmarks: "+errFull.Error()) {
 		t.Errorf("%d are left", len(rows))
 	}
@@ -163,7 +164,7 @@ func TestABookmarkThatCannotBeSaved(t *testing.T) {
 func TestAStateThatCannotBeUsed(t *testing.T) {
 	t.Parallel()
 	log := &commonkit.Log{}
-	d := Open(testkit.Sources(), &testkit.Kept{Err: errFull}, &commonkit.Notebooks[string]{}, log)
+	d := Open(testkit.Sources(), &commonkit.Kept[atlas.State[Page]]{Err: errFull}, &commonkit.Notebooks[string]{}, log)
 	if d.Page().Subject != Front || !log.Says("the bookmarks: "+errFull.Error()) {
 		t.Error("an unreadable state is not told")
 	}
@@ -216,8 +217,8 @@ func TestFind(t *testing.T) {
 		}
 		same(t, "opening "+typed, got, want)
 	}
-	same(t, "what each is", labels(d.Find("silicon").Rows, func(l Listed) string { return l.Under }), "Si, element 14; Material, Si; Material, SiC; Superconductor, SiC:Al; Superconductor, SiC:B; Material, SiO₂; Material, Si₃N₄; Spectrum, 15 lines; Superconductor, Si:B; Superconductor, Ba₈Si₄₆; Superconductor, V₃Si")
-	same(t, "a substance", labels(d.Find("he").Rows[:1], func(l Listed) string { return l.Name }), "Helium")
+	same(t, "what each is", labels(d.Find("silicon").Rows, func(l atlas.Listed) string { return l.Under }), "Si, element 14; Material, Si; Material, SiC; Superconductor, SiC:Al; Superconductor, SiC:B; Material, SiO₂; Material, Si₃N₄; Spectrum, 15 lines; Superconductor, Si:B; Superconductor, Ba₈Si₄₆; Superconductor, V₃Si")
+	same(t, "a substance", labels(d.Find("he").Rows[:1], func(l atlas.Listed) string { return l.Name }), "Helium")
 	same(t, "a formula with figures", d.Find("h2o").Rows[0].Under, "Phases of H₂O")
 	if s := d.Find(""); len(s.Rows) != 0 || s.None != "" {
 		t.Errorf("nothing typed finds %v", s)
@@ -225,7 +226,7 @@ func TestFind(t *testing.T) {
 	if s := d.Find("zzz"); s.None != "Nothing here is called zzz." || s.Typed != "zzz" {
 		t.Errorf("zzz: %+v", s)
 	}
-	same(t, "typing", Entered("1", "4", false)+Entered("14", "", true), "141")
+	same(t, "typing", atlas.Entered("1", "4", false)+atlas.Entered("14", "", true), "141")
 }
 
 // FR-004: the page names every source and says what it is not for.
@@ -234,7 +235,7 @@ func TestAboutTheseFigures(t *testing.T) {
 	d := opened()
 	read := func() string {
 		v := d.Figures()
-		same(t, "its title", v.Title, FiguresName)
+		same(t, "its title", v.Title, atlas.FiguresName)
 		var all []string
 		for _, b := range v.Body {
 			all = append(all, b.Text)
@@ -276,12 +277,12 @@ func TestTheFrame(t *testing.T) {
 	d := opened()
 	check := func(title, kind string, credits ...string) {
 		t.Helper()
-		same(t, "the title", d.Title(), title)
-		same(t, "the head", d.Head(), Head{d.Page().Subject, title, kind, d.Credit(), d.Inner(), d.NotesLabel()})
-		same(t, "the kind", d.Kind(), kind)
+		same(t, "the title", d.Head().Title, title)
+		same(t, "the head", d.Head(), atlas.Head{Subject: int(d.Page().Subject), Title: title, Kind: kind, Credit: d.Head().Credit, Inner: d.Inner(), Notes: d.NotesLabel()})
+		same(t, "the kind", d.Head().Kind, kind)
 		for _, c := range credits {
-			if !strings.Contains(d.Credit(), c) {
-				t.Errorf("%q does not name %q", d.Credit(), c)
+			if !strings.Contains(d.Head().Credit, c) {
+				t.Errorf("%q does not name %q", d.Head().Credit, c)
 			}
 		}
 	}

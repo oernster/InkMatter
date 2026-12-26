@@ -7,6 +7,7 @@ import (
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/reader"
 
 	"inkmatter/internal/application"
@@ -22,18 +23,9 @@ const (
 // onIron is the app running on the page of iron.
 func onIron(t *testing.T) *rig {
 	r := opened(t, application.Elements)
-	r.does(paint.About, 0)
-	r.sees("element Iron")
+	r.Does(paint.About, 0)
+	r.Sees("element Iron")
 	return r
-}
-
-// whole waits until an article with both its pictures is kept.
-func (r *rig) whole(title string) {
-	r.t.Helper()
-	commonkit.Eventually(r.t, "the pictures are kept", func() bool {
-		return r.web.Has(commonkit.PictureLink(title+".jpg")) && r.web.Has(commonkit.PictureLink(title+commonkit.LastPicture))
-	})
-	commonkit.Eventually(r.t, "the tablet may sleep", func() bool { return r.holds.Held() == 0 })
 }
 
 // FR-012, NFR-NET-001: an article is asked for by a tap only, opens, turns with
@@ -41,24 +33,24 @@ func (r *rig) whole(title string) {
 func TestReading(t *testing.T) {
 	t.Parallel()
 	r := onIron(t)
-	if n := r.web.Requests(); n != 0 {
+	if n := r.Web.Requests(); n != 0 {
 		t.Errorf("%d requests before anything was asked for", n)
 	}
-	r.does(paint.Read, 0)
-	r.sees("article " + iron + " 0/")
-	r.whole(iron)
-	r.does(paint.Turn, 1)
-	r.sees("article " + iron + " 1/")
-	r.screen.Turn(t, surface.Landscape)
-	r.sees("article " + iron)
-	r.does(paint.Back, 0)
-	r.sees("element Iron")
+	r.Does(atlas.Read, 0)
+	r.Sees("article " + iron + " 0/")
+	r.Whole(iron)
+	r.Does(atlas.Turn, 1)
+	r.Sees("article " + iron + " 1/")
+	r.Screen.Turn(t, surface.Landscape)
+	r.Sees("article " + iron)
+	r.Does(atlas.Back, 0)
+	r.Sees("element Iron")
 
-	r.web.Set(func(w *commonkit.Web) { w.Err = commonkit.ErrDown })
-	asked := r.web.Requests()
-	r.does(paint.Read, 0)
-	r.sees("article " + iron)
-	if n := r.web.Requests(); n != asked {
+	r.Web.Set(func(w *commonkit.Web) { w.Err = commonkit.ErrDown })
+	asked := r.Web.Requests()
+	r.Does(atlas.Read, 0)
+	r.Sees("article " + iron)
+	if n := r.Web.Requests(); n != asked {
 		t.Errorf("%d requests for an article that is kept", n-asked)
 	}
 }
@@ -71,12 +63,12 @@ func TestAnArticleThatCannotBeHad(t *testing.T) {
 		err  error
 		says string
 	}{{commonkit.ErrDown, reader.SaysOffline}, {reading.ErrRefused, reader.SaysRefused}, {reading.ErrNoArticle, reader.SaysNone}} {
-		r.web.Set(func(w *commonkit.Web) { w.Err = c.err })
-		r.does(paint.Read, 0)
-		r.sees("element Iron", c.says)
+		r.Web.Set(func(w *commonkit.Web) { w.Err = c.err })
+		r.Does(atlas.Read, 0)
+		r.Sees("element Iron", c.says)
 	}
-	r.does(paint.Move, 1)
-	if f := r.sees("element Cobalt"); strings.Contains(f.Kind, reader.SaysNone) {
+	r.Does(atlas.Move, 1)
+	if f := r.Sees("element Cobalt"); strings.Contains(f.Kind, reader.SaysNone) {
 		t.Error("the next page still says it")
 	}
 }
@@ -86,17 +78,17 @@ func TestAnArticleThatComesLate(t *testing.T) {
 	t.Parallel()
 	r := onIron(t)
 	held := make(chan struct{})
-	r.web.Set(func(w *commonkit.Web) { w.Held = held })
-	r.does(paint.Read, 0)
-	r.sees(reader.SaysFetching)
-	r.does(paint.Move, 1)
-	r.sees("element Cobalt")
-	r.does(paint.Read, 0)
-	r.sees("Cobalt", reader.SaysFetching)
+	r.Web.Set(func(w *commonkit.Web) { w.Held = held })
+	r.Does(atlas.Read, 0)
+	r.Sees(reader.SaysFetching)
+	r.Does(atlas.Move, 1)
+	r.Sees("element Cobalt")
+	r.Does(atlas.Read, 0)
+	r.Sees("Cobalt", reader.SaysFetching)
 	close(held)
-	r.sees("article " + cobalt)
-	r.does(paint.Back, 0)
-	r.sees("element Cobalt")
+	r.Sees("article " + cobalt)
+	r.Does(atlas.Back, 0)
+	r.Sees("element Cobalt")
 }
 
 // A panic beside the run loop is said on the screen; a kept article that cannot
@@ -104,15 +96,15 @@ func TestAnArticleThatComesLate(t *testing.T) {
 func TestReadingFaults(t *testing.T) {
 	t.Parallel()
 	r := onIron(t)
-	r.web.Set(func(w *commonkit.Web) { w.Boom = true })
-	r.does(paint.Read, 0)
-	r.sees("message "+InternalFault, "web bug")
-	r.web.Set(func(w *commonkit.Web) { w.Boom = false })
-	r.does(paint.Menu, 0)
-	r.sees("menu")
-	r.screen.TapIn(layout.Portrait.Menu[layout.MenuBack])
-	r.sees("element Iron")
-	r.lib.Boom(iron)
-	r.does(paint.Read, 0)
-	r.sees("message " + InternalFault)
+	r.Web.Set(func(w *commonkit.Web) { w.Boom = true })
+	r.Does(atlas.Read, 0)
+	r.Sees("message "+InternalFault, "web bug")
+	r.Web.Set(func(w *commonkit.Web) { w.Boom = false })
+	r.Does(atlas.Menu, 0)
+	r.Sees("menu")
+	r.Screen.TapIn(layout.Portrait.Menu[atlas.MenuBack])
+	r.Sees("element Iron")
+	r.Lib.Boom(iron)
+	r.Does(atlas.Read, 0)
+	r.Sees("message " + InternalFault)
 }

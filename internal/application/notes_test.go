@@ -3,6 +3,7 @@ package application_test
 import (
 	"testing"
 
+	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/domain/surface"
 
@@ -28,7 +29,7 @@ func (d desk) writes(t *testing.T) {
 }
 
 func written(d desk) string {
-	return labels(d.Notes(), func(w Written) string { return w.Name + ", " + w.Sort + ", " + w.Pages })
+	return labels(d.Notes(), func(w atlas.Written) string { return w.Name + ", " + w.Sort + ", " + w.Pages })
 }
 
 // FR-100, FR-102: each thing has its notebook; the list has the latest first and

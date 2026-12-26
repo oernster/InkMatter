@@ -5,10 +5,11 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/elements"
-	"inkmatter/internal/domain/figures"
-	"inkmatter/internal/domain/passage"
 	"inkmatter/internal/domain/superconductors"
+	"remarkablepro-common/domain/passage"
 )
 
 // superElements are those the samples here are of.

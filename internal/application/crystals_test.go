@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "inkmatter/internal/application"
 	"inkmatter/testkit"
 )
@@ -46,8 +48,8 @@ func TestOneRecipeSeveralCrystals(t *testing.T) {
 	}
 	same(t, "carbon's", labels(all[0].Forms, func(f FormName) string { return f.Name + ", " + f.System }), "Diamond, cubic; Graphite, hexagonal; C₆₀ fullerene, a molecule; Graphene, a sheet")
 	same(t, "its article", d.Article(), "")
-	same(t, "over it", d.Title()+", "+d.Kind(), "Crystals, Measured")
-	has(t, d.Credit(), "Crystallography Open Database")
+	same(t, "over it", d.Head().Title+", "+d.Head().Kind, "Crystals, Measured")
+	has(t, d.Head().Credit, "Crystallography Open Database")
 	same(t, "its notes", d.NotesLabel(), "")
 	d.Move(1)
 	same(t, "nowhere to go", d.Page().Crystals, CrystalsAt{})
@@ -66,7 +68,7 @@ func TestFormsSideBySide(t *testing.T) {
 		"Resistivity: 10¹¹ to 10¹⁸ Ω·m | 7.837 µΩ·m | not known; Neighbours of C: 4 | 3 | 3; How far, worked out: 154 pm | 142 pm | 140 pm")
 	same(t, "the first and more", !p.Earlier && p.Later && p.More, true)
 	same(t, "the article", d.Article(), "Allotropes of carbon")
-	has(t, d.Credit(), "Tap a form for its structure's entry")
+	has(t, d.Head().Credit, "Tap a form for its structure's entry")
 	shown := func() string { return labels(d.TheForms().Forms, func(s Solid) string { return s.Name }) }
 	d.AnotherForm()
 	same(t, "the next", shown(), "Graphite; C₆₀ fullerene; Graphene")
@@ -119,13 +121,13 @@ func TestAFormNamesItsEntry(t *testing.T) {
 	} {
 		d.OpenForm(formCalled(t, name))
 		p := d.TheForm()
-		same(t, name, labels(p.Built, func(r Row) string { return strings.TrimSpace(r.Label + ": " + r.Value + " " + r.Note) }), want[0])
-		has(t, d.Credit(), want[1])
+		same(t, name, labels(p.Built, func(r atlas.Row) string { return strings.TrimSpace(r.Label + ": " + r.Value + " " + r.Note) }), want[0])
+		has(t, d.Head().Credit, want[1])
 		if !p.Drawn || len(p.Model.Balls) == 0 || len(p.Atoms) == 0 || len(p.Rows) == 0 {
 			t.Errorf("%s: drawn %v with %d atoms of %d kinds and %d figures", name, p.Drawn, len(p.Model.Balls), len(p.Atoms), len(p.Rows))
 		}
 	}
-	same(t, "a density no source gives", func() string { d.OpenForm(formCalled(t, "Gamma iron")); return rows(d.TheForm().Rows) }(), rows([]Row{{Label: "Density", Value: "not known", Short: "not known"}}))
+	same(t, "a density no source gives", func() string { d.OpenForm(formCalled(t, "Gamma iron")); return rows(d.TheForm().Rows) }(), rows([]atlas.Row{{Label: "Density", Value: "not known", Short: "not known"}}))
 }
 
 // FR-162: a form with no usable structure has its figures and the words that say so.
@@ -137,7 +139,7 @@ func TestAFormThatIsNotDrawn(t *testing.T) {
 	same(t, "drawn", p.Drawn, false)
 	has(t, p.Note, "Its atoms are not drawn.", "No free file")
 	has(t, rows(p.Rows), "2,540 kg/m³")
-	same(t, "how it is built", rows(p.Built), rows([]Row{{Label: "Built as", Value: "hexagonal"}}))
+	same(t, "how it is built", rows(p.Built), rows([]atlas.Row{{Label: "Built as", Value: "hexagonal"}}))
 }
 
 // FR-160: every form's page and its figures; the arrows go through them all.
@@ -198,7 +200,7 @@ func TestCrystalsAreKept(t *testing.T) {
 	keep(d.FormFigures)
 	same(t, "their names", strings.Join(names, "; "), "One recipe, several crystals  ; All structures  ; Silica, five ways Notes Silicon dioxide; Quartz Notes Quartz; Quartz, every figure Notes Quartz")
 
-	i := slices.IndexFunc(d.Find("vaterite").Rows, func(l Listed) bool { return l.Name == "Vaterite" })
+	i := slices.IndexFunc(d.Find("vaterite").Rows, func(l atlas.Listed) bool { return l.Name == "Vaterite" })
 	if i < 0 {
 		t.Fatal("vaterite is not found")
 	}

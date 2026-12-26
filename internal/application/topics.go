@@ -1,41 +1,18 @@
 package application
 
-import "inkmatter/internal/domain/elements"
+import "remarkablepro-common/application/atlas"
 
-// topic is a subject as the rest of the desk uses it: what stands round the page
-// of it that is showing and where the reader goes from there.
-type topic interface {
-	title() string
-	kind() string
-	credit() string
-	article() string
-	// usable mends the subject's place in p.
-	usable(p *Page)
-	// open goes to the page the subject opens on; first to the one that leads to
-	// the page showing.
-	open()
-	first()
-	move(n int)
-	// name is what a bookmark of the page showing is called.
-	name() string
-	// about is the thing the page is about; false for a page about no one thing.
-	about() (key, name, sort string, ok bool)
-	// entries are the things a search finds, each with its page.
-	entries() []Findable
-	// figures are the subject's part of About these figures.
-	figures() (heading string, words []string)
-}
-
-// Findable is a thing a search finds by its name and by others.
-type Findable struct {
-	Name, Under string
-	Also        []string
-	Page        Page
-}
-
-// topic is that of a subject; nil for one the desk answers for itself.
-func (d *Desk) topic(s Subject) topic {
+// topic is a subject as the shared desk uses it; nil for the front page.
+func (d *Desk) topic(s Subject) atlas.Topic[Page] {
 	switch s {
+	case Elements:
+		return elementsTopic{d}
+	case Nuclides:
+		return nuclidesTopic{d}
+	case Phases:
+		return phasesTopic{d}
+	case Materials:
+		return materialsTopic{d}
 	case Superconductors:
 		return superconductorsTopic{d}
 	case Spectra:
@@ -52,24 +29,10 @@ func (d *Desk) topic(s Subject) topic {
 	return nil
 }
 
-// further are the subjects with a topic.
-var further = []Subject{Superconductors, Spectra, Crystals, Electromagnetism, Extremes, Molecules}
-
-// firstEntry is what the things of the topics are counted from in a row of a
-// search, past every nuclide.
-const firstEntry = firstNuclide + 100*elements.Count
-
-// entered are the things of every topic.
-func (d *Desk) entered() (all []Findable) {
-	for _, s := range further {
-		all = append(all, d.topic(s).entries()...)
-	}
-	return all
-}
-
-// on is a desk of the same data showing p.
+// on is a desk of the same data showing p. It has nothing of the shared desk,
+// which shows the page of the first.
 func (d *Desk) on(p Page) *Desk {
 	at := *d
-	at.page = p
+	at.Desk, at.page = nil, p
 	return &at
 }

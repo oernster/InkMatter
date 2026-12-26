@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/story"
 
 	. "inkmatter/internal/application"
@@ -42,8 +43,8 @@ func TestTheMolecules(t *testing.T) {
 	names := labels(first, func(m MoleculeDrawn) string { return m.Name })
 	has(t, names, "Water", "Glucose", "Caffeine")
 	same(t, "the key", labels(key, func(a AtomKind) string { return a.Symbol + " " + a.Name }), "H hydrogen; C carbon; N nitrogen; O oxygen; S sulfur")
-	same(t, "over it", d.Title()+", "+d.Kind(), "Molecules, Worked out")
-	has(t, d.Credit(), "PubChem", "worked out by its force field")
+	same(t, "over it", d.Head().Title+", "+d.Head().Kind, "Molecules, Worked out")
+	has(t, d.Head().Credit, "PubChem", "worked out by its force field")
 	same(t, "one with other elements", func() string {
 		_, key := d.MoleculesLeaf([]int{moleculeCalled(t, "Tetrafluoroethylene")})
 		return labels(key, func(a AtomKind) string { return a.Name })
@@ -57,7 +58,7 @@ func TestTheMolecules(t *testing.T) {
 	p = d.TheMolecules()
 	same(t, "a family", p.Title, "Vitamins")
 	d.OpenMolecule(p.Of[2])
-	same(t, "its place in its family", d.TheMolecule().Place, "3 of "+Count(len(p.Of)))
+	same(t, "its place in its family", d.TheMolecule().Place, "3 of "+atlas.Count(len(p.Of)))
 	d.Move(-1)
 	d.Move(-1)
 	d.Move(-1)
@@ -71,9 +72,9 @@ func TestTheMolecules(t *testing.T) {
 	same(t, "opened again", d.TheMolecules().Title, "Molecules to know")
 }
 
-func grouped(all []Group) string {
-	return labels(all, func(g Group) string {
-		return g.Title + ": " + strings.ReplaceAll(labels(g.Rows, func(r Row) string { return strings.TrimSpace(r.Label+" "+r.Note) + " " + r.Value }), ";", ",")
+func grouped(all []atlas.Group) string {
+	return labels(all, func(g atlas.Group) string {
+		return g.Title + ": " + strings.ReplaceAll(labels(g.Rows, func(r atlas.Row) string { return strings.TrimSpace(r.Label+" "+r.Note) + " " + r.Value }), ";", ",")
 	})
 }
 
@@ -91,7 +92,7 @@ func TestOneMolecule(t *testing.T) {
 		"Figures: Density 1,230 kg/m³, Melts at anhydrous 235 to 238 °C, Boils at not known")
 	has(t, p.Caption, "worked out")
 	has(t, p.Note, "no letter are carbon")
-	has(t, d.Credit(), "Shape: PubChem", "worked out", "Wikipedia")
+	has(t, d.Head().Credit, "Shape: PubChem", "worked out", "Wikipedia")
 	same(t, "nothing lacks", p.Why, "")
 	same(t, "the article", d.Article(), "Caffeine")
 	before := p.Model.Balls[0]
@@ -139,7 +140,7 @@ func TestAMoleculeWithNoShape(t *testing.T) {
 		p := d.TheMolecule()
 		same(t, name, p.Shaped || len(p.Model.Balls) > 0 || len(p.Skeleton.Corners) == 0, false)
 		has(t, p.Why, why, "shape")
-		has(t, d.Credit(), "Drawing: PubChem")
+		has(t, d.Head().Credit, "Drawing: PubChem")
 		same(t, "its lengths", strings.Contains(grouped(p.Groups), "Lengths"), false)
 		d.MoleculeFigures()
 		same(t, "its shape's number", strings.Contains(grouped(d.TheMoleculeSheet().Groups), "shape's number"), false)
@@ -156,7 +157,7 @@ func TestMoleculesAreKept(t *testing.T) {
 		open()
 		d.Keep()
 		kept, _ := d.Bookmarks()
-		names = append(names, kept[0].Name+" "+d.NotesLabel()+" "+d.Article()+" "+d.Kind())
+		names = append(names, kept[0].Name+" "+d.NotesLabel()+" "+d.Article()+" "+d.Head().Kind)
 	}
 	d.Show(Molecules)
 	keep(func() {})

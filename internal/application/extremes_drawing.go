@@ -3,8 +3,9 @@ package application
 import (
 	"cmp"
 
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/extremes"
-	"inkmatter/internal/domain/figures"
 )
 
 // ExtremeField is a phase on a drawing: its edge in parts across and up. On is the phase its name stands

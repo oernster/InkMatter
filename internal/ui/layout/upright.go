@@ -3,11 +3,13 @@ package layout
 import (
 	"image"
 	"math"
+
+	"remarkablepro-common/ui/atlas"
 )
 
 // Beside is where the words and the buttons of one tower's page go.
 type Beside struct {
-	Name                           Column
+	Name                           atlas.Column
 	Earlier, Later, Chart, Element image.Rectangle
 }
 
@@ -64,14 +66,14 @@ func (g Geometry) Tower(n int) OneTower {
 			pieces++
 		}
 	}
-	out := OneTower{Px: LongPx, ByIt: pieces <= len(u.Most), Words: u.Around}
+	out := OneTower{Px: atlas.LongPx, ByIt: pieces <= len(u.Most), Words: u.Around}
 	in := u.Wide
 	if out.ByIt {
 		in, out.Words = u.Narrow, u.By
 	}
 	each, side := (n+pieces-1)/pieces, u.Part
 	if pieces == 1 {
-		out.Px, side = FigurePx, min(u.Side, float64(in.Dy()-n*fullSlab)/slope)
+		out.Px, side = atlas.FigurePx, min(u.Side, float64(in.Dy()-n*fullSlab)/slope)
 	}
 	column := float64(in.Dx()) / float64(pieces)
 	slab := min(mostSlab, (float64(in.Dy())-side*slope)/float64(each))

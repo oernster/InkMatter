@@ -4,9 +4,10 @@ import (
 	"image/color"
 	"testing"
 
+	"remarkablepro-common/ui/atlas"
+
 	"inkmatter/internal/application"
 	"inkmatter/internal/domain/molecules"
-	"inkmatter/internal/ui/paint"
 	"inkmatter/internal/ui/theme"
 )
 
@@ -20,7 +21,7 @@ func TestTheMoleculesFit(t *testing.T) {
 		for i := part; i < many; i += parts {
 			r.OpenMolecule(i)
 			page := r.TheMolecule()
-			r.letters(page.Name, page.Name+page.Formula+page.Caption+page.Why+page.Note+r.Credit())
+			r.Letters(page.Name, page.Name+page.Formula+page.Caption+page.Why+page.Note+r.Head().Credit)
 			colours := map[color.RGBA]string{}
 			for _, a := range page.Key {
 				c, ok := theme.Atom(a.Symbol)
@@ -29,9 +30,9 @@ func TestTheMoleculesFit(t *testing.T) {
 				}
 				colours[c] = a.Symbol
 			}
-			r.fits(page.Name, r.p.Molecule(r.Head(), page, says[i%len(says)]))
+			r.Fits(page.Name, r.p.Molecule(r.Head(), page, says[i%len(says)]))
 			r.TurnMolecule()
-			r.fits(page.Name+" from its side", r.p.Molecule(r.Head(), r.TheMolecule(), says[(i+1)%len(says)]))
+			r.Fits(page.Name+" from its side", r.p.Molecule(r.Head(), r.TheMolecule(), says[(i+1)%len(says)]))
 			r.MoleculeFigures()
 			r.sheet(r.TheMoleculeSheet())
 		}
@@ -43,12 +44,12 @@ func TestTheMoleculeListsFit(t *testing.T) {
 	over(t, func(r rig) {
 		r.Show(application.Molecules)
 		title, all := r.TheMoleculeFamilies()
-		r.fits(title, r.p.MoleculesBy(r.Head(), title, all))
+		r.Fits(title, r.p.MoleculesBy(r.Head(), title, all))
 		for f := range molecules.Families {
 			r.OpenMolecules(f)
 			page := r.TheMolecules()
-			r.letters(page.Title, page.Title)
-			r.pages(page.Title, func(n int) paint.Drawn { return r.p.Molecules(r.Head(), page, r.MoleculesLeaf, n) })
+			r.Letters(page.Title, page.Title)
+			r.EachPage(page.Title, func(n int) atlas.Drawn { return r.p.Molecules(r.Head(), page, r.MoleculesLeaf, n) })
 		}
 	})
 }

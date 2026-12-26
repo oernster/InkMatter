@@ -24,7 +24,7 @@ func superconductors(add adds, p *paint.Painter, d *application.Desk) {
 			d.OpenSuperconductor(i)
 			add("niobium-tin", p.Superconductor(d.Head(), d.TheSuperconductor(), ""))
 			d.EveryReport()
-			add("niobium-tin-reports", p.Sheet(d.Head(), d.TheReports(), 0, ""))
+			add("niobium-tin-reports", p.Figures(d.Head(), d.TheReports(), 0, ""))
 		case "lanthanum-decahydride":
 			d.OpenSuperconductor(i)
 			add("lanthanum-decahydride", p.Superconductor(d.Head(), d.TheSuperconductor(), ""))

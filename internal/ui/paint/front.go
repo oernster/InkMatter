@@ -4,6 +4,7 @@ import (
 	"image"
 	"math"
 
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 
 	"inkmatter/internal/application"
@@ -14,13 +15,13 @@ import (
 
 // Front draws the front page: a tile for each subject with a drawing of its own
 // (FR-001).
-func (p *Painter) Front(of application.FrontPage) Drawn {
+func (p *Painter) Front(of application.FrontPage) atlas.Drawn {
 	const edge, dot, phasesTall, aside = 4, 9, 1 / 1.55, 30
 	s, at := p.sheet(), p.g.Front
 	mid := s.g.Width / 2
-	s.picture(p.mark, at.Mark)
-	s.StyledText(p.about.Title, mid, at.NameY, layout.AppPx, canvas.SerifBold, theme.Black, canvas.Middle)
-	s.StyledText(application.Subtitle, mid, at.TagY, layout.LabelPx, canvas.SerifItalic, theme.Black, canvas.Middle)
+	s.Middled(p.mark, at.Mark)
+	s.StyledText(p.Name(), mid, at.NameY, atlas.AppPx, canvas.SerifBold, theme.Black, canvas.Middle)
+	s.StyledText(application.Subtitle, mid, at.TagY, atlas.LabelPx, canvas.SerifItalic, theme.Black, canvas.Middle)
 	for i, subject := range application.Subjects {
 		t := at.Tiles[i]
 		s.Panel(t.Box, 0, edge, theme.White, theme.Black)
@@ -49,10 +50,10 @@ func (p *Painter) Front(of application.FrontPage) Drawn {
 		case application.Molecules:
 			s.moleculesTile(t.Art, of.Molecules)
 		}
-		s.shrunk(subject.String(), image.Pt(t.Box.Min.X+t.Box.Dx()/2, t.NameY), t.Box.Dx()-aside, canvas.SansBold, canvas.Middle, layout.TilePx, layout.LabelPx)
-		s.Spot(t.Box, Open, i)
+		s.Shrunk(subject.String(), image.Pt(t.Box.Min.X+t.Box.Dx()/2, t.NameY), t.Box.Dx()-aside, canvas.SansBold, canvas.Middle, atlas.TilePx, atlas.LabelPx)
+		s.Spot(t.Box, atlas.Open, i)
 	}
-	return s.along(bookmarks, find)
+	return s.Along(atlas.Bookmarks, atlas.Find)
 }
 
 // shaped is as much of the middle of r as has a height of tall for each unit of
@@ -68,7 +69,7 @@ func shaped(r image.Rectangle, tall float64) image.Rectangle {
 func (s *sheet) families(r image.Rectangle) {
 	cells := layout.CellsIn(r)
 	for z := 1; z <= elements.Count; z++ {
-		s.box(cells.Cell(elements.Place(z)), theme.Set(elements.Families, int(elements.FamilyOf(z))))
+		s.Box(cells.Cell(elements.Place(z)), theme.Set(elements.Families, int(elements.FamilyOf(z))))
 	}
 }
 

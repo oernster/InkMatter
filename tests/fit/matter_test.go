@@ -5,11 +5,11 @@ import (
 	"image/color"
 	"testing"
 
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/scrawl"
 
 	"inkmatter/internal/application"
 	"inkmatter/internal/domain/fluids"
-	"inkmatter/internal/ui/paint"
 	"inkmatter/internal/ui/theme"
 	"inkmatter/testkit"
 )
@@ -33,9 +33,9 @@ func TestTheSubstancesFit(t *testing.T) {
 				continue
 			}
 			for page := range 4 {
-				r.fits(fmt.Sprint("substances ", by, page), r.p.Substances(r.Head(), r.TheSubstances(), page))
+				r.Fits(fmt.Sprint("substances ", by, page), r.p.Substances(r.Head(), r.TheSubstances(), page))
 				r.List(true)
-				r.fits(fmt.Sprint("diagrams ", by, page), r.p.Diagrams(r.Head(), r.Diagrams(), by > 0, page))
+				r.Fits(fmt.Sprint("diagrams ", by, page), r.p.Diagrams(r.Head(), r.Diagrams(), by > 0, page))
 				r.List(false)
 			}
 			r.Sort()
@@ -51,13 +51,13 @@ func TestTheSubstancesFit(t *testing.T) {
 				r.OpenSubstance(i)
 				r.Point((float64(at%steps)+0.5)/steps, (float64(at/steps)+0.5)/steps)
 				page := r.TheSubstance()
-				r.fits(fmt.Sprint(page.Name, " at place ", at), r.p.Substance(r.Head(), page, says[at%len(says)]))
+				r.Fits(fmt.Sprint(page.Name, " at place ", at), r.p.Substance(r.Head(), page, says[at%len(says)]))
 				if at%few != i%few { // each place is on some substance's sheet
 					continue
 				}
 				r.Everything()
 				for n := range 2 {
-					r.fits(fmt.Sprint(page.Name, ", every figure at place ", at, " page ", n), r.p.Sheet(r.Head(), r.TheSubstanceSheet(), n, says[at%len(says)]))
+					r.Fits(fmt.Sprint(page.Name, ", every figure at place ", at, " page ", n), r.p.Figures(r.Head(), r.TheSubstanceSheet(), n, says[at%len(says)]))
 				}
 			}
 		}
@@ -72,14 +72,14 @@ func TestTheSettingsFit(t *testing.T) {
 			r.OpenSubstance(i)
 			for q := range application.Quantities {
 				e := r.Setting(q)
-				r.fits("a quantity", r.p.Setting(r.Head(), r.SettingOf(e)))
+				r.Fits("a quantity", r.p.Setting(r.Head(), r.SettingOf(e)))
 				for _, celsius := range []bool{false, q == application.Temperature} {
 					e = r.Setting(q).Shown(celsius)
 					for range 20 {
 						e = e.Type("8", false)
 					}
 					page := r.SettingOf(e)
-					r.fits(page.Title, r.p.Setting(r.Head(), page))
+					r.Fits(page.Title, r.p.Setting(r.Head(), page))
 				}
 			}
 		}
@@ -102,7 +102,7 @@ func TestThePathsFit(t *testing.T) {
 					for _, warm := range []bool{false, true} {
 						r.Path(warm)
 						page := r.ThePath()
-						r.fits(fmt.Sprint(page.Name, " along a path, warm ", warm, ", figure ", f, " from ", at), r.p.Path(r.Head(), page, says[int(f)%len(says)]))
+						r.Fits(fmt.Sprint(page.Name, " along a path, warm ", warm, ", figure ", f, " from ", at), r.p.Path(r.Head(), page, says[int(f)%len(says)]))
 					}
 				}
 			}
@@ -123,7 +123,7 @@ func TestTheMaterialsFit(t *testing.T) {
 		for i := part; i < many; i += parts {
 			r.OpenMaterial(i)
 			page := r.TheMaterial()
-			r.letters(page.Name, page.Words)
+			r.Letters(page.Name, page.Words)
 			colours := map[color.RGBA]string{}
 			for _, a := range page.Atoms {
 				c, ok := theme.Atom(a.Symbol)
@@ -132,17 +132,17 @@ func TestTheMaterialsFit(t *testing.T) {
 				}
 				colours[c] = a.Symbol
 			}
-			r.fits(page.Name, r.p.Material(r.Head(), page, says[i%len(says)]))
+			r.Fits(page.Name, r.p.Material(r.Head(), page, says[i%len(says)]))
 			r.sheet(r.TheMaterialSheet())
 			for n := range besides {
 				r.BesideMaterial(0, i)
 				r.BesideMaterial(1, (i+1+n*(many/besides+1))%many)
 				two := r.MaterialsCompared()
-				r.fits(fmt.Sprint(two.Solids[0].Name, " beside ", two.Solids[1].Name), r.p.Solids(r.Head(), two))
+				r.Fits(fmt.Sprint(two.Solids[0].Name, " beside ", two.Solids[1].Name), r.p.Solids(r.Head(), two))
 			}
 			r.OpenMaterial(i)
-			r.fits("asking beside "+page.Name, r.p.Families(r.Head(), r.FamiliesAsking(1)))
-			r.fits("a family beside "+page.Name, r.p.Family(r.Head(), r.FamilyAsking(0, 1), 0))
+			r.Fits("asking beside "+page.Name, r.p.Families(r.Head(), r.FamiliesAsking(1)))
+			r.Fits("a family beside "+page.Name, r.p.Family(r.Head(), r.FamilyAsking(0, 1), 0))
 		}
 	})
 }
@@ -153,17 +153,17 @@ func TestTheFamiliesFit(t *testing.T) {
 	over(t, func(r rig) {
 		r.Show(application.Materials)
 		families := r.TheFamilies()
-		r.fits("families", r.p.Families(r.Head(), families))
+		r.Fits("families", r.p.Families(r.Head(), families))
 		ranked := func() {
 			for _, c := range r.TheRanking().By {
 				r.RankBy(c.By)
 				of := r.TheRanking()
-				r.pages(of.Title, func(page int) paint.Drawn { return r.p.Ranked(r.Head(), of, page) })
+				r.EachPage(of.Title, func(page int) atlas.Drawn { return r.p.Ranked(r.Head(), of, page) })
 			}
 		}
 		for f, tile := range families.Tiles {
 			r.OpenFamily(f)
-			r.pages(tile.Name, func(page int) paint.Drawn { return r.p.Family(r.Head(), r.TheFamily(), page) })
+			r.EachPage(tile.Name, func(page int) atlas.Drawn { return r.p.Family(r.Head(), r.TheFamily(), page) })
 			r.Rank(false)
 			ranked()
 		}
@@ -191,12 +191,12 @@ func TestTheNotesFit(t *testing.T) {
 		}
 		for _, z := range []int{104, 111, 118} {
 			jot(func() { r.OpenElement(z) })
-			r.fits(r.TheElement().Name+" with notes", r.p.Element(r.Head(), r.TheElement(), ""))
+			r.Fits(r.TheElement().Name+" with notes", r.p.Element(r.Head(), r.TheElement(), ""))
 			jot(func() { r.NuclidesOf(z); r.OpenNuclide() })
 		}
 		all := r.Notes()
 		for page := range 10 {
-			r.fits(fmt.Sprint("notes, page ", page), r.p.Notes(all, page))
+			r.Fits(fmt.Sprint("notes, page ", page), r.p.Notes(all, page))
 		}
 	})
 }
@@ -205,15 +205,15 @@ func TestTheNotesFit(t *testing.T) {
 func TestTheFontHasTheNewLetters(t *testing.T) {
 	over(t, func(r rig) {
 		for _, m := range testkit.Sources().Materials {
-			r.letters(m.Name, m.Name+m.Formula+m.Words.Text())
+			r.Letters(m.Name, m.Name+m.Formula+m.Words.Text())
 			for _, f := range m.Figures {
-				r.letters(m.Name, f.Value+f.Unit+f.Note)
+				r.Letters(m.Name, f.Value+f.Unit+f.Note)
 			}
 		}
 		for i := range r.Fluids {
 			r.OpenSubstance(i)
 			page := r.TheSubstance()
-			r.letters(page.Name, page.Name+page.Formula)
+			r.Letters(page.Name, page.Name+page.Formula)
 		}
 	})
 }

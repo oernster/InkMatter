@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 	shared "remarkablepro-common/ui/theme"
@@ -19,29 +21,26 @@ import (
 )
 
 // Nucleus draws every figure of a nuclide (FR-205).
-func (p *Painter) Nucleus(h application.Head, of application.NucleusPage) Drawn {
+func (p *Painter) Nucleus(h worded.Head, of application.NucleusPage) atlas.Drawn {
 	s, at := p.head(h), p.g.Nucleus
-	s.shrunk(of.Name, image.Pt(at.Name.X, at.Name.TitleY), at.Name.Room, canvas.SansBold, canvas.Start, layout.TitlePx, layout.LongPx)
+	s.Shrunk(of.Name, image.Pt(at.Name.X, at.Name.TitleY), at.Name.Room, canvas.SansBold, canvas.Start, atlas.TitlePx, atlas.LongPx)
 	s.firmness(at, of)
 	s.squeezed(of.Groups, at.Rows, at.Foot)
-	to := s.stepping("Next to it", Move, of.Earlier, of.Later, -1, 1)
-	s.press(to[0], OpenNuclide, 0, "Its curve")
-	s.press(to[1], Becomes, 0, "What it becomes", "Its decays")
-	return s.foot(h)
+	to := s.Stepping("Next to it", atlas.Move, of.Earlier, of.Later, -1, 1)
+	s.Press(to[0], OpenNuclide, 0, "Its curve")
+	s.Press(to[1], Becomes, 0, "What it becomes", "Its decays")
+	return s.Finish(h)
 }
 
 // squeezed draws groups of figures in one column, nearer together where there are
 // many.
-func (s *sheet) squeezed(groups []application.Group, c layout.Column, foot int) {
+func (s *sheet) squeezed(groups []worded.Group, c atlas.Column, foot int) {
 	const nearest = 41
-	columns, step := []layout.Column{c}, sheetStep
-	for step > nearest {
-		if _, pages := s.laid(groups, columns, foot, step); pages == 1 {
-			break
-		}
+	columns, step := []atlas.Column{c}, atlas.FiguresStep
+	for step > nearest && s.PagesOf(groups, columns, foot, step) > 1 {
 		step--
 	}
-	if s.grouped(groups, columns, foot, step, 0) > 1 {
+	if s.Grouped(groups, columns, foot, step, 0) > 1 {
 		s.Cut = append(s.Cut, "the figures at the foot")
 	}
 }
@@ -61,16 +60,16 @@ func (s *sheet) firmness(at layout.Nucleus, of application.NucleusPage) {
 	)
 	r := at.Plot
 	place := func(a, e float64) point { return placed(r, a/mostA, e/mostMeV) }
-	s.StyledText(application.CurveOfFirmness, at.Title.X, at.Title.Y, layout.KeyPx, canvas.SansBold, theme.Black, canvas.Start)
+	s.StyledText(application.CurveOfFirmness, at.Title.X, at.Title.Y, atlas.KeyPx, canvas.SansBold, theme.Black, canvas.Start)
 	for e := 0; float64(e) < mostMeV; e += eachMeV {
 		y := int(place(0, float64(e))[1])
 		s.Fill(image.Rect(r.Min.X, y, r.Max.X, y+2), theme.Line)
-		s.StyledText(strconv.Itoa(e), r.Min.X-beside, y+half, layout.AppNamePx, canvas.Sans, theme.Black, canvas.End)
+		s.StyledText(strconv.Itoa(e), r.Min.X-beside, y+half, atlas.AppNamePx, canvas.Sans, theme.Black, canvas.End)
 	}
 	for a := 0; a < mostA; a += eachA {
-		s.StyledText(strconv.Itoa(a), int(place(float64(a), 0)[0]), r.Max.Y+under, layout.AppNamePx, canvas.Sans, theme.Black, canvas.Middle)
+		s.StyledText(strconv.Itoa(a), int(place(float64(a), 0)[0]), r.Max.Y+under, atlas.AppNamePx, canvas.Sans, theme.Black, canvas.Middle)
 	}
-	s.StyledText(application.AlongFirmness, r.Max.X, r.Max.Y+alongUp, layout.AxisPx, canvas.Sans, theme.Black, canvas.End)
+	s.StyledText(application.AlongFirmness, r.Max.X, r.Max.Y+alongUp, atlas.AxisPx, canvas.Sans, theme.Black, canvas.End)
 	line := make(stroke, 0, len(of.Line))
 	for _, one := range of.Line {
 		line = append(line, place(one[0], one[1]))
@@ -89,7 +88,7 @@ func (s *sheet) firmness(at layout.Nucleus, of application.NucleusPage) {
 			y = int(p[1]) - wordsUp
 		}
 		x := s.clamped(h.Name, int(p[0]), namePx, canvas.SansBold, r)
-		s.haloed(h.Name, image.Pt(x, y), namePx, canvas.SansBold, canvas.Start)
+		s.Haloed(h.Name, image.Pt(x, y), namePx, canvas.SansBold, canvas.Start)
 	}
 	ironNamed := true
 	if of.Of != nil {
@@ -104,19 +103,19 @@ func (s *sheet) firmness(at layout.Nucleus, of application.NucleusPage) {
 
 // Chain draws what a nuclide becomes (FR-206, FR-207): boxes by their protons and
 // mass where there is room for them, else a list.
-func (p *Painter) Chain(h application.Head, of application.ChainPage) Drawn {
+func (p *Painter) Chain(h worded.Head, of application.ChainPage) atlas.Drawn {
 	s, at := p.head(h), p.g.Chain
-	s.shrunk(of.Title, image.Pt(at.Name.X, at.Name.TitleY), at.Name.Room, canvas.SansBold, canvas.Start, layout.TitlePx, layout.LongPx)
+	s.Shrunk(of.Title, image.Pt(at.Name.X, at.Name.TitleY), at.Name.Room, canvas.SansBold, canvas.Start, atlas.TitlePx, atlas.LongPx)
 	if boxes, key, ok := gridded(at, of.Steps); ok {
 		s.boxes(boxes, of.Steps)
 		s.sorts(key, of)
 	} else {
 		s.listing(at, of)
 	}
-	to := s.stepping(fmt.Sprintf("%d in all", len(of.Steps)), Move, false, false, 0, 0)
-	s.press(to[0], OpenNuclide, 0, "Its curve")
-	s.press(to[1], Everything, 0, "Its figures")
-	return s.foot(h)
+	to := s.Stepping(fmt.Sprintf("%d in all", len(of.Steps)), atlas.Move, false, false, 0, 0)
+	s.Press(to[0], OpenNuclide, 0, "Its curve")
+	s.Press(to[1], Everything, 0, "Its figures")
+	return s.Finish(h)
 }
 
 // gridded is where each step's box stands with the place for the key; false where
@@ -177,13 +176,13 @@ func (s *sheet) boxes(boxes []image.Rectangle, steps []application.ChainStep) {
 		one, at := steps[i], middle(r)
 		col := theme.Sort(one.Sort)
 		ink := shared.On(col)
-		s.box(r, col)
+		s.Box(r, col)
 		put := func(words string, y, px int, st canvas.Style) {
-			s.line(words, image.Pt(at.X, at.Y+y), s.fitting(words, r.Dx()-inside-inside, st, px, layout.LeastPx-inside), st, ink, canvas.Middle)
+			s.Say(words, image.Pt(at.X, at.Y+y), s.Fitting(words, r.Dx()-inside-inside, st, px, atlas.LeastPx-inside), st, ink, canvas.Middle)
 		}
-		put(one.Short, -nameUp, layout.AxisPx, canvas.SansBold)
-		put(one.Lines[0], figure, layout.LeastPx, canvas.Sans)
-		put(one.Lines[1], unit, layout.LeastPx, canvas.Sans)
+		put(one.Short, -nameUp, atlas.AxisPx, canvas.SansBold)
+		put(one.Lines[0], figure, atlas.LeastPx, canvas.Sans)
+		put(one.Lines[1], unit, atlas.LeastPx, canvas.Sans)
 	}
 }
 
@@ -192,11 +191,11 @@ func (s *sheet) sorts(r image.Rectangle, of application.ChainPage) {
 	const step, wide, tall, words, down, toNote, lines = 62, 60, 46, 78, 36, 56, 6
 	y := r.Min.Y
 	for _, one := range of.Sorts {
-		s.box(image.Rect(r.Min.X, y, r.Min.X+wide, y+tall), theme.Sort(one))
-		s.label(application.SortWords[one].Means, image.Pt(r.Min.X+words, y+down), r.Dx()-words, layout.AppNamePx, canvas.Sans, canvas.Start)
+		s.Box(image.Rect(r.Min.X, y, r.Min.X+wide, y+tall), theme.Sort(one))
+		s.Label(application.SortWords[one].Means, image.Pt(r.Min.X+words, y+down), r.Dx()-words, atlas.AppNamePx, canvas.Sans, canvas.Start)
 		y += step
 	}
-	if low := s.note(of.Note, image.Pt(r.Min.X, y+toNote), r.Dx(), lines, layout.AppNamePx); low-layout.AppNamePx > r.Max.Y {
+	if low := s.Note(of.Note, image.Pt(r.Min.X, y+toNote), r.Dx(), lines, atlas.AppNamePx); low-atlas.AppNamePx > r.Max.Y {
 		s.Cut = append(s.Cut, of.Note)
 	}
 }
@@ -211,8 +210,8 @@ func (s *sheet) listing(at layout.Chain, of application.ChainPage) {
 	)
 	each := (len(of.Steps) + len(at.Lists) - 1) / len(at.Lists)
 	step := min(most, (at.ListFoot-at.Lists[0].TitleY)/max(1, each))
-	namePx := min(layout.CountPx, step/2)
-	textPx := min(layout.LongPx, step/2+1)
+	namePx := min(atlas.CountPx, step/2)
+	textPx := min(atlas.LongPx, step/2+1)
 	for i, one := range of.Steps {
 		c, line := at.Lists[i/each], i%each
 		w, lasts := boxW, one.Life
@@ -227,17 +226,17 @@ func (s *sheet) listing(at layout.Chain, of application.ChainPage) {
 			s.Line(x, float64(r.Max.Y), x, float64(y+step), thick, theme.Black)
 		}
 		col := theme.Sort(one.Sort)
-		s.box(r, col)
-		s.StyledText(one.Short, middle(r).X, y+r.Dy()/2+screens.LabelDrop(namePx), s.fitting(one.Short, w-inside-inside, canvas.SansBold, namePx, layout.LeastPx), canvas.SansBold, shared.On(col), canvas.Middle)
+		s.Box(r, col)
+		s.StyledText(one.Short, middle(r).X, y+r.Dy()/2+screens.LabelDrop(namePx), s.Fitting(one.Short, w-inside-inside, canvas.SansBold, namePx, atlas.LeastPx), canvas.SansBold, shared.On(col), canvas.Middle)
 		x, end := r.Max.X+apart, c.X+c.Room
 		does := int(float64(c.Room) * doesPart)
-		px := s.fitting(one.Does, does, canvas.Sans, min(textPx, layout.SmallPx), layout.LeastPx-inside/2)
-		s.label(one.Does, image.Pt(end, base), does, px, canvas.Sans, canvas.End)
+		px := s.Fitting(one.Does, does, canvas.Sans, min(textPx, atlas.SmallPx), atlas.LeastPx-inside/2)
+		s.Label(one.Does, image.Pt(end, base), does, px, canvas.Sans, canvas.End)
 		end -= does + apart
-		life := s.fitting(lasts, (end-x)*3/5, canvas.SansBold, textPx, layout.LeastPx)
-		start := end - s.width(lasts, life, canvas.SansBold)
-		s.line(lasts, image.Pt(end, base), life, canvas.SansBold, theme.Black, canvas.End)
-		s.shrunk(one.Name, image.Pt(x, base), start-inside-x, canvas.Sans, canvas.Start, textPx, layout.LeastPx-inside/2)
+		life := s.Fitting(lasts, (end-x)*3/5, canvas.SansBold, textPx, atlas.LeastPx)
+		start := end - s.WidthOf(lasts, life, canvas.SansBold)
+		s.Say(lasts, image.Pt(end, base), life, canvas.SansBold, theme.Black, canvas.End)
+		s.Shrunk(one.Name, image.Pt(x, base), start-inside-x, canvas.Sans, canvas.Start, textPx, atlas.LeastPx-inside/2)
 	}
-	s.note(of.Note, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, at.NoteLines, layout.AxisPx)
+	s.Note(of.Note, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, at.NoteLines, atlas.AxisPx)
 }

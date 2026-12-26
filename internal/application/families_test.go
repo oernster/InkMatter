@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "inkmatter/internal/application"
 	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/materials"
@@ -29,7 +31,7 @@ func TestTheFamilies(t *testing.T) {
 	}
 	same(t, "all of them", many, len(testkit.Sources().Materials))
 	same(t, "enough", many >= leastMaterials, true)
-	has(t, page.Title, Count(many)+" materials in 8 families")
+	has(t, page.Title, atlas.Count(many)+" materials in 8 families")
 	same(t, "the families", labels(page.Tiles, func(f FamilyTile) string { return f.Name }),
 		"Metals; Semiconductors; Oxides; Salts; Carbides, nitrides, borides; Minerals; Carbon; Plastics and fibres")
 	same(t, "nothing asked", page.Asks, "")
@@ -72,7 +74,7 @@ func TestEveryFigureOfAMaterial(t *testing.T) {
 	d.Everything()
 	page := d.TheMaterialSheet()
 	same(t, "the page", page.Name+", "+page.Symbol+", "+page.Under+", "+page.Back, "Zinc oxide, ZnO, Every figure its source gives, Its atoms")
-	same(t, "the headings", labels(page.Groups, func(g Group) string { return g.Title }), "Crystal; Weight; Heat; Electricity and magnetism; Light; Chemistry; Name and history")
+	same(t, "the headings", labels(page.Groups, func(g atlas.Group) string { return g.Title }), "Crystal; Weight; Heat; Electricity and magnetism; Light; Chemistry; Name and history")
 	has(t, sheet(page.Groups), "Band gap: 3.2 eV direct", "Edge: 324.95 pm a", "Edge: 520.69 pm c", "Density: 5,600 kg/m³", "Electrons' mobility: 180 cm²/(V·s)")
 
 	d.OpenMaterial(called(t, "Graphene")) // whose edge its own page alone has
@@ -85,9 +87,9 @@ func TestEveryFigureOfAMaterial(t *testing.T) {
 	same(t, "as its source calls it", rows(d.TheMaterial().Built), "Built as hexagonal")
 }
 
-func sheet(of []Group) string {
-	return labels(of, func(g Group) string {
-		return labels(g.Rows, func(r Row) string { return strings.TrimSpace(r.Label + ": " + r.Value + " " + r.Note) })
+func sheet(of []atlas.Group) string {
+	return labels(of, func(g atlas.Group) string {
+		return labels(g.Rows, func(r atlas.Row) string { return strings.TrimSpace(r.Label + ": " + r.Value + " " + r.Note) })
 	})
 }
 
@@ -165,17 +167,17 @@ func TestBookmarksOfTheFamilies(t *testing.T) {
 	d := opened()
 	d.Show(Materials)
 	d.OpenFamily(int(materials.Oxides))
-	has(t, d.Credit(), "Wikipedia")
+	has(t, d.Head().Credit, "Wikipedia")
 	d.Keep()
 	d.Rank(false)
-	has(t, d.Credit(), "conditions are on its material's page")
+	has(t, d.Head().Credit, "conditions are on its material's page")
 	d.Keep()
 	d.OpenMaterial(called(t, "Beryl"))
-	same(t, "no author of a structure", d.Credit(), "Figures and words: Wikipedia, CC BY-SA 4.0.")
+	same(t, "no author of a structure", d.Head().Credit, "Figures and words: Wikipedia, CC BY-SA 4.0.")
 	d.Everything()
 	d.Keep()
 	all, _ := d.Bookmarks()
-	same(t, "their names", labels(all, func(l Listed) string { return l.Name }), "Beryl, every figure; Oxides by melting point; Oxides")
+	same(t, "their names", labels(all, func(l atlas.Listed) string { return l.Name }), "Beryl, every figure; Oxides by melting point; Oxides")
 }
 
 // FR-201: the arrows go by the family.

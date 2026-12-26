@@ -3,7 +3,7 @@ package spectra
 import (
 	"math"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // What hydrogen's lines are worked out from: the CODATA values of 2022 as

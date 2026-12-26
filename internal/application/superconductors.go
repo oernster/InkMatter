@@ -5,8 +5,9 @@ import (
 	"slices"
 	"strings"
 
-	"inkmatter/internal/domain/passage"
 	"inkmatter/internal/domain/superconductors"
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/passage"
 )
 
 // SuperconductorsView is a page about superconductors.
@@ -61,10 +62,10 @@ func (d *Desk) superconductor() *superconductors.One {
 	return &d.Superconductors.All[d.page.Superconductors.Of]
 }
 
-func (t superconductorsTopic) title() string { return Superconductors.String() }
-func (t superconductorsTopic) kind() string  { return measured }
+func (t superconductorsTopic) Heading() string { return Superconductors.String() }
+func (t superconductorsTopic) Basis() string   { return measured }
 
-func (t superconductorsTopic) credit() string {
+func (t superconductorsTopic) Credits() string {
 	const (
 		list    = "Wikipedia, CC BY-SA 4.0."
 		reports = "Figures: NIMS SuperCon Datasheet, 2024, CC BY 4.0."
@@ -85,24 +86,24 @@ func (at SuperconductorsAt) one() bool {
 	return at.View == OneSuperconductor || at.View == SuperconductorReports
 }
 
-func (t superconductorsTopic) article() string {
+func (t superconductorsTopic) Reading() string {
 	if t.page.Superconductors.one() {
 		return t.superconductorWords().Article
 	}
 	return "Superconductivity"
 }
 
-func (t superconductorsTopic) usable(p *Page) {
+func (t superconductorsTopic) Mend(p *Page) {
 	at := &p.Superconductors
 	if at.View < 0 || at.View >= superconductorsViews || at.Of < 0 || at.Of >= len(t.Superconductors.All) || at.Family < 0 || at.Family >= superconductors.Families {
 		*at = SuperconductorsAt{}
 	}
 }
 
-func (t superconductorsTopic) open()  { t.page.Superconductors.View = AllSuperconductors }
-func (t superconductorsTopic) first() { t.open() }
+func (t superconductorsTopic) Enter() { t.page.Superconductors.View = AllSuperconductors }
+func (t superconductorsTopic) Lead()  { t.Enter() }
 
-func (t superconductorsTopic) move(n int) {
+func (t superconductorsTopic) Step(n int) {
 	at := &t.page.Superconductors
 	of := t.Superconductors.Order(anySuperconductor)
 	if i := slices.Index(of, at.Of) + n; at.View == OneSuperconductor && i >= 0 && i < len(of) {
@@ -112,7 +113,7 @@ func (t superconductorsTopic) move(n int) {
 
 func anySuperconductor(*superconductors.One) bool { return true }
 
-func (t superconductorsTopic) name() string {
+func (t superconductorsTopic) Called() string {
 	switch at := t.page.Superconductors; at.View {
 	case SuperconductorFamily:
 		return "Superconductors: " + strings.ToLower(superconductorFamilies[at.Family].Name)
@@ -126,14 +127,14 @@ func (t superconductorsTopic) name() string {
 	return "Superconductors by temperature"
 }
 
-func (t superconductorsTopic) about() (key, name, sort string, ok bool) {
+func (t superconductorsTopic) Matter() (atlas.Thing, bool) {
 	o := t.superconductor()
-	return superconductorKey + o.Key, o.Name, "Superconductor", t.page.Superconductors.one()
+	return atlas.Thing{Key: superconductorKey + o.Key, Name: o.Name, Sort: "Superconductor"}, t.page.Superconductors.one()
 }
 
-func (t superconductorsTopic) entries() (out []Findable) {
+func (t superconductorsTopic) Entries() (out []atlas.Findable[Page]) {
 	for i, o := range t.Superconductors.All {
-		out = append(out, Findable{Name: o.Name, Under: "Superconductor, " + o.Formula, Also: []string{o.Formula},
+		out = append(out, atlas.Findable[Page]{Name: o.Name, Under: "Superconductor, " + o.Formula, Also: []string{o.Formula},
 			Page: Page{Subject: Superconductors, Superconductors: SuperconductorsAt{View: OneSuperconductor, Of: i, Family: o.Family}}})
 	}
 	return out
@@ -154,7 +155,7 @@ func (d *Desk) superconductorWords() passage.Passage {
 	return o.Words
 }
 
-func (t superconductorsTopic) figures() (heading string, words []string) {
+func (t superconductorsTopic) Behind() (heading string, words []string) {
 	all := t.Superconductors
 	dots, over, before := all.Dots(yearsFrom)
 	claims := len(all.Order(func(o *superconductors.One) bool { return o.Retracted != 0 }))
@@ -162,7 +163,7 @@ func (t superconductorsTopic) figures() (heading string, words []string) {
 		"The list: Wikipedia's List of superconductors, High-temperature superconductivity, Cuprate superconductor, Iron-based superconductor and Room-temperature superconductor, under CC BY-SA 4.0, each at a recorded revision. Its temperatures and pressures are as those pages give them; where they name no pressure none is stated.",
 		"The reports: the SuperCon Datasheet of the National Institute for Materials Science, Japan, version 240322 of 22 March 2024, doi 10.48505/nims.4487, under CC BY 4.0. Its file OAndM is the one used.",
 		fmt.Sprintf("Among the years stand %s reports from %d on. %d higher than the highest demonstrated for their family are left out; so are %d from before %d, %d of 0 kelvin and %d without a year. A report's family is told by the elements in its formula.",
-			Count(len(dots)), yearsFrom, over, before, yearsFrom, all.Zero, all.Undated),
+			atlas.Count(len(dots)), yearsFrom, over, before, yearsFrom, all.Zero, all.Undated),
 		fmt.Sprintf("Retracted means that the paper was withdrawn. %d such claims are shown, each with that word; neither counts as the highest of its family.", claims),
 		"A superconductor's reports are those of its own formula. Where the amount of an element varies, as oxygen does in the cuprates, every amount is counted and the page says so. The table does not tell forms such as α and β apart. The middle one of an even number is the lower of the two.",
 		"The field at 0 kelvin is the table's upper critical field where it gives one in tesla, the middle of them where there are several. The curve is worked out from it: it falls with the square of the temperature. Real ones differ a little.",
@@ -210,7 +211,7 @@ func (d *Desk) TheSuperconductors() (page ScaledPage, family int) {
 		keep = func(o *superconductors.One) bool { return o.Family == at.Family }
 	}
 	for k := 0; k <= superconductorsTo; k += superconductorsEach {
-		page.Ticks = append(page.Ticks, Tick{float64(k) / superconductorsTo, Count(k) + kelvin})
+		page.Ticks = append(page.Ticks, Tick{float64(k) / superconductorsTo, atlas.Count(k) + kelvin})
 	}
 	for _, i := range d.Superconductors.Order(keep) {
 		o := &d.Superconductors.All[i]

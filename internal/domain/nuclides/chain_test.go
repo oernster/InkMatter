@@ -3,7 +3,7 @@ package nuclides
 import (
 	"testing"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 func decays(z, n int, ways ...Decay) Nuclide {

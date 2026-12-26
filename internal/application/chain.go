@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+
 	"inkmatter/internal/domain/nuclides"
 )
 
@@ -19,7 +21,7 @@ type Held struct {
 // Of is nil for one whose energy the source does not give.
 type NucleusPage struct {
 	Name           string
-	Groups         []Group
+	Groups         []atlas.Group
 	Line           [][2]float64
 	Iron           Held
 	Of             *Held
@@ -53,7 +55,7 @@ func energy(m nuclides.Measure) string {
 const estimate = "estimated"
 
 // more is a row of a figure of n; none where the source lacks it.
-func more(n nuclides.Nuclide, f nuclides.Figure, label, note, unit string) []Row {
+func more(n nuclides.Nuclide, f nuclides.Figure, label, note, unit string) []atlas.Row {
 	m := n.More[f]
 	if !m.Known {
 		return nil
@@ -61,15 +63,15 @@ func more(n nuclides.Nuclide, f nuclides.Figure, label, note, unit string) []Row
 	if m.Guessed {
 		note = strings.TrimPrefix(note+", "+estimate, ", ")
 	}
-	r := row(label, energy(m))
+	r := atlas.Plain(label, energy(m))
 	if unit != "" {
-		r = row(label, m.Of.String()+unit)
+		r = atlas.Plain(label, m.Of.String()+unit)
 		if m.Up.Digits != 0 {
 			r.Value = m.Of.String() + " ± " + m.Up.String() + unit
 		}
 	}
 	r.Note = note
-	return []Row{r}
+	return []atlas.Row{r}
 }
 
 // capital is words with a capital at their start.
@@ -85,31 +87,31 @@ func (d *Desk) TheNucleus() NucleusPage {
 		at := d.held(n.Z, n.N)
 		page.Of = &at
 	}
-	inside := []Row{row("Protons", fmt.Sprint(n.Z)), row("Neutrons", fmt.Sprint(n.N))}
+	inside := []atlas.Row{atlas.Plain("Protons", fmt.Sprint(n.Z)), atlas.Plain("Neutrons", fmt.Sprint(n.N))}
 	inside = append(inside, more(n, nuclides.Radius, "Radius", "of its charge", " fm")...)
-	inside = append(inside, row("Spin and parity", spinOf(n)), row("Mass", mass(n.Mass)))
+	inside = append(inside, atlas.Plain("Spin and parity", spinOf(n)), atlas.Plain("Mass", mass(n.Mass)))
 	inside = append(inside, more(n, nuclides.Magnetic, "Magnetic moment", "", " µN")...)
 	inside = append(inside, more(n, nuclides.Quadrupole, "Quadrupole moment", "", " b")...)
-	inside = append(inside, row("Share in nature", inNature(n.Share)))
+	inside = append(inside, atlas.Plain("Share in nature", inNature(n.Share)))
 	if n.Found > 0 {
-		inside = append(inside, row("Known since", fmt.Sprint(n.Found)))
+		inside = append(inside, atlas.Plain("Known since", fmt.Sprint(n.Found)))
 	}
-	page.Groups = []Group{{"Nucleus", inside}}
+	page.Groups = []atlas.Group{{Title: "Nucleus", Rows: inside}}
 	firmly := more(n, nuclides.Binding, "Each particle", "on average", "")
 	firmly = append(firmly, more(n, nuclides.NeutronOut, "To take a neutron out", "", "")...)
 	if firmly = append(firmly, more(n, nuclides.ProtonOut, "To take a proton out", "", "")...); len(firmly) > 0 {
-		page.Groups = append(page.Groups, Group{"How firmly it is held", firmly})
+		page.Groups = append(page.Groups, atlas.Group{Title: "How firmly it is held", Rows: firmly})
 	}
 	whole, short, note := halfLife(n.Life)
-	page.Groups = append(page.Groups, Group{"How it breaks up", append([]Row{{Label: "Half-life", Note: note, Value: whole, Short: short}}, d.breaks(n)...)})
+	page.Groups = append(page.Groups, atlas.Group{Title: "How it breaks up", Rows: append([]atlas.Row{{Label: "Half-life", Note: note, Value: whole, Short: short}}, d.breaks(n)...)})
 	return page
 }
 
 // breaks is a row for each way n decays: its share with the energy it lets go,
 // else what it leaves.
-func (d *Desk) breaks(n nuclides.Nuclide) (out []Row) {
+func (d *Desk) breaks(n nuclides.Nuclide) (out []atlas.Row) {
 	for _, way := range n.Decays {
-		r := Row{Label: "By " + way.Name()}
+		r := atlas.Row{Label: "By " + way.Name()}
 		if way.Share.Known {
 			r.Note = way.Share.Of.String() + "%"
 		}

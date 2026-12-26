@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/spectra"
 )
@@ -33,9 +35,9 @@ type SpectraAt struct {
 // spectraTopic is the desk as this subject uses it.
 type spectraTopic struct{ *Desk }
 
-func (t spectraTopic) title() string { return Spectra.String() }
+func (t spectraTopic) Heading() string { return Spectra.String() }
 
-func (t spectraTopic) kind() string {
+func (t spectraTopic) Basis() string {
 	switch {
 	case !t.onSpectrum():
 		return measured
@@ -47,7 +49,7 @@ func (t spectraTopic) kind() string {
 	return measured
 }
 
-func (t spectraTopic) credit() string {
+func (t spectraTopic) Credits() string {
 	const words = " Words: Wikipedia, CC BY-SA 4.0."
 	switch {
 	case !t.onSpectrum():
@@ -65,14 +67,14 @@ var spectraCredits = [spectra.Sources]string{
 	spectra.ByMeggers: "Lines: Meggers and Humphreys, NBS, 1934.",
 }
 
-func (t spectraTopic) article() string {
+func (t spectraTopic) Reading() string {
 	if !t.onSpectrum() {
 		return ""
 	}
 	return t.Book.Elements[t.lit().Symbol].Article
 }
 
-func (t spectraTopic) usable(p *Page) {
+func (t spectraTopic) Mend(p *Page) {
 	at := &p.Spectra
 	if at.View < 0 || at.View >= spectraViews {
 		at.View = AllSpectra
@@ -85,17 +87,17 @@ func (t spectraTopic) usable(p *Page) {
 	}
 }
 
-func (t spectraTopic) open()  { t.page.Spectra.View = AllSpectra }
-func (t spectraTopic) first() { t.open() }
+func (t spectraTopic) Enter() { t.page.Spectra.View = AllSpectra }
+func (t spectraTopic) Lead()  { t.Enter() }
 
-func (t spectraTopic) move(n int) {
+func (t spectraTopic) Step(n int) {
 	order := t.spectraOrder()
 	if i := slices.Index(order, t.page.Spectra.Of) + n; i >= 0 && i < len(order) {
 		t.page.Spectra.Of = order[i]
 	}
 }
 
-func (t spectraTopic) name() string {
+func (t spectraTopic) Called() string {
 	switch t.page.Spectra.View {
 	case OneSpectrum:
 		return spectrumName(t.lit())
@@ -112,13 +114,13 @@ func (t spectraTopic) name() string {
 
 const spectrumKey = "spectrum-%d"
 
-func (t spectraTopic) about() (key, name, sort string, ok bool) {
-	return fmt.Sprintf(spectrumKey, t.page.Spectra.Of), spectrumName(t.lit()), "Spectrum", t.onSpectrum() && len(t.spectrum().Lines) > 0
+func (t spectraTopic) Matter() (atlas.Thing, bool) {
+	return atlas.Thing{Key: fmt.Sprintf(spectrumKey, t.page.Spectra.Of), Name: spectrumName(t.lit()), Sort: "Spectrum"}, t.onSpectrum() && len(t.spectrum().Lines) > 0
 }
 
-func (t spectraTopic) entries() (out []Findable) {
+func (t spectraTopic) Entries() (out []atlas.Findable[Page]) {
 	for _, z := range t.Spectra.Elements() {
-		out = append(out, Findable{
+		out = append(out, atlas.Findable[Page]{
 			Name: spectrumName(t.Table.Of(z)), Under: "Spectrum, " + spectraMany(len(t.Spectra.Of(z).Lines), "line"),
 			Page: Page{Subject: Spectra, Spectra: SpectraAt{View: OneSpectrum, Of: z}},
 		})
@@ -133,7 +135,7 @@ func spectraMany(n int, word string) string {
 	if n != 1 {
 		word += "s"
 	}
-	return Count(n) + " " + word
+	return atlas.Count(n) + " " + word
 }
 
 // onSpectrum reports whether the page showing is of one element.

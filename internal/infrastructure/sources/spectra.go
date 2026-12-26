@@ -9,10 +9,11 @@ import (
 	"strconv"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/elements"
-	"inkmatter/internal/domain/figures"
-	"inkmatter/internal/domain/passage"
 	"inkmatter/internal/domain/spectra"
+	"remarkablepro-common/domain/passage"
 )
 
 // ErrSpectra is a file of lines that is not as it should be.

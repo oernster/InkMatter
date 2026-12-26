@@ -3,40 +3,41 @@ package paint
 import (
 	"image"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 	shared "remarkablepro-common/ui/theme"
 
 	"inkmatter/internal/application"
-	"inkmatter/internal/ui/layout"
 	"inkmatter/internal/ui/theme"
 )
 
 // What a tap on a page of extreme phases asks for: the list of a substance's phases, else its drawing.
 const (
-	ListExtremes Act = ExtremesActs + iota
+	ListExtremes atlas.Act = ExtremesActs + iota
 	DrawExtreme
 )
 
 // sketched are the dashes of an edge that nobody has published (FR-181).
-var sketched = dashes{16, 12}
+var sketched = atlas.Dashes{On: 16, Off: 12}
 
 // Extremes draws one substance's phases, the page the subject opens on (FR-180 to FR-182). says is what
 // came of asking for its article, empty for nothing.
-func (p *Painter) Extremes(h application.Head, of application.ExtremePage, says string) Drawn {
+func (p *Painter) Extremes(h worded.Head, of application.ExtremePage, says string) atlas.Drawn {
 	s, at := p.head(h), p.g.Extremes
 	s.heading(at.Name, of.Name, of.Formula)
 	s.extreme(at.Plot, of.Drawing, 1)
 	s.edges(at.Plot, of.Drawing.Across, of.Drawing.Up)
 	s.extremeNames(at.Plot, of.Drawing)
-	if s.grouped(of.Groups, at.Columns, at.Foot, sheetStep, 0) > 1 {
+	if s.Grouped(of.Groups, at.Columns, at.Foot, atlas.FiguresStep, 0) > 1 {
 		s.Cut = append(s.Cut, "the figures of "+of.Name)
 	}
-	s.para(of.Note, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, at.NoteLines, at.NotePx, at.NoteStep)
-	buttons := s.stepping(of.Place, Move, of.Earlier, of.Later, -1, 1)
-	s.press(buttons[0], ListExtremes, 0, "All the phases")
-	s.read(buttons[1], says)
-	return s.foot(h)
+	s.Para(of.Note, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, at.NoteLines, at.NotePx, at.NoteStep)
+	buttons := s.Stepping(of.Place, atlas.Move, of.Earlier, of.Later, -1, 1)
+	s.Press(buttons[0], ListExtremes, 0, "All the phases")
+	s.ReadIt(buttons[1], says)
+	return s.Finish(h)
 }
 
 // extreme draws the phases over r, its dots and lines so much of their size.
@@ -47,12 +48,12 @@ func (s *sheet) extreme(r image.Rectangle, of application.ExtremeDrawing, size f
 	}
 	for _, l := range of.Lines {
 		if line := drawn(r, l.Points); l.Sketch {
-			s.dashed(line, dashed*size, dashes{sketched.on * size, sketched.off * size}, theme.Black)
+			s.Dashed(line, dashed*size, atlas.Dashes{On: sketched.On * size, Off: sketched.Off * size}, theme.Black)
 		} else {
 			screens.Strokes(s.Canvas, theme.Black, solid*size, line)
 		}
 	}
-	s.outline(r, screens.ButtonEdge, theme.Black)
+	s.Outline(r, screens.ButtonEdge, theme.Black)
 	for _, d := range of.Dots {
 		at := placed(r, d.At[0], d.At[1])
 		switch {
@@ -69,7 +70,7 @@ func (s *sheet) extreme(r image.Rectangle, of application.ExtremeDrawing, size f
 // extremeNames names the phases where they stand and the dots that have a name.
 func (s *sheet) extremeNames(r image.Rectangle, of application.ExtremeDrawing) {
 	const (
-		big, small, px = 50, layout.AxisPx, layout.AppNamePx
+		big, small, px = 50, atlas.AxisPx, atlas.AppNamePx
 		aside, over    = 26, 14
 	)
 	for _, f := range of.Fields {

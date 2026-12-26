@@ -3,57 +3,12 @@ package paint
 import (
 	"image"
 	"image/color"
-	"math"
 
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 )
 
 type point = [2]float64
-
-// dashes are how long each is and the space after it.
-type dashes struct{ on, off float64 }
-
-// dashed draws a line in dashes that run on round its corners.
-func (s *sheet) dashed(line stroke, width float64, d dashes, col color.Color) {
-	along := 0.0 // from the start of the dash or space it is in
-	drawing, piece := true, stroke{}
-	if len(line) > 0 {
-		piece = append(piece, line[0])
-	}
-	flush := func() {
-		if len(piece) > 1 {
-			screens.Strokes(s.Canvas, col, width, piece)
-		}
-		piece = nil
-	}
-	for i := 1; i < len(line); i++ {
-		from, to := line[i-1], line[i]
-		for {
-			left, long := math.Hypot(to[0]-from[0], to[1]-from[1]), d.on
-			if !drawing {
-				long = d.off
-			}
-			if !(along+left >= long) { // a point that is no number ends the line too
-				along += left
-				if drawing {
-					piece = append(piece, to)
-				}
-				break
-			}
-			part := (long - along) / left
-			from = point{from[0] + part*(to[0]-from[0]), from[1] + part*(to[1]-from[1])}
-			if drawing {
-				piece = append(piece, from)
-				flush()
-			} else {
-				piece = stroke{from}
-			}
-			drawing, along = !drawing, 0
-		}
-	}
-	flush()
-}
 
 // around is the edge of r as a line.
 func around(r image.Rectangle) stroke {
@@ -106,12 +61,11 @@ func kept(line [][2]float64) (out []stroke) {
 
 // dot marks a place on a drawing.
 func (s *sheet) dot(at point, radius, edge float64, col, round color.Color) {
-	s.Disc(at[0], at[1], radius, round)
-	s.Disc(at[0], at[1], radius-edge, col)
+	screens.Dot(s.Canvas, at, radius, edge, col, round)
 }
 
 // clamped is where words may start near x so that they stay on a drawing.
 func (s *sheet) clamped(words string, x, px int, st canvas.Style, r image.Rectangle) int {
 	const inside = 12
-	return max(r.Min.X+inside, min(x, r.Max.X-inside-s.width(words, px, st)))
+	return max(r.Min.X+inside, min(x, r.Max.X-inside-s.WidthOf(words, px, st)))
 }

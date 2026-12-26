@@ -3,12 +3,12 @@ package packed
 import (
 	"fmt"
 
+	"remarkablepro-common/domain/figures"
 	"remarkablepro-common/infrastructure/packing"
 
 	"inkmatter/internal/domain/elements"
-	"inkmatter/internal/domain/figures"
-	"inkmatter/internal/domain/passage"
 	"inkmatter/internal/domain/spectra"
+	"remarkablepro-common/domain/passage"
 )
 
 // SpectraFile holds spectra.

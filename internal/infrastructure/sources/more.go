@@ -7,8 +7,10 @@ import (
 	"regexp"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/infrastructure/wikibox"
+
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 )
 
 // told is a figure of a box with what may stand round it: the form it is of before
@@ -73,7 +75,7 @@ const (
 // remarks puts a remark in the atlas's words.
 var remarks = strings.NewReplacer("[[", "", "]]", "", "at r.t.", "at room temperature", "r.t.", "at room temperature", "poly", "of many crystals", "gray", "grey",
 	" form", "", "alpha (α-S", "(α-S", "beta (β-S", "(β-S", "alpha", "α", "beta", "β", "at triple point", "at the triple point", "at t.p.", "at the triple point",
-	"at m.p.", "at the melting point", ":", ",", "  ", " ", "\u2013", upTo)
+	"at m.p.", "at the melting point", ":", ",", "  ", " ", "\u2013", wikibox.UpTo)
 
 // inFormula is a figure of a formula, which stand under the line.
 var inFormula = regexp.MustCompile(`([A-Z][a-z]?)(\d)\b`)
@@ -169,13 +171,13 @@ func tell(of facts.Kind, text, remark, holdsAt, unit string, shift int) (facts.F
 	if m[loose] != "" {
 		off, fault := read(m[loose])
 		off.Places = d.Places
-		f.Value, err = f.Value+offBy+off.String(), errors.Join(err, fault)
+		f.Value, err = f.Value+wikibox.OffBy+off.String(), errors.Join(err, fault)
 	}
 	if m[other] != "" {
 		off, fault := read(m[other])
-		by := upTo
+		by := wikibox.UpTo
 		if m[joint] == "±" {
-			by = offBy
+			by = wikibox.OffBy
 		}
 		f.Value, err = f.Value+by+off.String(), errors.Join(err, fault)
 	}
@@ -258,7 +260,7 @@ func cutBack(s, joint string) (before, after string, ok bool) {
 
 // spelt puts American spellings in the atlas's.
 var spelt = strings.NewReplacer("centered", "centred", "gray", "grey", " (hcp)", "", " (dhcp)", "", " (fcc)", "", " (bcc)", "", " & ", " and ", "facecentered", "face-centred ", "facecentred", "face-centred ", "bodycentred", "body-centred ", "bodycentered", "body-centred ",
-	"face centered", "face-centred", "body-centered-", "body-centred ", "cubic body-centered", "body-centred cubic", "close packed", "close-packed", "nonmagnetic", "non-magnetic", "\u2013", upTo)
+	"face centered", "face-centred", "body-centered-", "body-centred ", "cubic body-centered", "body-centred cubic", "close packed", "close-packed", "nonmagnetic", "non-magnetic", "\u2013", wikibox.UpTo)
 
 // edges are a cell's in a box: the letter with r or h where the source gives both
 // the cell on a rhombus and that on hexagons.

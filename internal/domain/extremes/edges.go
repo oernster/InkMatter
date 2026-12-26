@@ -3,7 +3,7 @@ package extremes
 import (
 	"math"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // Point is a temperature in kelvin and a pressure in gigapascals.

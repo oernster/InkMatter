@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // Kind is what a figure is of. The packed files hold its number, so they are made

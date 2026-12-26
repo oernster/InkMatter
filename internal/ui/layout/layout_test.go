@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/keys"
 
 	"inkmatter/internal/application"
@@ -42,8 +43,8 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 	t.Parallel()
 	for _, g := range both {
 		name := string(g.Layout)
-		page := image.Rect(Margin, 0, g.Width-Margin, g.Foot())
-		body := image.Rect(Margin, HeadRule, g.Width-Margin, g.NavRule)
+		page := image.Rect(atlas.Margin, 0, g.Width-atlas.Margin, g.Foot())
+		body := image.Rect(atlas.Margin, atlas.HeadRule, g.Width-atlas.Margin, g.NavRule)
 		bar := []image.Rectangle{g.Reader.StoryBack, g.Reader.StoryNext}
 
 		tiles := []image.Rectangle{g.Front.Mark}
@@ -53,7 +54,7 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 				t.Errorf("%s: a tile's parts leave it", name)
 			}
 		}
-		apart(t, name+" front", image.Rect(Margin, 0, g.Width-Margin, g.NavRule), tiles...)
+		apart(t, name+" front", image.Rect(atlas.Margin, 0, g.Width-atlas.Margin, g.NavRule), tiles...)
 		if len(g.Front.Tiles) != len(application.Subjects) {
 			t.Errorf("%s: %d tiles", name, len(g.Front.Tiles))
 		}
@@ -88,14 +89,14 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 			t.Errorf("%s: the curve leaves its box", name)
 		}
 		for _, bar := range []image.Rectangle{n.Mover, n.Turns} {
-			left, right := Ends(bar, n.ArrowW)
+			left, right := atlas.Ends(bar, n.ArrowW)
 			apart(t, name+" arrows", bar, left, right)
 		}
 
 		apart(t, name+" bookmarks", body, slices.Concat([]image.Rectangle{g.Lists.Action}, g.Lists.Rows, bar)...)
 		apart(t, name+" two buttons", g.Lists.Action, g.Lists.Halves[:]...)
 		apart(t, name+" find", body, slices.Concat([]image.Rectangle{g.Lists.Typed}, g.Lists.Found, boxes(g.Lists.Keys), bar)...)
-		apart(t, name+" show", body, append(slices.Clone(g.Lists.Shades), g.Reader.StoryBack)...)
+		apart(t, name+" show", body, append(slices.Clone(g.Shades), g.Reader.StoryBack)...)
 		strips := func(s Strip) []image.Rectangle {
 			return append([]image.Rectangle{g.Icon, s.Earlier, s.Later}, s.Buttons...)
 		}
@@ -104,7 +105,7 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		p := g.Path
 		apart(t, name+" path", page, append(append(strips(p.Strip), p.Plot, p.Cold, p.Warm), p.Figures...)...)
 		for _, signed := range []bool{false, true} {
-			units, then := g.Setting.Units.Halves(), g.Setting.Then.Halves()
+			units, then := Halves(g.Setting.Units), Halves(g.Setting.Then)
 			set := slices.Concat([]image.Rectangle{g.Icon, g.Setting.Typed, g.Setting.Leave, g.Setting.Set}, units[:], then[:], boxes(g.Setting.Keys(signed)))
 			apart(t, name+" setting", page, set...)
 		}
@@ -117,8 +118,8 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		if len(g.Phases.Tiles) != 6 || len(g.Families.Tiles) != int(materials.Families) {
 			t.Errorf("%s: %d substances and %d families have a tile", name, len(g.Phases.Tiles), len(g.Families.Tiles))
 		}
-		if len(g.Lists.Shades) != int(elements.Properties) {
-			t.Errorf("%s: %d buttons for %d properties", name, len(g.Lists.Shades), elements.Properties)
+		if len(g.Shades) != int(elements.Properties) {
+			t.Errorf("%s: %d buttons for %d properties", name, len(g.Shades), elements.Properties)
 		}
 		if !g.MenuControl.In(image.Rect(0, g.NavRule, g.Width, g.Height)) {
 			t.Errorf("%s: the menu's button is at %v", name, g.MenuControl)
@@ -153,10 +154,10 @@ func TestEveryKeyAnswers(t *testing.T) {
 func TestTheSizesOfTheWords(t *testing.T) {
 	t.Parallel()
 	const read, least = 44, 30
-	if min(ReadPx, NamePx, TitlePx, FigurePx, LongPx) < read || Landscape.Region.RowPx < read || Portrait.Region.RowPx < read {
+	if min(atlas.ReadPx, atlas.NamePx, atlas.TitlePx, atlas.FigurePx, atlas.LongPx) < read || Landscape.Region.RowPx < read || Portrait.Region.RowPx < read {
 		t.Error("something read is too small")
 	}
-	if min(LabelPx, SmallPx, KeyPx, AxisPx, AppNamePx, LeastPx) < least {
+	if min(atlas.LabelPx, atlas.SmallPx, atlas.KeyPx, atlas.AxisPx, atlas.AppNamePx, atlas.LeastPx) < least {
 		t.Error("a label is too small")
 	}
 }

@@ -3,26 +3,28 @@ package app
 import (
 	"image"
 
+	"remarkablepro-common/ui/atlas"
+
 	"inkmatter/internal/ui/paint"
 )
 
 // further answers a tap on a page of the substances, of the materials or of a
 // subject with acts of its own.
-func (a *App) further(s paint.Spot, at image.Point) {
-	switch s.Act / paint.ActsEach * paint.ActsEach {
+func (a *pages) further(p Painter, s atlas.Spot, at image.Point) {
+	switch s.Act.Block() {
 	case paint.SuperconductorsActs:
-		a.superconductorsTap(s, at)
+		a.superconductorsTap(p, s, at)
 	case paint.SpectraActs:
-		a.spectraTap(s, at)
+		a.spectraTap(p, s, at)
 	case paint.CrystalsActs:
-		a.crystalsTap(s, at)
+		a.crystalsTap(p, s, at)
 	case paint.ElectromagnetismActs:
-		a.electromagnetismTap(s, at)
+		a.electromagnetismTap(p, s, at)
 	case paint.ExtremesActs:
-		a.extremesTap(s, at)
+		a.extremesTap(p, s, at)
 	case paint.MoleculesActs:
-		a.moleculesTap(s, at)
+		a.moleculesTap(p, s, at)
 	default:
-		a.matter(s, at)
+		a.matter(p, s, at)
 	}
 }

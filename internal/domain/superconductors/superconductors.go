@@ -7,8 +7,9 @@ import (
 	"cmp"
 	"slices"
 
-	"inkmatter/internal/domain/figures"
-	"inkmatter/internal/domain/passage"
+	"remarkablepro-common/domain/figures"
+
+	"remarkablepro-common/domain/passage"
 )
 
 // Family is a sort of superconductor. The packed file holds its number.

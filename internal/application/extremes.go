@@ -7,8 +7,10 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/extremes"
-	"inkmatter/internal/domain/figures"
 )
 
 // ExtremesView is a page about extreme phases.
@@ -30,40 +32,40 @@ type ExtremesAt struct {
 // extremesTopic is the desk as this subject uses it.
 type extremesTopic struct{ *Desk }
 
-func (t extremesTopic) title() string { return Extremes.String() }
+func (t extremesTopic) Heading() string { return Extremes.String() }
 
-func (t extremesTopic) kind() string {
+func (t extremesTopic) Basis() string {
 	if t.extreme().Derived {
 		return workedOut
 	}
 	return measured
 }
 
-func (t extremesTopic) credit() string {
+func (t extremesTopic) Credits() string {
 	if t.page.Extremes.View == ExtremePhases {
 		return "By the papers named in About these figures and Wikipedia, CC BY-SA 4.0."
 	}
 	return t.extreme().Credit
 }
 
-func (t extremesTopic) article() string { return t.extreme().Article }
+func (t extremesTopic) Reading() string { return t.extreme().Article }
 
-func (t extremesTopic) usable(p *Page) {
+func (t extremesTopic) Mend(p *Page) {
 	if at := &p.Extremes; at.View < 0 || at.View >= extremesViews || at.Of < 0 || at.Of >= len(t.Extremes.Of) {
 		*at = ExtremesAt{}
 	}
 }
 
-func (t extremesTopic) open()  { t.page.Extremes = ExtremesAt{} }
-func (t extremesTopic) first() { t.page.Extremes.View = ExtremePhases }
+func (t extremesTopic) Enter() { t.page.Extremes = ExtremesAt{} }
+func (t extremesTopic) Lead()  { t.page.Extremes.View = ExtremePhases }
 
-func (t extremesTopic) move(n int) {
+func (t extremesTopic) Step(n int) {
 	if of := t.page.Extremes.Of + n; of >= 0 && of < len(t.Extremes.Of) {
 		t.page.Extremes.Of = of
 	}
 }
 
-func (t extremesTopic) name() string {
+func (t extremesTopic) Called() string {
 	if t.page.Extremes.View == ExtremePhases {
 		return t.extreme().Name + ", all its phases"
 	}
@@ -73,13 +75,13 @@ func (t extremesTopic) name() string {
 // extremeKey is what a substance's notebook is kept under.
 const extremeKey = "extreme-"
 
-func (t extremesTopic) about() (key, name, sort string, ok bool) {
-	return extremeKey + t.extreme().Key, t.extreme().Name + " under pressure", "Extreme phases", true
+func (t extremesTopic) Matter() (atlas.Thing, bool) {
+	return atlas.Thing{Key: extremeKey + t.extreme().Key, Name: t.extreme().Name + " under pressure", Sort: "Extreme phases"}, true
 }
 
-func (t extremesTopic) entries() (all []Findable) {
+func (t extremesTopic) Entries() (all []atlas.Findable[Page]) {
 	for i, s := range t.Extremes.Of {
-		of := Findable{Name: s.Name + " under pressure", Under: Extremes.String(), Page: Page{Subject: Extremes, Extremes: ExtremesAt{Of: i}}}
+		of := atlas.Findable[Page]{Name: s.Name + " under pressure", Under: Extremes.String(), Page: Page{Subject: Extremes, Extremes: ExtremesAt{Of: i}}}
 		for _, p := range s.Phases {
 			if p.Name != "Liquid" && p.Name != "Solid" && p.Name != "Gas" {
 				of.Also = append(of.Also, p.Name)
@@ -90,7 +92,7 @@ func (t extremesTopic) entries() (all []Findable) {
 	return all
 }
 
-func (t extremesTopic) figures() (heading string, words []string) {
+func (t extremesTopic) Behind() (heading string, words []string) {
 	words = []string{
 		"A solid edge is drawn from a published equation or table over the temperatures it was given for. An edge that no source here gives is dashed: it joins or leads away from points that are known, so its path is a sketch.",
 		"Where sources put a point further apart than they say they may be off, the page shows the range with the words sources differ.",
@@ -130,7 +132,7 @@ func (d *Desk) ExtremeShown(list bool) {
 type ExtremePage struct {
 	Name, Formula  string
 	Drawing        ExtremeDrawing
-	Groups         []Group
+	Groups         []atlas.Group
 	Note, Place    string
 	Earlier, Later bool
 }
@@ -143,7 +145,7 @@ func (d *Desk) TheExtreme() ExtremePage {
 		Place: fmt.Sprintf("%d of %d", i+1, of), Earlier: i > 0, Later: i < of-1,
 	}
 	for _, g := range s.Groups {
-		out := Group{Title: g.Title}
+		out := atlas.Group{Title: g.Title}
 		for _, r := range g.Rows {
 			if !g.Apart {
 				out.Rows = append(out.Rows, extremeRow(s, r))
@@ -154,7 +156,7 @@ func (d *Desk) TheExtreme() ExtremePage {
 				out.Title += ": " + sourcesDiffer
 			}
 			t, p := extremeSpan(s, m)
-			out.Rows = append(out.Rows, row("Pressure", p), row("Temperature", t))
+			out.Rows = append(out.Rows, atlas.Plain("Pressure", p), atlas.Plain("Temperature", t))
 		}
 		page.Groups = append(page.Groups, out)
 	}
@@ -165,9 +167,9 @@ func (d *Desk) TheExtreme() ExtremePage {
 const sourcesDiffer = "sources differ"
 
 // extremeRow is a row in words.
-func extremeRow(s *extremes.Substance, r extremes.Row) Row {
+func extremeRow(s *extremes.Substance, r extremes.Row) atlas.Row {
 	if r.Value != "" {
-		return row(r.Label, r.Value)
+		return atlas.Plain(r.Label, r.Value)
 	}
 	if len(r.Edges) == 0 {
 		m := s.Meets[r.Meet]
@@ -176,7 +178,7 @@ func extremeRow(s *extremes.Substance, r extremes.Row) Row {
 			names = append(names, s.Phase(key).Short)
 		}
 		t, p := extremeSpan(s, m)
-		out := row(cmp.Or(r.Label, strings.Join(names, ", ")), t+", "+p)
+		out := atlas.Plain(cmp.Or(r.Label, strings.Join(names, ", ")), t+", "+p)
 		if m.Differ() {
 			out.Note = sourcesDiffer
 		}
@@ -194,7 +196,7 @@ func extremeRow(s *extremes.Substance, r extremes.Row) Row {
 	if r.Label != "" {
 		label = r.Label
 	}
-	out := row(label, value)
+	out := atlas.Plain(label, value)
 	if len(found) > 1 {
 		out.Note = sourcesDiffer
 	}
@@ -248,13 +250,13 @@ func ranged(of []figures.Decimal) string {
 }
 
 // TheExtremePhases is the list of a substance's phases, each with its figures as their sources give them.
-func (d *Desk) TheExtremePhases() SheetPage {
+func (d *Desk) TheExtremePhases() atlas.Figures {
 	s := d.extreme()
-	page := SheetPage{Name: s.Name, Symbol: s.Formula, Under: "All the phases with figures as each source gives them", Back: "Its drawing", At: d.page.Extremes.Of}
+	page := atlas.Figures{Name: s.Name, Symbol: s.Formula, Under: "All the phases with figures as each source gives them", Back: "Its drawing", At: d.page.Extremes.Of}
 	for _, p := range s.Phases {
-		g := Group{Title: p.Name}
+		g := atlas.Group{Title: p.Name}
 		for _, f := range p.Facts {
-			r := row(f.Label, f.Value)
+			r := atlas.Plain(f.Label, f.Value)
 			r.Note = f.Note
 			g.Rows = append(g.Rows, r)
 		}
@@ -267,7 +269,7 @@ func (d *Desk) TheExtremePhases() SheetPage {
 }
 
 // extremeMeeting is where a phase meets two others, a row for each source; none where it does not.
-func extremeMeeting(s *extremes.Substance, m extremes.Meet, key string) (out []Row) {
+func extremeMeeting(s *extremes.Substance, m extremes.Meet, key string) (out []atlas.Row) {
 	if !slices.Contains(m.Phases, key) {
 		return nil
 	}
@@ -282,7 +284,7 @@ func extremeMeeting(s *extremes.Substance, m extremes.Meet, key string) (out []R
 		if c.T.Unit != "" {
 			where = c.T.String() + ", " + where
 		}
-		r := row("Meets "+strings.Join(others, " and "), where)
+		r := atlas.Plain("Meets "+strings.Join(others, " and "), where)
 		if m.Differ() {
 			r.Note = sourcesDiffer
 		}

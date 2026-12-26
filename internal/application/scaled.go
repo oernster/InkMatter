@@ -1,7 +1,7 @@
 package application
 
 import (
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
 )
 
 // Tick is a place along a scale, from 0 to 1, with what stands at it.

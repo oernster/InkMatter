@@ -5,9 +5,9 @@
 package shot
 
 import (
-	"image"
-
 	"remarkablepro-common/application/logging"
+	"remarkablepro-common/ui/atlas"
+	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -16,18 +16,6 @@ import (
 	"inkmatter/internal/ui/layout"
 	"inkmatter/internal/ui/paint"
 )
-
-// Shot is one picture and the file name it is saved under.
-type Shot struct {
-	Name  string
-	Image *image.RGBA
-}
-
-// nowhere keeps no state.
-type nowhere struct{}
-
-func (nowhere) Read() (application.State, error) { return application.State{}, nil }
-func (nowhere) Write(application.State) error    { return nil }
 
 // What the pictures show.
 const (
@@ -47,16 +35,16 @@ const (
 )
 
 // Draw draws the screens over from.
-func Draw(from application.Sources, about screens.About, log logging.Logger) ([]Shot, error) {
+func Draw(from application.Sources, about screens.About, log logging.Logger) ([]shots.Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
 	}
-	var out []Shot
+	var out []shots.Shot
 	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
-		p, d := paint.New(g, fonts, about), application.Open(from, nowhere{}, &notebooks{}, log)
-		add := func(name string, of paint.Drawn) {
-			out = append(out, Shot{"inkmatter-" + name + "-" + string(g.Layout) + ".png", of.Frame})
+		p, d := paint.New(g, fonts, about), application.Open(from, shots.Nowhere[application.Page]{}, &shots.Notebooks{}, log)
+		add := func(name string, of atlas.Drawn) {
+			out = append(out, shots.Of("inkmatter", name, g.Layout, of.Frame))
 		}
 		add("front", p.Front(d.TheFront()))
 
@@ -73,7 +61,7 @@ func Draw(from application.Sources, about screens.About, log logging.Logger) ([]
 		d.Keep()
 		d.OpenElement(iron)
 		d.Everything()
-		add("element-figures", p.Sheet(d.Head(), d.TheElementSheet(), 0, ""))
+		add("element-figures", p.Figures(d.Head(), d.TheElementSheet(), 0, ""))
 		d.OpenElement(tin)
 		add("element-tin", p.Element(d.Head(), d.TheElement(), ""))
 		d.Beside(0, copper)

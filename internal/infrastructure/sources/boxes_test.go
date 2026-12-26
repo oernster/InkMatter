@@ -5,10 +5,13 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
 	"inkmatter/internal/domain/materials"
-	"inkmatter/internal/domain/passage"
+	"remarkablepro-common/domain/passage"
+	"remarkablepro-common/infrastructure/wikibox"
 )
 
 // inALine is a figure in one line.
@@ -47,7 +50,7 @@ func TestABoxIsRead(t *testing.T) {
 		"Coordination = Tetrahedral (Zn<sup>2+</sup>)":                    "tetrahedral (Zn²⁺)",
 		"Solubility = {{plainlist|\n* 0.1 g/L (0 °C)\n* 0.2 g/L (9 °C)}}": "0.1 g/L (0 °C), 0.2 g/L (9 °C)",
 	} {
-		all, passed := boxed(boxOf("{{Chembox | " + field + "}}"))
+		all, passed := boxed(wikibox.Material("{{Chembox | " + field + "}}"))
 		var got []string
 		for _, f := range all {
 			got = append(got, inALine(f))
@@ -62,13 +65,13 @@ func TestABoxIsRead(t *testing.T) {
 func TestWhatIsPassedOverIsTold(t *testing.T) {
 	t.Parallel()
 	for _, field := range []string{"Density = 5.3", "BandGap = 1.4 kg/m<sup>3</sup>", "MeltingPtC = pressure dependent", "gravity = variable", "refractive = opaque", "melt = high"} {
-		all, passed := boxed(boxOf("{{Chembox | " + field + "}}"))
+		all, passed := boxed(wikibox.Material("{{Chembox | " + field + "}}"))
 		if len(all) != 0 || passed == nil {
 			t.Errorf("%s is read as %v", field, all)
 		}
 	}
 	for _, field := range []string{"SpaceGroup = List of space groups#Triclinic", "color = n/a", "color ="} {
-		if all, passed := boxed(boxOf("{{Chembox | " + field + "}}")); len(all) != 0 || passed != nil {
+		if all, passed := boxed(wikibox.Material("{{Chembox | " + field + "}}")); len(all) != 0 || passed != nil {
 			t.Errorf("%s is read as %v, %v", field, all, passed)
 		}
 	}
@@ -103,7 +106,7 @@ func TestACellIsHeldToItsDensity(t *testing.T) {
 	}
 	plain := in
 	plain.Kind = ""
-	if m, err := made(plain, saltBox); err != nil || m.Structure.Shape != materials.Undrawn {
+	if m, err := made(plain, saltBox); err != nil || m.Structure.Shape != solid.Undrawn {
 		t.Errorf("one of no kind is %+v, %v", m, err)
 	}
 	for name, change := range map[string]func(*Boxed) string{
@@ -140,7 +143,7 @@ func TestTheMetals(t *testing.T) {
 	gas.Z, gas.Symbol = 18, "Ar"
 	table := &elements.Table{All: []elements.Element{iron, loose, heavy, gas}}
 	out, undrawn := Metals(table, nil)
-	if len(out) != 3 || len(out[0].Structure.Atoms) != 2 || out[1].Structure.Shape != materials.Undrawn || out[2].Structure.Shape != materials.Undrawn {
+	if len(out) != 3 || len(out[0].Structure.Atoms) != 2 || out[1].Structure.Shape != solid.Undrawn || out[2].Structure.Shape != solid.Undrawn {
 		t.Errorf("the metals are %+v", out)
 	}
 	if _, has := facts.Find(out[0].Figures, facts.Shells); has {

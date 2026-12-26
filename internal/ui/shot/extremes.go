@@ -14,5 +14,5 @@ func extremes(add adds, p *paint.Painter, d *application.Desk) {
 	}
 	d.Show(application.Extremes)
 	d.ExtremeShown(true)
-	add("extremes-phases", p.Sheet(d.Head(), d.TheExtremePhases(), 0, ""))
+	add("extremes-phases", p.Figures(d.Head(), d.TheExtremePhases(), 0, ""))
 }

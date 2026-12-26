@@ -30,7 +30,7 @@ func TestOnlyPureHuesAndGreys(t *testing.T) {
 			seen = append(seen, n)
 		}
 	}
-	for _, c := range []color.RGBA{White, Black, Note, Idle, Line, Nucleus, Electron, Shell, Natural, Left, Marker, Blank} {
+	for _, c := range []color.RGBA{White, Black, Idle, Line, Nucleus, Electron, Shell, Natural, Left, Marker, Blank} {
 		check("alone", c)
 	}
 	check("a pair", Pair[:]...)
@@ -56,8 +56,5 @@ func TestOnlyPureHuesAndGreys(t *testing.T) {
 	check("a graph", LiquidLine, OtherLine, Dome)
 	for symbol, c := range atoms {
 		check(symbol, c)
-	}
-	if Edge(Black) == Black || Edge(White) != Black {
-		t.Error("an edge does not show")
 	}
 }

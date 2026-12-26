@@ -8,8 +8,9 @@ import (
 	"math"
 	"slices"
 
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 )
 
 // Family is what a molecule is listed under, in the order of the page. What is

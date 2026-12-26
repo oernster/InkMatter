@@ -8,8 +8,10 @@ import (
 	"strconv"
 	"strings"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/infrastructure/wikibox"
+
 	"inkmatter/internal/domain/extremes"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/fluids"
 )
 
@@ -89,7 +91,7 @@ func (r *extremesReader) fail(format string, args ...any) {
 func Extremes(in ExtremesIn, texts map[string]string, of []fluids.Substance) (extremes.Atlas, error) {
 	r := &extremesReader{sources: in.Sources, texts: map[string]string{}}
 	for page, text := range texts {
-		r.texts[page] = notes.ReplaceAllString(text, "") // a note may stand within what is quoted
+		r.texts[page] = wikibox.Unreferenced(text) // a note may stand within what is quoted
 	}
 	out := extremes.Atlas{Sources: in.Sources}
 	for _, s := range in.Of {

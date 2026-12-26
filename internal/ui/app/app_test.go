@@ -4,8 +4,10 @@ import (
 	"image"
 	"testing"
 
+	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/keys"
 
 	"inkmatter/internal/application"
@@ -37,24 +39,24 @@ func ringed(z, n int) int {
 func TestTheElements(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Elements)
-	r.does(paint.Cell, copper)
-	r.sees("with Copper")
-	r.does(paint.Show, 0)
-	r.sees("properties at Family")
-	r.does(paint.Back, 0)
-	r.sees("table by 0")
-	r.does(paint.Show, 0)
-	r.sees("properties")
-	r.does(paint.Shade, int(elements.Melting))
-	r.sees("table by 8 with Copper")
-	r.does(paint.About, 0)
-	r.sees("element Copper")
-	r.does(paint.Move, 1)
-	r.sees("element Zinc")
-	r.does(paint.Go, layout.NavFirst)
-	r.sees("table by 8 with Zinc")
-	r.does(paint.Go, layout.NavContents)
-	r.sees("front")
+	r.Does(paint.Cell, copper)
+	r.Sees("with Copper")
+	r.Does(paint.Show, 0)
+	r.Sees("properties at Family")
+	r.Does(atlas.Back, 0)
+	r.Sees("table by 0")
+	r.Does(paint.Show, 0)
+	r.Sees("properties")
+	r.Does(paint.Shade, int(elements.Melting))
+	r.Sees("table by 8 with Copper")
+	r.Does(paint.About, 0)
+	r.Sees("element Copper")
+	r.Does(atlas.Move, 1)
+	r.Sees("element Zinc")
+	r.Does(atlas.Go, atlas.NavFirst)
+	r.Sees("table by 8 with Zinc")
+	r.Does(atlas.Go, atlas.NavContents)
+	r.Sees("front")
 }
 
 // FR-030: two elements, either of them changed, with a way back out of the
@@ -62,22 +64,22 @@ func TestTheElements(t *testing.T) {
 func TestComparing(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Elements)
-	r.does(paint.Compare, 1)
-	r.sees("Which element beside iron?")
-	r.does(paint.Back, 0)
-	r.sees("table by 0 with Iron: ")
-	r.does(paint.Compare, 1)
-	r.sees("Which element beside iron?")
-	r.does(paint.Cell, copper)
-	r.sees("compared Iron and Copper")
-	r.does(paint.Compare, 0)
-	r.sees("Which element beside copper?")
-	r.does(paint.Cell, hydrogen)
-	r.sees("compared Hydrogen and Copper")
-	r.does(paint.About, 0)
-	r.sees("element Hydrogen")
-	r.does(paint.Beneath, 0)
-	r.sees("round Hydrogen-1")
+	r.Does(paint.Compare, 1)
+	r.Sees("Which element beside iron?")
+	r.Does(atlas.Back, 0)
+	r.Sees("table by 0 with Iron: ")
+	r.Does(paint.Compare, 1)
+	r.Sees("Which element beside iron?")
+	r.Does(paint.Cell, copper)
+	r.Sees("compared Iron and Copper")
+	r.Does(paint.Compare, 0)
+	r.Sees("Which element beside copper?")
+	r.Does(paint.Cell, hydrogen)
+	r.Sees("compared Hydrogen and Copper")
+	r.Does(paint.About, 0)
+	r.Sees("element Hydrogen")
+	r.Does(paint.Beneath, 0)
+	r.Sees("round Hydrogen-1")
 }
 
 // FR-039 to FR-049: the towers, the chart, the region with its arrows and one
@@ -85,65 +87,65 @@ func TestComparing(t *testing.T) {
 func TestTheNuclides(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Nuclides)
-	r.does(paint.Whole, 0)
-	r.sees("chart")
-	r.does(paint.Pick, 0)
-	r.sees(application.PickRegion)
-	r.does(paint.Cell, iron26)
-	r.sees("round Iron-")
-	r.does(paint.Shift, 3)
-	r.sees("region from")
-	r.does(paint.Go, layout.NavFirst)
-	r.sees("towers")
-	r.does(paint.Whole, 0)
-	r.sees("chart")
-	r.along(paint.Chart, 0.999) // the nearest nuclide to an empty corner
-	r.sees("region from")
-	r.does(paint.Whole, 0)
-	r.sees("chart")
-	r.does(paint.Pick, 0)
-	r.sees(application.PickRegion)
-	r.does(paint.Cell, 6)
-	r.sees("round Carbon-12")
-	r.does(paint.Ring, ringed(6, 8))
-	r.sees("round Carbon-14")
-	r.does(paint.OpenNuclide, 0)
-	r.sees("nuclide Carbon-14, 2 half-lives")
-	r.does(paint.Pass, 1)
-	r.sees("3 half-lives")
-	r.along(paint.Along, 0)
-	r.sees("0 half-lives")
-	r.does(paint.Move, -1)
-	r.sees("nuclide Carbon-13")
-	r.does(paint.OnChart, 0)
-	r.sees("round Carbon-13")
-	r.does(paint.OpenNuclide, 0)
-	r.sees("nuclide Carbon-13")
-	r.does(paint.Everything, 0)
-	r.sees("nucleus Carbon-13")
-	r.does(paint.Becomes, 0)
-	r.sees("chain: What carbon-13 becomes")
-	r.does(paint.Everything, 0)
-	r.sees("nucleus Carbon-13")
-	r.does(paint.OpenNuclide, 0)
-	r.sees("nuclide Carbon-13")
-	r.does(paint.About, 6)
-	r.sees("element Carbon")
-	r.does(paint.Everything, 0)
-	r.sees("sheet Carbon")
-	r.does(paint.About, 6)
-	r.sees("element Carbon")
+	r.Does(paint.Whole, 0)
+	r.Sees("chart")
+	r.Does(paint.Pick, 0)
+	r.Sees(application.PickRegion)
+	r.Does(paint.Cell, iron26)
+	r.Sees("round Iron-")
+	r.Does(paint.Shift, 3)
+	r.Sees("region from")
+	r.Does(atlas.Go, atlas.NavFirst)
+	r.Sees("towers")
+	r.Does(paint.Whole, 0)
+	r.Sees("chart")
+	r.Along(paint.Chart, 0.999) // the nearest nuclide to an empty corner
+	r.Sees("region from")
+	r.Does(paint.Whole, 0)
+	r.Sees("chart")
+	r.Does(paint.Pick, 0)
+	r.Sees(application.PickRegion)
+	r.Does(paint.Cell, 6)
+	r.Sees("round Carbon-12")
+	r.Does(paint.Ring, ringed(6, 8))
+	r.Sees("round Carbon-14")
+	r.Does(paint.OpenNuclide, 0)
+	r.Sees("nuclide Carbon-14, 2 half-lives")
+	r.Does(paint.Pass, 1)
+	r.Sees("3 half-lives")
+	r.Along(paint.Along, 0)
+	r.Sees("0 half-lives")
+	r.Does(atlas.Move, -1)
+	r.Sees("nuclide Carbon-13")
+	r.Does(paint.OnChart, 0)
+	r.Sees("round Carbon-13")
+	r.Does(paint.OpenNuclide, 0)
+	r.Sees("nuclide Carbon-13")
+	r.Does(paint.Everything, 0)
+	r.Sees("nucleus Carbon-13")
+	r.Does(paint.Becomes, 0)
+	r.Sees("chain: What carbon-13 becomes")
+	r.Does(paint.Everything, 0)
+	r.Sees("nucleus Carbon-13")
+	r.Does(paint.OpenNuclide, 0)
+	r.Sees("nuclide Carbon-13")
+	r.Does(paint.About, 6)
+	r.Sees("element Carbon")
+	r.Does(paint.Everything, 0)
+	r.Sees("sheet Carbon")
+	r.Does(paint.About, 6)
+	r.Sees("element Carbon")
 }
 
 // FR-039: a tap on a tower opens it on its own; one between them does nothing.
 func TestTheTowers(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Nuclides)
-	area := r.box(paint.Tower, 0)
-	r.taps(area.Min) // no tower stands in the corner
-	r.sees("towers")
-	r.taps(area.Min.Add(area.Size().Div(2)))
-	r.sees("tower of ")
+	area := r.Box(paint.Tower, 0)
+	r.Screen.Tap(area.Min) // no tower stands in the corner
+	r.Sees("towers")
+	r.Screen.Tap(area.Min.Add(area.Size().Div(2)))
+	r.Sees("tower of ")
 }
 
 // FR-050: a tower on its own, the nuclide of a slab tapped, the way back and the
@@ -151,54 +153,54 @@ func TestTheTowers(t *testing.T) {
 func TestOneTower(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Nuclides)
-	r.does(paint.Pick, 0)
-	r.sees(application.PickRegion)
-	r.does(paint.Cell, 6)
-	r.sees("tower of Carbon")
-	area := r.box(paint.Slab, 0)
-	r.taps(area.Min.Add(image.Pt(1, 1))) // over the slabs' far edge
-	r.sees("tower of Carbon")
+	r.Does(paint.Pick, 0)
+	r.Sees(application.PickRegion)
+	r.Does(paint.Cell, 6)
+	r.Sees("tower of Carbon")
+	area := r.Box(paint.Slab, 0)
+	r.Screen.Tap(area.Min.Add(image.Pt(1, 1))) // over the slabs' far edge
+	r.Sees("tower of Carbon")
 	const upToSeventh = 0.47 // of the area, from its foot to the words of the seventh slab
-	r.taps(image.Pt(area.Max.X-1, area.Max.Y-int(upToSeventh*float64(area.Dy()))))
-	r.sees("nuclide Carbon-14")
-	r.does(paint.OpenTower, 6)
-	r.sees("tower of Carbon")
-	r.does(paint.Move, 1)
-	r.sees("tower of Nitrogen")
-	r.does(paint.OnChart, 0)
-	r.sees("round Nitrogen-14")
-	r.does(paint.Go, layout.NavContents)
-	r.sees("front")
-	r.does(paint.Open, 1)
-	r.sees("towers")
-	r.taps(r.box(paint.Tower, 0).Min.Add(r.box(paint.Tower, 0).Size().Div(2)))
-	r.sees("tower of ")
-	at, _ := r.places.page.First(paint.About)
-	r.does(paint.About, at)
-	r.sees("element ")
+	r.Screen.Tap(image.Pt(area.Max.X-1, area.Max.Y-int(upToSeventh*float64(area.Dy()))))
+	r.Sees("nuclide Carbon-14")
+	r.Does(paint.OpenTower, 6)
+	r.Sees("tower of Carbon")
+	r.Does(atlas.Move, 1)
+	r.Sees("tower of Nitrogen")
+	r.Does(paint.OnChart, 0)
+	r.Sees("round Nitrogen-14")
+	r.Does(atlas.Go, atlas.NavContents)
+	r.Sees("front")
+	r.Does(atlas.Open, 1)
+	r.Sees("towers")
+	r.Screen.Tap(r.Box(paint.Tower, 0).Min.Add(r.Box(paint.Tower, 0).Size().Div(2)))
+	r.Sees("tower of ")
+	at, _ := r.Places.Page.First(paint.About)
+	r.Does(paint.About, at)
+	r.Sees("element ")
 }
 
 // FR-014: a search typed, turned to another page and opened.
 func TestFinding(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Elements)
-	r.does(paint.Go, layout.NavFind)
-	r.sees(`find ""`)
-	r.key(letters, "c", keys.Typing)
-	r.sees(`find "c", page 0`)
-	r.does(paint.Turn, 1)
-	r.sees("page 1")
-	r.key(letters, "", keys.Delete)
-	r.sees(`find "", page 0`)
-	r.types(letters, "carbon")
-	r.key(letters, "", keys.Space)
-	r.sees(`find "carbon "`)
-	r.types(letters, "1")
-	r.key(letters, "4", keys.Typing)
-	r.sees(`find "carbon 14"`, "Carbon-14")
-	i, _ := r.places.page.First(paint.Look)
-	r.does(paint.Look, i)
-	r.sees("nuclide Carbon-14")
+	r.Does(atlas.Go, atlas.NavFind)
+	r.Sees(`find ""`)
+	r.Key(letters, "c", keys.Typing)
+	r.Sees(`find "c", page 0`)
+	r.Does(atlas.Turn, 1)
+	r.Sees("page 1")
+	r.Key(letters, "", keys.Delete)
+	r.Sees(`find "", page 0`)
+	r.Types(letters, "carbon")
+	r.Key(letters, "", keys.Space)
+	r.Sees(`find "carbon "`)
+	r.Types(letters, "1")
+	r.Key(letters, "4", keys.Typing)
+	r.Sees(`find "carbon 14"`, "Carbon-14")
+	i, _ := r.Places.Page.First(atlas.Look)
+	r.Does(atlas.Look, i)
+	r.Sees("nuclide Carbon-14")
 }
 
 // FR-006 and FR-007: a page kept is there after a restart; one that cannot be
@@ -206,36 +208,36 @@ func TestFinding(t *testing.T) {
 func TestBookmarks(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Elements)
-	r.does(paint.Cell, copper)
-	r.sees("Copper")
-	r.does(paint.Go, layout.NavBookmarks)
-	r.sees("bookmarks 0, page 0, keeps true")
-	r.does(paint.Keep, 0)
-	r.sees("bookmarks 1", application.NoteKept)
-	r.does(paint.Back, 0)
-	r.sees("table")
-	r.menu(layout.MenuClose)
-	commonkit.Stopped(t, r.done)
-	if !r.log.Says("closed from the menu") {
+	r.Does(paint.Cell, copper)
+	r.Sees("Copper")
+	r.Does(atlas.Go, atlas.NavBookmarks)
+	r.Sees("bookmarks 0, page 0, keeps true")
+	r.Does(atlas.Keep, 0)
+	r.Sees("bookmarks 1", worded.NoteKept)
+	r.Does(atlas.Back, 0)
+	r.Sees("table")
+	r.Menu(atlas.MenuClose)
+	commonkit.Stopped(t, r.Done)
+	if !r.Log.Says("closed from the menu") {
 		t.Error("the log does not say why it closed")
 	}
 
 	again := newRig(t)
 	again.store = r.store
 	again.start()
-	again.sees("front") // FR-009
-	again.does(paint.Go, layout.NavBookmarks)
-	again.sees("bookmarks 1", "keeps false")
-	again.does(paint.Bookmark, 0)
-	again.sees("table by 0 with Copper")
-	again.does(paint.Go, layout.NavBookmarks)
-	again.sees("bookmarks 1")
+	again.Sees("front") // FR-009
+	again.Does(atlas.Go, atlas.NavBookmarks)
+	again.Sees("bookmarks 1", "keeps false")
+	again.Does(atlas.Bookmark, 0)
+	again.Sees("table by 0 with Copper")
+	again.Does(atlas.Go, atlas.NavBookmarks)
+	again.Sees("bookmarks 1")
 	again.store.Err = commonkit.ErrDown
-	again.does(paint.Remove, 0)
-	again.sees("bookmarks 1", application.NoteNotKept)
+	again.Does(atlas.Remove, 0)
+	again.Sees("bookmarks 1", worded.NoteNotKept)
 	again.store.Err = nil
-	again.does(paint.Remove, 0)
-	again.sees("bookmarks 0")
+	again.Does(atlas.Remove, 0)
+	again.Sees("bookmarks 0")
 }
 
 // FR-008: every screen is drawn for the way the tablet is turned, keeps what it
@@ -243,52 +245,52 @@ func TestBookmarks(t *testing.T) {
 func TestTurning(t *testing.T) {
 	t.Parallel()
 	region := func(r *rig) {
-		r.does(paint.Whole, 0)
-		r.sees("chart")
-		r.does(paint.Pick, 0)
-		r.sees(application.PickRegion)
-		r.does(paint.Cell, iron26)
+		r.Does(paint.Whole, 0)
+		r.Sees("chart")
+		r.Does(paint.Pick, 0)
+		r.Sees(application.PickRegion)
+		r.Does(paint.Cell, iron26)
 	}
 	for name, c := range map[string]struct {
 		on    application.Subject
 		get   func(*rig)
 		shows string
-		act   paint.Act
+		act   atlas.Act
 		at    int
 		then  string
 	}{
-		"front":    {application.Front, func(*rig) {}, "front", paint.Open, 0, "table"},
-		"table":    {application.Elements, func(r *rig) { r.does(paint.Cell, copper) }, "Copper", paint.Cell, iron26, "Iron"},
-		"element":  {application.Elements, func(r *rig) { r.does(paint.About, 0) }, "element Iron", paint.Move, 1, "element Cobalt"},
-		"question": {application.Elements, func(r *rig) { r.does(paint.Compare, 1) }, "beside iron", paint.Cell, copper, "compared Iron and Copper"},
-		"show":     {application.Elements, func(r *rig) { r.does(paint.Show, 0) }, "properties", paint.Shade, 2, "table by 2"},
-		"chart":    {application.Nuclides, func(r *rig) { r.does(paint.Whole, 0) }, "chart", paint.Pick, 0, application.PickRegion},
+		"front":    {application.Front, func(*rig) {}, "front", atlas.Open, 0, "table"},
+		"table":    {application.Elements, func(r *rig) { r.Does(paint.Cell, copper) }, "Copper", paint.Cell, iron26, "Iron"},
+		"element":  {application.Elements, func(r *rig) { r.Does(paint.About, 0) }, "element Iron", atlas.Move, 1, "element Cobalt"},
+		"question": {application.Elements, func(r *rig) { r.Does(paint.Compare, 1) }, "beside iron", paint.Cell, copper, "compared Iron and Copper"},
+		"show":     {application.Elements, func(r *rig) { r.Does(paint.Show, 0) }, "properties", paint.Shade, 2, "table by 2"},
+		"chart":    {application.Nuclides, func(r *rig) { r.Does(paint.Whole, 0) }, "chart", paint.Pick, 0, application.PickRegion},
 		"tower": {application.Nuclides, func(r *rig) {
-			r.does(paint.Pick, 0)
-			r.sees(application.PickRegion)
-			r.does(paint.Cell, iron26)
-		}, "tower of Iron", paint.Move, -1, "tower of Manganese"},
+			r.Does(paint.Pick, 0)
+			r.Sees(application.PickRegion)
+			r.Does(paint.Cell, iron26)
+		}, "tower of Iron", atlas.Move, -1, "tower of Manganese"},
 		"region": {application.Nuclides, region, "round Iron-", paint.OpenNuclide, 0, "nuclide Iron-"},
 		"find": {application.Elements, func(r *rig) {
-			r.does(paint.Go, layout.NavFind)
-			r.sees("find")
-			r.key(letters, "b", keys.Typing)
-		}, `find "b"`, paint.Back, 0, "table"},
-		"bookmarks": {application.Elements, func(r *rig) { r.does(paint.Go, layout.NavBookmarks) }, "bookmarks 0", paint.Keep, 0, "bookmarks 1"},
+			r.Does(atlas.Go, atlas.NavFind)
+			r.Sees("find")
+			r.Key(letters, "b", keys.Typing)
+		}, `find "b"`, atlas.Back, 0, "table"},
+		"bookmarks": {application.Elements, func(r *rig) { r.Does(atlas.Go, atlas.NavBookmarks) }, "bookmarks 0", atlas.Keep, 0, "bookmarks 1"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			r := opened(t, c.on)
 			c.get(r)
 			if name != "front" {
-				r.sees(c.shows)
+				r.Sees(c.shows)
 			}
-			r.screen.Turn(t, surface.Landscape)
-			if f := r.sees(c.shows); f.Layout != surface.Landscape {
+			r.Screen.Turn(t, surface.Landscape)
+			if f := r.Sees(c.shows); f.Layout != surface.Landscape {
 				t.Error("it was not drawn turned")
 			}
-			r.does(c.act, c.at)
-			r.sees(c.then)
+			r.Does(c.act, c.at)
+			r.Sees(c.then)
 		})
 	}
 }
@@ -297,20 +299,20 @@ func TestTurning(t *testing.T) {
 func TestTheMenu(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Elements)
-	r.menu(layout.MenuFigures)
-	r.sees("licence " + application.FiguresName)
-	r.screen.TapIn(layout.Portrait.StoryBack)
-	r.sees("menu")
-	r.screen.TapIn(layout.Portrait.Menu[layout.MenuAbout])
-	r.sees("about")
-	r.screen.TapIn(layout.Portrait.AboutBack)
-	r.sees("menu")
-	r.screen.TapIn(layout.Portrait.Menu[layout.MenuBack])
-	r.sees("table")
-	r.menu(layout.MenuFigures)
-	r.sees("licence")
-	r.screen.Close()
-	commonkit.Stopped(t, r.done)
+	r.Menu(atlas.MenuFigures)
+	r.Sees("licence " + worded.FiguresName)
+	r.Screen.TapIn(layout.Portrait.StoryBack)
+	r.Sees("menu")
+	r.Screen.TapIn(layout.Portrait.Menu[atlas.MenuAbout])
+	r.Sees("about")
+	r.Screen.TapIn(layout.Portrait.AboutBack)
+	r.Sees("menu")
+	r.Screen.TapIn(layout.Portrait.Menu[atlas.MenuBack])
+	r.Sees("table")
+	r.Menu(atlas.MenuFigures)
+	r.Sees("licence")
+	r.Screen.Close()
+	commonkit.Stopped(t, r.Done)
 }
 
 // A page that cannot be drawn says so; the log has the reason.
@@ -319,14 +321,14 @@ func TestAFault(t *testing.T) {
 	r := newRig(t)
 	r.boom = true
 	r.start()
-	r.sees("front")
-	r.does(paint.Open, r.tile(application.Nuclides))
-	r.sees("towers")
-	r.does(paint.Whole, 0)
-	r.sees("message " + InternalFault + ": paint bug")
-	if !r.log.Says("panic: paint bug") {
+	r.Sees("front")
+	r.Does(atlas.Open, r.tile(application.Nuclides))
+	r.Sees("towers")
+	r.Does(paint.Whole, 0)
+	r.Sees("message " + InternalFault + ": paint bug")
+	if !r.Log.Says("panic: paint bug") {
 		t.Error("the log does not say what failed")
 	}
-	r.does(paint.Menu, 0) // the way out stays
-	r.sees("menu")
+	r.Does(atlas.Menu, 0) // the way out stays
+	r.Sees("menu")
 }

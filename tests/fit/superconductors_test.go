@@ -4,21 +4,22 @@ import (
 	"fmt"
 	"testing"
 
+	"remarkablepro-common/ui/atlas"
+
 	"inkmatter/internal/application"
-	"inkmatter/internal/ui/paint"
 )
 
 // scale holds every page of a list of bars to its place and the font, those its
 // arrows ask for by turn.
-func (r rig) scale(of application.ScaledPage, turn paint.Act, draw func(page int) paint.Drawn) {
+func (r rig) scale(of application.ScaledPage, turn atlas.Act, draw func(page int) atlas.Drawn) {
 	r.Helper()
-	r.letters(of.Title, of.Title)
+	r.Letters(of.Title, of.Title)
 	for _, row := range of.Rows {
-		r.letters(row.Name, row.Name+row.Formula+row.Aside+row.Value+row.Standing)
+		r.Letters(row.Name, row.Name+row.Formula+row.Aside+row.Value+row.Standing)
 	}
 	for page := range len(of.Rows) {
 		d := draw(page)
-		r.fits(fmt.Sprintf("%s, page %d", of.Title, page+1), d)
+		r.Fits(fmt.Sprintf("%s, page %d", of.Title, page+1), d)
 		more := false
 		for _, s := range d.Spots {
 			more = more || s.Act == turn && s.At > page
@@ -37,12 +38,12 @@ func TestTheSuperconductorsFit(t *testing.T) {
 		for family := application.NoRow; family < len(application.SuperconductorKeys()); family++ {
 			r.ListSuperconductors(family)
 			of, on := r.TheSuperconductors()
-			r.scale(of, paint.Turn, func(page int) paint.Drawn { return r.p.Superconductors(r.Head(), of, on, page) })
+			r.scale(of, atlas.Turn, func(page int) atlas.Drawn { return r.p.Superconductors(r.Head(), of, on, page) })
 		}
 		r.SuperconductorsByYear()
 		years := r.TheYears()
-		r.letters(years.Title, years.Note)
-		r.fits("the years", r.p.SuperconductorYears(r.Head(), years))
+		r.Letters(years.Title, years.Note)
+		r.Fits("the years", r.p.SuperconductorYears(r.Head(), years))
 	})
 }
 
@@ -52,13 +53,13 @@ func TestEverySuperconductorFits(t *testing.T) {
 		for i := range r.Superconductors.All {
 			r.OpenSuperconductor(i)
 			page := r.TheSuperconductor()
-			r.letters(page.Name, page.Name+page.Formula+page.Words)
+			r.Letters(page.Name, page.Name+page.Formula+page.Words)
 			for _, g := range page.Groups {
 				for _, row := range g.Rows {
-					r.letters(page.Name, row.Label+row.Note+row.Value)
+					r.Letters(page.Name, row.Label+row.Note+row.Value)
 				}
 			}
-			r.fits(page.Name, r.p.Superconductor(r.Head(), page, says[i%len(says)]))
+			r.Fits(page.Name, r.p.Superconductor(r.Head(), page, says[i%len(says)]))
 			r.EveryReport()
 			r.sheet(r.TheReports())
 		}

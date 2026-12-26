@@ -7,7 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"inkmatter/internal/domain/materials"
+	"remarkablepro-common/domain/solid"
+
 	. "inkmatter/internal/domain/molecules"
 	"inkmatter/testkit"
 )
@@ -57,13 +58,13 @@ func TestTheLengths(t *testing.T) {
 	}
 }
 
-func apart(a, b materials.Point) float64 {
+func apart(a, b solid.Point) float64 {
 	return math.Hypot(math.Hypot(a[0]-b[0], a[1]-b[1]), a[2]-b[2])
 }
 
 // turned is whether the fourth place is on one side of the first three or the other.
-func turned(p [4]materials.Point) float64 {
-	var v [3]materials.Point
+func turned(p [4]solid.Point) float64 {
+	var v [3]solid.Point
 	for i := range v {
 		for j := range v[i] {
 			v[i][j] = p[i+1][j] - p[0][j]
@@ -96,7 +97,7 @@ func TestAShapeIsOnlyTurned(t *testing.T) {
 				}
 			}
 			for a := range len(m.Atoms) - 3 {
-				var was, is [4]materials.Point
+				var was, is [4]solid.Point
 				for n := range was {
 					was[n], is[n] = m.Atoms[a+n].At, laid.Balls[a+n].At
 				}

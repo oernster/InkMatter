@@ -6,14 +6,17 @@ import (
 	"math"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
+
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/domain/solid"
+	"remarkablepro-common/infrastructure/cif"
 
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/materials"
-	"inkmatter/internal/domain/passage"
+	"remarkablepro-common/domain/passage"
+	"remarkablepro-common/infrastructure/wikibox"
 )
 
 // ErrMaterial is a material written down with something its source does not say.
@@ -91,25 +94,25 @@ func moved(places [][3]float64, by float64) (out [][3]float64) {
 // kinds are the structures whose places follow from their names: for each element
 // in turn, where its atoms are.
 var kinds = map[string]struct {
-	shape  materials.Shape
+	shape  solid.Shape
 	places [][][3]float64
 }{
-	"face-centred":            {materials.Cubic, [][][3]float64{centred}},
-	"body-centred":            {materials.Cubic, [][][3]float64{{{0, 0, 0}, {.5, .5, .5}}}},
-	"diamond":                 {materials.Cubic, [][][3]float64{append(slices.Clone(centred), moved(centred, .25)...)}},
-	"zinc blende":             {materials.Cubic, [][][3]float64{centred, moved(centred, .25)}},
-	"halite":                  {materials.Cubic, [][][3]float64{centred, {{.5, 0, 0}, {.5, .5, .5}, {0, 0, .5}, {0, .5, 0}}}},
-	"fluorite":                {materials.Cubic, [][][3]float64{centred, quarters}},
-	"caesium chloride":        {materials.Cubic, [][][3]float64{{{0, 0, 0}}, {{.5, .5, .5}}}},
-	"cuprite":                 {materials.Cubic, [][][3]float64{moved(centred, .25), {{0, 0, 0}, {.5, .5, .5}}}},
-	"tungsten carbide":        {materials.Hexagonal, [][][3]float64{{{0, 0, 0}}, {{1. / 3, 2. / 3, .5}}}},
-	"diboride":                {materials.Hexagonal, [][][3]float64{{{0, 0, 0}}, {{1. / 3, 2. / 3, .5}, {2. / 3, 1. / 3, .5}}}},
-	"body-centred tetragonal": {materials.Tetragonal, [][][3]float64{{{0, 0, 0}, {.5, .5, .5}}}},
-	"double close-packed":     {materials.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, .25}, {0, 0, .5}, {2. / 3, 1. / 3, .75}}}},
-	"close-packed":            {materials.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, .5}}}},
-	"graphite":                {materials.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, 0}, {0, 0, .5}, {2. / 3, 1. / 3, .5}}}},
-	"sheet":                   {materials.Sheet, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, 0}}}},
-	"football":                {materials.Molecule, [][][3]float64{{{0, 0, 0}}}},
+	"face-centred":            {solid.Cubic, [][][3]float64{centred}},
+	"body-centred":            {solid.Cubic, [][][3]float64{{{0, 0, 0}, {.5, .5, .5}}}},
+	"diamond":                 {solid.Cubic, [][][3]float64{append(slices.Clone(centred), moved(centred, .25)...)}},
+	"zinc blende":             {solid.Cubic, [][][3]float64{centred, moved(centred, .25)}},
+	"halite":                  {solid.Cubic, [][][3]float64{centred, {{.5, 0, 0}, {.5, .5, .5}, {0, 0, .5}, {0, .5, 0}}}},
+	"fluorite":                {solid.Cubic, [][][3]float64{centred, quarters}},
+	"caesium chloride":        {solid.Cubic, [][][3]float64{{{0, 0, 0}}, {{.5, .5, .5}}}},
+	"cuprite":                 {solid.Cubic, [][][3]float64{moved(centred, .25), {{0, 0, 0}, {.5, .5, .5}}}},
+	"tungsten carbide":        {solid.Hexagonal, [][][3]float64{{{0, 0, 0}}, {{1. / 3, 2. / 3, .5}}}},
+	"diboride":                {solid.Hexagonal, [][][3]float64{{{0, 0, 0}}, {{1. / 3, 2. / 3, .5}, {2. / 3, 1. / 3, .5}}}},
+	"body-centred tetragonal": {solid.Tetragonal, [][][3]float64{{{0, 0, 0}, {.5, .5, .5}}}},
+	"double close-packed":     {solid.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, .25}, {0, 0, .5}, {2. / 3, 1. / 3, .75}}}},
+	"close-packed":            {solid.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, .5}}}},
+	"graphite":                {solid.Hexagonal, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, 0}, {0, 0, .5}, {2. / 3, 1. / 3, .5}}}},
+	"sheet":                   {solid.Sheet, [][][3]float64{{{0, 0, 0}, {1. / 3, 2. / 3, 0}}}},
+	"football":                {solid.Molecule, [][][3]float64{{{0, 0, 0}}}},
 }
 
 // Materials are the materials written down, each figure held to its source: pages
@@ -144,7 +147,7 @@ func Materials(in Written, pages, crystals map[string]string, table *elements.Ta
 			}
 		}
 		if w.Box != "" {
-			all, passed := boxed(boxOf(pages[w.Box]))
+			all, passed := boxed(wikibox.Material(pages[w.Box]))
 			if passed != nil {
 				unread = errors.Join(unread, fmt.Errorf("%s: %w", w.Name, passed))
 			}
@@ -210,8 +213,8 @@ func (s Said) holds(pages map[string]string, shown ...string) (faults error) {
 	return faults
 }
 
-func (w WrittenStructure) read(pages, crystals map[string]string) (materials.Structure, error) {
-	s := materials.Structure{Name: w.Name, Times: w.Times, Joined: w.Joined, Note: w.Note, By: w.By}
+func (w WrittenStructure) read(pages, crystals map[string]string) (solid.Structure, error) {
+	s := solid.Structure{Name: w.Name, Times: w.Times, Joined: w.Joined, Note: w.Note, By: w.By}
 	if w.Crystal != "" {
 		err := crystal(crystals[w.Crystal], &s)
 		return s, err
@@ -223,7 +226,7 @@ func (w WrittenStructure) read(pages, crystals map[string]string) (materials.Str
 	s.Shape = kind.shape
 	for i, places := range kind.places {
 		for _, at := range places {
-			s.Atoms = append(s.Atoms, materials.Atom{Element: w.Atoms[i], At: at})
+			s.Atoms = append(s.Atoms, solid.Atom{Element: w.Atoms[i], At: at})
 		}
 	}
 	if err := w.holds(pages, w.Edge, w.Edge2, w.Apart, w.Note); err != nil {
@@ -243,118 +246,43 @@ func (w WrittenStructure) read(pages, crystals map[string]string) (materials.Str
 			return s, err
 		}
 		s.A = apart
-		if s.Shape == materials.Sheet { // whose edge joins every second atom
+		if s.Shape == solid.Sheet { // whose edge joins every second atom
 			s.A = figures.Near(apart.Float()*math.Sqrt(3), apart.Count())
 		}
 	}
 	return s, nil
 }
 
-// free is what the open database writes over a file that anybody may use; some
-// others say that they are for scientists alone (REQUIREMENTS.md OQ-3).
-const free = "All data on this site have been placed in the public domain by the\n# contributors."
-
-var (
-	narrower = regexp.MustCompile(`(?i)scientific\s+(#\s*)?community`)
-	field    = regexp.MustCompile(`(?m)^(_\S+)[ \t]+(\S+)`)
-	turned   = regexp.MustCompile(`(?m)^ *([-+xyz/0-9]+,[-+xyz/0-9]+,[-+xyz/0-9]+)\s*$`)
-	atom     = regexp.MustCompile(`(?m)^([A-Z][a-z]?)\d*\s+[A-Z][a-z]?\d?[-+]\d?(?:\s+\d+\s+[a-z])?\s+([-.\d/]+)\s+([-.\d/]+)\s+([-.\d/]+)\s`)
-	part     = regexp.MustCompile(`([-+]?)([xyz]|\d+/\d+|\d+)`)
-	loose    = regexp.MustCompile(`\(\d+\)`) // how far off the last digits may be
-)
-
-// crystal reads a file of the open database: its edges and every place its atoms
-// have by its symmetry.
-func crystal(file string, s *materials.Structure) error {
-	file = loose.ReplaceAllString(strings.ReplaceAll(file, "\r", ""), "")
-	if !strings.Contains(file, free) || narrower.MatchString(file) {
-		return fmt.Errorf("%w: a crystal's file that is not free to use", ErrMaterial)
+// crystal reads a file of the open database whose cell is hexagonal, without its
+// hydrogen (C-8).
+func crystal(file string, s *solid.Structure) error {
+	c, err := cellOf(file, hydrogen)
+	if err != nil {
+		return err
 	}
-	has := map[string]string{}
-	for _, m := range field.FindAllStringSubmatch(file, -1) {
-		has[m[1]] = m[2]
-	}
-	if has["_cell_angle_gamma"] != "120" || has["_cell_length_a"] != has["_cell_length_b"] {
+	if c.System() != solid.HexagonalCell {
 		return fmt.Errorf("%w: a cell that is not hexagonal", ErrMaterial)
 	}
-	s.Shape = materials.Hexagonal
-	for name, into := range map[string]*figures.Decimal{"_cell_length_a": &s.A, "_cell_length_c": &s.C} {
-		of, err := figures.Parse(has[name])
-		if err != nil {
-			return fmt.Errorf("%s: %w", name, err)
-		}
-		*into = of.Shift(2) // ångströms to picometres
-	}
-	ways := turned.FindAllStringSubmatch(file, -1)
-	for _, a := range atom.FindAllStringSubmatch(file, -1) {
-		if a[1] == "H" {
-			continue
-		}
-		var at [3]float64
-		for i, text := range a[2:] {
-			at[i] = parted(text)
-		}
-		for _, way := range ways {
-			place := at
-			for i, sum := range strings.Split(way[1], ",") {
-				place[i] = wrapped(added(sum, at))
-			}
-			if !slices.ContainsFunc(s.Atoms, func(b materials.Atom) bool { return b.Element == a[1] && same(b.At, place) }) {
-				s.Atoms = append(s.Atoms, materials.Atom{Element: a[1], At: place})
-			}
-		}
-	}
-	if len(s.Atoms) == 0 {
-		return fmt.Errorf("%w: a crystal with no atoms", ErrMaterial)
-	}
-	slices.SortStableFunc(s.Atoms, func(a, b materials.Atom) int { return strings.Compare(a.Element, b.Element) })
+	s.Shape, s.A, s.C, s.Atoms = solid.Hexagonal, c.Edges[0], c.Edges[2], c.Atoms
 	return nil
 }
 
-// parted is a number that may be written as a fraction.
-func parted(text string) float64 {
-	over, under, ok := strings.Cut(text, "/")
-	a, _ := strconv.ParseFloat(over, 64)
-	if ok {
-		b, _ := strconv.ParseFloat(under, 64)
-		return a / b
+const hydrogen = "H"
+
+// cellOf is the cell of a file of the open database but for the atoms of an element
+// left out. One whose places are filled in part is refused, since no page shows how
+// full a place is.
+func cellOf(file, out string) (*solid.Cell, error) {
+	e, err := cif.Read(file)
+	if err != nil {
+		return nil, errors.Join(ErrMaterial, err)
 	}
-	return a
-}
-
-// added is a sum such as -x+y+1/3 at a place.
-func added(sum string, at [3]float64) (total float64) {
-	for _, m := range part.FindAllStringSubmatch(sum, -1) {
-		v := 0.0
-		if i := strings.Index("xyz", m[2]); i >= 0 {
-			v = at[i]
-		} else {
-			v = parted(m[2])
-		}
-		if m[1] == "-" {
-			v = -v
-		}
-		total += v
-	}
-	return total
-}
-
-const hair = 1e-3 // how alike two places are that a file writes to four digits
-
-// wrapped is a part of an edge brought between 0 and 1.
-func wrapped(v float64) float64 {
-	v -= math.Floor(v)
-	if 1-v < hair {
-		return 0
-	}
-	return v
-}
-
-func same(a, b [3]float64) bool {
-	for i := range a {
-		if d := math.Abs(a[i] - b[i]); d > hair && 1-d > hair {
-			return false
+	c := e.Cell
+	c.Atoms = slices.DeleteFunc(c.Atoms, func(a solid.Atom) bool { return a.Element == out })
+	for _, a := range c.Atoms {
+		if a.Fills() != 1 {
+			return nil, fmt.Errorf("%w: %s fills %v of a place", ErrMaterial, a.Element, a.Part)
 		}
 	}
-	return true
+	return &c, nil
 }

@@ -6,12 +6,14 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/crystals"
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/facts"
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/materials"
-	"inkmatter/internal/domain/passage"
+	"remarkablepro-common/domain/passage"
 )
 
 // saltFile is a cell of salt as the open database writes one, its symmetry in a
@@ -59,8 +61,8 @@ func readSalt(change func(w *WrittenComposition, f *WrittenForm, file, box *stri
 	file, box := saltFile, saltBox
 	change(&w, &f, &file, &box)
 	w.Forms = []WrittenForm{f}
-	held := []materials.Material{{Key: "held", Structure: materials.Structure{Shape: materials.Cubic, A: figures.Decimal{Digits: 56402, Places: 2}, Times: [3]int{1, 1, 1},
-		Atoms: []materials.Atom{{Element: "Na"}, {Element: "Cl", At: [3]float64{.5, .5, .5}}}}}}
+	held := []materials.Material{{Key: "held", Structure: solid.Structure{Shape: solid.Cubic, A: figures.Decimal{Digits: 56402, Places: 2}, Times: [3]int{1, 1, 1},
+		Atoms: []solid.Atom{{Element: "Na"}, {Element: "Cl", At: [3]float64{.5, .5, .5}}}}}}
 	all, _, err := Crystals(WrittenCrystals{Compositions: []WrittenComposition{w}}, held, map[string]string{"Salt": box}, map[string]string{"1.cif": file}, salts())
 	if said := CrystalWords(all); said["Salt"].Article != "Salt" {
 		return crystals.Form{}, errors.New("its words are lost")
@@ -76,7 +78,7 @@ func TestAFormIsHeldToItsSources(t *testing.T) {
 	if err != nil || f.Entry != "1" || len(f.Cell.Atoms) != 8 || f.Cell.Edges[2].String() != "564.02" {
 		t.Fatalf("salt is %+v, %v", f, err)
 	}
-	if want := []crystals.Pair{{A: "Cl", B: "Na", Within: 322}}; !slices.Equal(f.Pairs, want) {
+	if want := []solid.Pair{{A: "Cl", B: "Na", Within: 322}}; !slices.Equal(f.Pairs, want) {
 		t.Errorf("it is joined by %v, not %v", f.Pairs, want)
 	}
 	if d, ok := facts.Find(f.Figures, facts.Density); !ok || inALine(d) != "2,170 kg/m³" {
@@ -139,21 +141,5 @@ func TestAFormWithNoFile(t *testing.T) {
 	})
 	if err == nil || f.Cell == nil || f.Cell.Edges[2] != f.Cell.Edges[0] {
 		t.Errorf("one with a material's atoms and no density is %+v, %v", f, err)
-	}
-}
-
-// Each shape of cell is told from its edges and its angles.
-func TestTheSystemOfACell(t *testing.T) {
-	t.Parallel()
-	for want, of := range map[string][6]int64{
-		"cubic": {5, 5, 5, 90, 90, 90}, "hexagonal": {5, 5, 9, 90, 90, 120}, "tetragonal": {5, 5, 9, 90, 90, 90}, "orthorhombic": {5, 6, 9, 90, 90, 90}, "triclinic": {5, 6, 9, 91, 95, 100},
-	} {
-		c := &crystals.Cell{}
-		for i := range 3 {
-			c.Edges[i].Digits, c.Angles[i].Digits = of[i], of[i+3]
-		}
-		if got := systemOf(c); got != want {
-			t.Errorf("%v is %s, not %s", of, got, want)
-		}
 	}
 }

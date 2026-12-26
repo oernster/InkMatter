@@ -1,19 +1,13 @@
 package sources
 
 import (
-	"context"
 	"errors"
 	"fmt"
-	"net/http"
 	"strings"
 	"testing"
 
-	"remarkablepro-common/domain/article"
-	commonkit "remarkablepro-common/testkit"
-
 	"inkmatter/internal/domain/elements"
 	"inkmatter/internal/domain/nuclides"
-	"inkmatter/internal/domain/passage"
 )
 
 // Every way a box writes a figure (FR-028, FR-031, FR-044, NFR-DIGITS-001).
@@ -113,17 +107,6 @@ func TestTheElementsAreMade(t *testing.T) {
 	}
 }
 
-func TestTemplatesAreWorkedOut(t *testing.T) {
-	t.Parallel()
-	for in, want := range map[string]string{
-		"{{val|1.5|0.2|e=3|u=K}}": "1.5±0.2×10³", "{{nowrap|a [[b|c]]}}": "a c", "2{{e|5}}": "2×10⁵", "x{{=}}y": "x=y", "a{{refn|gone}}": "a", "{{{asked|}}}b": "b",
-	} {
-		if got := plain(in, written); got != want {
-			t.Errorf("%s is %q", in, got)
-		}
-	}
-}
-
 const header = "z,n,symbol,abundance,unc_a,jp,half_life,operator_hl,unc_hl,unit_hl,half_life_sec,unc_hls,decay_1,decay_1_%,decay_2,decay_2_%,decay_3,decay_3_%,atomic_mass,unc_am,me_systematics"
 
 // tabled is a table of nuclides with some rows, whose further figures are blank but
@@ -172,54 +155,5 @@ func TestTheNuclidesAreRead(t *testing.T) {
 		if _, err := ReadNuclides([]byte(bad)); !errors.Is(err, ErrSource) {
 			t.Errorf("%q: %v", bad, err)
 		}
-	}
-}
-
-// A page is taken at its recorded revision alone.
-func TestPagesAtTheirRevisions(t *testing.T) {
-	t.Parallel()
-	server, _ := commonkit.Serve(t, http.StatusOK, `{"query":{"pages":[{"title":"A","revisions":[{"revid":7,"slots":{"main":{"content":"text"}}}]}]}}`)
-	got, err := Pages(context.Background(), server.Client(), server.URL, map[string]int64{"A": 7})
-	if err != nil || got["A"] != "text" {
-		t.Errorf("%v: %v", got, err)
-	}
-	if _, err := Pages(context.Background(), server.Client(), server.URL, map[string]int64{"A": 8}); !errors.Is(err, ErrSource) {
-		t.Errorf("another revision: %v", err)
-	}
-	server, _ = commonkit.Serve(t, http.StatusTeapot, "")
-	if _, err := Pages(context.Background(), server.Client(), server.URL, map[string]int64{"A": 7}); err == nil {
-		t.Error("a refusal is taken")
-	}
-}
-
-// articles answers one article for any title.
-type articles struct {
-	article.Article
-	err error
-}
-
-func (a articles) At(context.Context, article.Topic, int64) (article.Article, error) {
-	return a.Article, a.err
-}
-
-// FR-011: a sentence that is not in its article, word for word, is told.
-func TestSentencesAreHeldToTheirArticles(t *testing.T) {
-	t.Parallel()
-	of := map[string]passage.Passage{"Fe": {Article: "Iron", Revision: 7, Sentences: []string{"Never written."}}}
-	gone := errors.New("gone")
-	for what, c := range map[string]struct {
-		from articles
-		want error
-	}{"another article": {articles{Article: article.Article{Name: "Tin"}}, ErrArticle}, "no answer": {articles{err: gone}, gone}} {
-		if err := Check(context.Background(), c.from, of); !errors.Is(err, c.want) {
-			t.Errorf("%s: %v", what, err)
-		}
-	}
-	from := articles{Article: article.Article{Name: "Iron"}}
-	if err := Check(context.Background(), from, of); err == nil || !strings.HasPrefix(err.Error(), "Fe: ") {
-		t.Errorf("a sentence that is not there: %v", err)
-	}
-	if a, err := (Pinned{from, 7}).Article(context.Background(), article.Topic{}); err != nil || a.Name != "Iron" {
-		t.Errorf("%v: %v", a.Name, err)
 	}
 }

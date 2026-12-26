@@ -4,11 +4,12 @@ import (
 	"math"
 	"testing"
 
-	"inkmatter/internal/domain/materials"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/testkit"
 )
 
-func apart(a, b materials.Point) float64 {
+func apart(a, b solid.Point) float64 {
 	return math.Hypot(math.Hypot(a[0]-b[0], a[1]-b[1]), a[2]-b[2])
 }
 
@@ -60,21 +61,21 @@ func TestATetragonalCellAndNone(t *testing.T) {
 		s := m.Structure
 		model := s.Model()
 		switch s.Shape {
-		case materials.Undrawn:
+		case solid.Undrawn:
 			undrawn++
 			if len(model.Balls)+len(model.Edges)+len(model.Joins) != 0 {
 				t.Errorf("%s is drawn", m.Name)
 			}
-		case materials.Tetragonal:
+		case solid.Tetragonal:
 			tetragonal++
-			var far materials.Point
+			var far solid.Point
 			for _, edge := range model.Edges {
 				for i := range far {
 					far[i] = max(far[i], edge[0][i], edge[1][i])
 				}
 			}
 			a, c := s.A.Float(), s.C.Float()
-			if want := (materials.Point{a, a, c}); a == c || apart(far, want) > .01 {
+			if want := (solid.Point{a, a, c}); a == c || apart(far, want) > .01 {
 				t.Errorf("%s reaches %v, not %v", m.Name, far, want)
 			}
 		}

@@ -5,7 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/domain/figures"
+
 	. "inkmatter/internal/domain/spectra"
 	"inkmatter/testkit"
 )

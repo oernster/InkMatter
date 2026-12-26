@@ -34,5 +34,5 @@ func molecules(add adds, p *paint.Painter, d *application.Desk) {
 	d.TurnMolecule()
 	add("molecule-side", p.Molecule(d.Head(), d.TheMolecule(), ""))
 	d.MoleculeFigures()
-	add("molecule-figures", p.Sheet(d.Head(), d.TheMoleculeSheet(), 0, ""))
+	add("molecule-figures", p.Figures(d.Head(), d.TheMoleculeSheet(), 0, ""))
 }

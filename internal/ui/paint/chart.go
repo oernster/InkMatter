@@ -5,6 +5,8 @@ import (
 	"math"
 	"strconv"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 	shared "remarkablepro-common/ui/theme"
@@ -16,24 +18,24 @@ import (
 )
 
 // Chart draws every nuclide by its neutrons and protons (FR-040).
-func (p *Painter) Chart(h application.Head, of application.ChartPage) Drawn {
+func (p *Painter) Chart(h worded.Head, of application.ChartPage) atlas.Drawn {
 	const hintLines = 3
 	s, at := p.head(h), p.g.Chart
-	s.StyledText(application.Count(len(of.Squares))+" nuclides", at.Count.X, at.Count.TitleY, layout.CountPx, canvas.SansBold, theme.Black, canvas.Start)
-	s.StyledText(byLife, at.Coloured.X, at.Coloured.Y, layout.LabelPx, canvas.Sans, theme.Black, canvas.Start)
+	s.StyledText(worded.Count(len(of.Squares))+" nuclides", at.Count.X, at.Count.TitleY, atlas.CountPx, canvas.SansBold, theme.Black, canvas.Start)
+	s.StyledText(byLife, at.Coloured.X, at.Coloured.Y, atlas.LabelPx, canvas.Sans, theme.Black, canvas.Start)
 	s.lives(at.Keys[0], 0, at.Split, at.KeyStep, of.Counts)
 	s.lives(at.Keys[1], at.Split, nuclides.BandCount, at.KeyStep, of.Counts)
-	s.passage(application.ChartHint, image.Pt(at.Hint.X, at.Hint.TitleY), at.Hint.Room, hintLines)
+	s.Passage(application.ChartHint, image.Pt(at.Hint.X, at.Hint.TitleY), at.Hint.Room, hintLines)
 	if at.Note.Room > 0 {
-		s.note(application.ChartNote, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, 2, layout.SmallPx)
+		s.Note(application.ChartNote, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, 2, atlas.SmallPx)
 	}
-	s.press(at.Pick, Pick, 0, "Go to an element")
+	s.Press(at.Pick, Pick, 0, "Go to an element")
 	s.Panel(at.Box, 0, screens.ButtonEdge, theme.White, theme.Black)
 	s.axes(at.Plot())
 	s.plot(at.Plot(), of)
-	s.haloed("as many neutrons as protons", s.equal(at.Plot()), layout.AppNamePx, canvas.Sans, canvas.End)
+	s.Haloed("as many neutrons as protons", s.equal(at.Plot()), atlas.AppNamePx, canvas.Sans, canvas.End)
 	s.Spot(at.Plot(), Chart, 0)
-	return s.foot(h)
+	return s.Finish(h)
 }
 
 // across and up are the pixels where a count of neutrons or protons starts on a
@@ -77,20 +79,20 @@ func (s *sheet) axes(r image.Rectangle) {
 		wordX, wordY                 = 20, 30
 	)
 	for n := 0; n < layout.ChartWide; n += step {
-		s.StyledText(strconv.Itoa(n), (across(r, n)+across(r, n+1))/2, r.Max.Y+figureDown, layout.LeastPx, canvas.Sans, theme.Black, canvas.Middle)
+		s.StyledText(strconv.Itoa(n), (across(r, n)+across(r, n+1))/2, r.Max.Y+figureDown, atlas.LeastPx, canvas.Sans, theme.Black, canvas.Middle)
 	}
 	for z := 0; z < layout.ChartTall; z += step {
-		s.StyledText(strconv.Itoa(z), r.Min.X-inset, (up(r, z)+up(r, z+1))/2+half, layout.LeastPx, canvas.Sans, theme.Black, canvas.End)
+		s.StyledText(strconv.Itoa(z), r.Min.X-inset, (up(r, z)+up(r, z+1))/2+half, atlas.LeastPx, canvas.Sans, theme.Black, canvas.End)
 	}
 	s.Fill(image.Rect(r.Min.X-wide, r.Min.Y, r.Min.X, r.Max.Y+wide), theme.Black)
 	s.Fill(image.Rect(r.Min.X, r.Max.Y, r.Max.X, r.Max.Y+wide), theme.Black)
-	s.StyledText("neutrons →", r.Max.X, r.Max.Y+wordsDown, layout.AxisPx, canvas.Sans, theme.Black, canvas.End)
-	s.StyledText("↑ protons", r.Min.X+wordX, r.Min.Y+wordY, layout.AxisPx, canvas.Sans, theme.Black, canvas.Start)
+	s.StyledText("neutrons →", r.Max.X, r.Max.Y+wordsDown, atlas.AxisPx, canvas.Sans, theme.Black, canvas.End)
+	s.StyledText("↑ protons", r.Min.X+wordX, r.Min.Y+wordY, atlas.AxisPx, canvas.Sans, theme.Black, canvas.Start)
 }
 
 // Region draws the part of the chart near enough to read with the nuclide chosen
 // beside it (FR-041, FR-042).
-func (p *Painter) Region(h application.Head, of application.RegionPage) Drawn {
+func (p *Painter) Region(h worded.Head, of application.RegionPage) atlas.Drawn {
 	const nameDown, lifeDown, inside = 54, 100, 2
 	s, at := p.head(h), p.g.Region
 	place := func(z, n int) image.Rectangle {
@@ -99,22 +101,22 @@ func (p *Painter) Region(h application.Head, of application.RegionPage) Drawn {
 	for _, q := range of.Squares {
 		r, col := place(q.Z, q.N), theme.Life(q.Band)
 		ink, mid := shared.On(col), r.Min.X+r.Dx()/2
-		s.box(r, col)
+		s.Box(r, col)
 		for _, w := range []struct {
 			words    string
 			down, px int
 			st       canvas.Style
-		}{{q.Name, nameDown, layout.KeyPx, canvas.SansBold}, {q.Life, lifeDown, layout.LeastPx, canvas.Sans}} {
-			px := s.fitting(w.words, r.Dx()-inside, w.st, w.px, layout.LeastPx)
-			if s.width(w.words, px, w.st) > r.Dx()-inside {
+		}{{q.Name, nameDown, atlas.KeyPx, canvas.SansBold}, {q.Life, lifeDown, atlas.LeastPx, canvas.Sans}} {
+			px := s.Fitting(w.words, r.Dx()-inside, w.st, w.px, atlas.LeastPx)
+			if s.WidthOf(w.words, px, w.st) > r.Dx()-inside {
 				s.Cut = append(s.Cut, w.words)
 			}
-			s.line(w.words, image.Pt(mid, r.Min.Y+w.down), px, w.st, ink, canvas.Middle)
+			s.Say(w.words, image.Pt(mid, r.Min.Y+w.down), px, w.st, ink, canvas.Middle)
 		}
 		s.Spot(r, Ring, q.Z*apart+q.N)
 	}
-	s.ring(place(of.Z, of.N))
-	s.outline(at.Cell(0, 0).Union(at.Cell(application.RegionWide-1, application.RegionTall-1)), screens.ButtonEdge, theme.Black)
+	s.Ringed(place(of.Z, of.N))
+	s.Outline(at.Cell(0, 0).Union(at.Cell(application.RegionWide-1, application.RegionTall-1)), screens.ButtonEdge, theme.Black)
 	s.sides(at, of)
 	s.chosen(at, of)
 	s.bands(at)
@@ -124,7 +126,7 @@ func (p *Painter) Region(h application.Head, of application.RegionPage) Drawn {
 	const left, right = 2, 3
 	s.Arrow(at.Left, -1, of.Ways.Left, Shift, left)
 	s.Arrow(at.Right, 1, of.Ways.Right, Shift, right)
-	return s.foot(h)
+	return s.Finish(h)
 }
 
 // vertical draws an arrow that points up or down.
@@ -159,22 +161,22 @@ func (s *sheet) sides(at layout.Region, of application.RegionPage) {
 	last := at.Cell(0, application.RegionTall-1)
 	for i := range application.RegionWide {
 		r := at.Cell(i, application.RegionTall-1)
-		s.StyledText(strconv.Itoa(of.LeastN+i), r.Min.X+r.Dx()/2, r.Max.Y+down, layout.AxisPx, style(of.LeastN+i == of.N), theme.Black, canvas.Middle)
+		s.StyledText(strconv.Itoa(of.LeastN+i), r.Min.X+r.Dx()/2, r.Max.Y+down, atlas.AxisPx, style(of.LeastN+i == of.N), theme.Black, canvas.Middle)
 	}
 	for i := range application.RegionTall {
 		r, z := at.Cell(0, i), of.LeastZ+application.RegionTall-1-i
-		s.StyledText(strconv.Itoa(z), r.Min.X-beside, r.Min.Y+r.Dy()/2+half, layout.AxisPx, style(z == of.Z), theme.Black, canvas.End)
+		s.StyledText(strconv.Itoa(z), r.Min.X-beside, r.Min.Y+r.Dy()/2+half, atlas.AxisPx, style(z == of.Z), theme.Black, canvas.End)
 	}
-	s.StyledText("↑ protons, → neutrons", at.Corner.X, last.Max.Y+wordsDown, layout.AxisPx, canvas.Sans, theme.Black, canvas.Start)
+	s.StyledText("↑ protons, → neutrons", at.Corner.X, last.Max.Y+wordsDown, atlas.AxisPx, canvas.Sans, theme.Black, canvas.Start)
 }
 
 // chosen draws the nuclide chosen with what can be done.
 func (s *sheet) chosen(at layout.Region, of application.RegionPage) {
-	s.shrunk(of.Name, image.Pt(at.Chosen.X, at.Chosen.TitleY), at.Chosen.Room, canvas.SansBold, canvas.Start, layout.TitlePx, layout.LongPx)
-	s.shrunk(of.Made, image.Pt(at.Chosen.X, at.MadeY), at.Chosen.Room, canvas.Sans, canvas.Start, layout.LabelPx, layout.AxisPx)
-	s.rows(of.Rows, at.Chosen, at.RowsY, at.RowStep, at.About.Min.Y, at.RowPx)
-	s.press(at.About, OpenNuclide, 0, "All about it")
-	s.press(at.Whole, Whole, 0, "Whole chart")
+	s.Shrunk(of.Name, image.Pt(at.Chosen.X, at.Chosen.TitleY), at.Chosen.Room, canvas.SansBold, canvas.Start, atlas.TitlePx, atlas.LongPx)
+	s.Shrunk(of.Made, image.Pt(at.Chosen.X, at.MadeY), at.Chosen.Room, canvas.Sans, canvas.Start, atlas.LabelPx, atlas.AxisPx)
+	s.Rows(of.Rows, at.Chosen, at.RowsY, at.RowStep, at.About.Min.Y, at.RowPx)
+	s.Press(at.About, OpenNuclide, 0, "All about it")
+	s.Press(at.Whole, Whole, 0, "Whole chart")
 }
 
 // bands draws the short key of half-lives.
@@ -183,12 +185,12 @@ func (s *sheet) bands(at layout.Region) {
 	x, y := at.Key.X, at.Key.Y
 	for band := range nuclides.BandCount {
 		said := application.BandWords[band].Short
-		wide := words + s.StyledWidth(said, layout.AppNamePx, canvas.Sans)
+		wide := words + s.StyledWidth(said, atlas.AppNamePx, canvas.Sans)
 		if x+wide > at.KeyTo {
 			x, y = at.Key.X, y+step
 		}
 		s.Panel(screens.Rect(x, y-up, side, side), 0, edge, theme.Life(band), theme.Black)
-		s.StyledText(said, x+words, y, layout.AppNamePx, canvas.Sans, theme.Black, canvas.Start)
+		s.StyledText(said, x+words, y, atlas.AppNamePx, canvas.Sans, theme.Black, canvas.Start)
 		x += wide + apart
 	}
 }

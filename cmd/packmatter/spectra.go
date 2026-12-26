@@ -8,6 +8,7 @@ import (
 	"os"
 
 	"remarkablepro-common/infrastructure/pinned"
+	"remarkablepro-common/infrastructure/wikibox"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"inkmatter/internal/infrastructure/packed"
@@ -43,7 +44,7 @@ func (m maker) spectra(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	pages, err := sources.Pages(ctx, m.client, wikipedia.API, map[string]int64{sources.SunPage: sunRevision})
+	pages, err := wikibox.Pages(ctx, m.client, wikipedia.API, map[string]int64{sources.SunPage: sunRevision})
 	if err != nil {
 		return err
 	}
@@ -51,7 +52,7 @@ func (m maker) spectra(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	if err := sources.Check(ctx, m.wiki, sources.SpectraWords); err != nil {
+	if err := wikibox.Check(ctx, m.wiki, sources.SpectraWords); err != nil {
 		return err
 	}
 	fmt.Println(len(all.Held), "elements with lines and", len(names), "lines of the Sun")

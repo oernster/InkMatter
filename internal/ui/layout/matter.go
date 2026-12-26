@@ -3,6 +3,7 @@ package layout
 import (
 	"image"
 
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/keys"
 )
 
@@ -20,26 +21,23 @@ func strip(wide bool, n int) Strip {
 	if wide {
 		// The last opens the article: what comes of asking stands in it.
 		const x, y, room, tall, reads, apart = 810, 1284, 1310, 100, 400, 24
-		s.Buttons = row(x, y, room, tall, n)
+		s.Buttons = atlas.Row(x, y, room, tall, n)
 		if s.Buttons[n-1].Dx() < reads {
-			s.Buttons = append(row(x, y, room-reads-apart, tall, n-1), rect(x+room-reads, y, reads, tall))
+			s.Buttons = append(atlas.Row(x, y, room-reads-apart, tall, n-1), rect(x+room-reads, y, reads, tall))
 		}
 		return s
 	}
-	s.Earlier, s.Later, s.Place = rect(Side, 1726, 130, 96), rect(480, 1726, 130, 96), image.Pt(335, 1790)
+	s.Earlier, s.Later, s.Place = rect(atlas.Side, 1726, 130, 96), rect(480, 1726, 130, 96), image.Pt(335, 1790)
 	s.Buttons = []image.Rectangle{rect(650, 1726, 910, 96)}
 	if n > 1 {
-		s.Buttons = append(s.Buttons, row(Side, 1842, sideRoom, 96, n-1)...)
+		s.Buttons = append(s.Buttons, atlas.Row(atlas.Side, 1842, atlas.SideRoom, 96, n-1)...)
 	}
 	return s
 }
 
-// sideRoom is a portrait page's room between its wider edges.
-const sideRoom = 1500
-
 // Phases is the page of the substances' small diagrams, under their key.
 type Phases struct {
-	Key   Column
+	Key   atlas.Column
 	Apart int // from one phase of the key to the next
 	Hint  bool
 	Tiles []image.Rectangle
@@ -49,41 +47,41 @@ type Phases struct {
 // phases, the three quantities from the top of the first and what is worked out
 // from them, for one phase or for two.
 type Substance struct {
-	Name             Column
+	Name             atlas.Column
 	Plot, Band       image.Rectangle
-	Boxes            Column // TitleY is the top of the first
-	Two, One         Column
+	Boxes            atlas.Column // TitleY is the top of the first
+	Two, One         atlas.Column
 	OneStep, TwoStep int
-	UnitUnder        bool   // the unit of two phases' figures
-	OneNote, TwoNote Column // TitleY is 0 where the note follows the figures
-	Lowest           int    // the last baseline of a note
+	UnitUnder        bool         // the unit of two phases' figures
+	OneNote, TwoNote atlas.Column // TitleY is 0 where the note follows the figures
+	Lowest           int          // the last baseline of a note
 	Strip            Strip
 }
 
 // Setting is the page a quantity is typed on. The board's rows are three keys
 // wide; Units and Then are the first baselines of what can be chosen.
 type Setting struct {
-	Title      Column
+	Title      atlas.Column
 	Typed      image.Rectangle
 	RangeY     int
 	Board      image.Rectangle
-	Units      Column
-	Then       Column
+	Units      atlas.Column
+	Then       atlas.Column
 	Note       int
 	Leave, Set image.Rectangle
 }
 
 // Path is the page of a graph.
 type Path struct {
-	Name        Column
+	Name        atlas.Column
 	Plot        image.Rectangle
 	Cold, Warm  image.Rectangle // at one pressure and at one temperature
-	Box         Column          // TitleY is its top
+	Box         atlas.Column    // TitleY is its top
 	Figures     []image.Rectangle
-	Rows        Column // under the figures to choose from
-	WarmRows    int    // where they start without those
+	Rows        atlas.Column // under the figures to choose from
+	WarmRows    int          // where they start without those
 	Step        int
-	Note        Column // TitleY is 0 where it follows the rows
+	Note        atlas.Column // TitleY is 0 where it follows the rows
 	NotePx      int
 	Lowest      int
 	Strip       Strip
@@ -93,15 +91,15 @@ type Path struct {
 
 // Material is one material's page. Views has it from a corner and square on.
 type Material struct {
-	Name          Column
+	Name          atlas.Column
 	WordsY, Lines int
 	Views         [2]image.Rectangle
-	Structure     Column // how it is built; Room 0 where that heads the figures
+	Structure     atlas.Column // how it is built; Room 0 where that heads the figures
 	Atoms         image.Point
 	AtomsApart    bool // the note goes under the atoms, not beside them
-	Note          Column
+	Note          atlas.Column
 	NoteLines     int
-	Rows          Column
+	Rows          atlas.Column
 	RowStep       int
 	Lacks         image.Point
 	RowsFoot      int
@@ -116,14 +114,6 @@ type Solids struct {
 	Buttons           []image.Rectangle
 }
 
-// Notes is the list of everything written.
-type Notes struct {
-	Rows           []image.Rectangle
-	Words          int // how much of a row its words take
-	Earlier, Later image.Rectangle
-	PlaceY         int
-}
-
 const (
 	drawingsTop = 150
 	underHead   = 212 // the baseline of a page's name
@@ -131,98 +121,64 @@ const (
 
 func (g *Geometry) matterWide() {
 	const left, side, sideWide = 40, 1320, 800
-	g.Phases = Phases{Key: Column{X: left, Room: g.Room(), TitleY: 186}, Apart: 110, Hint: true, Tiles: grid(image.Rect(left, 212, left+2080, listFoot(g)), 3, 2, 20)}
+	g.Phases = Phases{Key: atlas.Column{X: left, Room: g.Room(), TitleY: 186}, Apart: 110, Hint: true, Tiles: atlas.Grid(image.Rect(left, 212, left+2080, g.ListFoot()), 3, 2, 20)}
 	g.Substance = Substance{
-		Name: Column{X: side, Room: sideWide, TitleY: underHead}, Plot: rect(170, 160, 1090, 1030), Band: rect(side, 246, sideWide, 84),
-		Boxes: Column{X: side, Room: sideWide, TitleY: 356}, One: Column{X: side, Room: sideWide, TitleY: 726}, Two: Column{X: side, Room: sideWide, TitleY: 716},
-		OneStep: 72, TwoStep: 72, OneNote: Column{X: side, Room: sideWide}, TwoNote: Column{X: side, Room: sideWide}, Lowest: 1264, Strip: strip(true, 3),
+		Name: atlas.Column{X: side, Room: sideWide, TitleY: underHead}, Plot: rect(170, 160, 1090, 1030), Band: rect(side, 246, sideWide, 84),
+		Boxes: atlas.Column{X: side, Room: sideWide, TitleY: 356}, One: atlas.Column{X: side, Room: sideWide, TitleY: 726}, Two: atlas.Column{X: side, Room: sideWide, TitleY: 716},
+		OneStep: 72, TwoStep: 72, OneNote: atlas.Column{X: side, Room: sideWide}, TwoNote: atlas.Column{X: side, Room: sideWide}, Lowest: 1264, Strip: strip(true, 3),
 	}
-	foot := row(left, 1284, 2080, 100, 2)
+	foot := atlas.Row(left, 1284, 2080, 100, 2)
 	g.Setting = Setting{
-		Title: Column{X: left, Room: 2080, TitleY: 222}, Typed: rect(left, 256, 2080, 150), RangeY: 470, Board: rect(left, 520, 1000, 580),
-		Units: Column{X: 1110, Room: 1010, TitleY: 564}, Then: Column{X: 1110, Room: 1010, TitleY: 770}, Note: 954, Leave: foot[0], Set: foot[1],
+		Title: atlas.Column{X: left, Room: 2080, TitleY: 222}, Typed: rect(left, 256, 2080, 150), RangeY: 470, Board: rect(left, 520, 1000, 580),
+		Units: atlas.Column{X: 1110, Room: 1010, TitleY: 564}, Then: atlas.Column{X: 1110, Room: 1010, TitleY: 770}, Note: 954, Leave: foot[0], Set: foot[1],
 	}
-	pair := row(side, 246, sideWide, 90, 2)
+	pair := atlas.Row(side, 246, sideWide, 90, 2)
 	g.Path = Path{
-		Name: Column{X: side, Room: sideWide, TitleY: underHead}, Plot: rect(190, 160, 1070, 1030), Cold: pair[0], Warm: pair[1], Box: Column{X: side, Room: sideWide, TitleY: 362},
-		Figures: grid(rect(side, 482, sideWide, 284), 2, 3, 16), FiguresPx: LabelPx, Rows: Column{X: side, Room: sideWide, TitleY: 846}, WarmRows: 536, Step: 74,
-		Note: Column{X: side, Room: sideWide}, NotePx: KeyPx, Lowest: 1264, Strip: strip(true, 2), UpWordsDown: 200,
+		Name: atlas.Column{X: side, Room: sideWide, TitleY: underHead}, Plot: rect(190, 160, 1070, 1030), Cold: pair[0], Warm: pair[1], Box: atlas.Column{X: side, Room: sideWide, TitleY: 362},
+		Figures: atlas.Grid(rect(side, 482, sideWide, 284), 2, 3, 16), FiguresPx: atlas.LabelPx, Rows: atlas.Column{X: side, Room: sideWide, TitleY: 846}, WarmRows: 536, Step: 74,
+		Note: atlas.Column{X: side, Room: sideWide}, NotePx: atlas.KeyPx, Lowest: 1264, Strip: strip(true, 2), UpWordsDown: 200,
 	}
 	g.Material = Material{
-		Name: Column{X: 1110, Room: 1010, TitleY: underHead}, WordsY: 290, Lines: 6, Views: [2]image.Rectangle{rect(left, drawingsTop, 505, 640), rect(left+525, drawingsTop, 505, 640)},
-		Structure: Column{X: left, Room: 1030, TitleY: 850}, Atoms: image.Pt(left, 1010), AtomsApart: true, Note: Column{X: left, Room: 1030, TitleY: 1076}, NoteLines: 4,
-		Rows: Column{X: 1110, Room: 1010, TitleY: 640}, RowStep: 84, Lacks: image.Pt(1110, 1252), RowsFoot: 1200, Strip: strip(true, 3),
+		Name: atlas.Column{X: 1110, Room: 1010, TitleY: underHead}, WordsY: 290, Lines: 6, Views: [2]image.Rectangle{rect(left, drawingsTop, 505, 640), rect(left+525, drawingsTop, 505, 640)},
+		Structure: atlas.Column{X: left, Room: 1030, TitleY: 850}, Atoms: image.Pt(left, 1010), AtomsApart: true, Note: atlas.Column{X: left, Room: 1030, TitleY: 1076}, NoteLines: 4,
+		Rows: atlas.Column{X: 1110, Room: 1010, TitleY: 640}, RowStep: 84, Lacks: image.Pt(1110, 1252), RowsFoot: 1200, Strip: strip(true, 3),
 	}
-	g.Solids = Solids{Left: left, Label: 500, Each: 790, Drawing: 330, Step: 84, WhyTall: 124, Buttons: row(left, 1284, 2080, 100, 3)}
-	g.Notes = notes(rect(left, drawingsTop, 2080, 1120), 280, 1284)
+	g.Solids = Solids{Left: left, Label: 500, Each: 790, Drawing: 330, Step: 84, WhyTall: 124, Buttons: atlas.Row(left, 1284, 2080, 100, 3)}
 }
 
 func (g *Geometry) matterTall() {
-	const left, half, second = Side, 730, 830
-	g.Phases = Phases{Key: Column{X: left, Room: sideRoom, TitleY: 186}, Apart: 70, Tiles: grid(image.Rect(left, 212, left+sideRoom, listFoot(g)), 2, 3, 20)}
+	const left, half, second = atlas.Side, 730, 830
+	g.Phases = Phases{Key: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 186}, Apart: 70, Tiles: atlas.Grid(image.Rect(left, 212, left+atlas.SideRoom, g.ListFoot()), 2, 3, 20)}
 	g.Substance = Substance{
-		Name: Column{X: left, Room: sideRoom, TitleY: 215}, Plot: rect(190, 250, 1370, 730), Band: rect(left, 1052, sideRoom, 84),
-		Boxes: Column{X: left, Room: half, TitleY: 1168}, One: Column{X: second, Room: half, TitleY: 1226}, Two: Column{X: second, Room: half, TitleY: 1188},
-		OneStep: 80, TwoStep: 112, UnitUnder: true, OneNote: Column{X: left, Room: half, TitleY: 1518}, TwoNote: Column{X: left, Room: half, TitleY: 1514}, Lowest: 1716, Strip: strip(false, 3),
+		Name: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 215}, Plot: rect(190, 250, 1370, 730), Band: rect(left, 1052, atlas.SideRoom, 84),
+		Boxes: atlas.Column{X: left, Room: half, TitleY: 1168}, One: atlas.Column{X: second, Room: half, TitleY: 1226}, Two: atlas.Column{X: second, Room: half, TitleY: 1188},
+		OneStep: 80, TwoStep: 112, UnitUnder: true, OneNote: atlas.Column{X: left, Room: half, TitleY: 1518}, TwoNote: atlas.Column{X: left, Room: half, TitleY: 1514}, Lowest: 1716, Strip: strip(false, 3),
 	}
-	foot := row(left, 1842, sideRoom, 100, 2)
+	foot := atlas.Row(left, 1842, atlas.SideRoom, 100, 2)
 	g.Setting = Setting{
-		Title: Column{X: left, Room: sideRoom, TitleY: 222}, Typed: rect(left, 256, sideRoom, 150), RangeY: 470, Board: rect(left, 530, sideRoom, 620),
-		Units: Column{X: left, Room: sideRoom, TitleY: 1230}, Then: Column{X: left, Room: sideRoom, TitleY: 1436}, Note: 1620, Leave: foot[0], Set: foot[1],
+		Title: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 222}, Typed: rect(left, 256, atlas.SideRoom, 150), RangeY: 470, Board: rect(left, 530, atlas.SideRoom, 620),
+		Units: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 1230}, Then: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 1436}, Note: 1620, Leave: foot[0], Set: foot[1],
 	}
-	pair := row(left, 1036, sideRoom, 90, 2)
+	pair := atlas.Row(left, 1036, atlas.SideRoom, 90, 2)
 	g.Path = Path{
-		Name: Column{X: left, Room: sideRoom, TitleY: 215}, Plot: rect(210, 250, 1350, 680), Cold: pair[0], Warm: pair[1], Box: Column{X: left, Room: half, TitleY: 1152},
-		Figures: grid(rect(left, 1410, sideRoom, 90), 6, 1, 16), FiguresPx: KeyPx, Rows: Column{X: left, Room: sideRoom, TitleY: 1556}, WarmRows: 1530, Step: 66,
-		Note: Column{X: second, Room: half, TitleY: 1182}, NotePx: AxisPx, Lowest: 1396, Strip: strip(false, 2), UpWordsDown: 170,
+		Name: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 215}, Plot: rect(210, 250, 1350, 680), Cold: pair[0], Warm: pair[1], Box: atlas.Column{X: left, Room: half, TitleY: 1152},
+		Figures: atlas.Grid(rect(left, 1410, atlas.SideRoom, 90), 6, 1, 16), FiguresPx: atlas.KeyPx, Rows: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 1556}, WarmRows: 1530, Step: 66,
+		Note: atlas.Column{X: second, Room: half, TitleY: 1182}, NotePx: atlas.AxisPx, Lowest: 1396, Strip: strip(false, 2), UpWordsDown: 170,
 	}
 	g.Material = Material{
-		Name: Column{X: left, Room: sideRoom, TitleY: underHead}, WordsY: 290, Lines: 4, Views: [2]image.Rectangle{rect(left, 500, 740, 560), rect(left+760, 500, 740, 560)},
-		Atoms: image.Pt(left, 1118), Note: Column{X: left, Room: sideRoom, TitleY: 1118}, NoteLines: 3,
-		Rows: Column{X: left, Room: sideRoom, TitleY: 1194}, RowStep: 64, Lacks: image.Pt(left, 1706), RowsFoot: 1668, Strip: strip(false, 3),
+		Name: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: underHead}, WordsY: 290, Lines: 4, Views: [2]image.Rectangle{rect(left, 500, 740, 560), rect(left+760, 500, 740, 560)},
+		Atoms: image.Pt(left, 1118), Note: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 1118}, NoteLines: 3,
+		Rows: atlas.Column{X: left, Room: atlas.SideRoom, TitleY: 1194}, RowStep: 64, Lacks: image.Pt(left, 1706), RowsFoot: 1668, Strip: strip(false, 3),
 	}
-	g.Solids = Solids{Left: left, Label: 330, Each: 585, Drawing: 420, Step: 108, WhyTall: 180, Buttons: row(left, 1842, sideRoom, 100, 3)}
-	g.Notes = notes(rect(left, drawingsTop, sideRoom, 1680), 330, 1842)
+	g.Solids = Solids{Left: left, Label: 330, Each: 585, Drawing: 420, Step: 108, WhyTall: 180, Buttons: atlas.Row(left, 1842, atlas.SideRoom, 100, 3)}
 }
 
-// grid is places side by side in rows, apart from each other, that fill r.
-func grid(r image.Rectangle, across, down, apart int) (out []image.Rectangle) {
-	w, h := (r.Dx()-(across-1)*apart)/across, (r.Dy()-(down-1)*apart)/down
-	for i := range across * down {
-		out = append(out, rect(r.Min.X+i%across*(w+apart), r.Min.Y+i/across*(h+apart), w, h))
-	}
-	return out
-}
-
-func notes(r image.Rectangle, step, foot int) Notes {
-	const words, apart, w, h, placeDown = 480, 20, 150, 100, 66
-	n := Notes{Words: words, Earlier: rect(r.Min.X, foot, w, h), Later: rect(r.Max.X-w, foot, w, h), PlaceY: foot + placeDown}
-	for y := r.Min.Y; y+step <= r.Max.Y; y += step {
-		n.Rows = append(n.Rows, rect(r.Min.X, y, r.Dx(), step-apart))
-	}
-	return n
-}
-
-// Keys are the figures in Board with what takes the last one off. Signed adds the
-// sign of a figure under nothing beside the point.
-func (s Setting) Keys(signed bool) (out []keys.Key) {
-	const across, down, apart = 3, 4, 20
-	at := grid(s.Board, across, down, apart)
-	for i, types := range []string{"7", "8", "9", "4", "5", "6", "1", "2", "3", ".", "0"} {
-		k := keys.Key{Box: at[i], Types: types}
-		if types == "." && signed {
-			halves := grid(k.Box, 2, 1, apart)
-			k.Box = halves[0]
-			out = append(out, keys.Key{Box: halves[1], Types: "-"})
-		}
-		out = append(out, k)
-	}
-	return append(out, keys.Key{Box: at[len(at)-1], Does: keys.Delete, Label: "Delete"})
-}
+// Keys are the figures in Board; signed adds the sign of one under nothing.
+func (s Setting) Keys(signed bool) []keys.Key { return keys.Figures(s.Board, signed) }
 
 // Halves are two places side by side under a baseline, for a choice of two.
-func (c Column) Halves() [2]image.Rectangle {
+func Halves(c atlas.Column) [2]image.Rectangle {
 	const under, tall, apart = 26, 100, 20
-	at := grid(rect(c.X, c.TitleY+under, c.Room, tall), 2, 1, apart)
+	at := atlas.Grid(rect(c.X, c.TitleY+under, c.Room, tall), 2, 1, apart)
 	return [2]image.Rectangle{at[0], at[1]}
 }

@@ -13,14 +13,13 @@ import (
 	"inkmatter/internal/domain/nuclides"
 )
 
-// The page's ground and its ink, notes, an arrow that leads nowhere and thin
+// The page's ground and its ink, an arrow that leads nowhere and thin
 // lines.
 var (
 	White = shared.White
 	Black = shared.Black
-	Note  = shared.Red
 	Idle  = shared.Idle
-	Line  = shared.Idle
+	Line  = shared.Line
 	// Unheld is where a substance's solid may be and its border is not held.
 	Unheld = shared.Idle
 )
@@ -125,12 +124,4 @@ var atoms = map[string]color.RGBA{
 func Atom(symbol string) (color.RGBA, bool) {
 	c, ok := atoms[symbol]
 	return c, ok
-}
-
-// Edge is the colour of a line round a box of colour c, which shows against it.
-func Edge(c color.RGBA) color.RGBA {
-	if c == Black {
-		return Line
-	}
-	return Black
 }

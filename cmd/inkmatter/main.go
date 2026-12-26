@@ -11,11 +11,14 @@ import (
 	"syscall"
 	"time"
 
+	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/launch"
 	"remarkablepro-common/infrastructure/notebooks"
 	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/infrastructure/statefile"
+	"remarkablepro-common/ui/atlas"
+	"remarkablepro-common/ui/atlas/loop"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -70,19 +73,15 @@ func run() int {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	app.New(app.Deps{
-		Desk: application.Open(data.Sources(), statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat),
-			notebooks.In(filepath.Join(session.Config, notesDir), log), log),
-		Stock: shelf.Open(session.Cache, inkmatter.Agent(), log),
-		Has:   paint.Has(fonts),
-		Log:   log,
-		Painters: app.Painters{
-			Landscape: paint.New(layout.Landscape, fonts, info.About),
-			Portrait:  paint.New(layout.Portrait, fonts, info.About),
+		Tablet: loop.Tablet{
+			Stock: shelf.Open(session.Cache, inkmatter.Agent(), log), Has: atlas.Has(fonts), Log: log, Screen: session.Screen,
+			After: time.After, Awake: awake.New(appName, log).Hold, Info: info,
 		},
-		Screen: session.Screen,
-		After:  time.After,
-		Awake:  awake.New(appName, log).Hold,
-		Info:   info,
+		Desk: application.Open(data.Sources(), statefile.New[worded.State[application.Page]](filepath.Join(session.Config, stateFile), stateFormat),
+			notebooks.In(filepath.Join(session.Config, notesDir), log), log),
+		Painters: loop.Painters[app.Painter]{
+			Landscape: paint.New(layout.Landscape, fonts, info.About), Portrait: paint.New(layout.Portrait, fonts, info.About),
+		},
 	}).Run(ctx)
 	return 0
 }

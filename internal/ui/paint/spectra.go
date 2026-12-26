@@ -5,6 +5,8 @@ import (
 	"strconv"
 	"strings"
 
+	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/screens"
@@ -18,11 +20,11 @@ import (
 
 // What a tap on a page of spectra asks for.
 const (
-	OpenSpectrum Act = SpectraActs + iota // the element
-	EveryLine                             // all that are held of the one showing
-	MatchALine                            // the page a wavelength is typed on
-	SortSpectra                           // by name, else by atomic number
-	WaveKey                               // the key's place
+	OpenSpectrum atlas.Act = SpectraActs + iota // the element
+	EveryLine                                   // all that are held of the one showing
+	MatchALine                                  // the page a wavelength is typed on
+	SortSpectra                                 // by name, else by atomic number
+	WaveKey                                     // the key's place
 	ClearWave
 )
 
@@ -61,7 +63,7 @@ func (s *sheet) nanometres(r image.Rectangle, y int, each bool) {
 	if each {
 		unit = " nm"
 	} else {
-		s.StyledText("nm", r.Min.X-before, y+down, layout.AppNamePx, canvas.Sans, theme.Black, canvas.End)
+		s.StyledText("nm", r.Min.X-before, y+down, atlas.AppNamePx, canvas.Sans, theme.Black, canvas.End)
 	}
 	for at := first; at <= spectra.Longest; at += rulerEach {
 		x := r.Min.X + int(application.AcrossSpectrum(float64(at))*float64(r.Dx()))
@@ -70,72 +72,72 @@ func (s *sheet) nanometres(r image.Rectangle, y int, each bool) {
 			tick, a = x-thick, canvas.End
 		}
 		s.Fill(image.Rect(tick, y, tick+thick, y+long), theme.Black)
-		s.StyledText(strconv.Itoa(at)+unit, words, y+down, layout.AppNamePx, canvas.Sans, theme.Black, a)
+		s.StyledText(strconv.Itoa(at)+unit, words, y+down, atlas.AppNamePx, canvas.Sans, theme.Black, a)
 	}
 }
 
 // Spectra draws a page of the strips of every element (FR-140).
-func (p *Painter) Spectra(h application.Head, of application.SpectraPage) Drawn {
+func (p *Painter) Spectra(h worded.Head, of application.SpectraPage) atlas.Drawn {
 	const between, up, down = 4, 14, 10 // two strips; a name's baseline under a row's middle
 	s, at := p.head(h), p.g.Spectra
-	s.titledBeside(at.Title, application.SpectraTitle, application.SpectraAir, layout.ReadPx, layout.KeyPx)
+	s.titledBeside(at.Title, application.SpectraTitle, application.SpectraAir, atlas.ReadPx, atlas.KeyPx)
 	for i, r := range of.Rows {
 		box := at.Rows[i]
 		mid := box.Min.Y + box.Dy()/2
-		s.shrunk(r.Name, image.Pt(box.Min.X, mid+up), at.Names-between, canvas.SansBold, canvas.Start, layout.LabelPx, layout.AxisPx)
+		s.Shrunk(r.Name, image.Pt(box.Min.X, mid+up), at.Names-between, canvas.SansBold, canvas.Start, atlas.LabelPx, atlas.AxisPx)
 		strip := image.Rect(box.Min.X+at.Names, box.Min.Y+between, box.Max.X, box.Max.Y-between)
 		switch {
 		case len(r.Of) > 0:
 			s.spectralStrip(strip, r.Of, thinList)
 		case r.Held:
 			s.spectralStrip(strip, nil, thinList)
-			s.StyledText(application.NoneSeen, strip.Min.X+strip.Dx()/2, mid+down, layout.AxisPx, canvas.Sans, theme.White, canvas.Middle)
+			s.StyledText(application.NoneSeen, strip.Min.X+strip.Dx()/2, mid+down, atlas.AxisPx, canvas.Sans, theme.White, canvas.Middle)
 		default:
 			s.Panel(strip, 0, 2, theme.White, theme.Line)
-			s.StyledText(application.NoLines, strip.Min.X+strip.Dx()/2, mid+down, layout.AxisPx, canvas.Sans, theme.Black, canvas.Middle)
+			s.StyledText(application.NoLines, strip.Min.X+strip.Dx()/2, mid+down, atlas.AxisPx, canvas.Sans, theme.Black, canvas.Middle)
 		}
 		s.Spot(box, OpenSpectrum, r.Z)
 	}
 	scale := at.Rows[0]
 	scale.Min.X += at.Names
 	s.nanometres(scale, at.Ruler, false)
-	buttons := s.pager(of.Page, of.Pages)
-	s.press(buttons[0], MatchALine, 0, application.MatchTitle)
+	buttons := s.Pager(of.Page, of.Pages)
+	s.Press(buttons[0], MatchALine, 0, application.MatchTitle)
 	if of.ByName {
-		s.press(buttons[1], SortSpectra, 0, "By number")
+		s.Press(buttons[1], SortSpectra, 0, "By number")
 	} else {
-		s.press(buttons[1], SortSpectra, 0, "By name")
+		s.Press(buttons[1], SortSpectra, 0, "By name")
 	}
-	return s.foot(h)
+	return s.Finish(h)
 }
 
 // titledBeside draws a title with a smaller line at the end of its room.
-func (s *sheet) titledBeside(c layout.Column, title, words string, px, small int) {
+func (s *sheet) titledBeside(c atlas.Column, title, words string, px, small int) {
 	const between = 40
-	room := c.Room - s.width(words, small, canvas.Sans) - between
-	s.shrunk(title, image.Pt(c.X, c.TitleY), room, canvas.SansBold, canvas.Start, px, layout.KeyPx)
-	s.line(words, image.Pt(c.X+c.Room, c.TitleY), small, canvas.Sans, theme.Black, canvas.End)
+	room := c.Room - s.WidthOf(words, small, canvas.Sans) - between
+	s.Shrunk(title, image.Pt(c.X, c.TitleY), room, canvas.SansBold, canvas.Start, px, atlas.KeyPx)
+	s.Say(words, image.Pt(c.X+c.Room, c.TitleY), small, canvas.Sans, theme.Black, canvas.End)
 }
 
 // Spectrum draws one element's lines (FR-141). says is what came of asking for its
 // article, empty for nothing.
-func (p *Painter) Spectrum(h application.Head, of application.SpectrumPage, says string) Drawn {
+func (p *Painter) Spectrum(h worded.Head, of application.SpectrumPage, says string) atlas.Drawn {
 	const noneLines, noneDown = 4, 90
 	s, at := p.head(h), p.g.Spectra
-	s.titledBeside(at.Name, of.Name, of.Symbol, layout.TitlePx, layout.TilePx)
+	s.titledBeside(at.Name, of.Name, of.Symbol, atlas.TitlePx, atlas.TilePx)
 	if of.None == "" {
 		s.spectralParts(at, of)
 	} else {
-		s.passage(of.None, image.Pt(at.Name.X, at.Name.TitleY+noneDown), at.Name.Room, noneLines)
+		s.Passage(of.None, image.Pt(at.Name.X, at.Name.TitleY+noneDown), at.Name.Room, noneLines)
 	}
-	buttons := s.stepping(of.Place, Move, of.Earlier, of.Later, -1, 1)
+	buttons := s.Stepping(of.Place, atlas.Move, of.Earlier, of.Later, -1, 1)
 	if of.None == "" {
-		s.press(buttons[0], EveryLine, 0, "Every line")
+		s.Press(buttons[0], EveryLine, 0, "Every line")
 	} else {
-		s.press(buttons[0], MatchALine, 0, application.MatchTitle)
+		s.Press(buttons[0], MatchALine, 0, application.MatchTitle)
 	}
-	s.read(buttons[1], says)
-	return s.foot(h)
+	s.ReadIt(buttons[1], says)
+	return s.Finish(h)
 }
 
 func (s *sheet) spectralParts(at layout.Spectra, of application.SpectrumPage) {
@@ -143,9 +145,9 @@ func (s *sheet) spectralParts(at layout.Spectra, of application.SpectrumPage) {
 	s.spectralStrip(at.Strip, of.Strip, thinPage)
 	r := at.Chart
 	if of.Steps > 0 {
-		s.label(of.Scale, image.Pt(r.Max.X, at.ScaleY), r.Dx(), layout.AppNamePx, canvas.Sans, canvas.End)
+		s.Label(of.Scale, image.Pt(r.Max.X, at.ScaleY), r.Dx(), atlas.AppNamePx, canvas.Sans, canvas.End)
 	} else {
-		s.label(of.Scale, image.Pt(r.Min.X+r.Dx()/2, r.Min.Y+r.Dy()/2), r.Dx(), layout.SmallPx, canvas.Sans, canvas.Middle)
+		s.Label(of.Scale, image.Pt(r.Min.X+r.Dx()/2, r.Min.Y+r.Dy()/2), r.Dx(), atlas.SmallPx, canvas.Sans, canvas.Middle)
 	}
 	for i := range of.Steps {
 		y := r.Max.Y - (i+1)*r.Dy()/of.Steps
@@ -158,7 +160,7 @@ func (s *sheet) spectralParts(at layout.Spectra, of application.SpectrumPage) {
 		if crowded(len(of.Bars), bar, r) { // their edges would hide them
 			s.Fill(box, theme.Hue(b.Hue))
 		} else {
-			s.box(box, theme.Hue(b.Hue))
+			s.Box(box, theme.Hue(b.Hue))
 		}
 	}
 	s.Fill(image.Rect(r.Min.X, r.Max.Y, r.Max.X, r.Max.Y+axis), theme.Black)
@@ -168,56 +170,56 @@ func (s *sheet) spectralParts(at layout.Spectra, of application.SpectrumPage) {
 		wide := float64(at.Hues.Dx())
 		s.Fill(image.Rect(at.Hues.Min.X+int(from*wide), at.Hues.Min.Y, at.Hues.Min.X+int(to*wide), at.Hues.Max.Y), theme.Hue(b.Hue))
 	}
-	s.titledBeside(at.Heading, of.Title, of.Unit, layout.SmallPx, layout.AppNamePx)
+	s.titledBeside(at.Heading, of.Title, of.Unit, atlas.SmallPx, atlas.AppNamePx)
 	for i, l := range of.Lines {
 		s.spectrumLine(at.Lines[i/at.LineRows], i%at.LineRows, layout.LineStep, l)
 	}
 	if at.Words.Room > 0 {
-		s.passage(of.Words, image.Pt(at.Words.X, at.Words.TitleY), at.Words.Room, at.WordLines)
-		s.note(of.Note, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, at.NoteLines, layout.LeastPx+noteDown)
+		s.Passage(of.Words, image.Pt(at.Words.X, at.Words.TitleY), at.Words.Room, at.WordLines)
+		s.Note(of.Note, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, at.NoteLines, atlas.LeastPx+noteDown)
 		return
 	}
-	s.shrunk(of.Short, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, canvas.Sans, canvas.Start, layout.KeyPx, layout.LeastPx)
+	s.Shrunk(of.Short, image.Pt(at.Note.X, at.Note.TitleY), at.Note.Room, canvas.Sans, canvas.Start, atlas.KeyPx, atlas.LeastPx)
 }
 
 // spectrumLine draws a line in figures, the row of so many down a column.
-func (s *sheet) spectrumLine(c layout.Column, row, step int, l application.StatedLine) {
+func (s *sheet) spectrumLine(c atlas.Column, row, step int, l application.StatedLine) {
 	const swatch, toWords, toNote, between, baseUp, ruleUp = 40, 56, 16, 12, 20, 2
 	y := c.TitleY + (row+1)*step
 	base := y - (step-swatch)/2 - baseUp/2
 	s.Panel(screens.Rect(c.X, y-(step+swatch)/2, swatch, swatch), 0, screens.ButtonEdge, theme.Hue(l.Hue), theme.Black)
-	px := layout.SmallPx
+	px := atlas.SmallPx
 	if !strings.ContainsAny(l.Value, "0123456789") { // words are longer than any figure
-		px = layout.AppNamePx
+		px = atlas.AppNamePx
 	}
-	value := s.width(l.Value, px, canvas.Sans)
+	value := s.WidthOf(l.Value, px, canvas.Sans)
 	room := c.Room - toWords - value - between
 	if l.Note != "" {
-		room -= toNote + s.width(l.Note, layout.LeastPx, canvas.Sans)
+		room -= toNote + s.WidthOf(l.Note, atlas.LeastPx, canvas.Sans)
 	}
-	end := s.shrunk(l.At, image.Pt(c.X+toWords, base), room, canvas.SansBold, canvas.Start, layout.SmallPx, layout.AxisPx)
+	end := s.Shrunk(l.At, image.Pt(c.X+toWords, base), room, canvas.SansBold, canvas.Start, atlas.SmallPx, atlas.AxisPx)
 	if l.Note != "" {
-		s.shrunk(l.Note, image.Pt(end+toNote, base), c.X+c.Room-value-between-end-toNote, canvas.Sans, canvas.Start, layout.AppNamePx, layout.LeastPx)
+		s.Shrunk(l.Note, image.Pt(end+toNote, base), c.X+c.Room-value-between-end-toNote, canvas.Sans, canvas.Start, atlas.AppNamePx, atlas.LeastPx)
 	}
-	s.line(l.Value, image.Pt(c.X+c.Room, base), px, canvas.Sans, theme.Black, canvas.End)
+	s.Say(l.Value, image.Pt(c.X+c.Room, base), px, canvas.Sans, theme.Black, canvas.End)
 	s.Fill(image.Rect(c.X, y-ruleUp, c.X+c.Room, y), theme.Line)
 }
 
 // SpectrumLines draws a page of every line held of an element (FR-141).
-func (p *Painter) SpectrumLines(h application.Head, of application.LinesPage, says string) Drawn {
+func (p *Painter) SpectrumLines(h worded.Head, of application.LinesPage, says string) atlas.Drawn {
 	s, at := p.head(h), p.g.Spectra
-	s.titledBeside(at.Name, of.Name, of.Symbol, layout.TitlePx, layout.TilePx)
-	s.shrunk(of.Under, image.Pt(at.Name.X, at.UnderY), at.Name.Room, canvas.Sans, canvas.Start, layout.KeyPx, layout.LeastPx)
+	s.titledBeside(at.Name, of.Name, of.Symbol, atlas.TitlePx, atlas.TilePx)
+	s.Shrunk(of.Under, image.Pt(at.Name.X, at.UnderY), at.Name.Room, canvas.Sans, canvas.Start, atlas.KeyPx, atlas.LeastPx)
 	for i, j := range of.Hues {
 		s.toHue(at.Jumps[i], j)
 	}
 	for i, l := range of.Lines {
 		s.spectrumLine(at.Every[i/at.EveryRows], i%at.EveryRows, at.EveryStep, l)
 	}
-	buttons := s.pager(of.Page, of.Pages)
-	s.press(buttons[0], OpenSpectrum, 0, "Its spectrum")
-	s.read(buttons[1], says)
-	return s.foot(h)
+	buttons := s.Pager(of.Page, of.Pages)
+	s.Press(buttons[0], OpenSpectrum, 0, "Its spectrum")
+	s.ReadIt(buttons[1], says)
+	return s.Finish(h)
 }
 
 // toHue draws the button to where a colour starts, with a thick edge where that is on
@@ -230,24 +232,24 @@ func (s *sheet) toHue(r image.Rectangle, j application.HuePage) {
 	}
 	col := theme.Hue(j.Hue)
 	s.Panel(r, 0, edge, col, theme.Black)
-	px := s.fitting(j.Name, r.Dx()-inside-inside, canvas.SansBold, layout.AxisPx, layout.LeastPx)
-	if s.width(j.Name, px, canvas.SansBold) > r.Dx()-inside {
+	px := s.Fitting(j.Name, r.Dx()-inside-inside, canvas.SansBold, atlas.AxisPx, atlas.LeastPx)
+	if s.WidthOf(j.Name, px, canvas.SansBold) > r.Dx()-inside {
 		s.Cut = append(s.Cut, j.Name)
 	}
 	s.StyledText(j.Name, r.Min.X+r.Dx()/2, r.Min.Y+r.Dy()/2+screens.LabelDrop(px), px, canvas.SansBold, shared.On(col), canvas.Middle)
-	s.Spot(r, Turn, j.Page)
+	s.Spot(r, atlas.Turn, j.Page)
 }
 
 // SpectraMatches draws the page a wavelength is typed on with what it may be of (FR-143,
 // FR-144).
-func (p *Painter) SpectraMatches(h application.Head, of application.MatchPage) Drawn {
+func (p *Painter) SpectraMatches(h worded.Head, of application.MatchPage) atlas.Drawn {
 	const typedPx, unitPx, side, unitDown, noneLines, noneRow = 84, 72, 34, 100, 3, 1
 	s, at := p.head(h), p.g.Spectra
 	m := at.Match
-	s.shrunk(of.Title, image.Pt(m.Title.X, m.Title.TitleY), m.Title.Room, canvas.SansBold, canvas.Start, layout.NamePx, layout.LongPx)
+	s.Shrunk(of.Title, image.Pt(m.Title.X, m.Title.TitleY), m.Title.Room, canvas.SansBold, canvas.Start, atlas.NamePx, atlas.LongPx)
 	keys.Typed(s.Canvas, m.Typed, of.Typed, typedPx)
 	s.StyledText(of.Unit, m.Typed.Max.X-side, m.Typed.Min.Y+unitDown, unitPx, canvas.Sans, theme.Black, canvas.End)
-	s.shrunk(of.Range, image.Pt(m.Title.X, m.RangeY), m.Title.Room, canvas.Sans, canvas.Start, layout.FigurePx, layout.LongPx)
+	s.Shrunk(of.Range, image.Pt(m.Title.X, m.RangeY), m.Title.Room, canvas.Sans, canvas.Start, atlas.FigurePx, atlas.LongPx)
 	board := m.Keys(false)
 	keys.Draw(s.Canvas, board)
 	for i, k := range board {
@@ -255,17 +257,17 @@ func (p *Painter) SpectraMatches(h application.Head, of application.MatchPage) D
 	}
 	first := 0
 	if of.None != "" {
-		s.warn(of.None, image.Pt(at.Says.X, at.Says.TitleY), at.Says.Room, noneLines)
+		s.Warn(of.None, image.Pt(at.Says.X, at.Says.TitleY), at.Says.Room, noneLines)
 		first = noneRow
 	} else {
-		s.shrunk(of.Says, image.Pt(at.Says.X, at.Says.TitleY), at.Says.Room, canvas.SansBold, canvas.Start, layout.FigurePx, layout.SmallPx)
+		s.Shrunk(of.Says, image.Pt(at.Says.X, at.Says.TitleY), at.Says.Room, canvas.SansBold, canvas.Start, atlas.FigurePx, atlas.SmallPx)
 	}
 	for i, r := range of.Rows {
 		s.waveMatch(at.Found[first+i], r)
 	}
-	buttons := s.pager(of.Page, of.Pages)
-	s.press(buttons[0].Union(buttons[1]), ClearWave, 0, "Type another")
-	return s.foot(h)
+	buttons := s.Pager(of.Page, of.Pages)
+	s.Press(buttons[0].Union(buttons[1]), ClearWave, 0, "Type another")
+	return s.Finish(h)
 }
 
 // waveMatch draws an element with a line near: its name over the line, how far off that is
@@ -273,10 +275,10 @@ func (p *Painter) SpectraMatches(h application.Head, of application.MatchPage) D
 func (s *sheet) waveMatch(r image.Rectangle, m application.MatchRow) {
 	const nameDown, underDown, swatch, toWords, between = 50, 94, 56, 78, 20
 	s.Panel(screens.Rect(r.Min.X, r.Min.Y+(r.Dy()-swatch)/2, swatch, swatch), 0, screens.ButtonEdge, theme.Hue(m.Hue), theme.Black)
-	x, off := r.Min.X+toWords, s.width(m.Off, layout.LabelPx, canvas.Sans)
-	s.shrunk(m.Name, image.Pt(x, r.Min.Y+nameDown), r.Max.X-x-off-between, canvas.SansBold, canvas.Start, layout.FigurePx, layout.LongPx)
-	s.line(m.Off, image.Pt(r.Max.X, r.Min.Y+nameDown), layout.LabelPx, canvas.Sans, theme.Black, canvas.End)
-	s.shrunk(m.At, image.Pt(x, r.Min.Y+underDown), r.Max.X-x, canvas.Sans, canvas.Start, layout.SmallPx, layout.LeastPx)
+	x, off := r.Min.X+toWords, s.WidthOf(m.Off, atlas.LabelPx, canvas.Sans)
+	s.Shrunk(m.Name, image.Pt(x, r.Min.Y+nameDown), r.Max.X-x-off-between, canvas.SansBold, canvas.Start, atlas.FigurePx, atlas.LongPx)
+	s.Say(m.Off, image.Pt(r.Max.X, r.Min.Y+nameDown), atlas.LabelPx, canvas.Sans, theme.Black, canvas.End)
+	s.Shrunk(m.At, image.Pt(x, r.Min.Y+underDown), r.Max.X-x, canvas.Sans, canvas.Start, atlas.SmallPx, atlas.LeastPx)
 	s.Fill(image.Rect(r.Min.X, r.Max.Y-2, r.Max.X, r.Max.Y), theme.Line)
 	s.Spot(r, OpenSpectrum, m.Z)
 }

@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "inkmatter/internal/application"
 	"inkmatter/testkit"
 )
@@ -27,7 +29,7 @@ func TestOneMaterial(t *testing.T) {
 	d.OpenMaterial(called(t, "Diamond"))
 	p := d.TheMaterial()
 	same(t, "the page", p.Name+", "+p.Formula+", "+p.Place, "Diamond, C, 2 of 4")
-	same(t, "the figures", labels(append(p.Built, p.Rows...), func(r Row) string { return strings.TrimSpace(r.Label + ": " + r.Value + " " + r.Note) }),
+	same(t, "the figures", labels(append(p.Built, p.Rows...), func(r atlas.Row) string { return strings.TrimSpace(r.Label + ": " + r.Value + " " + r.Note) }),
 		"Edge: 356.707 pm, all alike at 20 °C; Built as: cubic, 8 atoms to a cell; Density: 3,515 kg/m³ near room temperature; "+
 			"Hardness: 10 on Mohs' scale; Conducts heat: 900 to 2,300 W/(m·K); Band gap: 5.47 eV; Bends light: 2.418 at 500 nm; Resistivity: 10¹¹ to 10¹⁸ Ω·m")
 	same(t, "the atoms", p.Atoms[0], AtomKind{Symbol: "C", Name: "Carbon"})
@@ -48,7 +50,7 @@ func TestOneMaterial(t *testing.T) {
 	} {
 		d.OpenMaterial(called(t, name))
 		p = d.TheMaterial()
-		same(t, name, labels(p.Built, func(r Row) string { return r.Label + ": " + r.Value }), want)
+		same(t, name, labels(p.Built, func(r atlas.Row) string { return r.Label + ": " + r.Value }), want)
 	}
 	d.OpenMaterial(called(t, "Ice"))
 	has(t, d.TheMaterial().Note, "Only the oxygens are drawn")

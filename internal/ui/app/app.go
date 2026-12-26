@@ -1,24 +1,17 @@
-// Package app is the atlas's run loop: it draws what is showing in the layout
-// the tablet is held in, answers taps from the places the frame was drawn with
-// and has the articles asked for fetched beside it.
+// Package app is the atlas's own pages as the shared run loop shows them: which
+// frame is drawn for what the desk is on and what a tap on one of them does.
 package app
 
 import (
-	"context"
-	"fmt"
 	"image"
-	"time"
 
-	"remarkablepro-common/application/reading"
-	"remarkablepro-common/application/story"
+	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/surface"
-	"remarkablepro-common/ui/reader"
-	"remarkablepro-common/ui/screens"
-	"remarkablepro-common/ui/writing"
+	"remarkablepro-common/ui/atlas"
+	"remarkablepro-common/ui/atlas/loop"
 
 	"inkmatter/internal/application"
 	"inkmatter/internal/ui/layout"
-	"inkmatter/internal/ui/paint"
 )
 
 // InternalFault titles the screen that says the app itself failed.
@@ -26,40 +19,39 @@ const InternalFault = "InkMatter hit a problem"
 
 // Painter draws the atlas's frames in one layout.
 type Painter interface {
-	screens.Drawer
+	loop.Painter
 	Geometry() layout.Geometry
-	Message(title, detail string) paint.Drawn
 
-	Front(of application.FrontPage) paint.Drawn
-	Table(h application.Head, of application.TablePage) paint.Drawn
-	Element(h application.Head, of application.ElementPage, says string) paint.Drawn
-	// Sheet is a page of every figure of a thing.
-	Sheet(h application.Head, of application.SheetPage, page int, says string) paint.Drawn
-	Compared(h application.Head, of application.ComparePage) paint.Drawn
-	Towers(h application.Head, of application.TowersPage) paint.Drawn
+	Front(of application.FrontPage) atlas.Drawn
+	Table(h worded.Head, of application.TablePage) atlas.Drawn
+	Element(h worded.Head, of application.ElementPage, says string) atlas.Drawn
+	// Figures is a page of every figure of a thing.
+	Figures(h worded.Head, of worded.Figures, page int, says string) atlas.Drawn
+	Compared(h worded.Head, of application.ComparePage) atlas.Drawn
+	Towers(h worded.Head, of application.TowersPage) atlas.Drawn
 	// TowerAt is the element whose tower is at a place on the page of them.
 	TowerAt(of application.TowersPage, at image.Point) (z int, ok bool)
-	OneTower(h application.Head, of application.OneTowerPage) paint.Drawn
+	OneTower(h worded.Head, of application.OneTowerPage) atlas.Drawn
 	// SlabAt is the nuclide whose slab is at a place on the page of one tower.
 	SlabAt(of application.OneTowerPage, at image.Point) (z, n int, ok bool)
-	Chart(h application.Head, of application.ChartPage) paint.Drawn
+	Chart(h worded.Head, of application.ChartPage) atlas.Drawn
 	// ChartAt is the protons and neutrons at a place on the whole chart.
 	ChartAt(at image.Point) (z, n int)
-	Region(h application.Head, of application.RegionPage) paint.Drawn
-	Nucleus(h application.Head, of application.NucleusPage) paint.Drawn
-	Chain(h application.Head, of application.ChainPage) paint.Drawn
-	Nuclide(h application.Head, of application.NuclidePage, says string) paint.Drawn
+	Region(h worded.Head, of application.RegionPage) atlas.Drawn
+	Nucleus(h worded.Head, of application.NucleusPage) atlas.Drawn
+	Chain(h worded.Head, of application.ChainPage) atlas.Drawn
+	Nuclide(h worded.Head, of application.NuclidePage, says string) atlas.Drawn
 
-	Substances(h application.Head, of application.SubstancesPage, page int) paint.Drawn
-	Diagrams(h application.Head, of []application.SubstanceTile, byName bool, page int) paint.Drawn
-	Substance(h application.Head, of application.SubstancePage, says string) paint.Drawn
-	Setting(h application.Head, of application.SettingPage) paint.Drawn
-	Path(h application.Head, of application.PathPage, says string) paint.Drawn
-	Families(h application.Head, of application.FamiliesPage) paint.Drawn
-	Family(h application.Head, of application.FamilyPage, page int) paint.Drawn
-	Ranked(h application.Head, of application.RankedPage, page int) paint.Drawn
-	Material(h application.Head, of application.MaterialPage, says string) paint.Drawn
-	Solids(h application.Head, of application.MaterialsPage) paint.Drawn
+	Substances(h worded.Head, of application.SubstancesPage, page int) atlas.Drawn
+	Diagrams(h worded.Head, of []application.SubstanceTile, byName bool, page int) atlas.Drawn
+	Substance(h worded.Head, of application.SubstancePage, says string) atlas.Drawn
+	Setting(h worded.Head, of application.SettingPage) atlas.Drawn
+	Path(h worded.Head, of application.PathPage, says string) atlas.Drawn
+	Families(h worded.Head, of application.FamiliesPage) atlas.Drawn
+	Family(h worded.Head, of application.FamilyPage, page int) atlas.Drawn
+	Ranked(h worded.Head, of application.RankedPage, page int) atlas.Drawn
+	Material(h worded.Head, of application.MaterialPage, says string) atlas.Drawn
+	Solids(h worded.Head, of application.MaterialsPage) atlas.Drawn
 
 	superconductorsPainter
 	spectraPainter
@@ -68,43 +60,14 @@ type Painter interface {
 	extremesPainter
 	moleculesPainter
 
-	// Pad draws the notebooks and Notes the list of them.
-	Pad() writing.Drawer
-	Notes(of []application.Written, page int) paint.Drawn
-
-	Properties(labels []string, on int) paint.Drawn
-	Bookmarks(rows []application.Listed, keeps, written bool, note string, page int) paint.Drawn
-	Find(of application.Search, page int) paint.Drawn
-
-	Lay(v story.View) screens.StoryLayout
-	Article(r reading.Reading, l screens.StoryLayout, page int) paint.Drawn
-}
-
-// Painters are the painters for both layouts (FR-008).
-type Painters struct{ Landscape, Portrait Painter }
-
-// For is the painter for layout l.
-func (p Painters) For(l surface.Layout) Painter {
-	if l == surface.Portrait {
-		return p.Portrait
-	}
-	return p.Landscape
+	Properties(labels []string, on int) atlas.Drawn
 }
 
 // Deps are the collaborators the composition root hands over.
 type Deps struct {
-	Desk  *application.Desk
-	Stock reading.Stock
-	// Has reports whether the font has a letter.
-	Has      func(rune) bool
-	Log      application.Logger
-	Painters Painters
-	Screen   writing.Screen
-	// After waits; time.After in production.
-	After func(time.Duration) <-chan time.Time
-	// Awake keeps the tablet from sleeping until release is called.
-	Awake func() (release func())
-	Info  screens.Info
+	loop.Tablet
+	Desk     *application.Desk
+	Painters loop.Painters[Painter]
 }
 
 // kind is what is showing.
@@ -113,16 +76,12 @@ type kind int
 const (
 	// onPage is the desk's own page; the others open over it and Back goes
 	// back to it.
-	onPage kind = iota
-	onBookmarks
-	onFind
-	onShow   // the properties the table can be coloured by
-	onPick   // the table, asking for an element
-	onTyping // a quantity
-	onShelf  // the families, asking for a material
-	onFamily // one family, asking for one
-	onNotes  // the list of them
-	onArticle
+	onPage   kind = iota
+	onShow        // the properties the table can be coloured by
+	onPick        // the table, asking for an element
+	onTyping      // a quantity
+	onShelf       // the families, asking for a material
+	onFamily      // one family, asking for one
 )
 
 // wanted is what the element or the material tapped on a page that asks is for: a
@@ -137,80 +96,37 @@ const (
 
 // view is what is showing with all it needs to be drawn again as it was left.
 type view struct {
-	kind  kind
-	page  int
-	note  string // said until the next tap
-	typed string
-	want  wanted
+	kind kind
+	page int
+	want wanted
 	// family is the one opened while a material is asked for.
 	family int
 	entry  application.Entry
 }
 
-// App runs one session. Only the run loop's goroutine touches it; the work
-// beside the loop answers through channels.
-type App struct {
-	d     Deps
-	view  view
-	spots []paint.Spot
-
-	pictures *reader.Loader
-	article  reader.Article
-	fetcher  *reader.Fetcher
+// pages are the atlas's own.
+type pages struct {
+	desk     *application.Desk
+	painters loop.Painters[Painter]
+	view     view
 }
 
 // New builds the run loop, opening on the front page (FR-009).
-func New(d Deps) *App {
-	read := func(ctx context.Context, w reader.Want) (image.Image, error) {
-		return d.Stock.Pictures.Picture(ctx, w.Link)
-	}
-	return &App{d: d, pictures: reader.NewLoader(read, d.Awake, d.Log), fetcher: reader.NewFetcher(d.Stock, d.Awake, d.Log)}
+func New(d Deps) *loop.Loop {
+	return loop.New(d.Tablet, loop.Atlas{
+		Fault: InternalFault, Desk: d.Desk, Pages: &pages{desk: d.Desk, painters: d.Painters},
+		Painter: func(l surface.Layout) loop.Painter { return d.Painters.For(l) },
+	})
 }
 
-// Run shows the atlas until ctx ends, the window closes or the menu closes it.
-func (a *App) Run(ctx context.Context) {
-	ctx, stop := context.WithCancel(ctx)
-	defer stop()
-	a.draw(ctx)
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-a.d.Screen.Closed():
-			return
-		case <-a.d.Screen.Turns():
-			a.draw(ctx)
-		case f := <-a.fetcher.Fetched():
-			a.guard(func() { a.tookArticle(ctx, f) })
-		case b := <-a.pictures.Loaded():
-			a.guard(func() { a.tookPictures(ctx, b) })
-		case p := <-a.d.Screen.Taps():
-			if a.tap(ctx, p) {
-				return
-			}
-		}
-	}
-}
+// Turn goes to a page of the list showing; Leave back to the desk's own page.
+func (a *pages) Turn(page int) { a.view.page = page }
+func (a *pages) Leave()        { a.view = view{} }
 
-// draw shows what is showing in the layout the screen is in.
-func (a *App) draw(ctx context.Context) {
-	a.guard(func() { a.show(a.frame(ctx)) })
-}
-
-func (a *App) show(d paint.Drawn) {
-	a.spots = d.Spots
-	a.session().Show(d.Frame)
-}
-
-// frame is what is showing, drawn.
-func (a *App) frame(ctx context.Context) paint.Drawn {
-	p, desk, v := a.painter(), a.d.Desk, &a.view
+// Page is what is showing, drawn.
+func (a *pages) Page(l surface.Layout, says string) atlas.Drawn {
+	p, desk, v := a.painters.For(l), a.desk, &a.view
 	switch v.kind {
-	case onBookmarks:
-		rows, keeps := desk.Bookmarks()
-		return p.Bookmarks(rows, keeps, desk.HasNotes(), v.note, v.page)
-	case onFind:
-		return p.Find(desk.Find(v.typed), v.page)
 	case onShow:
 		return p.Properties(desk.Choices())
 	case onPick:
@@ -221,67 +137,62 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return p.Families(desk.Head(), desk.FamiliesAsking(int(v.want)))
 	case onFamily:
 		return p.Family(desk.Head(), desk.FamilyAsking(v.family, int(v.want)), v.page)
-	case onNotes:
-		return p.Notes(desk.Notes(), v.page)
-	case onArticle:
-		v.page = a.article.Turn(ctx, a.pictures, nil, a.d.Screen.Layout(), p.Lay, v.page)
-		return p.Article(a.article.Reading, a.article.Laid, v.page)
 	}
 	switch desk.Page().Subject {
 	case application.Elements:
-		return a.elements(p)
+		return a.elements(p, says)
 	case application.Nuclides:
-		return a.nuclides(p)
+		return a.nuclides(p, says)
 	case application.Phases:
-		return a.phases(p)
+		return a.phases(p, says)
 	case application.Materials:
-		return a.materials(p)
+		return a.materials(p, says)
 	case application.Superconductors:
-		return a.superconductors(p)
+		return a.superconductors(p, says)
 	case application.Spectra:
-		return a.spectra(p)
+		return a.spectra(p, says)
 	case application.Crystals:
-		return a.crystals(p)
+		return a.crystals(p, says)
 	case application.Electromagnetism:
 		return a.electromagnetism(p)
 	case application.Extremes:
-		return a.extremes(p)
+		return a.extremes(p, says)
 	case application.Molecules:
-		return a.molecules(p)
+		return a.molecules(p, says)
 	}
 	return p.Front(desk.TheFront())
 }
 
 // question is what the table asks.
-func (a *App) question() string {
+func (a *pages) question() string {
 	if a.view.want == itsNuclides {
 		return application.PickRegion
 	}
-	return a.d.Desk.CompareWith(int(a.view.want))
+	return a.desk.CompareWith(int(a.view.want))
 }
 
-func (a *App) elements(p Painter) paint.Drawn {
-	desk := a.d.Desk
+func (a *pages) elements(p Painter, says string) atlas.Drawn {
+	desk := a.desk
 	switch desk.Page().Elements.View {
 	case application.OneElement:
-		return p.Element(desk.Head(), desk.TheElement(), a.says())
+		return p.Element(desk.Head(), desk.TheElement(), says)
 	case application.AllOfElement:
-		return p.Sheet(desk.Head(), desk.TheElementSheet(), a.view.page, a.says())
+		return p.Figures(desk.Head(), desk.TheElementSheet(), a.view.page, says)
 	case application.TwoElements:
 		return p.Compared(desk.Head(), desk.Compared())
 	}
 	return p.Table(desk.Head(), desk.TheTable())
 }
 
-func (a *App) nuclides(p Painter) paint.Drawn {
-	desk := a.d.Desk
+func (a *pages) nuclides(p Painter, says string) atlas.Drawn {
+	desk := a.desk
 	switch desk.Page().Nuclides.View {
 	case application.WholeChart:
 		return p.Chart(desk.Head(), desk.TheChart())
 	case application.Closer:
 		return p.Region(desk.Head(), desk.Region())
 	case application.OneNuclide:
-		return p.Nuclide(desk.Head(), desk.TheNuclide(), a.says())
+		return p.Nuclide(desk.Head(), desk.TheNuclide(), says)
 	case application.AllOfNuclide:
 		return p.Nucleus(desk.Head(), desk.TheNucleus())
 	case application.ItsChain:
@@ -290,33 +201,4 @@ func (a *App) nuclides(p Painter) paint.Drawn {
 		return p.OneTower(desk.Head(), desk.TheTower())
 	}
 	return p.Towers(desk.Head(), desk.TheTowers())
-}
-
-// says is how the article about the page showing is coming.
-func (a *App) says() string { return a.fetcher.Says(a.d.Desk.Article()) }
-
-// painter is the painter for the layout the screen is in now.
-func (a *App) painter() Painter { return a.d.Painters.For(a.d.Screen.Layout()) }
-
-// session runs the shared screens on this app's screen.
-func (a *App) session() screens.Session {
-	return screens.Session{
-		Screen: a.d.Screen, Drawer: func() screens.Drawer { return a.painter() },
-		After: a.d.After, Guard: a.guard, Log: a.d.Log,
-	}
-}
-
-// guard runs work, turning a panic into a log line and a screen that says so.
-func (a *App) guard(work func()) {
-	defer func() {
-		if p := recover(); p != nil {
-			a.fault(fmt.Sprint(p))
-		}
-	}()
-	work()
-}
-
-func (a *App) fault(detail string) {
-	a.d.Log.Printf("panic: %s", detail)
-	a.show(a.painter().Message(InternalFault, detail))
 }

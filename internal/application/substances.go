@@ -7,7 +7,9 @@ import (
 	"slices"
 	"strings"
 
-	"inkmatter/internal/domain/figures"
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
+
 	"inkmatter/internal/domain/fluids"
 )
 
@@ -138,36 +140,36 @@ func inUnit(v float64, unit string) string {
 }
 
 // flow is a figure of flow in a row; without one it says why.
-func flow(label string, held bool, v, least float64, say func(float64) string) Row {
+func flow(label string, held bool, v, least float64, say func(float64) string) atlas.Row {
 	switch {
 	case !held:
-		return row(label, "no equation held")
+		return atlas.Plain(label, "no equation held")
 	case !(v > least) || math.IsInf(v, 0):
-		return row(label, notKnown)
+		return atlas.Plain(label, atlas.NotKnown)
 	}
-	return row(label, say(v))
+	return atlas.Plain(label, say(v))
 }
 
-func noted(r Row, note string) Row {
+func noted(r atlas.Row, note string) atlas.Row {
 	r.Note = note
 	return r
 }
 
 // energies, flowing and squeezed are the figures of one phase under three headings.
-func energies(of fluids.Properties) []Row {
+func energies(of fluids.Properties) []atlas.Row {
 	inner := of
 	inner.H = of.U // told to as many places as the enthalpy
-	return []Row{
-		row("Enthalpy", figured(fluids.Enthalpy, of)+" kJ/kg"), row("Entropy", figured(fluids.Entropy, of)+" kJ/(kg·K)"),
-		row("Internal energy", figured(fluids.Enthalpy, inner)+" kJ/kg"),
-		noted(row("Heat capacity", figured(fluids.Cp, of)+" kJ/(kg·K)"), "set pressure"), noted(row("Heat capacity", figured(fluids.Cv, of)+" kJ/(kg·K)"), "set volume"),
+	return []atlas.Row{
+		atlas.Plain("Enthalpy", figured(fluids.Enthalpy, of)+" kJ/kg"), atlas.Plain("Entropy", figured(fluids.Entropy, of)+" kJ/(kg·K)"),
+		atlas.Plain("Internal energy", figured(fluids.Enthalpy, inner)+" kJ/kg"),
+		noted(atlas.Plain("Heat capacity", figured(fluids.Cp, of)+" kJ/(kg·K)"), "set pressure"), noted(atlas.Plain("Heat capacity", figured(fluids.Cv, of)+" kJ/(kg·K)"), "set volume"),
 	}
 }
 
-func flowing(s *fluids.Substance, t float64, of fluids.Properties) []Row {
+func flowing(s *fluids.Substance, t float64, of fluids.Properties) []atlas.Row {
 	f, err := s.Flows(t, of)
 	runs, warms := err == nil && len(s.Viscosity.Parts) > 0, err == nil && len(s.Conductivity.Parts) > 0
-	out := []Row{
+	out := []atlas.Row{
 		flow("Viscosity", runs, f.Viscosity, 0, func(v float64) string {
 			if v*milli < thin {
 				return inUnit(v*micro, "µPa·s")
@@ -182,14 +184,14 @@ func flowing(s *fluids.Substance, t float64, of fluids.Properties) []Row {
 	return out
 }
 
-func squeezed(of fluids.Properties) []Row {
+func squeezed(of fluids.Properties) []atlas.Row {
 	shrinks := inUnit(of.Shrinks*giga, "/GPa")
 	if of.Shrinks*giga > soft {
 		shrinks = inUnit(of.Shrinks*mega, "/MPa")
 	}
-	return []Row{
-		row("Speed of sound", figures.Near(of.Sound, digits).String()+" m/s"), row("Shrinks when squeezed", shrinks),
-		row("Grows with heat", inUnit(of.Grows, "/K")), row("Beside an ideal gas", inUnit(of.Z, "")),
+	return []atlas.Row{
+		atlas.Plain("Speed of sound", figures.Near(of.Sound, digits).String()+" m/s"), atlas.Plain("Shrinks when squeezed", shrinks),
+		atlas.Plain("Grows with heat", inUnit(of.Grows, "/K")), atlas.Plain("Beside an ideal gas", inUnit(of.Z, "")),
 	}
 }
 
@@ -206,37 +208,39 @@ func pressed(p float64) string {
 }
 
 // TheSubstanceSheet is every figure of the substance chosen as it is set (FR-209).
-func (d *Desk) TheSubstanceSheet() SheetPage {
+func (d *Desk) TheSubstanceSheet() atlas.Figures {
 	s, st := d.substance(), d.state()
-	page := SheetPage{Name: s.Name, Symbol: s.Formula, Under: d.setTo(st), Back: "Its diagram", At: d.page.Phases.Of}
-	add := func(title string, rows ...Row) { page.Groups = append(page.Groups, Group{title, rows}) }
+	page := atlas.Figures{Name: s.Name, Symbol: s.Formula, Under: d.setTo(st), Back: "Its diagram", At: d.page.Phases.Of}
+	add := func(title string, rows ...atlas.Row) {
+		page.Groups = append(page.Groups, atlas.Group{Title: title, Rows: rows})
+	}
 	var names []string
 	for _, p := range st.Phases {
 		names = append(names, strings.ToLower(PhaseNames[p]))
 	}
-	stands := []Row{row("Phase", cmp.Or(strings.Join(names, " with "), "not known"))}
+	stands := []atlas.Row{atlas.Plain("Phase", cmp.Or(strings.Join(names, " with "), "not known"))}
 	boils, latent := st.P > 0 && st.P < s.Critical.P, s.Latent(st.P)
 	if len(st.Of) == 1 {
-		stands = append(stands, row("Density", figured(fluids.Density, st.Of[0])+" kg/m³"), row("Volume", reckoned(st.V*litres)+" l/kg"))
+		stands = append(stands, atlas.Plain("Density", figured(fluids.Density, st.Of[0])+" kg/m³"), atlas.Plain("Volume", reckoned(st.V*litres)+" l/kg"))
 	}
 	if t, ok := s.BoilsAt(st.P); ok && boils {
-		stands = append(stands, noted(row("Boils", reckoned(t)+" K"), "at this pressure"))
+		stands = append(stands, noted(atlas.Plain("Boils", reckoned(t)+" K"), "at this pressure"))
 	}
 	if st.T >= s.Triple.T && st.T < s.Critical.T {
-		stands = append(stands, noted(row("Vapour pressure", pressed(s.Boils(st.T))), "at this temperature"))
+		stands = append(stands, noted(atlas.Plain("Vapour pressure", pressed(s.Boils(st.T))), "at this temperature"))
 	}
 	add("Where it stands", stands...)
-	var heat []Row
+	var heat []atlas.Row
 	if latent > 0 {
-		heat = []Row{noted(row("Heat to boil it", figures.Near(latent/joules, digits).String()+" kJ/kg"), "at this pressure")}
+		heat = []atlas.Row{noted(atlas.Plain("Heat to boil it", figures.Near(latent/joules, digits).String()+" kJ/kg"), "at this pressure")}
 	}
-	var surface []Row
+	var surface []atlas.Row
 	if v := s.Surface(st.T); v > 0 {
-		surface = []Row{noted(row("Surface tension", inUnit(v*milli, "mN/m")), "beside its vapour")}
+		surface = []atlas.Row{noted(atlas.Plain("Surface tension", inUnit(v*milli, "mN/m")), "beside its vapour")}
 	}
 	switch len(st.Of) {
 	case 0:
-		add("No figures here", Row{Label: "Why", Note: d.why(st)})
+		add("No figures here", atlas.Row{Label: "Why", Note: d.why(st)})
 	case 1:
 		of, flows := st.Of[0], flowing(s, st.T, st.Of[0])
 		if len(st.Phases) > 0 && st.Phases[0] == fluids.Liquid {
@@ -248,8 +252,8 @@ func (d *Desk) TheSubstanceSheet() SheetPage {
 	default:
 		add("Between the two", append(heat, surface...)...)
 		for i, of := range st.Of {
-			first := row("Density", figured(fluids.Density, of)+" kg/m³")
-			add(PhaseNames[st.Phases[i]], slices.Concat([]Row{first}, energies(of), flowing(s, st.T, of), squeezed(of))...)
+			first := atlas.Plain("Density", figured(fluids.Density, of)+" kg/m³")
+			add(PhaseNames[st.Phases[i]], slices.Concat([]atlas.Row{first}, energies(of), flowing(s, st.T, of), squeezed(of))...)
 		}
 	}
 	triple := "Triple point"
@@ -257,8 +261,8 @@ func (d *Desk) TheSubstanceSheet() SheetPage {
 		triple = "Superfluid below"
 	}
 	const grams, massDigits = 1000, 6
-	add("Always the same", row(triple, pinned(triple, s.Triple).Figures), row("Critical point", pinned("", s.Critical).Figures),
-		row("Molar mass", figures.Near(s.Molar*grams, massDigits).String()+" g/mol"))
+	add("Always the same", atlas.Plain(triple, pinned(triple, s.Triple).Figures), atlas.Plain("Critical point", pinned("", s.Critical).Figures),
+		atlas.Plain("Molar mass", figures.Near(s.Molar*grams, massDigits).String()+" g/mol"))
 	return page
 }
 

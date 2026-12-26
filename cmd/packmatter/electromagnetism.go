@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 
+	"remarkablepro-common/infrastructure/wikibox"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"inkmatter/internal/infrastructure/packed"
@@ -29,7 +30,7 @@ func (m maker) electromagnetism(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	pages, err := sources.Pages(ctx, m.client, wikipedia.API, in.Pages)
+	pages, err := wikibox.Pages(ctx, m.client, wikipedia.API, in.Pages)
 	if err != nil {
 		return err
 	}

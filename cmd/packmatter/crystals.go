@@ -8,6 +8,7 @@ import (
 	"os"
 
 	"remarkablepro-common/infrastructure/pinned"
+	"remarkablepro-common/infrastructure/wikibox"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"inkmatter/internal/infrastructure/packed"
@@ -30,7 +31,7 @@ func (m maker) crystals(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	texts, err := sources.Pages(ctx, m.client, wikipedia.API, in.Pages)
+	texts, err := wikibox.Pages(ctx, m.client, wikipedia.API, in.Pages)
 	if err != nil {
 		return err
 	}
@@ -54,7 +55,7 @@ func (m maker) crystals(ctx context.Context) error {
 	for _, c := range all.Compositions {
 		forms += len(c.Forms)
 	}
-	if err := sources.Check(ctx, m.wiki, sources.CrystalWords(all)); err != nil {
+	if err := wikibox.Check(ctx, m.wiki, sources.CrystalWords(all)); err != nil {
 		return err
 	}
 	fmt.Println(len(all.Compositions), "compositions,", forms, "forms")

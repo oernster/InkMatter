@@ -4,7 +4,9 @@ import (
 	"slices"
 	"strings"
 
-	"inkmatter/internal/domain/materials"
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/solid"
+
 	"inkmatter/internal/domain/molecules"
 )
 
@@ -34,16 +36,16 @@ type MoleculesTile struct{ Solid }
 // moleculesTopic is the desk as this subject uses it.
 type moleculesTopic struct{ *Desk }
 
-func (t moleculesTopic) title() string { return Molecules.String() }
+func (t moleculesTopic) Heading() string { return Molecules.String() }
 
-func (t moleculesTopic) kind() string {
+func (t moleculesTopic) Basis() string {
 	if at := t.page.Molecules.View; at == AllMolecules || at == MoleculeFamilies {
 		return workedOut
 	}
 	return measured
 }
 
-func (t moleculesTopic) credit() string {
+func (t moleculesTopic) Credits() string {
 	const pubchem, wikipedia = "PubChem, National Library of Medicine", " Figures: Wikipedia, CC BY-SA 4.0."
 	switch at := t.page.Molecules; {
 	case at.View == AllMolecules || at.View == MoleculeFamilies:
@@ -54,24 +56,24 @@ func (t moleculesTopic) credit() string {
 	return "Shape: " + pubchem + ", worked out." + wikipedia
 }
 
-func (t moleculesTopic) article() string {
+func (t moleculesTopic) Reading() string {
 	if at := t.page.Molecules.View; at == AllMolecules || at == MoleculeFamilies {
 		return ""
 	}
 	return t.molecule().Article
 }
 
-func (t moleculesTopic) usable(p *Page) {
+func (t moleculesTopic) Mend(p *Page) {
 	at := &p.Molecules
 	if at.View < 0 || at.View >= moleculesViews || at.Of < 0 || at.Of >= len(t.Molecules.All) || at.Family < 0 || at.Family >= molecules.Families {
 		*at = MoleculesAt{}
 	}
 }
 
-func (t moleculesTopic) open()  { t.OpenMolecules(molecules.Every) }
-func (t moleculesTopic) first() { t.page.Molecules.View = AllMolecules }
+func (t moleculesTopic) Enter() { t.OpenMolecules(molecules.Every) }
+func (t moleculesTopic) Lead()  { t.page.Molecules.View = AllMolecules }
 
-func (t moleculesTopic) move(n int) {
+func (t moleculesTopic) Step(n int) {
 	of := t.Molecules.Of(t.page.Molecules.Family)
 	if i := slices.Index(of, t.page.Molecules.Of) + n; i >= 0 && i < len(of) {
 		t.page.Molecules.Of, t.page.Molecules.Side = of[i], false
@@ -83,7 +85,7 @@ const (
 	familiesTitle = "By family"
 )
 
-func (t moleculesTopic) name() string {
+func (t moleculesTopic) Called() string {
 	switch at := t.page.Molecules; at.View {
 	case MoleculeFamilies:
 		return "Families of molecules"
@@ -96,20 +98,20 @@ func (t moleculesTopic) name() string {
 	}
 }
 
-func (t moleculesTopic) about() (key, name, sort string, ok bool) {
+func (t moleculesTopic) Matter() (atlas.Thing, bool) {
 	at := t.page.Molecules.View
-	return "molecule/" + t.molecule().Key, t.molecule().Name, "Molecule", at == OneMolecule || at == AllOfMolecule
+	return atlas.Thing{Key: "molecule/" + t.molecule().Key, Name: t.molecule().Name, Sort: "Molecule"}, at == OneMolecule || at == AllOfMolecule
 }
 
-func (t moleculesTopic) entries() (all []Findable) {
+func (t moleculesTopic) Entries() (all []atlas.Findable[Page]) {
 	for i, m := range t.Molecules.All {
-		all = append(all, Findable{Name: m.Name, Under: "Molecule, " + m.Formula, Also: append([]string{m.Formula}, m.Also...),
+		all = append(all, atlas.Findable[Page]{Name: m.Name, Under: "Molecule, " + m.Formula, Also: append([]string{m.Formula}, m.Also...),
 			Page: Page{Subject: Molecules, Molecules: MoleculesAt{View: OneMolecule, Of: i}}})
 	}
 	return all
 }
 
-func (t moleculesTopic) figures() (heading string, words []string) {
+func (t moleculesTopic) Behind() (heading string, words []string) {
 	return "Molecules: shapes worked out, figures measured", []string{
 		"The shapes and the structural formulas are from PubChem of the National Library of Medicine. Its computers worked each shape out with a force field. Nobody measured it and a molecule bends into others.",
 		"The lengths of the joins are taken from those shapes, so they were worked out too. The balls show where the atoms are, not how big they are.",
@@ -140,7 +142,7 @@ func (d *Desk) moleculeDrawn(i int, side bool) MoleculeDrawn {
 	m := &d.Molecules.All[i]
 	of := MoleculeDrawn{Solid: Solid{At: i, Name: m.Name, Formula: m.Formula}, Skeleton: m.Skeleton(), Shaped: m.Lacks == molecules.Shaped}
 	if of.Shaped {
-		of.Shape, of.Model = materials.Molecule, m.Laid(side)
+		of.Shape, of.Model = solid.Molecule, m.Laid(side)
 	}
 	return of
 }

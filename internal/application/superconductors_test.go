@@ -7,9 +7,10 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/figures"
 	commonkit "remarkablepro-common/testkit"
 
-	"inkmatter/internal/domain/figures"
 	"inkmatter/internal/domain/superconductors"
 
 	. "inkmatter/internal/application"
@@ -85,7 +86,7 @@ func TestTheSuperconductorsByTemperature(t *testing.T) {
 			same(t, r.Name+" is of", r.Of, i)
 		}
 		all += len(of.Rows)
-		same(t, "its name", d.Keep(), NoteKept)
+		same(t, "its name", d.Keep(), atlas.NoteKept)
 		rows, _ := d.Bookmarks()
 		same(t, "the name kept", rows[0].Name, "Superconductors: "+strings.ToLower(k.Name))
 	}
@@ -136,8 +137,8 @@ func TestTheSuperconductorsByYear(t *testing.T) {
 }
 
 func superconductorSays(p SuperconductorPage) string {
-	return labels(p.Groups, func(g Group) string {
-		return labels(g.Rows, func(r Row) string { return strings.TrimSpace(r.Label+" "+r.Note) + ": " + r.Value })
+	return labels(p.Groups, func(g atlas.Group) string {
+		return labels(g.Rows, func(r atlas.Row) string { return strings.TrimSpace(r.Label+" "+r.Note) + ": " + r.Value })
 	})
 }
 
@@ -220,7 +221,7 @@ func TestReportsThatSayLittle(t *testing.T) {
 	from.Superconductors = superconductors.Atlas{All: []superconductors.One{{
 		Name: "Claim", Retracted: 2020, Low: kelvins(300), High: kelvins(300), Loose: "with any amount of tin", Reports: []superconductors.Report{{Kelvin: kelvins(9)}},
 	}}}
-	d := Open(from, &testkit.Kept{}, &commonkit.Notebooks[string]{}, nil)
+	d := Open(from, &commonkit.Kept[atlas.State[Page]]{}, &commonkit.Notebooks[string]{}, nil)
 	same(t, "none named", len(d.TheYears().Named), 0)
 	d.OpenSuperconductor(0)
 	of := d.TheReports()
@@ -252,7 +253,7 @@ func TestFindingASuperconductor(t *testing.T) {
 	t.Parallel()
 	d := opened()
 	rows := d.Find("nb3sn").Rows
-	at := slices.IndexFunc(rows, func(l Listed) bool { return l.Name == "Niobium-tin" })
+	at := slices.IndexFunc(rows, func(l atlas.Listed) bool { return l.Name == "Niobium-tin" })
 	if at < 0 {
 		t.Fatalf("nb3sn finds %v", rows)
 	}
@@ -265,7 +266,7 @@ func TestFindingASuperconductor(t *testing.T) {
 	after.First()
 	after.Keep()
 	rows, _ = after.Bookmarks()
-	same(t, "their names", labels(rows, func(l Listed) string { return l.Name }), "Superconductors by temperature; Niobium-tin")
+	same(t, "their names", labels(rows, func(l atlas.Listed) string { return l.Name }), "Superconductors by temperature; Niobium-tin")
 	many := len(d.Superconductors.All)
 	for _, at := range []SuperconductorsAt{{View: 9}, {View: -1}, {Of: -1}, {View: OneSuperconductor, Of: many}, {Family: 9}, {Family: -1}} {
 		bad := opened(Page{Subject: Superconductors, Superconductors: at})
