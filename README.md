@@ -7,6 +7,7 @@ tablet shows the [portrait page](cmd/screenshot/testdata/inkmatter-table-portrai
 The others are [one element](cmd/screenshot/testdata/inkmatter-element-landscape.png),
 [two compared](cmd/screenshot/testdata/inkmatter-compare-landscape.png),
 [the towers of nuclides](cmd/screenshot/testdata/inkmatter-towers-landscape.png),
+[one tower](cmd/screenshot/testdata/inkmatter-tower-landscape.png),
 [the whole chart](cmd/screenshot/testdata/inkmatter-chart-landscape.png),
 [a closer look](cmd/screenshot/testdata/inkmatter-region-landscape.png) and
 [one nuclide](cmd/screenshot/testdata/inkmatter-nuclide-landscape.png).*
@@ -38,8 +39,9 @@ likes to wander through chemistry and physics.
   figures, the electrons in its shells and the nuclides found in nature.
 - **Compare** puts two elements side by side.
 - **Nuclides:** 3,383 nuclides standing as towers on the periodic table, coloured by
-  half-life. Tap a tower for a closer look. The flat chart of all 3,386 is a button away; three
-  of them have no proton, so they belong to no element.
+  half-life. Tap a tower to see it on its own, each slab named with its half-life. The flat
+  chart of all 3,386 is a button away; three of them have no proton, so they belong to no
+  element.
 - **One nuclide:** its half-life, how it decays and what that leaves, with a curve of how
   much is left as time passes.
 - **Find** an element or a nuclide by name, symbol or number: "iron", "Fe", "26",

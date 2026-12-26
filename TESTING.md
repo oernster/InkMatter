@@ -62,7 +62,8 @@ damaged file is refused.
 and broken: every way a data box writes a figure, with its form and conditions.
 
 `internal/ui/layout`: nothing overlaps on any screen in either layout, every key
-does something of its own, no text is under its size.
+does something of its own, no text is under its size. A tower of every height stands clear
+of the buttons and each of its slabs answers a tap where it is drawn.
 
 `internal/ui/theme`: every colour is a pure hue, black, white or a grey; no two sets of
 a key share one.
@@ -73,10 +74,10 @@ kept, late or refused, faults in drawing and beside the loop. It counts the
 requests: none before an article is asked for.
 
 `tests/fit` draws every element, each beside the next, the table by every property, all
-3,386 nuclides with the region round them, the towers, the chart and the lists, in both
-layouts: nothing may be cut. The font must hold every letter.
+3,386 nuclides with the region round them, the towers together, each of the 118 on its own,
+the chart and the lists, in both layouts: nothing may be cut. The font must hold every letter.
 
-`cmd/screenshot` compares 14 screens in both layouts with their golden images.
+`cmd/screenshot` compares 17 screens in both layouts with their golden images.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

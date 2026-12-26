@@ -36,6 +36,9 @@ type Painter interface {
 	Towers(h application.Head, of application.TowersPage) paint.Drawn
 	// TowerAt is the element whose tower is at a place on the page of them.
 	TowerAt(of application.TowersPage, at image.Point) (z int, ok bool)
+	OneTower(h application.Head, of application.OneTowerPage) paint.Drawn
+	// SlabAt is the nuclide whose slab is at a place on the page of one tower.
+	SlabAt(of application.OneTowerPage, at image.Point) (z, n int, ok bool)
 	Chart(h application.Head, of application.ChartPage) paint.Drawn
 	// ChartAt is the protons and neutrons at a place on the whole chart.
 	ChartAt(at image.Point) (z, n int)
@@ -219,6 +222,8 @@ func (a *App) nuclides(p Painter) paint.Drawn {
 		return p.Region(desk.Head(), desk.Region())
 	case application.OneNuclide:
 		return p.Nuclide(desk.Head(), desk.TheNuclide(), a.says())
+	case application.OneTower:
+		return p.OneTower(desk.Head(), desk.TheTower())
 	}
 	return p.Towers(desk.Head(), desk.TheTowers())
 }

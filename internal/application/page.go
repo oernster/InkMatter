@@ -38,6 +38,7 @@ const (
 	WholeChart
 	Closer
 	OneNuclide
+	OneTower
 	nuclidesViews
 )
 
@@ -116,7 +117,7 @@ func (d *Desk) usable(p Page) Page {
 		*n = NuclidesAt{Z: carbon, N: inCarbon14, PassedTenths: firstHalfLives * tenths}
 		n.centre(d.Chart)
 	}
-	if n.View < 0 || n.View >= nuclidesViews {
+	if n.View < 0 || n.View >= nuclidesViews || n.View == OneTower && n.Z == 0 {
 		n.View = Towers
 	}
 	n.PassedTenths = min(max(0, n.PassedTenths), mostHalfLives*tenths)

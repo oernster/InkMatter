@@ -59,14 +59,20 @@ const byLife = "coloured by half-life"
 
 // lives draws a part of the key of half-lives with how many have each.
 func (s *sheet) lives(c layout.Column, from, to, step int, counts [nuclides.BandCount]int) {
-	const figures = 110
-	y := c.TitleY
 	for band := from; band < to; band++ {
-		x := s.swatch(c.X, y, theme.Life(band), "")
-		s.label(application.BandWords[band].Long, image.Pt(x, y), c.X+c.Room-x-figures, layout.KeyPx, canvas.Sans, canvas.Start)
-		s.StyledText(application.Count(counts[band]), c.X+c.Room, y, layout.KeyPx, canvas.SansBold, theme.Black, canvas.End)
-		y += step
+		s.life(c, band, counts[band])
+		c.TitleY += step
 	}
+}
+
+// life draws one line of that key.
+func (s *sheet) life(c layout.Column, band, many int) {
+	const apart = 16
+	count := application.Count(many)
+	x, y := s.swatch(c.X, c.TitleY, theme.Life(band), ""), c.TitleY
+	room := c.X + c.Room - x - apart - s.width(count, layout.KeyPx, canvas.SansBold)
+	s.label(application.BandWords[band].Long, image.Pt(x, y), room, layout.KeyPx, canvas.Sans, canvas.Start)
+	s.StyledText(count, c.X+c.Room, y, layout.KeyPx, canvas.SansBold, theme.Black, canvas.End)
 }
 
 // towers draws the towers, the furthest back first, then the symbols on them.

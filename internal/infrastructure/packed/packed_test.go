@@ -25,7 +25,7 @@ func loaded(t *testing.T) Data {
 func TestTheChartBuiltIn(t *testing.T) {
 	t.Parallel()
 	d := loaded(t)
-	if want := [nuclides.BandCount]int{244, 60, 91, 228, 248, 593, 697, 1046, 179}; d.Chart.Count != want {
+	if want := [nuclides.BandCount]int{244, 60, 91, 228, 248, 593, 697, 947, 278}; d.Chart.Count != want {
 		t.Errorf("the bands hold %v, not %v", d.Chart.Count, want)
 	}
 	if d.Dated == "" {

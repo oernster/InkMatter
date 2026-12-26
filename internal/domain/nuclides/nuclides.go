@@ -124,7 +124,8 @@ const (
 // least is the shortest half-life of each band from the second on.
 var least = [...]float64{million * Year, Year, Day, Hour, Minute, 1}
 
-// Band is which colour a half-life has.
+// Band is which colour a half-life has. One known only to be longer than some time
+// under a second may be of any length, so it has that of one not known (FR-045).
 func (l Life) Band() int {
 	switch l.Kind {
 	case Stable:
@@ -136,6 +137,9 @@ func (l Life) Band() int {
 		if l.Lasts >= s {
 			return i + 1
 		}
+	}
+	if l.Mark == MoreThan || l.Mark == AtLeast {
+		return UnknownBand
 	}
 	return UnknownBand - 1
 }

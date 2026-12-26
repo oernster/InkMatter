@@ -56,10 +56,17 @@ func (d *Desk) aboutElements() []string {
 }
 
 func (d *Desk) aboutNuclides() []string {
+	unknown := 0
+	for _, n := range d.Chart.All {
+		if n.Life.Kind == nuclides.Unknown {
+			unknown++
+		}
+	}
 	return []string{
 		fmt.Sprintf(fromIAEA, d.Dated),
 		fmt.Sprintf("It holds %s nuclides in their ground state: %s stable and %s with no half-life known. States of higher energy are left out. The towers leave out the %d with no proton, which belong to no element.",
-			Count(len(d.Chart.All)), Count(d.Chart.Count[nuclides.StableBand]), Count(d.Chart.Count[nuclides.UnknownBand]), len(d.Chart.Of(0))),
+			Count(len(d.Chart.All)), Count(d.Chart.Count[nuclides.StableBand]), Count(unknown), len(d.Chart.Of(0))),
+		fmt.Sprintf("Of %d nuclides all that is known is that the half-life is longer than some time under a second. They have the colour of one not known, with the limit written beside it.", d.Chart.Count[nuclides.UnknownBand]-unknown),
 		"Stable is written only where the source says so. More than, less than and about are the source's own marks. The figure after ± is how far off the last digits may be.",
 		"The shortest-lived are known by the width of their state in energy. Their half-life is worked out from it; the page gives the width too.",
 		"A year is one of 365.2422 days.",

@@ -35,6 +35,15 @@ func TestAHalfLifeHasItsBand(t *testing.T) {
 			t.Errorf("life %d is in band %d", i, got)
 		}
 	}
+	// A half-life longer than 300 ns may be of any length; one longer than two years
+	// is long and one shorter than a moment short.
+	for mark, want := range map[Mark][2]int{MoreThan: {UnknownBand, 2}, AtLeast: {UnknownBand, 2}, LessThan: {UnknownBand - 1, 2}, About: {UnknownBand - 1, 2}} {
+		short, long := timed(3e-7), timed(2*Year)
+		short.Mark, long.Mark = mark, mark
+		if short.Band() != want[0] || long.Band() != want[1] {
+			t.Errorf("mark %d: bands %d and %d, want %v", mark, short.Band(), long.Band(), want)
+		}
+	}
 	if Days.Length() != Day {
 		t.Error("a day is not a day long")
 	}

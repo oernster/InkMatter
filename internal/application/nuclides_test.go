@@ -136,7 +136,7 @@ func TestANuclide(t *testing.T) {
 		same(t, d.name(c.z, c.n)+", "+c.label, value(t, page(c.z, c.n).Rows, c.label), c.want)
 	}
 	c := page(6, 8)
-	same(t, "its place", c.Place, "Carbon-8 to carbon-22: 7 of 14")
+	same(t, "its place", c.Tower[0], "Carbon's tower: 7 of 14")
 	same(t, "its element", c.Element, "Carbon")
 	same(t, "its article", d.Article(), "Carbon-14")
 	if !strings.HasPrefix(c.Words, "Carbon-14, C-14") {
@@ -153,8 +153,10 @@ func TestANuclide(t *testing.T) {
 	same(t, "none before the first", d.TheNuclide().Name, first.Name)
 	n := page(0, 1)
 	same(t, "the neutron", n.Name+n.Element+", "+n.Words, "Neutron, 0 protons and 1 neutron.")
+	same(t, "which has no tower", len(n.Tower), 0)
+	same(t, "its place", n.Place, "Neutron to 6 neutrons: 1 of 3")
 	same(t, "its article", d.Article(), "Neutron")
-	same(t, "the only one", page(118, 176).Place, "The only one known")
+	same(t, "the only one", page(118, 176).Tower[0], "Oganesson's tower: 1 of 1")
 }
 
 // name is a nuclide as the tests write it.

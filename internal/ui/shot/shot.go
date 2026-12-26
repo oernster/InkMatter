@@ -31,10 +31,11 @@ func (nowhere) Write(application.State) error    { return nil }
 
 // What the pictures show.
 const (
-	carbon = 6
-	iron   = 26
-	copper = 29
-	tin    = 50
+	carbon  = 6
+	iron    = 26
+	copper  = 29
+	tin     = 50
+	mercury = 80
 
 	heavy  = 8 // the neutrons of carbon-14
 	passed = 2.0 / application.HalfLives
@@ -77,6 +78,12 @@ func Draw(from application.Sources, about screens.About, log logging.Logger) ([]
 
 		d.Show(application.Nuclides)
 		add("towers", p.Towers(d.Head(), d.TheTowers()))
+		d.OpenTower(carbon)
+		add("tower", p.OneTower(d.Head(), d.TheTower()))
+		d.OpenTower(iron)
+		add("tower-iron", p.OneTower(d.Head(), d.TheTower()))
+		d.OpenTower(mercury)
+		add("tower-mercury", p.OneTower(d.Head(), d.TheTower()))
 		d.Whole()
 		add("chart", p.Chart(d.Head(), d.TheChart()))
 		d.Near(carbon, heavy)

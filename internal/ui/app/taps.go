@@ -100,7 +100,14 @@ func (a *App) explore(s paint.Spot, at image.Point) {
 		desk.NuclidesOf(desk.Page().Elements.Element)
 	case paint.Tower:
 		if z, ok := a.painter().TowerAt(desk.TheTowers(), at); ok {
-			desk.NuclidesOf(z)
+			desk.OpenTower(z)
+		}
+	case paint.OpenTower:
+		desk.OpenTower(s.At)
+	case paint.Slab:
+		if z, n, ok := a.painter().SlabAt(desk.TheTower(), at); ok {
+			desk.Ring(z, n)
+			desk.OpenNuclide()
 		}
 	case paint.Chart:
 		desk.Near(a.painter().ChartAt(at))
@@ -129,7 +136,7 @@ func (a *App) cell(z int) {
 		a.d.Desk.Choose(z)
 		return
 	case a.view.want == itsNuclides:
-		a.d.Desk.NuclidesOf(z)
+		a.d.Desk.Whose(z)
 	default:
 		a.d.Desk.Beside(int(a.view.want), z)
 	}

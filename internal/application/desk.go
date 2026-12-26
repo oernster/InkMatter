@@ -80,14 +80,18 @@ func (d *Desk) save() error {
 // Page is what is showing.
 func (d *Desk) Page() Page { return d.page }
 
-// Show goes to a subject as it was last left since the atlas opened.
-func (d *Desk) Show(s Subject) { d.page.Subject = s }
+// Show goes to the page a subject opens on (FR-009).
+func (d *Desk) Show(s Subject) {
+	d.page.Subject = s
+	d.First()
+}
 
 // First goes to the page its subject opens on: the table or the towers.
 func (d *Desk) First() {
-	if d.page.Subject == Elements {
+	switch d.page.Subject {
+	case Elements:
 		d.page.Elements.View = TheTable
-	} else {
+	case Nuclides:
 		d.page.Nuclides.View = Towers
 	}
 }
@@ -108,6 +112,12 @@ func (d *Desk) Move(n int) {
 		return
 	}
 	at := &d.page.Nuclides
+	if at.View == OneTower {
+		if z := at.Z + n; d.Table.Has(z) {
+			d.OpenTower(z)
+		}
+		return
+	}
 	of := d.Chart.Of(at.Z)
 	if i := d.among(of) + n; i >= 0 && i < len(of) {
 		d.choose(of[i])

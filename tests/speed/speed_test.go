@@ -22,6 +22,8 @@ import (
 const (
 	carbon = 6
 	heavy  = 8 // the neutrons of carbon-14
+	// the tallest towers are like this one
+	mercury = 80
 )
 
 // NFR-SPEED-001: from a tap to the frame handed to AppLoad.
@@ -41,6 +43,7 @@ func BenchmarkPages(b *testing.B) {
 		{"element", func() { d.OpenElement(carbon) }, func(p *paint.Painter) paint.Drawn { return p.Element(d.Head(), d.TheElement(), "") }},
 		{"compare", func() { d.Beside(1, heavy) }, func(p *paint.Painter) paint.Drawn { return p.Compared(d.Head(), d.Compared()) }},
 		{"towers", func() { d.Show(application.Nuclides) }, func(p *paint.Painter) paint.Drawn { return p.Towers(d.Head(), d.TheTowers()) }},
+		{"tower", func() { d.OpenTower(mercury) }, func(p *paint.Painter) paint.Drawn { return p.OneTower(d.Head(), d.TheTower()) }},
 		{"chart", func() { d.Whole() }, func(p *paint.Painter) paint.Drawn { return p.Chart(d.Head(), d.TheChart()) }},
 		{"region", func() { d.Near(carbon, heavy) }, func(p *paint.Painter) paint.Drawn { return p.Region(d.Head(), d.Region()) }},
 		{"nuclide", func() { d.OpenNuclide() }, func(p *paint.Painter) paint.Drawn { return p.Nuclide(d.Head(), d.TheNuclide(), "") }},

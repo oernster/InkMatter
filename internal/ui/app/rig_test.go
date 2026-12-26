@@ -108,6 +108,10 @@ func (p drawn) Towers(h application.Head, of application.TowersPage) paint.Drawn
 	return p.said(p.Painter.Towers(h, of), "towers")
 }
 
+func (p drawn) OneTower(h application.Head, of application.OneTowerPage) paint.Drawn {
+	return p.said(p.Painter.OneTower(h, of), "tower of %s", of.Name)
+}
+
 func (p drawn) Chart(h application.Head, of application.ChartPage) paint.Drawn {
 	if p.boom {
 		panic("paint bug")

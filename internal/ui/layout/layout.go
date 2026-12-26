@@ -95,6 +95,7 @@ type Geometry struct {
 	Element Element
 	Compare Compare
 	Towers  Towers
+	Upright Upright
 	Chart   Chart
 	Region  Region
 	Nuclide Nuclide

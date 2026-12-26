@@ -75,8 +75,8 @@ Out of scope (decided, not deferred):
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
 - WildFolio: REQUIREMENTS.md, its handwriting notebook
 - The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): `-FRONT`,
-  `-TABLE`, `-PROPERTY`, `-ELEMENT`, `-COMPARE`, `-TOWERS`, `-CHART`, `-REGION`,
-  `-NUCLIDE`
+  `-TABLE`, `-PROPERTY`, `-ELEMENT`, `-COMPARE`, `-TOWERS`, `-TOWER-CARBON`,
+  `-TOWER-IRON`, `-TOWER-MERCURY`, `-CHART`, `-REGION`, `-NUCLIDE`
 
 ## 2. Overall description
 
@@ -185,9 +185,14 @@ Acceptance: a test per screen turning a fake screen and then tapping a control o
 new layout.
 
 **FR-009 Start on the front page** (Must, phase 1)
-When InkMatter starts, it shall show the front page. Until it is closed, a subject
-opened again shall show the place where it was left.
-Acceptance: close on uranium, open on the front page.
+When InkMatter starts, it shall show the front page. When the reader taps a subject's
+tile, InkMatter shall show the page that subject opens on: the table for Elements, the
+towers for Nuclides. Until it is closed, the element chosen and the table's colouring stay
+as they were left.
+Decision (the user, 2026-12-26): a tile leads to its subject's first page, never to the
+page inside it that was left.
+Acceptance: close on uranium, open on the front page; leave Nuclides on carbon-14, tap its
+tile and the towers show.
 
 **FR-010 Corner menu** (Must, phase 1)
 InkMatter shall offer in the shared corner menu: About these figures, About, Licence,
@@ -308,8 +313,9 @@ Acceptance: oganesson's melting point says "predicted"; iron's does not.
 **FR-039 Towers on the periodic table** (Must)
 When the reader opens Nuclides, InkMatter shall draw the periodic table seen from a corner
 with a tower on each element: one slab for each of its nuclides, the lightest at the
-bottom, coloured by half-life as FR-040's squares are. A tap on a tower opens the closer
-look (FR-041) at that element; a button leads to the whole chart.
+bottom, coloured by half-life as FR-040's squares are. A tap on a tower opens that tower on
+its own (FR-050), as does choosing its element with Go to an element; a button leads to the
+whole chart.
 Decision (the user, 2026-12-26): Nuclides opens on the towers rather than on the flat chart.
 Acceptance: 118 towers hold 3,383 slabs, the three sorts of nuclei with no proton belonging
 to no element; no tower hides another's symbol in either layout.
@@ -346,8 +352,11 @@ Acceptance: a test over every row finds the word wherever the source has the mar
 
 **FR-045 Stable is not unknown** (Must)
 InkMatter shall write "stable" only where the source says so and "not known" where it
-gives no half-life.
-Acceptance: 244 nuclides say stable.
+gives no half-life. Where all the source says is that a half-life is longer than some time
+under a second, InkMatter shall give the nuclide the colour of one not known and still
+write the limit.
+Acceptance: 244 nuclides say stable; 278 have the colour of one not known, 99 of them with a
+limit such as ">300 ns".
 
 **FR-046 How much is left** (Must)
 InkMatter shall draw for a nuclide with a known half-life the share left of many nuclei
@@ -370,6 +379,18 @@ When the reader taps Nuclides on an element's page, InkMatter shall show the reg
 chart holding that element's stable or longest-lived nuclide, with the element's row
 marked.
 Acceptance: from tin the region holds Sn-120.
+
+**FR-050 One element's tower** (Must)
+When the reader taps a tower, InkMatter shall draw that element's tower large, seen from the
+same corner, with the name and the half-life of each nuclide written beside its slab. A tower
+too tall for the page shall be cut into pieces side by side, filled from the lightest, so that
+no element needs a second page. A tap on a slab or its words opens that nuclide's page
+(FR-043), from which a button leads back to the tower; the arrows go to the element before and
+after; buttons lead to the element's place on the chart (FR-041) and to its page (FR-026).
+Decision (the user, 2026-12-26): the towers lead to a tower and not to the flat chart.
+Acceptance: carbon shows 14 slabs in one piece, C-8 at the bottom and C-22 at the top; mercury
+shows 47 in three pieces in landscape and two in portrait; from hydrogen the arrow back is
+grey.
 
 ### 3.4 Phase 2: Phases
 
@@ -614,10 +635,11 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-040 | `infrastructure/packed`: `TestTheChartBuiltIn`; `application`: `TestTowersAndChart` |
 | FR-041, FR-042 | `application`: `TestTheRegion`, `TestTheRingStaysInTheRegion`, `TestASquareSaysAHalfLifeShortly`; `ui/app`: `TestTheNuclides` |
 | FR-043 | `domain/nuclides`: `TestADecayLeavesWhatItShould`; `application`: `TestANuclide` |
-| FR-044, FR-045 | `application`: `TestEveryHalfLifeSaysWhatItsSourceDoes`; `infrastructure/sources`: `TestTheNuclidesAreRead` |
+| FR-044, FR-045 | `domain/nuclides`: `TestAHalfLifeHasItsBand`; `infrastructure/packed`: `TestTheChartBuiltIn`; `application`: `TestEveryHalfLifeSaysWhatItsSourceDoes`; `infrastructure/sources`: `TestTheNuclidesAreRead` |
 | FR-046, FR-047 | `domain/nuclides`: `TestAQuarterIsLeftAfterTwoHalfLives`, `TestOnlyAKnownHalfLifeHasACurve`; `application`: `TestHowMuchIsLeft` |
 | FR-048 | the golden images |
 | FR-049 | `domain/nuclides`: `TestAnElementIsShownByItsLongestLived`; `ui/app`: `TestComparing` |
+| FR-050 | `application`: `TestOneTower`; `ui/layout`: `TestATowerStandsInItsPlace`, `TestASlabIsTappedWhereItIsDrawn`; `ui/app`: `TestOneTower`; `tests/fit`: `TestEveryTowerFits` |
 | NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.05 to 0.83 seconds |
 | NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: 0.05 seconds to read the data, 0.31 to draw the first page |
 | NFR-ACCURATE-001 | making the data again; `infrastructure/sources`: `TestAFigureAsItIsWritten` |

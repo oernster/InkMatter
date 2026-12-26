@@ -28,12 +28,16 @@ func (p *Painter) Nuclide(h application.Head, of application.NuclidePage, says s
 		const inset, lines = 60, 3
 		s.passage(of.Still, image.Pt(at.Curve.Min.X+inset, at.Curve.Min.Y+at.Curve.Dy()/2), at.Curve.Dx()-inset-inset, lines)
 	}
-	const placeDown = 16
+	const placeDown, aside = 16, 20
 	before, after := layout.Ends(at.Turns, at.ArrowW)
 	s.Arrow(before, -1, of.Earlier, Move, -1)
 	s.Arrow(after, 1, of.Later, Move, 1)
-	middle := image.Pt(at.Turns.Min.X+at.Turns.Dx()/2, at.Turns.Min.Y+at.Turns.Dy()/2+placeDown)
-	s.shrunk(of.Place, middle, after.Min.X-before.Max.X-placeDown, canvas.Sans, canvas.Middle, layout.LongPx, layout.LeastPx)
+	if len(of.Tower) > 0 {
+		s.press(image.Rect(before.Max.X+aside, before.Min.Y, after.Min.X-aside, before.Max.Y), OpenTower, of.Z, of.Tower...)
+	} else {
+		middle := image.Pt(at.Turns.Min.X+at.Turns.Dx()/2, at.Turns.Min.Y+at.Turns.Dy()/2+placeDown)
+		s.shrunk(of.Place, middle, after.Min.X-before.Max.X-placeDown, canvas.Sans, canvas.Middle, layout.LongPx, layout.LeastPx)
+	}
 	s.press(at.Chart, OnChart, 0, "On the chart")
 	if of.Element != "" {
 		s.press(at.Element, About, of.Z, of.Element, "The element")

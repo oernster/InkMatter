@@ -178,6 +178,17 @@ func TestTheTowersAndTheChartFit(t *testing.T) {
 	})
 }
 
+// FR-050: every element's tower, all of its words beside their slabs.
+func TestEveryTowerFits(t *testing.T) {
+	over(t, func(r rig) {
+		for z := 1; z <= elements.Count; z++ {
+			r.OpenTower(z)
+			page := r.TheTower()
+			r.fits(page.Name+"'s tower", r.p.OneTower(r.Head(), page))
+		}
+	})
+}
+
 // FR-041 and FR-042: the region round every nuclide's element and all it can be
 // moved to from there.
 func TestTheRegionsFit(t *testing.T) {

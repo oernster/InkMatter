@@ -19,6 +19,8 @@ const (
 	Compare                    // whose place the next element tapped takes: 0 or 1
 	Beneath                    // the nuclides of the element chosen
 	Tower                      // the towers, where they are tapped
+	OpenTower                  // the element whose tower to show on its own
+	Slab                       // a tower on its own, where it is tapped
 	Chart                      // the whole chart, where it is tapped
 	Whole                      // the whole chart
 	Pick                       // the element whose nuclides to show

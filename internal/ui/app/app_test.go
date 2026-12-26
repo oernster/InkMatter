@@ -1,6 +1,7 @@
 package app
 
 import (
+	"image"
 	"testing"
 
 	"remarkablepro-common/domain/surface"
@@ -84,6 +85,8 @@ func TestComparing(t *testing.T) {
 func TestTheNuclides(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Nuclides)
+	r.does(paint.Whole, 0)
+	r.sees("chart")
 	r.does(paint.Pick, 0)
 	r.sees(application.PickRegion)
 	r.does(paint.Cell, iron26)
@@ -120,8 +123,7 @@ func TestTheNuclides(t *testing.T) {
 	r.sees("element Carbon")
 }
 
-// FR-039: a tap on a tower opens its element's nuclides; one between them does
-// nothing.
+// FR-039: a tap on a tower opens it on its own; one between them does nothing.
 func TestTheTowers(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Nuclides)
@@ -129,7 +131,39 @@ func TestTheTowers(t *testing.T) {
 	r.taps(area.Min) // no tower stands in the corner
 	r.sees("towers")
 	r.taps(area.Min.Add(area.Size().Div(2)))
-	r.sees("region from")
+	r.sees("tower of ")
+}
+
+// FR-050: a tower on its own, the nuclide of a slab tapped, the way back and the
+// other ways on. The Nuclides tile leads to all the towers again (FR-009).
+func TestOneTower(t *testing.T) {
+	t.Parallel()
+	r := opened(t, application.Nuclides)
+	r.does(paint.Pick, 0)
+	r.sees(application.PickRegion)
+	r.does(paint.Cell, 6)
+	r.sees("tower of Carbon")
+	area := r.box(paint.Slab, 0)
+	r.taps(area.Min.Add(image.Pt(1, 1))) // over the slabs' far edge
+	r.sees("tower of Carbon")
+	const upToSeventh = 0.47 // of the area, from its foot to the words of the seventh slab
+	r.taps(image.Pt(area.Max.X-1, area.Max.Y-int(upToSeventh*float64(area.Dy()))))
+	r.sees("nuclide Carbon-14")
+	r.does(paint.OpenTower, 6)
+	r.sees("tower of Carbon")
+	r.does(paint.Move, 1)
+	r.sees("tower of Nitrogen")
+	r.does(paint.OnChart, 0)
+	r.sees("round Nitrogen-14")
+	r.does(paint.Go, layout.NavContents)
+	r.sees("front")
+	r.does(paint.Open, 1)
+	r.sees("towers")
+	r.taps(r.box(paint.Tower, 0).Min.Add(r.box(paint.Tower, 0).Size().Div(2)))
+	r.sees("tower of ")
+	at, _ := r.places.first(paint.About)
+	r.does(paint.About, at)
+	r.sees("element ")
 }
 
 // FR-014: a search typed, turned to another page and opened.
@@ -197,6 +231,8 @@ func TestBookmarks(t *testing.T) {
 func TestTurning(t *testing.T) {
 	t.Parallel()
 	region := func(r *rig) {
+		r.does(paint.Whole, 0)
+		r.sees("chart")
 		r.does(paint.Pick, 0)
 		r.sees(application.PickRegion)
 		r.does(paint.Cell, iron26)
@@ -215,7 +251,12 @@ func TestTurning(t *testing.T) {
 		"question": {application.Elements, func(r *rig) { r.does(paint.Compare, 1) }, "beside iron", paint.Cell, copper, "compared Iron and Copper"},
 		"show":     {application.Elements, func(r *rig) { r.does(paint.Show, 0) }, "properties", paint.Shade, 2, "table by 2"},
 		"chart":    {application.Nuclides, func(r *rig) { r.does(paint.Whole, 0) }, "chart", paint.Pick, 0, application.PickRegion},
-		"region":   {application.Nuclides, region, "round Iron-", paint.OpenNuclide, 0, "nuclide Iron-"},
+		"tower": {application.Nuclides, func(r *rig) {
+			r.does(paint.Pick, 0)
+			r.sees(application.PickRegion)
+			r.does(paint.Cell, iron26)
+		}, "tower of Iron", paint.Move, -1, "tower of Manganese"},
+		"region": {application.Nuclides, region, "round Iron-", paint.OpenNuclide, 0, "nuclide Iron-"},
 		"find": {application.Elements, func(r *rig) {
 			r.does(paint.Go, layout.NavFind)
 			r.sees("find")

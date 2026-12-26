@@ -28,7 +28,10 @@ const (
 	Schematic      = "Schematic: how many electrons each shell holds. They do not travel on such rings."
 	InNature       = "Found in nature"
 	NoneInNature   = "No share in nature is listed."
-	TowersNote     = "Each slab is one nuclide, the lightest at the bottom. Tap a tower for a closer look."
+	TowersNote     = "Each slab is one nuclide, the lightest at the bottom. Tap a tower to see it on its own."
+	TowerNote      = "The lightest nuclide is at the bottom. Tap one to read about it."
+	PiecesNote     = "The lightest is at the bottom left. Tap one to read about it."
+	PiecesShort    = "Lightest at the bottom left."
 	ChartHint      = "Tap the chart for a closer look, with names and half-lives."
 	ChartNote      = "Each square is one sort of nucleus. The heaviest need many more neutrons than protons to hold together."
 	CurveTitle     = "Share left of a great many nuclei"
@@ -154,6 +157,8 @@ func (d *Desk) nameOf(m Page) string {
 		return "The whole chart"
 	case Closer:
 		return "The chart round " + d.lower(at.Z, at.N)
+	case OneTower:
+		return d.Table.Of(at.Z).Name + "'s tower"
 	}
 	return d.name(at.Z, at.N)
 }

@@ -118,6 +118,9 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | A property's colours | bands holding equal numbers of elements | bands of equal width | one or two extreme values would put nearly every element in one colour |
 | Families | a letter in each cell beside the colour | colour alone | nothing is told by colour alone |
 | Nuclides open on | towers standing on the periodic table | the flat chart, a button away | an element's nuclides are found where the element is |
+| A tower tapped | the same tower drawn large, cut into pieces side by side when it is tall | the flat chart round the element | the page inside looks like the one that led to it; no element needs a second page |
+| A half-life known only to be over some time under a second | the colour of one not known, the limit written beside it | the colour of the shortest | the source does not say that it is short |
+| A tile on the front page | the page its subject opens on | the page where the subject was left | the way in is always the same |
 | A figure's digits | kept as text and as whole numbers with a power of ten | floating point alone | 12.0 and 12 are not the same measurement |
 | Very short half-lives | worked out from the width, with the width told | left out | the source gives the width alone |
 | Words | Wikipedia's sentences, unchanged | text written for the app | each can be checked against its article |

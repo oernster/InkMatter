@@ -34,8 +34,8 @@ func same[T comparable](t *testing.T, what string, got, want T) {
 	}
 }
 
-// FR-009: every start shows the front page; a subject opened again is as it was
-// left until the atlas is closed.
+// FR-009: every start shows the front page; a tile leads to its subject's first
+// page, the element chosen as it was left until the atlas is closed.
 func TestOpensOnTheFrontPage(t *testing.T) {
 	t.Parallel()
 	d := opened()
@@ -44,17 +44,23 @@ func TestOpensOnTheFrontPage(t *testing.T) {
 	d.OpenElement(92)
 	d.Show(Nuclides)
 	same(t, "the first view", d.Page().Nuclides.View, Towers)
-	d.Show(Elements)
-	same(t, "the element left", d.TheElement().Name, "Uranium")
+	same(t, "nothing leads to it", d.Inner(), false)
+	d.OpenElement(92)
 	same(t, "a page led to", d.Inner(), true)
-	d.First()
-	same(t, "the table", d.Inner(), false)
+	d.Show(Front)
+	same(t, "nor to the front page", d.Inner(), false)
+	d.Show(Elements)
+	same(t, "the table", d.Page().Elements.View, TheTable)
 	same(t, "the element ringed", d.TheTable().Chosen, 92)
 	d.Show(Nuclides)
 	d.Whole()
 	same(t, "the chart is led to", d.Inner(), true)
 	d.First()
 	same(t, "the towers", d.Page().Nuclides.View, Towers)
+	d.Near(6, 8)
+	d.OpenNuclide()
+	d.Show(Nuclides)
+	same(t, "the towers from the tile", d.Page().Nuclides.View, Towers)
 	again := opened(d.kept.State.Bookmarks...)
 	same(t, "the page after a restart", again.Page().Subject, Front)
 	same(t, "the element after it", again.TheTable().Name, "Iron")

@@ -253,6 +253,11 @@ func landscape() Geometry {
 		Keys: [2]Column{{X: 1520, TitleY: 200, Room: 600}, {X: 1520, TitleY: 1134, Room: 600}}, Steps: [2]int{52, 48},
 		Note: image.Pt(40, 1064), NoteRoom: 640, Lines: 4, Whole: rect(40, 1310, 640, 96), Pick: rect(1480, 1310, 640, 96),
 	}
+	g.Upright = Upright{
+		Most: []int{19, 38}, Narrow: rect(50, 150, 1390, 1239), Wide: rect(50, 250, 2080, 1019), Side: 440, Part: 220, Room: 540,
+		By:     Beside{Name: Column{X: 1500, Room: 620, TitleY: 220}, Chart: rect(1500, 1053, 620, 96), Element: rect(1500, 1173, 620, 96), Earlier: rect(1500, 1293, 140, 96), Later: rect(1980, 1293, 140, 96)},
+		Around: Beside{Name: Column{X: 50, Room: 2070, TitleY: 212}, Earlier: rect(40, 1293, 140, 96), Later: rect(460, 1293, 140, 96), Chart: rect(640, 1293, 500, 96), Element: rect(1170, 1293, 950, 96)},
+	}
 	g.Chart = Chart{
 		Box: rect(40, 150, 1380, 1110), Count: Column{X: 1460, Room: 660, TitleY: 204}, Coloured: image.Pt(1460, 262),
 		Keys: [2]Column{{X: 1460, Room: 660, TitleY: 346}, {}}, Split: 9, KeyStep: 70, Hint: Column{X: 1460, Room: 660, TitleY: 998},
@@ -291,6 +296,11 @@ func portrait() Geometry {
 		Stand: Isometric{X: 770, Y: 330, Side: 50, Slab: 2, Slope: 0.62, Pitch: 1.8, Line: 3, Symbol: LeastPx}, Count: Column{X: Side, TitleY: 204, Room: room},
 		Keys: [2]Column{{X: Side, TitleY: 1560, Room: 720}, {X: 840, TitleY: 1560, Room: 720}}, Steps: [2]int{60, 60},
 		Note: image.Pt(Side, 1440), NoteRoom: room, Lines: 2, Whole: rect(60, 1846, 738, 96), Pick: rect(822, 1846, 738, 96),
+	}
+	g.Upright = Upright{
+		Most: []int{24}, Narrow: rect(50, 150, 850, 1779), Wide: rect(50, 250, 1530, 1559), Side: 340, Part: 250, Room: 480,
+		By:     Beside{Name: Column{X: 980, Room: 580, TitleY: 220}, Chart: rect(980, 1593, 580, 96), Element: rect(980, 1713, 580, 96), Earlier: rect(980, 1833, 140, 96), Later: rect(1420, 1833, 140, 96)},
+		Around: Beside{Name: Column{X: 50, Room: 1530, TitleY: 212}, Earlier: rect(40, 1833, 140, 96), Later: rect(460, 1833, 140, 96), Chart: rect(640, 1833, 350, 96), Element: rect(1020, 1833, 560, 96)},
 	}
 	g.Chart = Chart{
 		Box: rect(Side, 150, room, 1140), Count: Column{X: Side, Room: 800, TitleY: 1366}, Coloured: image.Pt(1096, 1366),

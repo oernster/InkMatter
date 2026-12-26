@@ -9,60 +9,14 @@ import (
 	"inkmatter/internal/domain/nuclides"
 )
 
-// Run is so many slabs of a tower one after another with one colour.
-type Run struct{ Band, Many int }
-
-// Tower is an element's nuclides stood on it, the lightest first (FR-039).
-type Tower struct {
-	Z      int
-	Symbol string
-	Runs   []Run
-}
-
 // Square is a nuclide on the whole chart (FR-040).
 type Square struct{ Z, N, Band int }
-
-func towersOf(from Sources) (out []Tower) {
-	for _, e := range from.Table.All {
-		t := Tower{Z: e.Z, Symbol: e.Symbol}
-		for _, n := range from.Chart.Of(e.Z) {
-			band := n.Life.Band()
-			if last := len(t.Runs) - 1; last >= 0 && t.Runs[last].Band == band {
-				t.Runs[last].Many++
-			} else {
-				t.Runs = append(t.Runs, Run{band, 1})
-			}
-		}
-		out = append(out, t)
-	}
-	return out
-}
 
 func squaresOf(from Sources) (out []Square) {
 	for _, n := range from.Chart.All {
 		out = append(out, Square{n.Z, n.N, n.Life.Band()})
 	}
 	return out
-}
-
-// TowersPage is the periodic table with a tower on each element; Counts are how
-// many slabs have each colour.
-type TowersPage struct {
-	Towers []Tower
-	Total  int
-	Counts [nuclides.BandCount]int
-}
-
-// TheTowers is the page Nuclides opens on.
-func (d *Desk) TheTowers() TowersPage {
-	page := TowersPage{Towers: d.towers}
-	for _, t := range d.towers {
-		for _, r := range t.Runs {
-			page.Counts[r.Band] += r.Many
-			page.Total += r.Many
-		}
-	}
-	return page
 }
 
 // ChartPage is every nuclide by its protons and neutrons.
@@ -77,10 +31,14 @@ func (d *Desk) TheChart() ChartPage {
 	return ChartPage{Squares: d.squares, Counts: d.Chart.Count, MostZ: d.Chart.MostZ, MostN: d.Chart.MostN}
 }
 
-// Small is a nuclide's square in the region.
+// Small is a nuclide's square in the region or its slab in a tower.
 type Small struct {
 	Z, N, Band int
 	Name, Life string
+}
+
+func (d *Desk) small(n nuclides.Nuclide) Small {
+	return Small{n.Z, n.N, n.Life.Band(), d.symbol(n.Z, n.N), brief(n.Life)}
 }
 
 // Ways are which ways the region can move.
@@ -104,7 +62,7 @@ func (d *Desk) Region() RegionPage {
 	page := RegionPage{LeastZ: at.LeastZ, LeastN: at.LeastN, Z: at.Z, N: at.N, Name: d.name(at.Z, at.N), Made: made(n)}
 	for _, one := range d.Chart.All {
 		if at.showing(one.Z, one.N) {
-			page.Squares = append(page.Squares, Small{one.Z, one.N, one.Life.Band(), d.symbol(one.Z, one.N), brief(one.Life)})
+			page.Squares = append(page.Squares, d.small(one))
 		}
 	}
 	_, short, _ := halfLife(n.Life)
@@ -238,8 +196,9 @@ type NuclidePage struct {
 	Rows           []Row
 	Curve          *Marker
 	Still          string
-	Element        string // empty where no proton makes it one
-	Place          string
+	Element        string   // empty where no proton makes it one
+	Tower          []string // the way back to its element's tower, at length and in short
+	Place          string   // among the nuclei with no proton, which have no tower
 	Earlier, Later bool
 }
 
@@ -256,11 +215,9 @@ func (d *Desk) TheNuclide() NuclidePage {
 		page.Words = made(n) + "."
 	}
 	if n.Z > 0 {
-		page.Element = d.Table.Of(n.Z).Name
-	}
-	page.Place = fmt.Sprintf("%s to %s: %d of %d", d.name(n.Z, of[0].N), d.lower(n.Z, of[len(of)-1].N), i+1, len(of))
-	if len(of) == 1 {
-		page.Place = "The only one known"
+		page.Element, page.Tower = d.Table.Of(n.Z).Name, d.toTower(n.Z, i, len(of))
+	} else {
+		page.Place = fmt.Sprintf("%s to %s: %d of %d", d.name(n.Z, of[0].N), d.lower(n.Z, of[len(of)-1].N), i+1, len(of))
 	}
 	switch {
 	case n.Life.Curved():
