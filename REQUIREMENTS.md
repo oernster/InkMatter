@@ -618,8 +618,8 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-046, FR-047 | `domain/nuclides`: `TestAQuarterIsLeftAfterTwoHalfLives`, `TestOnlyAKnownHalfLifeHasACurve`; `application`: `TestHowMuchIsLeft` |
 | FR-048 | the golden images |
 | FR-049 | `domain/nuclides`: `TestAnElementIsShownByItsLongestLived`; `ui/app`: `TestComparing` |
-| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: not timed yet |
-| NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: not timed yet |
+| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.05 to 0.83 seconds |
+| NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: 0.05 seconds to read the data, 0.31 to draw the first page |
 | NFR-ACCURATE-001 | making the data again; `infrastructure/sources`: `TestAFigureAsItIsWritten` |
 | NFR-DIGITS-001 | `domain/figures`: `TestANumberKeepsItsDigits`; `domain/elements`: `TestACellsFigureIsShort` |
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys`; `tests/structural`: `TestTheTreeKeepsEveryInvariant` |

@@ -131,6 +131,13 @@ gives the steps.
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 
+## Supporting the project
+
+InkMatter is free and stays free. There is no paid tier, no licence key and no
+feature held back behind a donation.
+
+<a href="https://www.paypal.com/ncp/payment/M7XJUDDW6MMA8"><img src="assets/donate.png" alt="Donate to InkMatter" width="120"></a>
+
 ## Licence
 
 © Oliver Ernster. InkMatter's own code is free software under the GNU General
