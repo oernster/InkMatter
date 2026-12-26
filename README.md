@@ -30,7 +30,7 @@ The others are [one element](cmd/screenshot/testdata/inkmatter-element-landscape
 [caffeine](cmd/screenshot/testdata/inkmatter-molecule-landscape.png) and
 [a page of notes](cmd/screenshot/testdata/inkmatter-notes-landscape.png).*
 
-Explore the fundamental properties of matter: an atlas for the reMarkable Paper
+Explore the fundamental properties of matter on the reMarkable Paper
 Pro. Its figures are built in, so it needs no network.
 
 > **Commercial licences available.** InkMatter is free and open source under
@@ -87,8 +87,8 @@ likes to wander through chemistry and physics.
   temperature and pressure. A dashed edge is only a sketch; where sources differ, each is drawn.
 - **Molecules:** 170 in 13 families, from water to penicillin, each with its shape from two
   sides, its structural formula and the lengths of its joins.
-- **Notes by hand:** write with the marker about any one thing in the atlas: nine pens, a highlighter's colours, layers, undo and a selection to move or copy.
-- **Find** anything in the atlas by name, symbol or number: "iron", "Fe", "26", "carbon-14",
+- **Notes by hand:** write with the marker about any one thing in the app: nine pens, a highlighter's colours, layers, undo and a selection to move or copy.
+- **Find** anything in the app by name, symbol or number: "iron", "Fe", "26", "carbon-14",
   "14C" or "caffeine".
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.
