@@ -1,0 +1,630 @@
+# InkMatter: Requirements
+
+Approved on 2026-12-26 with its drawings. Appendix C names the test behind each
+requirement as each is built.
+
+## 1. Introduction
+
+### 1.1 Purpose
+
+An atlas of matter for the reMarkable Paper Pro. It lets the reader go from an
+element to its nuclides, from a substance to its phases and from a material to its
+structure; it always says what kind of figure it shows, under which conditions it
+holds and where it came from. The figures are built in, so they need no network.
+
+### 1.2 Intended audience
+
+Whoever reads it on the tablet and whoever builds and maintains it.
+
+### 1.3 Scope
+
+Three phases. **All three phases are in scope.** Each phase ends in a release; work
+on the next one starts after it.
+
+| Phase | Release | Subjects |
+|---|---|---|
+| 1 | 1.0.0 | Elements, Nuclides |
+| 2 | 1.1.0 | Phases, Materials, handwritten notes |
+| 3 | 1.2.0 | Superconductivity, Spectroscopy, Crystals, Electronic and magnetic materials, Advanced phases, Molecules |
+
+Won't this time:
+
+- Handwritten notes in 1.0.0: they come in 1.1.0 (FR-100).
+- Nuclear isomers: phase 1 holds ground states only.
+- Mixtures, reactions, ionised gases and dissociation in the phase explorer.
+- Links to InkCosmos.
+- Downloads of newer data: newer data comes with a new version of the app.
+
+Out of scope (decided, not deferred):
+
+- Instructions for preparing chemicals, processing materials or nuclear engineering;
+  activity, dose, enrichment and reactor calculations.
+- A value the source lacks or a state outside a model's stated range.
+- Text written or summarised by AI.
+- Animation, accounts and telemetry.
+- Choosing the layout by hand: it follows the way the tablet is held (FR-008).
+- Any change to the reMarkable system partition made by this application.
+
+### 1.4 Definitions
+
+| Term | Meaning |
+|---|---|
+| Tablet | The reMarkable Paper Pro this runs on |
+| AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
+| Subject | One part of the atlas, with a tile of its own on the front page |
+| Kind | What stands behind a figure: Measured, Evaluated (experts' choice among measurements), Calculated (from a published equation), Estimated (from trends) or Schematic (a drawing that explains, not to scale) |
+| Element | All atoms with one number of protons, Z |
+| Nuclide | One sort of nucleus: Z protons and N neutrons in the ground state; A is Z + N |
+| Standard atomic weight | The mean mass of an element's atoms in ordinary materials beside a twelfth of carbon-12's; a range where materials differ |
+| Mass number | A; shown in brackets for an element with no standard atomic weight, which is not one |
+| Half-life | The time in which half of many nuclei decay |
+| Substance | One chemically named pure material, such as O₂; never the same thing as its element |
+| Provider | One published model of a substance with the range it holds for |
+| Coexistence | Two phases together in balance, such as water and steam |
+| Kept | Stored on the tablet, readable with no network |
+
+### 1.5 References
+
+- ISO/IEC/IEEE 29148:2018 (requirement quality characteristics)
+- IAEA LiveChart of Nuclides data service:
+  <https://www-nds.iaea.org/relnsd/vcharthtml/api_v0_guide.html>
+- Wikipedia: <https://en.wikipedia.org>
+- CoolProp: <https://github.com/CoolProp/CoolProp>
+- Crystallography Open Database: <https://www.crystallography.net/cod/>
+- InkCosmos: REQUIREMENTS.md, the nearest app in shape
+- InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
+- WildFolio: REQUIREMENTS.md, its handwriting notebook
+- The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): `-FRONT`,
+  `-TABLE`, `-PROPERTY`, `-ELEMENT`, `-COMPARE`, `-TOWERS`, `-CHART`, `-REGION`,
+  `-NUCLIDE`
+
+## 2. Overall description
+
+### 2.1 Product perspective
+
+A seventh AppLoad application beside InkBoard, Inkquirer, CurioVault, InkEpoch,
+WildFolio and InkCosmos, sharing their code through the `reMarkablePro-common`
+module.
+
+### 2.2 User classes
+
+One: the reader.
+
+### 2.3 Operating environment
+
+The tablet as measured in InkBoard's section 2.3: aarch64, AppLoad 0.6.0 on xovi,
+one 1620 × 2160 qtfb surface in RGB565, taps in surface pixels and a rotation code
+on connecting and on every turn.
+
+The sources, measured on a computer on 2026-12-26:
+
+| What | What was measured |
+|---|---|
+| Wikipedia's element data boxes | One for each of the 118 elements. With a value: first ionisation energy 118, covalent radius 117, crystal structure 114, melting point 107, boiling point 102, electronegativity 99, thermal conductivity 95 |
+| Conditions in them | Density is written with its temperature or its form ("graphite: 2.266"); carbon has a sublimation point and no melting point |
+| Wikipedia's other element tables | Electron configurations, electron affinities, oxidation states and standard atomic weights with their ranges, each a page of its own |
+| IAEA ground states | 3,386 rows in 0.9 MB: 244 stable, 179 with no half-life, 166 with a limit or an approximate half-life; 808 masses estimated from trends |
+| CoolProp's fluids | 139, each a file of published coefficients with its range; water's and nitrogen's hold a melting curve as well |
+
+Sources in the original plan that were turned down are in Appendix A.
+
+### 2.4 Constraints
+
+- C-1: The application runs under AppLoad 0.6.0 on xovi. Its launcher is named
+  "InkMatter"; its folder is `/home/root/xovi/exthome/appload/inkmatter`.
+- C-2: All application files live under `/home`.
+- C-3: No API keys: every source is free and keyless.
+- C-4: No user-specific data in source code, documentation or tests.
+- C-5: Code the other apps share comes from `reMarkablePro-common` through a
+  `replace` directive to the sibling folder; a piece a second app needs moves there
+  rather than being copied.
+- C-6: Clean architecture as in the other apps: ui → application → domain ←
+  infrastructure, held by structural tests; domain and application at 100% coverage.
+- C-7: All data is built into the application. Commands run by the maintainer make it
+  from named versions of the sources, each checked by its SHA-256 or its revision.
+- C-8: No data is released until its source's terms allow it to be passed on,
+  commercially as well.
+- C-9: Go only: no Python, no C or C++ on the tablet or in the commands.
+- C-10: Quantities are held in SI units; the unit is part of the type's name.
+
+### 2.5 Assumptions and dependencies
+
+| ID | Assumption | Checked by | Confirm by |
+|---|---|---|---|
+| A-1 | The table's cells of pure colour and the chart's small squares read well on the panel | The user, on the tablet | The first build shown on the tablet |
+| A-2 | The fluid equations can be solved on the tablet within NFR-SPEED-001 | A timing run on the tablet | Before phase 2's mock-ups |
+
+## 3. Requirements
+
+Priorities use MoSCoW: Must, Should, Could, Won't. Within a phase every requirement
+is needed for that phase's release.
+
+### 3.1 Functional requirements: every subject
+
+**FR-001 Front page** (Must, phase 1)
+InkMatter shall show a front page with one tile for each subject in that release; a
+tap on a tile opens its subject.
+Acceptance: 1.0.0 shows two tiles.
+
+**FR-002 Kind of figure** (Must, phase 1)
+InkMatter shall show on every subject's page the word Measured, Evaluated,
+Calculated, Estimated or Schematic for what is showing.
+Acceptance: inspection of the golden images of every subject in both layouts.
+
+**FR-003 Credit** (Must, phase 1)
+InkMatter shall name on every subject's page the source of its figures and words with
+their licence.
+Acceptance: inspection of the golden images.
+
+**FR-004 About these figures** (Must, phase 1)
+When the reader taps About these figures in the corner menu, InkMatter shall show the
+subject's sources, their versions and licences, what they leave out and the
+conditions the figures hold for.
+Acceptance: a test finds every source on the page of each subject that uses it.
+
+**FR-005 Missing value** (Must, phase 1)
+If a source has no value for a figure, then InkMatter shall write "not known" in its
+place; in a cell of a table or chart it shall write "?".
+Acceptance: oganesson's electronegativity shows "not known", never 0.
+
+**FR-006 Bookmarks** (Must, phase 1)
+InkMatter shall list the bookmarks, the latest first, offer "Keep this page" above them
+and a cross on each that removes it; a tap on one shows that page.
+Acceptance: a bookmark is there after a restart and shows the same page.
+
+**FR-007 Bookmark not saved** (Must, phase 1; the failure path of FR-006)
+If a bookmark cannot be saved, then InkMatter shall say so on the screen and log the
+reason.
+Acceptance: with the folder read-only, the words are shown.
+
+**FR-008 Layout follows the tablet** (Must, phase 1)
+When AppLoad reports a rotation, InkMatter shall draw whatever is showing again in the
+landscape layout for codes 1 and 2 and in the portrait layout for codes 0 and 3,
+keeping the element, the nuclide, the property, the region and an article's page.
+Acceptance: a test per screen turning a fake screen and then tapping a control of the
+new layout.
+
+**FR-009 Start on the front page** (Must, phase 1)
+When InkMatter starts, it shall show the front page. Until it is closed, a subject
+opened again shall show the place where it was left.
+Acceptance: close on uranium, open on the front page.
+
+**FR-010 Corner menu** (Must, phase 1)
+InkMatter shall offer in the shared corner menu: About these figures, About, Licence,
+Close InkMatter and Back.
+Acceptance: Close returns to the tablet's interface.
+
+**FR-011 Words shown** (Must, phase 1)
+InkMatter shall describe each element, material and phenomenon with whole sentences of
+its Wikipedia article, unchanged, taken from a revision whose number is recorded.
+Acceptance: a test compares every built-in sentence with its recorded revision.
+
+**FR-012 Read about it** (Must, phase 1)
+When the reader taps "Read about it", InkMatter shall show the Wikipedia article of
+what is showing in the shared reader (its credits at the end) and keep it with its
+pictures.
+Acceptance: Back returns to the same page; the article opens again with the network
+off.
+
+**FR-013 Article that cannot be had** (Must, phase 1; the failure path of FR-012)
+If an article is not kept and cannot be fetched, then InkMatter shall say on the page
+whether Wi-Fi is needed, Wikipedia is busy or it has no such article.
+Acceptance: with the network off, the page says that Wi-Fi is needed to read it the
+first time.
+
+**FR-014 Find** (Must, phase 1)
+When the reader enters letters or figures on the shared keys, InkMatter shall list the
+elements and nuclides that match: a name's word starting with them, a symbol, an
+atomic number or a nuclide written as "carbon-14", "C-14" or "14C".
+Acceptance: "14c" lists carbon-14 first; "sulph" and "sulf" both list sulfur; "fe"
+lists iron first.
+
+**FR-015 Nothing found** (Must, phase 1; the failure path of FR-014)
+If nothing matches, then InkMatter shall say so and keep what was entered.
+Acceptance: "zzz" shows the words.
+
+### 3.2 Phase 1: Elements
+
+**FR-020 The periodic table** (Must)
+InkMatter shall draw all 118 elements in 18 groups and 7 periods with the lanthanides
+and actinides in two rows beneath, each cell with its symbol and atomic number.
+Acceptance: a test finds each Z from 1 to 118 in exactly one cell; iron is in group 8,
+period 4.
+
+**FR-021 Families** (Must)
+When the table opens, InkMatter shall colour each cell by its family, with the
+family's letter in the cell and a key naming each letter; elements whose chemistry is
+not known have a family of their own.
+Acceptance: neon carries the letter of the noble gases.
+
+**FR-022 Colour by a property** (Must)
+When the reader taps Show and chooses a property, InkMatter shall write each element's
+value in its cell and colour it by one of seven bands holding equal numbers of
+elements, with a key giving each band's lowest and highest value and the unit.
+Decision: bands of equal number, since one or two extreme values would otherwise put
+nearly every element in one colour.
+Acceptance: iron's melting point shows 1811 K in the band holding it.
+
+**FR-023 The properties offered** (Must)
+InkMatter shall offer: family; block; standard atomic weight; electronegativity
+(Pauling); first ionisation energy; electron affinity; covalent radius; state at 0 °C
+and 101,325 Pa; melting point; boiling point; density; thermal conductivity; year of
+discovery. Each names its scale and its conditions on the page.
+Acceptance: the radius says "covalent"; no other radius is mixed in.
+
+**FR-024 An element without a value** (Must; the failure path of FR-022)
+If an element has no value for the property shown, then InkMatter shall draw its cell
+white with "?" and say in the key how many have none given; it shall fill none in from
+its neighbours.
+Acceptance: the count of cells with a value plus the count without is 118.
+
+**FR-025 Choosing an element** (Must)
+When the reader taps a cell, InkMatter shall ring it and show the element's name,
+atomic weight, configuration and the value of the property shown, with a button to
+the element's own page.
+Acceptance: golden images in both layouts.
+
+**FR-026 One element** (Must)
+InkMatter shall show on an element's page its words, standard atomic weight, electron
+configuration, group, period and block, melting and boiling points, density,
+electronegativity, first ionisation energy, oxidation states, discovery and the
+nuclides found in nature with their shares; the arrows go to the elements before and
+after it.
+Acceptance: carbon shows C-12 at 98.94% and C-13 at 1.06%.
+
+**FR-027 A weight that is a range** (Must)
+If an element's standard atomic weight is a range, then InkMatter shall show both ends;
+if it has none, then InkMatter shall show the mass number of its longest-lived nuclide
+in brackets, saying that it is one.
+Acceptance: carbon shows 12.0096 to 12.0116; technetium shows a number in brackets.
+
+**FR-028 Conditions and forms** (Must)
+Where the source names a form or a condition for a value, InkMatter shall show it beside
+the value.
+Acceptance: carbon's density says "graphite"; carbon shows a sublimation point and no
+melting point. Sulfur melts at 388.36 K in its alpha form: the 8 of S₈ is never read as
+its figure.
+
+**FR-029 Shells drawn** (Must)
+InkMatter shall draw the number of electrons in each shell as rings around the nucleus,
+marked Schematic, saying that electrons do not travel on such paths.
+Acceptance: iron's rings hold 2, 8, 14 and 2.
+
+**FR-030 Two elements compared** (Must)
+When the reader taps Compare and chooses a second element, InkMatter shall show both
+elements' values side by side with their units, conditions and forms; where the forms
+or conditions differ it says so.
+Acceptance: copper beside iron in both layouts; the unit is written once for a row
+only when both values share it.
+
+**FR-031 Predicted values** (Must)
+Where the source marks a value as predicted, calculated or extrapolated, InkMatter shall
+write that word beside it; in a cell of the table it shall mark a corner, which the page
+explains.
+Acceptance: oganesson's melting point says "predicted"; iron's does not.
+
+### 3.3 Phase 1: Nuclides
+
+**FR-039 Towers on the periodic table** (Must)
+When the reader opens Nuclides, InkMatter shall draw the periodic table seen from a corner
+with a tower on each element: one slab for each of its nuclides, the lightest at the
+bottom, coloured by half-life as FR-040's squares are. A tap on a tower opens the closer
+look (FR-041) at that element; a button leads to the whole chart.
+Decision (the user, 2026-12-26): Nuclides opens on the towers rather than on the flat chart.
+Acceptance: 118 towers hold 3,383 slabs, the three sorts of nuclei with no proton belonging
+to no element; no tower hides another's symbol in either layout.
+
+**FR-040 The chart** (Must)
+InkMatter shall draw every nuclide in the built-in data as a square with neutrons to the
+right and protons upwards, both axes named and numbered, coloured by half-life: stable
+black, seven bands from under a second to over a million years, not known grey.
+Acceptance: 3,386 squares are drawn; the counts in the key add up to the same.
+
+**FR-041 A closer look** (Must)
+When the reader taps the chart, InkMatter shall show the region round that place with
+each nuclide's name and half-life written in its square; the arrows move the region
+one way at a time.
+Acceptance: a tap at 8 neutrons and 6 protons shows C-14 with 5,700 years.
+
+**FR-042 The edge of the chart** (Must; the failure path of FR-041)
+If there is nothing further in a direction, then InkMatter shall draw that arrow in grey
+and stay where it is. A tap where no nuclide is known goes to the nearest one.
+Acceptance: from hydrogen the arrow downwards is grey.
+
+**FR-043 One nuclide** (Must)
+When the reader taps a nuclide in the region, InkMatter shall show its protons, neutrons,
+half-life with its uncertainty, ways of decay with their shares, what each leaves, spin
+and parity, mass and share in nature; the arrows go to the nuclides of the same element
+before and after it.
+Acceptance: carbon-14 shows beta minus at 100%, leaving nitrogen-14.
+
+**FR-044 Limits and guesses kept** (Must)
+Where the source marks a half-life as a limit or approximate, InkMatter shall write
+"more than", "less than" or "about" before it; where it marks a mass as estimated from
+trends, it shall say "estimated".
+Acceptance: a test over every row finds the word wherever the source has the mark.
+
+**FR-045 Stable is not unknown** (Must)
+InkMatter shall write "stable" only where the source says so and "not known" where it
+gives no half-life.
+Acceptance: 244 nuclides say stable.
+
+**FR-046 How much is left** (Must)
+InkMatter shall draw for a nuclide with a known half-life the share left of many nuclei
+against time, from none to six half-lives, with a marker at the time shown and that
+time and share in figures; a tap on the curve or an arrow moves the marker.
+Acceptance: carbon-14 after 11,400 years shows 25%.
+
+**FR-047 No half-life, no curve** (Must; the failure path of FR-046)
+If a nuclide is stable or its half-life is not known or is only a limit, then InkMatter
+shall say so in the curve's place.
+Acceptance: carbon-12 says that it is stable and shows no curve.
+
+**FR-048 Many, not one** (Must)
+InkMatter shall say beside the curve that it holds for a great many nuclei and that
+nobody can say when any one of them decays.
+Acceptance: inspection of the golden images.
+
+**FR-049 From an element to its nuclides** (Must)
+When the reader taps Nuclides on an element's page, InkMatter shall show the region of the
+chart holding that element's stable or longest-lived nuclide, with the element's row
+marked.
+Acceptance: from tin the region holds Sn-120.
+
+### 3.4 Phase 2: Phases
+
+Mock-ups of phase 2 are approved before it is built.
+
+**FR-060 The phase diagram** (Must)
+InkMatter shall draw a substance's phases by temperature and pressure (logarithmic) with
+its boundaries, triple point and critical point named. Phase 2 holds water, nitrogen,
+oxygen, argon, carbon dioxide and helium-4 above its superfluid range.
+Acceptance: nitrogen's triple point is at 63.151 K and its critical point at 126.192 K.
+
+**FR-061 A state by temperature and pressure** (Must)
+When the reader sets a temperature and an absolute pressure, InkMatter shall show the
+phase, density, enthalpy, entropy and heat capacities with their units.
+Acceptance: water at 298.15 K and 100,000 Pa is liquid at 997.05 kg/m³ to within 0.01%.
+
+**FR-062 A state by temperature and volume** (Must)
+When the reader sets a temperature and a volume for each kilogram, InkMatter shall show
+the pressure and phase; in coexistence it shows the share that is vapour.
+Acceptance: the pressure found from a state's own volume returns that state's pressure to
+within 0.01%.
+
+**FR-063 The third is worked out** (Must)
+InkMatter shall let the reader set two of temperature, pressure and volume and shall mark
+the third as calculated.
+Acceptance: no control changes the third.
+
+**FR-064 On the boundary** (Must; a failure path of FR-061)
+If a temperature and a pressure lie where two phases coexist, then InkMatter shall name
+both phases and say that their shares cannot be told from these two alone.
+Acceptance: water at 373.124 K and 101,325 Pa names liquid and vapour with no single
+density.
+
+**FR-065 Outside the range** (Must; a failure path of FR-061 and FR-062)
+If a state is outside the provider's range, then InkMatter shall keep what was set, show no
+figure and say which range is held.
+Acceptance: water at 3,000 K shows the words.
+
+**FR-066 Paths** (Must)
+InkMatter shall draw a property against temperature at a set pressure and pressure against
+volume at a set temperature, broken where the phase changes.
+Acceptance: no line joins the density of water to that of steam at 101,325 Pa.
+
+### 3.5 Phase 2: Materials
+
+**FR-080 The materials** (Must)
+InkMatter shall hold 12 to 20 materials in families, among them diamond, graphite,
+graphene, a fullerene, silicon, germanium, copper, aluminium, iron, sodium chloride and
+ice, each with its words, structure and figures.
+Acceptance: the count is in that range; each has a source for every figure.
+
+**FR-081 Conditions beside every figure** (Must)
+InkMatter shall show with each figure its temperature, pressure, direction in the crystal
+and sample, where the source gives them.
+Acceptance: graphite's thermal conductivity names its direction.
+
+**FR-082 Unlike things not compared** (Must)
+If two materials' figures differ in kind (a sheet's against a bulk solid's), then InkMatter
+shall say so in place of comparing them.
+Acceptance: graphene's sheet value is never shown beside copper's in one unit.
+
+**FR-083 A structure drawn** (Must)
+InkMatter shall draw a material's unit cell from its published structure in two fixed views
+with its axes, its edges in picometres and the authors of the structure named.
+Acceptance: diamond's edge is 356.7 pm.
+
+### 3.6 Phase 2: Handwritten notes
+
+**FR-100 Notes by hand** (Must)
+When the reader taps Notes on the page of an element, nuclide, substance or material,
+InkMatter shall open a page for writing with the marker that belongs to it and keep what
+is written.
+Rationale: writing is why people own this tablet. Decision (the user, 2026-12-26): not in
+1.0.0 but wanted.
+Acceptance: a note written on carbon is there after a restart and on no other page.
+
+**FR-101 One notebook for the apps** (Must)
+InkMatter's notes shall use WildFolio's notebook code, moved to the shared module (C-5).
+Acceptance: WildFolio's own tests pass over the moved code.
+
+**FR-102 A note not saved** (Must; the failure path of FR-100)
+If a note cannot be saved, then InkMatter shall say so, keep it on the screen and log the
+reason.
+Acceptance: with the folder read-only, the words are shown and the ink stays.
+
+### 3.7 Phase 3
+
+Each subject is written out in full here, with its mock-ups, before it is built. What is
+settled now:
+
+**FR-120 Superconductivity** (Must)
+InkMatter shall show selected superconductors by critical temperature, each with its
+pressure, field, year and whether the claim is demonstrated, disputed, retracted or
+predicted.
+Acceptance: a retracted claim is never drawn as a demonstrated one.
+
+**FR-140 Spectroscopy** (Must)
+InkMatter shall draw an element's lines by wavelength with the visible range in its
+colours, saying whether each wavelength is in air or in vacuum.
+Acceptance: hydrogen's red line is at 656.3 nm in air.
+
+**FR-160 Crystals** (Must)
+InkMatter shall add structures from the Crystallography Open Database, with several forms of
+one composition shown side by side.
+Acceptance: each names its entry and its authors.
+
+**FR-170 Electronic and magnetic materials** (Must)
+InkMatter shall show band gaps, conductivity and magnetic order with the temperature each
+holds for.
+Acceptance: silicon's band gap names its temperature.
+
+**FR-180 Advanced phases** (Must)
+InkMatter shall add the forms of ice, helium's superfluid range and boundaries at high
+pressure, each from a published source of its own.
+Acceptance: ice shows more than one solid phase.
+
+**FR-190 Molecules** (Must)
+InkMatter shall show selected molecules with their structural formulae, bonds and figures.
+Acceptance: each figure has a source.
+
+### 3.8 Non-functional requirements
+
+| ID | Requirement | Measured by |
+|---|---|---|
+| NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every page; the panel's own redraw is not counted | A timing run on the tablet |
+| NFR-START-001 | A page shows within 5 seconds of launch | Stopwatch on the tablet |
+| NFR-ACCURATE-001 | Every built-in value equals its source's, digit for digit, unit conversions aside | Making the data again with `cmd/packmatter`, which must give the same files; tests over every way a source writes a figure |
+| NFR-ACCURATE-002 | Each fluid's results agree with the published check values of its equation to every digit those give | Domain tests, phase 2 |
+| NFR-DIGITS-001 | No value shows more digits than its source gives | A test over every value shown |
+| NFR-COLOUR-001 | Every colour drawn is one of ff0000, ff8000, ffff00, 00ff00, 00ffff, 0000ff and 8000ff, black, white or a grey | A test over the theme, as InkCosmos's |
+| NFR-COLOUR-002 | Text on a colour is black or white, whichever has the higher WCAG 2 contrast | A test over the theme |
+| NFR-COLOUR-003 | The screen is opened in AppLoad's content refresh mode, without which the panel shows green as grey | The shared `qtfb` test |
+| NFR-COLOUR-004 | Nothing is told by colour alone: a letter or a value stands in each cell; the whole chart of nuclides, whose squares are too small for either, gives it in words after a tap | Greyscale review of the golden images |
+| NFR-LEGIBLE-001 | Sentences, buttons and figures are at least 44 px; labels in cells and on charts, notes and credits may be smaller, never below 30 px | A test over the size table |
+| NFR-NET-001 | Nothing is fetched except an article the reader asks for | A test counting requests |
+| NFR-AWAKE-001 | The tablet is kept awake only while an article is being fetched, for at most 30 seconds after it ends | The shared `awake` tests |
+| NFR-DATA-001 | Losing power during a save leaves the file as it was before or after it, never part of each | The shared atomic write's test |
+| NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures, each naming the app, its version and its public page, with nothing about the reader | A test of the request |
+| NFR-LOG-001 | Failures go to a log under `/home`, capped as the other apps' is | The shared runtime's test |
+
+Not claimed: that it is fit for engineering, laboratory safety or medical use. It says so
+in About these figures.
+
+### 3.9 External interfaces
+
+- Wikipedia's MediaWiki API and page HTML; Wikimedia Commons by picture name.
+- AppLoad's qtfb protocol through the shared module.
+
+### 3.10 Data requirements
+
+- **Elements:** for each of 118 the figures of FR-026 as the source writes them, each with
+  its form, conditions and the revision of the page it came from.
+- **Nuclides:** the IAEA's ground states with their marks for limits, estimates and
+  missing values kept as they are and the date they were taken.
+- **Fluids (phase 2):** the coefficients of each published equation, its range and its
+  check values.
+- **State kept on the tablet:** the bookmarks and articles; from phase 2 the notes. They
+  stay until the reader deletes them; there is no storage limit.
+
+## 4. Other requirements
+
+### 4.1 Legal
+
+The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md will set
+out:
+
+| Source | Terms as read on 2026-12-26 |
+|---|---|
+| IAEA LiveChart | Copying for commercial and non-commercial products allowed with acknowledgement of the IAEA |
+| Wikipedia | CC BY-SA 4.0; pictures carry their own licences |
+| CoolProp's fluid files | MIT |
+| Crystallography Open Database | CC0 by its own page; some files carry a narrower notice, so each is read (OQ-3) |
+
+InkMatter is not connected with any of them and uses no emblem of theirs.
+
+### 4.2 Localisation
+
+English only, with IUPAC's spellings of the elements: aluminium, caesium, sulfur. Find
+accepts "aluminum", "cesium" and "sulphur" as well.
+
+### 4.3 Risk
+
+A personal reader; FMEA is disproportionate. The main risk is a figure that is wrong
+while looking exact, above all one lifted out of its conditions. Values are compared with
+their source by a test, every page says what kind of figure it shows and nothing is
+guessed past a source's end.
+
+## Appendix A: Where this differs from the original plan
+
+| Plan | Here | Why |
+|---|---|---|
+| Four subjects in the first release | Two; the next two in 1.1.0 | The fluid work is the riskiest and need not hold up the rest |
+| PubChem for the elements | Wikipedia's data boxes | PubChem's element pages include IUPAC's contribution under CC BY-NC-ND, which cannot go in a GPL app sold commercially as well |
+| CIAAW's tables | The same ranges as Wikipedia gives them | No terms of reuse were found on CIAAW's tables |
+| NIST WebBook and Atomic Spectra Database | Neither | Copyright of the United States with all rights reserved |
+| Ready-made tables of fluid properties | The published equations, solved in Go | No C++ tool to run and no error from reading between points |
+| Data packs, downloaded apart | Built into the app | As InkCosmos: the tablet has the space |
+| Original articles | Wikipedia's own sentences and articles | No text written by AI |
+| Restrained colours | Pure colours on white | Muted shades read as grey on this panel |
+| No notes | Notes by hand in 1.1.0 | The user asked for them |
+
+## Appendix B: Open questions
+
+| ID | Question | Answered by | Needed for |
+|---|---|---|---|
+| OQ-1 | Which free source gives spectral lines, NIST's being closed? | Research by the maintainer | FR-140, before phase 3's mock-ups |
+| OQ-2 | May NIMS's superconductor data be passed on? Its server did not answer on 2026-12-26 | Its terms, read by the maintainer | FR-120, before phase 3's mock-ups |
+| OQ-3 | Which structures carry no narrower notice than CC0? | The header of each file chosen | FR-083, before phase 2's data is made |
+| OQ-4 | May IAPWS's boundary equations be passed on? No terms were found on the page read | The release documents themselves | FR-060 and FR-180, before phase 2's data is made |
+
+## Appendix C: Traceability
+
+The test that fails when the requirement breaks. Paths are under `internal` unless they
+start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
+`TestTheScreensMatchTheirGoldens`. The rows of later phases are added as each is built.
+
+| Requirement | Test |
+|---|---|
+| FR-001 | `application`: `TestTheSubjects`; `ui/layout`: `TestThePartsOfEachScreenStayApart` |
+| FR-002, FR-003 | `application`: `TestTheFrame`; the golden images |
+| FR-004 | `application`: `TestAboutTheseFigures`; `ui/app`: `TestTheMenu` |
+| FR-005 | `application`: `TestAnElement` |
+| FR-006 | `application`: `TestBookmarks`; `ui/app`: `TestBookmarks` |
+| FR-007 | `application`: `TestABookmarkThatCannotBeSaved`; `ui/app`: `TestBookmarks` |
+| FR-008 | `ui/app`: `TestTurning`, `TestReading` |
+| FR-009 | `application`: `TestOpensOnTheFrontPage`, `TestAStateThatCannotBeUsed`; `ui/app`: `TestBookmarks` |
+| FR-010 | `ui/app`: `TestTheMenu`, `TestBookmarks` |
+| FR-011 | `infrastructure/packed`: `TestTheWordsBuiltIn`; `infrastructure/sources`: `TestSentencesAreHeldToTheirArticles` |
+| FR-012 | `ui/app`: `TestReading`, `TestAnArticleThatComesLate` |
+| FR-013 | `ui/app`: `TestAnArticleThatCannotBeHad` |
+| FR-014, FR-015 | `application`: `TestFind`; `ui/app`: `TestFinding` |
+| FR-020 | `domain/elements`: `TestEveryElementHasItsCell`, `TestGroupsAndBlocks` |
+| FR-021 | `domain/elements`: `TestTheFamilies`; `ui/theme`: `TestOnlyPureHuesAndGreys` |
+| FR-022, FR-024 | `domain/elements`: `TestAPropertyIsSpreadOverSevenBands`; `application`: `TestTheTable` |
+| FR-023 | `application`: `TestTheTable`; `ui/layout`: `TestThePartsOfEachScreenStayApart` |
+| FR-025 | `application`: `TestChoosing`; `ui/app`: `TestTheElements`; the golden images |
+| FR-026, FR-027 | `application`: `TestAnElement`; `ui/app`: `TestTheElements` |
+| FR-028, FR-031 | `infrastructure/sources`: `TestAFigureAsItIsWritten`, `TestTheElementsAreMade`; `application`: `TestAnElement` |
+| FR-029 | `domain/elements`: `TestShellsAreCounted`; `infrastructure/packed`: `TestTheShellsAddUp` |
+| FR-030 | `application`: `TestTwoElements`; `ui/app`: `TestComparing` |
+| FR-039 | `application`: `TestTowersAndChart`; `ui/app`: `TestTheTowers`; the golden images |
+| FR-040 | `infrastructure/packed`: `TestTheChartBuiltIn`; `application`: `TestTowersAndChart` |
+| FR-041, FR-042 | `application`: `TestTheRegion`, `TestTheRingStaysInTheRegion`, `TestASquareSaysAHalfLifeShortly`; `ui/app`: `TestTheNuclides` |
+| FR-043 | `domain/nuclides`: `TestADecayLeavesWhatItShould`; `application`: `TestANuclide` |
+| FR-044, FR-045 | `application`: `TestEveryHalfLifeSaysWhatItsSourceDoes`; `infrastructure/sources`: `TestTheNuclidesAreRead` |
+| FR-046, FR-047 | `domain/nuclides`: `TestAQuarterIsLeftAfterTwoHalfLives`, `TestOnlyAKnownHalfLifeHasACurve`; `application`: `TestHowMuchIsLeft` |
+| FR-048 | the golden images |
+| FR-049 | `domain/nuclides`: `TestAnElementIsShownByItsLongestLived`; `ui/app`: `TestComparing` |
+| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: not timed yet |
+| NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: not timed yet |
+| NFR-ACCURATE-001 | making the data again; `infrastructure/sources`: `TestAFigureAsItIsWritten` |
+| NFR-DIGITS-001 | `domain/figures`: `TestANumberKeepsItsDigits`; `domain/elements`: `TestACellsFigureIsShort` |
+| NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys`; `tests/structural`: `TestTheTreeKeepsEveryInvariant` |
+| NFR-COLOUR-002 to NFR-COLOUR-004 | the shared `ui/theme` and `qtfb` tests; the golden images |
+| NFR-LEGIBLE-001 | `ui/layout`: `TestTheSizesOfTheWords`; `tests/fit` |
+| NFR-NET-001 | `ui/app`: `TestReading` |
+| NFR-PRIV-001 | `TestTheAppNamesItselfAndItsPage`, at the root |
+| NFR-AWAKE-001, NFR-DATA-001, NFR-LOG-001 | the shared `awake`, `statefile` and `launch` tests |

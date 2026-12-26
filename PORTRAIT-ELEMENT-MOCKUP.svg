@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="2160" viewBox="0 0 1620 2160">
+<!-- Drawn to REQUIREMENTS.md. -->
+<rect width="1620" height="2160" fill="#fff"/>
+<ellipse cx="94" cy="64" rx="47.5" ry="18" fill="none" stroke="#000" stroke-width="3.57143" transform="rotate(0 94 64)"/>
+<ellipse cx="94" cy="64" rx="47.5" ry="18" fill="none" stroke="#000" stroke-width="3.57143" transform="rotate(60 94 64)"/>
+<ellipse cx="94" cy="64" rx="47.5" ry="18" fill="none" stroke="#000" stroke-width="3.57143" transform="rotate(120 94 64)"/>
+<circle cx="94" cy="64" r="8.5" fill="#ff0000" stroke="#000000" stroke-width="2.5"/>
+<text x="810" y="68" font-size="64" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Elements</text>
+<text x="810" y="112" font-size="32" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-style:italic">InkMatter</text>
+<text x="1560" y="80" font-size="40" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans'">Measured</text>
+<path d="M0 128L1620 128" stroke="#000000" stroke-width="3" fill="none"/>
+<path d="M0 2005L1620 2005" stroke="#000000" stroke-width="3" fill="none"/>
+<rect x="42" y="2057" width="21" height="21" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+<rect x="74" y="2057" width="21" height="21" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+<rect x="42" y="2087" width="21" height="21" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+<rect x="74" y="2087" width="21" height="21" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+<text x="110" y="2100" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Contents</text>
+<circle cx="647.031" cy="2077" r="20" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+<path d="M661.031 2092L681.031 2112" stroke="#000000" stroke-width="8" fill="none"/>
+<text x="695.031" y="2100" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Find</text>
+<rect x="1516" y="2059" width="64" height="7" fill="#000000"/>
+<rect x="1516" y="2079" width="64" height="7" fill="#000000"/>
+<rect x="1516" y="2099" width="64" height="7" fill="#000000"/>
+<text x="1183" y="2100" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Bookmarks</text>
+<path d="M1119 2053h38v56l-19 -18l-19 18z" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+<text x="810" y="1974" font-size="30" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">Figures and words: Wikipedia, CC BY-SA 4.0. Shares in nature: IAEA.</text>
+<text x="60" y="214" font-size="68" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Carbon</text>
+<text x="1560" y="214" font-size="60" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans'">C · 6</text>
+<text x="60" y="284" font-size="44" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Carbon (from Latin carbo &#x27;coal&#x27;) is a chemical element; it has</text>
+<text x="60" y="340" font-size="44" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">symbol C and atomic number 6. Carbon makes up about 0.025</text>
+<text x="60" y="396" font-size="44" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">percent of Earth&#x27;s crust. Carbon is one of the few elements known</text>
+<text x="60" y="452" font-size="44" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">since antiquity.</text>
+<rect x="60" y="500" width="640" height="540" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<circle cx="380" cy="770" r="60" fill="#ffff00" stroke="#000000" stroke-width="4"/>
+<text x="380" y="794" font-size="66" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">C</text>
+<circle cx="380" cy="770" r="135" fill="none" stroke="#a0a0a0" stroke-width="4"/>
+<circle cx="380" cy="635" r="17" fill="#0000ff" stroke="#000000" stroke-width="3"/>
+<circle cx="380" cy="905" r="17" fill="#0000ff" stroke="#000000" stroke-width="3"/>
+<circle cx="380" cy="770" r="230" fill="none" stroke="#a0a0a0" stroke-width="4"/>
+<circle cx="380" cy="540" r="17" fill="#0000ff" stroke="#000000" stroke-width="3"/>
+<circle cx="610" cy="770" r="17" fill="#0000ff" stroke="#000000" stroke-width="3"/>
+<circle cx="380" cy="1000" r="17" fill="#0000ff" stroke="#000000" stroke-width="3"/>
+<circle cx="150" cy="770" r="17" fill="#0000ff" stroke="#000000" stroke-width="3"/>
+<text x="750" y="560" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Found in nature</text>
+<text x="750" y="636" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">C-12</text>
+<rect x="900" y="600" width="445.23" height="40" fill="#ffff00" stroke="#000000" stroke-width="3"/>
+<text x="1560" y="636" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans'">98.94%</text>
+<text x="750" y="712" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">C-13</text>
+<rect x="900" y="676" width="4.77" height="40" fill="#ffff00" stroke="#000000" stroke-width="3"/>
+<text x="1560" y="712" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans'">1.06%</text>
+<text x="750" y="850" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Schematic: how many electrons each shell</text>
+<text x="750" y="896" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">holds. They do not travel on such rings.</text>
+<text x="60" y="1104" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Atomic weight</text>
+<text x="1560" y="1104" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">12.0096 to 12.0116</text>
+<path d="M60 1126L1560 1126" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<text x="60" y="1174" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Electrons</text>
+<text x="1250" y="1174" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">[He] 2s</text>
+<text x="1437" y="1157.44" font-size="30" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">2</text>
+<text x="1474" y="1174" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">2p</text>
+<text x="1539" y="1157.44" font-size="30" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">2</text>
+<path d="M60 1196L1560 1196" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<text x="60" y="1244" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Group, period, block</text>
+<text x="1560" y="1244" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">14, 2, p</text>
+<path d="M60 1266L1560 1266" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<text x="60" y="1314" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Sublimes</text>
+<text x="1560" y="1314" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">3,915 K</text>
+<path d="M60 1336L1560 1336" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<text x="60" y="1384" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Density, graphite</text>
+<text x="1560" y="1384" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">2,266 kg/m³</text>
+<path d="M60 1406L1560 1406" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<text x="60" y="1454" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Electronegativity</text>
+<text x="1560" y="1454" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">2.55 (Pauling)</text>
+<path d="M60 1476L1560 1476" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<text x="60" y="1524" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">First ionisation</text>
+<text x="1560" y="1524" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">1,086.5 kJ/mol</text>
+<path d="M60 1546L1560 1546" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<text x="60" y="1594" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Oxidation states</text>
+<text x="1560" y="1594" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">−4, −3, −2, −1, 0, +1, +2, +3, +4</text>
+<path d="M60 1616L1560 1616" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<text x="60" y="1664" font-size="46" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Known since</text>
+<text x="1560" y="1664" font-size="46" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">3750 BCE</text>
+<path d="M60 1686L1560 1686" stroke="#a0a0a0" stroke-width="2" fill="none"/>
+<rect x="60" y="1726" width="130" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<path d="M100.04 1774L149.96 1742.32L149.96 1805.68Z" fill="#000000" stroke="none" stroke-width="4"/>
+<text x="335" y="1790" font-size="46" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">6 of 118</text>
+<rect x="480" y="1726" width="130" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<path d="M569.96 1774L520.04 1742.32L520.04 1805.68Z" fill="#000000" stroke="none" stroke-width="4"/>
+<rect x="650" y="1726" width="910" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1105" y="1790.56" font-size="46" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Nuclides</text>
+<rect x="60" y="1842" width="738" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="429" y="1906.56" font-size="46" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Compare</text>
+<rect x="822" y="1842" width="738" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1191" y="1906.56" font-size="46" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Read about it</text>
+</svg>

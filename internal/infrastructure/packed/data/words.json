@@ -1,0 +1,1319 @@
+{
+ "Elements": {
+  "H": {
+   "Article": "Hydrogen",
+   "Revision": 1393071084,
+   "Sentences": [
+    "It is the lightest and most abundant chemical element in the universe, constituting about 75% of all normal matter.",
+    "The most common isotope of hydrogen, ¹H, consists of one proton, one electron, and no neutrons."
+   ]
+  },
+  "He": {
+   "Article": "Helium",
+   "Revision": 1389311509,
+   "Sentences": [
+    "It is a colorless, odorless, non-toxic, inert, monatomic gas and the first in the noble gas group in the periodic table.",
+    "It is the second-lightest and second-most abundant element in the observable universe, after hydrogen."
+   ]
+  },
+  "Li": {
+   "Article": "Lithium",
+   "Revision": 1391270815,
+   "Sentences": [
+    "It is a soft, silvery-white alkali metal.",
+    "Under standard conditions, it is the least dense metal and the least dense solid element due to its low atomic mass and large atomic radius."
+   ]
+  },
+  "Be": {
+   "Article": "Beryllium",
+   "Revision": 1392551928,
+   "Sentences": [
+    "It is a steel-gray, hard, strong, lightweight and brittle alkaline earth metal.",
+    "Gemstones high in beryllium include beryl (aquamarine, emerald, red beryl) and chrysoberyl."
+   ]
+  },
+  "B": {
+   "Article": "Boron",
+   "Revision": 1390077697,
+   "Sentences": [
+    "In its crystalline form it is a brittle, dark, lustrous metalloid; in its amorphous form it is a brown powder.",
+    "It constitutes about 0.001 percent by weight of Earth's crust."
+   ]
+  },
+  "C": {
+   "Article": "Carbon",
+   "Revision": 1389464364,
+   "Sentences": [
+    "Carbon makes up about 0.025 percent of Earth's crust.",
+    "Carbon is one of the few elements known since antiquity."
+   ]
+  },
+  "N": {
+   "Article": "Nitrogen",
+   "Revision": 1389310850,
+   "Sentences": [
+    "At standard temperature and pressure, two atoms of the element bond to form N₂, a colourless and odourless diatomic gas.",
+    "N₂ forms about 78% of Earth's atmosphere, making it the most abundant chemical species in air."
+   ]
+  },
+  "O": {
+   "Article": "Oxygen",
+   "Revision": 1393309782,
+   "Sentences": [
+    "Oxygen is the most abundant element in Earth's crust, making up almost half of the Earth's crust in the form of various oxides such as water, carbon dioxide, iron oxides, and silicates."
+   ]
+  },
+  "F": {
+   "Article": "Fluorine",
+   "Revision": 1393212883,
+   "Sentences": [
+    "It is the lightest halogen and exists at standard conditions as pale yellow diatomic gas.",
+    "Fluorine is extremely reactive as it reacts with all other elements except for the light noble gases."
+   ]
+  },
+  "Ne": {
+   "Article": "Neon",
+   "Revision": 1386652904,
+   "Sentences": [
+    "Neon is a colorless, odorless, inert monatomic gas under standard conditions, with approximately two-thirds the density of air."
+   ]
+  },
+  "Na": {
+   "Article": "Sodium",
+   "Revision": 1390354043,
+   "Sentences": [
+    "It is a soft, silvery-white, highly reactive metal.",
+    "The free metal does not occur in nature and must be prepared from compounds."
+   ]
+  },
+  "Mg": {
+   "Article": "Magnesium",
+   "Revision": 1389725678,
+   "Sentences": [
+    "It is a shiny gray metal having a low density, low melting point, and high chemical reactivity.",
+    "The free metal burns with a brilliant-white light."
+   ]
+  },
+  "Al": {
+   "Article": "Aluminium",
+   "Revision": 1391830563,
+   "Sentences": [
+    "It has a density lower than other common metals, about one-third that of steel.",
+    "It is soft, nonmagnetic, and ductile."
+   ]
+  },
+  "Si": {
+   "Article": "Silicon",
+   "Revision": 1386715773,
+   "Sentences": [
+    "It is relatively unreactive.",
+    "Silicon is widely used as a semiconductor material in various electrical devices such as transistors, solar cells, and integrated circuits."
+   ]
+  },
+  "P": {
+   "Article": "Phosphorus",
+   "Revision": 1389585752,
+   "Sentences": [
+    "All elemental forms of phosphorus are highly reactive and are therefore never found in nature.",
+    "The isolation of white phosphorus in 1669 by Hennig Brand marked the scientific community's first discovery of an element since antiquity."
+   ]
+  },
+  "S": {
+   "Article": "Sulfur",
+   "Revision": 1392911387,
+   "Sentences": [
+    "Elemental sulfur is a bright yellow, crystalline solid at room temperature.",
+    "Sulfur is the tenth most abundant element by mass in the universe and the fifth most common on Earth."
+   ]
+  },
+  "Cl": {
+   "Article": "Chlorine",
+   "Revision": 1393259112,
+   "Sentences": [
+    "The second-lightest of the halogens, it appears between fluorine and bromine in the periodic table and its properties are mostly intermediate between them.",
+    "Chlorine is a yellow-green gas at room temperature."
+   ]
+  },
+  "Ar": {
+   "Article": "Argon",
+   "Revision": 1384315157,
+   "Sentences": [
+    "It is in group 18 of the periodic table and is a noble gas.",
+    "Argon is the third most abundant gas in Earth's atmosphere, at 0.934% (9340 ppmv)."
+   ]
+  },
+  "K": {
+   "Article": "Potassium",
+   "Revision": 1392825724,
+   "Sentences": [
+    "It is a silvery white metal that is soft enough to easily cut with a knife.",
+    "It was first isolated from potash, the ashes of plants, from which its name derives."
+   ]
+  },
+  "Ca": {
+   "Article": "Calcium",
+   "Revision": 1393094351,
+   "Sentences": [
+    "It is the fifth most abundant element in Earth's crust, and the third most abundant metal, after iron and aluminium.",
+    "The name comes from the Latin word calx (meaning \"lime\"), which was obtained from heating limestone."
+   ]
+  },
+  "Sc": {
+   "Article": "Scandium",
+   "Revision": 1390951120,
+   "Sentences": [
+    "It is a silvery-white metallic element found in the d-block of the periodic table.",
+    "Usually, it is classified as a rare-earth element, together with yttrium and the lanthanides."
+   ]
+  },
+  "Ti": {
+   "Article": "Titanium",
+   "Revision": 1391695357,
+   "Sentences": [
+    "Found in nature only as an oxide, it can be reduced to produce a lustrous transition metal with a silver color, low density, and high strength that is resistant to corrosion in sea water, aqua regia, and chlorine."
+   ]
+  },
+  "V": {
+   "Article": "Vanadium",
+   "Revision": 1391493192,
+   "Sentences": [
+    "It is a hard, silvery-grey, malleable transition metal."
+   ]
+  },
+  "Cr": {
+   "Article": "Chromium",
+   "Revision": 1390110178,
+   "Sentences": [
+    "It is a steely-grey, lustrous, hard, and brittle transition metal.",
+    "Chromium is valued for its high corrosion resistance and hardness."
+   ]
+  },
+  "Mn": {
+   "Article": "Manganese",
+   "Revision": 1389725738,
+   "Sentences": [
+    "It is a hard, brittle, silvery metal, often found in minerals in combination with iron."
+   ]
+  },
+  "Fe": {
+   "Article": "Iron",
+   "Revision": 1392980686,
+   "Sentences": [
+    "It is a metal that belongs to the first transition series and group 8 of the periodic table.",
+    "It is, by mass, the most common element on Earth, forming much of Earth's outer and inner core."
+   ]
+  },
+  "Co": {
+   "Article": "Cobalt",
+   "Revision": 1391329799,
+   "Sentences": [
+    "Cobalt-based blue pigments (cobalt blue) have been used since antiquity for jewelry and paints, and to impart a distinctive blue tint to glass."
+   ]
+  },
+  "Ni": {
+   "Article": "Nickel",
+   "Revision": 1385550589,
+   "Sentences": [
+    "It is a silvery-white lustrous metal with a slight golden tinge.",
+    "Nickel is a hard and ductile transition metal."
+   ]
+  },
+  "Cu": {
+   "Article": "Copper",
+   "Revision": 1392030211,
+   "Sentences": [
+    "It is a soft, malleable, and ductile metal with very high thermal and electrical conductivity.",
+    "A freshly exposed surface of pure copper has a pinkish-orange color."
+   ]
+  },
+  "Zn": {
+   "Article": "Zinc",
+   "Revision": 1393148026,
+   "Sentences": [
+    "It is a slightly brittle metal at room temperature and has a shiny blue whitish appearance when surface oxidation is removed.",
+    "It is the first element in group 12 (IIB) of the periodic table."
+   ]
+  },
+  "Ga": {
+   "Article": "Gallium",
+   "Revision": 1393074529,
+   "Sentences": [
+    "Discovered by the French chemist Paul-Émile Lecoq de Boisbaudran in Paris, France, 1875, elemental gallium is a soft, silvery metal at standard temperature and pressure with a complex orthorhombic crystal structure."
+   ]
+  },
+  "Ge": {
+   "Article": "Germanium",
+   "Revision": 1390585242,
+   "Sentences": [
+    "It is lustrous, hard-brittle, grayish-white and similar in appearance to silicon.",
+    "It is a metalloid (sometimes considered a nonmetal) in the carbon group that is chemically similar to silicon."
+   ]
+  },
+  "As": {
+   "Article": "Arsenic",
+   "Revision": 1391359108,
+   "Sentences": [
+    "Arsenic is notoriously toxic.",
+    "It occurs naturally in many minerals, usually in combination with sulfur and metals, but also as a pure elemental crystal."
+   ]
+  },
+  "Se": {
+   "Article": "Selenium",
+   "Revision": 1392219518,
+   "Sentences": [
+    "It has various physical appearances, including a brick-red powder, a vitreous black solid, and a grey metallic-looking form."
+   ]
+  },
+  "Br": {
+   "Article": "Bromine",
+   "Revision": 1390548704,
+   "Sentences": [
+    "It is a volatile red-brown liquid at room temperature that evaporates readily to form a similarly coloured vapour.",
+    "Its properties are intermediate between those of chlorine and iodine."
+   ]
+  },
+  "Kr": {
+   "Article": "Krypton",
+   "Revision": 1392201737,
+   "Sentences": [
+    "It is a colorless, odorless noble gas that occurs in trace amounts in the atmosphere and is often used with other rare gases in fluorescent lamps.",
+    "Krypton is chemically inert."
+   ]
+  },
+  "Rb": {
+   "Article": "Rubidium",
+   "Revision": 1392763006,
+   "Sentences": [
+    "It is a very soft, whitish-grey solid in the alkali metal group, similar to potassium and caesium.",
+    "Rubidium is the first alkali metal in the group to have a density higher than water."
+   ]
+  },
+  "Sr": {
+   "Article": "Strontium",
+   "Revision": 1387834921,
+   "Sentences": [
+    "An alkaline earth metal, it is a soft silver-white yellowish metallic element that is highly chemically reactive.",
+    "The metal forms a dark oxide layer when it is exposed to air."
+   ]
+  },
+  "Y": {
+   "Article": "Yttrium",
+   "Revision": 1392799001,
+   "Sentences": [
+    "It is a silvery-metallic transition metal chemically similar to the lanthanides and has often been classified as a rare-earth element."
+   ]
+  },
+  "Zr": {
+   "Article": "Zirconium",
+   "Revision": 1388967452,
+   "Sentences": [
+    "It is solid at room temperature, ductile, malleable and corrosion-resistant.",
+    "The name zirconium is derived from the name of the mineral zircon, the most important source of zirconium."
+   ]
+  },
+  "Nb": {
+   "Article": "Niobium",
+   "Revision": 1389933818,
+   "Sentences": [
+    "It is a light grey, crystalline transition metal.",
+    "Niobium is found in the minerals pyrochlore and columbite, as well as other minerals."
+   ]
+  },
+  "Mo": {
+   "Article": "Molybdenum",
+   "Revision": 1390766657,
+   "Sentences": [
+    "The metal was first isolated in 1781 by Peter Jacob Hjelm.",
+    "The free element, a silvery metal with a grey cast, has the sixth-highest melting point of any element."
+   ]
+  },
+  "Tc": {
+   "Article": "Technetium",
+   "Revision": 1389240461,
+   "Sentences": [
+    "It is the lightest element whose isotopes are all radioactive.",
+    "All available technetium is produced as a synthetic element."
+   ]
+  },
+  "Ru": {
+   "Article": "Ruthenium",
+   "Revision": 1392995803,
+   "Sentences": [
+    "It is a rare transition metal belonging to the platinum group of the periodic table.",
+    "Most ruthenium produced is used in wear-resistant electrical contacts and thick-film resistors."
+   ]
+  },
+  "Rh": {
+   "Article": "Rhodium",
+   "Revision": 1392068853,
+   "Sentences": [
+    "It is a very rare, silvery-white, hard, corrosion-resistant transition metal.",
+    "It is a noble metal and a member of the platinum group."
+   ]
+  },
+  "Pd": {
+   "Article": "Palladium",
+   "Revision": 1391272639,
+   "Sentences": [
+    "It is a rare and lustrous silvery-white metal discovered in 1802 by the English chemist William Hyde Wollaston."
+   ]
+  },
+  "Ag": {
+   "Article": "Silver",
+   "Revision": 1391107779,
+   "Sentences": [
+    "A soft, white, lustrous transition metal, it exhibits the highest electrical conductivity, thermal conductivity and reflectivity of any metal."
+   ]
+  },
+  "Cd": {
+   "Article": "Cadmium",
+   "Revision": 1392587069,
+   "Sentences": [
+    "This soft, silvery-white metal is chemically similar to the two other stable metals in group 12, zinc and mercury."
+   ]
+  },
+  "In": {
+   "Article": "Indium",
+   "Revision": 1391715300,
+   "Sentences": [
+    "It is a silvery-white post-transition metal and one of the softest elements.",
+    "Chemically, indium is similar to gallium and thallium, and its properties are largely intermediate between the two."
+   ]
+  },
+  "Sn": {
+   "Article": "Tin",
+   "Revision": 1393228571,
+   "Sentences": [
+    "When bent, a bar of tin makes a sound, the so-called \"tin cry\", as a result of twinning in tin crystals.",
+    "Tin is a post-transition metal in group 14 of the periodic table of elements."
+   ]
+  },
+  "Sb": {
+   "Article": "Antimony",
+   "Revision": 1392766861,
+   "Sentences": [
+    "A lustrous grey metal or metalloid, it occurs in nature mainly in the form of the sulfide mineral stibnite (Sb₂S₃)."
+   ]
+  },
+  "Te": {
+   "Article": "Tellurium",
+   "Revision": 1389266795,
+   "Sentences": [
+    "It is a brittle, mildly toxic, rare, silver-white metalloid.",
+    "Tellurium is chemically related to selenium and sulfur, all three of which are chalcogens."
+   ]
+  },
+  "I": {
+   "Article": "Iodine",
+   "Revision": 1393188938,
+   "Sentences": [
+    "The element was discovered by the French chemist Bernard Courtois in 1811 and was named two years later by Joseph Louis Gay-Lussac, after the Ancient Greek word Ιώδης, meaning 'violet'."
+   ]
+  },
+  "Xe": {
+   "Article": "Xenon",
+   "Revision": 1390192000,
+   "Sentences": [
+    "It is a dense, colorless, odorless noble gas found in Earth's atmosphere in trace amounts."
+   ]
+  },
+  "Cs": {
+   "Article": "Caesium",
+   "Revision": 1389050549,
+   "Sentences": [
+    "Caesium has physical and chemical properties similar to those of rubidium and potassium.",
+    "It has only one stable isotope, caesium-133."
+   ]
+  },
+  "Ba": {
+   "Article": "Barium",
+   "Revision": 1391528135,
+   "Sentences": [
+    "It is the fifth element in group 2 and is a soft, silvery alkaline earth metal.",
+    "Because of its high chemical reactivity, barium is never found in nature as a free element."
+   ]
+  },
+  "La": {
+   "Article": "Lanthanum",
+   "Revision": 1389341099,
+   "Sentences": [
+    "It is a soft, ductile, silvery-white metal that tarnishes slowly when exposed to air.",
+    "It is the first and the prototype of the lanthanide series, a group of 15 similar elements between lanthanum and lutetium in the periodic table."
+   ]
+  },
+  "Ce": {
+   "Article": "Cerium",
+   "Revision": 1392929452,
+   "Sentences": [
+    "Cerium has no known biological role in humans but is not particularly toxic, except with intense or continued exposure.",
+    "It is the most common of the lanthanides, followed by neodymium, lanthanum, and praseodymium."
+   ]
+  },
+  "Pr": {
+   "Article": "Praseodymium",
+   "Revision": 1380062200,
+   "Sentences": [
+    "It is the third member of the lanthanide series and is considered one of the rare-earth metals.",
+    "It is a soft, silvery, malleable and ductile metal, valued for its magnetic, electrical, chemical, and optical properties."
+   ]
+  },
+  "Nd": {
+   "Article": "Neodymium",
+   "Revision": 1393290337,
+   "Sentences": [
+    "It is a silvery-white metal belonging to the lanthanide series and is one of the rare-earth elements.",
+    "The metal tarnishes in air and reacts with water."
+   ]
+  },
+  "Pm": {
+   "Article": "Promethium",
+   "Revision": 1392721136,
+   "Sentences": [
+    "All of its isotopes are radioactive; it is extremely rare, with only about 500–600 grams naturally occurring in the Earth's crust at any given time.",
+    "Chemically, promethium is a lanthanide."
+   ]
+  },
+  "Sm": {
+   "Article": "Samarium",
+   "Revision": 1388095627,
+   "Sentences": [
+    "It is a moderately hard silvery metal that slowly oxidizes in air.",
+    "Being a typical member of the lanthanide series, samarium usually has the oxidation state +3."
+   ]
+  },
+  "Eu": {
+   "Article": "Europium",
+   "Revision": 1393290209,
+   "Sentences": [
+    "It is a soft, silvery-white lanthanide metal that tarnishes rapidly in air and is the most chemically reactive of the lanthanides."
+   ]
+  },
+  "Gd": {
+   "Article": "Gadolinium",
+   "Revision": 1392619163,
+   "Sentences": [
+    "It is a silvery-white metal when oxidation is removed.",
+    "Gadolinium below its Curie point of 20 °C (68 °F) is ferromagnetic, with an attraction to a magnetic field higher than that of nickel."
+   ]
+  },
+  "Tb": {
+   "Article": "Terbium",
+   "Revision": 1384566477,
+   "Sentences": [
+    "It is a silvery-white, rare earth metal that is malleable and ductile.",
+    "The ninth member of the lanthanide series, terbium is a fairly electropositive metal that reacts with water, evolving hydrogen gas."
+   ]
+  },
+  "Dy": {
+   "Article": "Dysprosium",
+   "Revision": 1391266669,
+   "Sentences": [
+    "Dysprosium was first identified in 1886 by Paul Émile Lecoq de Boisbaudran, but it was not isolated in pure form until the development of ion-exchange techniques in the 1950s."
+   ]
+  },
+  "Ho": {
+   "Article": "Holmium",
+   "Revision": 1390121663,
+   "Sentences": [
+    "It is a rare-earth element and the eleventh member of the lanthanide series of elements.",
+    "It is a relatively soft, silvery, fairly corrosion-resistant and malleable metal."
+   ]
+  },
+  "Er": {
+   "Article": "Erbium",
+   "Revision": 1381508301,
+   "Sentences": [
+    "A silvery-white solid metal when artificially isolated, natural erbium is always found in chemical combination with other elements."
+   ]
+  },
+  "Tm": {
+   "Article": "Thulium",
+   "Revision": 1382487460,
+   "Sentences": [
+    "It is the thirteenth element in the lanthanide series of metals.",
+    "It is the second-least abundant lanthanide in the Earth's crust, after radioactively unstable promethium."
+   ]
+  },
+  "Yb": {
+   "Article": "Ytterbium",
+   "Revision": 1380332337,
+   "Sentences": [
+    "Because of its closed-shell electron configuration, its density, melting point and boiling point are much lower than those of most other lanthanides."
+   ]
+  },
+  "Lu": {
+   "Article": "Lutetium",
+   "Revision": 1384679740,
+   "Sentences": [
+    "It is a silvery white metal which resists corrosion in dry air, but not in moist air."
+   ]
+  },
+  "Hf": {
+   "Article": "Hafnium",
+   "Revision": 1389351970,
+   "Sentences": [
+    "A lustrous, silvery gray, tetravalent transition metal, hafnium chemically resembles zirconium and is found in many zirconium minerals.",
+    "Hafnium is named after Hafnia, the Latin name for Copenhagen, where it was discovered."
+   ]
+  },
+  "Ta": {
+   "Article": "Tantalum",
+   "Revision": 1387900678,
+   "Sentences": [
+    "It is named after Tantalus, a figure in Greek mythology.",
+    "Tantalum is a very hard, ductile, lustrous, blue-gray transition metal that is highly corrosion-resistant."
+   ]
+  },
+  "W": {
+   "Article": "Tungsten",
+   "Revision": 1391519229,
+   "Sentences": [
+    "It is a metal found naturally on Earth almost exclusively in compounds with other elements.",
+    "It was identified as a distinct element in 1781 and first isolated as a metal in 1783."
+   ]
+  },
+  "Re": {
+   "Article": "Rhenium",
+   "Revision": 1387388654,
+   "Sentences": [
+    "It is a silvery-gray, heavy, third-row transition metal in group 7 of the periodic table.",
+    "It has one of the highest melting and boiling points of any element."
+   ]
+  },
+  "Os": {
+   "Article": "Osmium",
+   "Revision": 1393208420,
+   "Sentences": [
+    "It is a hard, brittle, bluish-white transition metal in the platinum group.",
+    "It was discovered in 1803 by Smithson Tennant, who named it for the characteristic smell of its volatile oxide."
+   ]
+  },
+  "Ir": {
+   "Article": "Iridium",
+   "Revision": 1392070519,
+   "Sentences": [
+    "It is one of the most corrosion-resistant metals, even at temperatures as high as 2,000 °C (3,600 °F).",
+    "The name iridium, derived from the Greek word iris (rainbow), refers to the various colors of its compounds."
+   ]
+  },
+  "Pt": {
+   "Article": "Platinum",
+   "Revision": 1393024831,
+   "Sentences": [
+    "It is a dense, malleable, ductile, highly unreactive, precious, silverish-white transition metal.",
+    "Its name originates from Spanish platina, a diminutive of plata \"silver\"."
+   ]
+  },
+  "Au": {
+   "Article": "Gold",
+   "Revision": 1393024674,
+   "Sentences": [
+    "In its pure form, it is a bright-metallic-yellow, dense, soft, malleable, and ductile metal.",
+    "Gold often occurs as the free element (native state), as nuggets or grains, in rocks, veins, and alluvial deposits."
+   ]
+  },
+  "Hg": {
+   "Article": "Mercury (element)",
+   "Revision": 1391402409,
+   "Sentences": [
+    "It is commonly known as quicksilver.",
+    "A heavy, silvery d-block element, mercury is the only metallic element that is known to be liquid at standard temperature and pressure."
+   ]
+  },
+  "Tl": {
+   "Article": "Thallium",
+   "Revision": 1393059729,
+   "Sentences": [
+    "It is a silvery-white post-transition metal that is not found free in nature.",
+    "When isolated, thallium resembles tin, but discolors when exposed to air."
+   ]
+  },
+  "Pb": {
+   "Article": "Lead",
+   "Revision": 1393082358,
+   "Sentences": [
+    "When freshly cut or melted, it appears shiny silvery with a bluish tint, but tarnishes to dull gray on exposure to air.",
+    "Lead is a relatively un-reactive post-transition metal."
+   ]
+  },
+  "Bi": {
+   "Article": "Bismuth",
+   "Revision": 1392574487,
+   "Sentences": [
+    "It is a post-transition metal and one of the pnictogens, with chemical properties resembling its lighter group 15 siblings arsenic and antimony.",
+    "The free element is 86% as dense as lead."
+   ]
+  },
+  "Po": {
+   "Article": "Polonium",
+   "Revision": 1393228739,
+   "Sentences": [
+    "Today, polonium is usually produced in milligram quantities by the neutron irradiation of bismuth."
+   ]
+  },
+  "At": {
+   "Article": "Astatine",
+   "Revision": 1385522729,
+   "Sentences": [
+    "It is the rarest naturally occurring element in the Earth's crust, occurring only as the decay product of various heavier elements."
+   ]
+  },
+  "Rn": {
+   "Article": "Radon",
+   "Revision": 1393144574,
+   "Sentences": [
+    "It is a radioactive noble gas and is colorless and odorless.",
+    "Radon isotopes are the immediate decay products of radium isotopes."
+   ]
+  },
+  "Fr": {
+   "Article": "Francium",
+   "Revision": 1392850323,
+   "Sentences": [
+    "Francium's isotopes decay quickly into astatine, radium, and radon.",
+    "As a consequence of its extreme instability, bulk francium has never been seen."
+   ]
+  },
+  "Ra": {
+   "Article": "Radium",
+   "Revision": 1388383042,
+   "Sentences": [
+    "When radium decays, it emits ionizing radiation as a by-product, which can excite fluorescent chemicals and cause radioluminescence.",
+    "For this property, it was widely used in self-luminous paints following its discovery."
+   ]
+  },
+  "Ac": {
+   "Article": "Actinium",
+   "Revision": 1382301553,
+   "Sentences": [
+    "A soft, silvery-white radioactive metal, actinium reacts rapidly with oxygen and moisture in air, forming a white coating of actinium oxide that prevents further oxidation."
+   ]
+  },
+  "Th": {
+   "Article": "Thorium",
+   "Revision": 1393045731,
+   "Sentences": [
+    "Thorium is a weakly radioactive light silver metal which tarnishes olive grey when it is exposed to air, forming thorium dioxide; it is moderately soft, malleable, and has a high melting point."
+   ]
+  },
+  "Pa": {
+   "Article": "Protactinium",
+   "Revision": 1386667228,
+   "Sentences": [
+    "It is a dense, radioactive, silvery-gray actinide metal which readily reacts with oxygen, water vapor, and inorganic acids."
+   ]
+  },
+  "U": {
+   "Article": "Uranium",
+   "Revision": 1389475909,
+   "Sentences": [
+    "It is a silvery-grey metal in the actinide series of the periodic table.",
+    "Uranium radioactively decays, usually by emitting an alpha particle."
+   ]
+  },
+  "Np": {
+   "Article": "Neptunium",
+   "Revision": 1383623002,
+   "Sentences": [
+    "A radioactive actinide metal, neptunium is the first transuranic element.",
+    "It is named after Neptune, the planet beyond Uranus in the Solar System, which uranium is named after."
+   ]
+  },
+  "Pu": {
+   "Article": "Plutonium",
+   "Revision": 1392943051,
+   "Sentences": [
+    "It is a silvery-gray actinide metal that tarnishes when exposed to air, and forms a dull coating when oxidized.",
+    "The element normally exhibits six allotropes and four oxidation states."
+   ]
+  },
+  "Am": {
+   "Article": "Americium",
+   "Revision": 1390445960,
+   "Sentences": [
+    "It is radioactive and a transuranic member of the actinide series in the periodic table, located under the lanthanide element europium and was thus named after the Americas by analogy."
+   ]
+  },
+  "Cm": {
+   "Article": "Curium",
+   "Revision": 1386469639,
+   "Sentences": [
+    "This transuranic actinide element was named after eminent scientists Marie and Pierre Curie, both known for their research on radioactivity."
+   ]
+  },
+  "Bk": {
+   "Article": "Berkelium",
+   "Revision": 1389453888,
+   "Sentences": [
+    "It is named after the city of Berkeley, California, the location of the Lawrence Berkeley National Laboratory (then the University of California Radiation Laboratory) where it was discovered in December 1949."
+   ]
+  },
+  "Cf": {
+   "Article": "Californium",
+   "Revision": 1386003793,
+   "Sentences": [
+    "It was first synthesized in 1950 at Lawrence Berkeley National Laboratory (then the University of California Radiation Laboratory) by bombarding curium with alpha particles (helium-4 ions)."
+   ]
+  },
+  "Es": {
+   "Article": "Einsteinium",
+   "Revision": 1392941208,
+   "Sentences": [
+    "Einsteinium was discovered as a component of the debris of the first hydrogen bomb explosion in 1952."
+   ]
+  },
+  "Fm": {
+   "Article": "Fermium",
+   "Revision": 1386938584,
+   "Sentences": [
+    "Fermium was discovered in 1952 in the debris of the first detonation test of a hydrogen bomb, and named after Enrico Fermi, one of the pioneers of nuclear physics."
+   ]
+  },
+  "Md": {
+   "Article": "Mendelevium",
+   "Revision": 1392374391,
+   "Sentences": [
+    "It is the thirteenth actinide, the ninth transuranic element, and the first transfermium; it is named after Dmitri Mendeleev, the father of the periodic table."
+   ]
+  },
+  "No": {
+   "Article": "Nobelium",
+   "Revision": 1389444890,
+   "Sentences": [
+    "It is named after Alfred Nobel, the inventor of dynamite and benefactor of science.",
+    "A radioactive metal, it is the tenth transuranium element, the second transfermium, and is the fourteenth member of the actinide series."
+   ]
+  },
+  "Lr": {
+   "Article": "Lawrencium",
+   "Revision": 1389462429,
+   "Sentences": [
+    "It is named after Ernest Lawrence, inventor of the cyclotron, a device used to discover many artificial radioactive elements."
+   ]
+  },
+  "Rf": {
+   "Article": "Rutherfordium",
+   "Revision": 1382251613,
+   "Sentences": [
+    "It is named after physicist Ernest Rutherford.",
+    "As a synthetic element, it is not found in nature and can only be made in a particle accelerator."
+   ]
+  },
+  "Db": {
+   "Article": "Dubnium",
+   "Revision": 1389444369,
+   "Sentences": [
+    "It is highly radioactive: the most stable known isotope, dubnium-268, has a half-life of about 16 hours.",
+    "Dubnium does not occur naturally on Earth and is produced artificially."
+   ]
+  },
+  "Sg": {
+   "Article": "Seaborgium",
+   "Revision": 1392506922,
+   "Sentences": [
+    "It is named after the American nuclear chemist Glenn T.",
+    "Seaborg.",
+    "As a synthetic element, it can be created in a laboratory but is not found in nature."
+   ]
+  },
+  "Bh": {
+   "Article": "Bohrium",
+   "Revision": 1389445694,
+   "Sentences": [
+    "It is named after Danish physicist Niels Bohr.",
+    "As a synthetic element, it can be created in particle accelerators but is not found in nature."
+   ]
+  },
+  "Hs": {
+   "Article": "Hassium",
+   "Revision": 1387680946,
+   "Sentences": [
+    "It is highly radioactive: its most stable known isotopes have half-lives of about ten seconds.",
+    "Natural occurrences of hassium have been hypothesized but never found."
+   ]
+  },
+  "Mt": {
+   "Article": "Meitnerium",
+   "Revision": 1393344126,
+   "Sentences": [
+    "The element was first synthesized in August 1982 by the GSI Helmholtz Centre for Heavy Ion Research near Darmstadt, Germany, and it was named after the Austrian-Swedish nuclear physicist Lise Meitner in 1997."
+   ]
+  },
+  "Ds": {
+   "Article": "Darmstadtium",
+   "Revision": 1390322206,
+   "Sentences": [
+    "Darmstadtium was first created in November 1994 by the GSI Helmholtz Centre for Heavy Ion Research in Darmstadt, Germany, after which it was named."
+   ]
+  },
+  "Rg": {
+   "Article": "Roentgenium",
+   "Revision": 1385048759,
+   "Sentences": [
+    "It is extremely radioactive and can only be created in a laboratory.",
+    "It is named after the physicist Wilhelm Röntgen (also spelled Roentgen), who discovered X-rays."
+   ]
+  },
+  "Cn": {
+   "Article": "Copernicium",
+   "Revision": 1391495909,
+   "Sentences": [
+    "Its known isotopes are extremely radioactive, and have only been created in a laboratory.",
+    "It was named after the astronomer Nicolaus Copernicus on his 537th anniversary."
+   ]
+  },
+  "Nh": {
+   "Article": "Nihonium",
+   "Revision": 1387851542,
+   "Sentences": [
+    "It is extremely radioactive: its most stable known isotope, nihonium-286, has a half-life of about 10 seconds."
+   ]
+  },
+  "Fl": {
+   "Article": "Flerovium",
+   "Revision": 1389679657,
+   "Sentences": [
+    "It is an extremely radioactive, superheavy element, named after the Flerov Laboratory of Nuclear Reactions of the Joint Institute for Nuclear Research in Dubna, Russia, where the element was discovered in 1999."
+   ]
+  },
+  "Mc": {
+   "Article": "Moscovium",
+   "Revision": 1389052597,
+   "Sentences": [
+    "It was first synthesized in 2003 by a joint team of Russian and American scientists at the Joint Institute for Nuclear Research (JINR) in Dubna, Russia.",
+    "In the periodic table, it is a p-block transactinide element."
+   ]
+  },
+  "Lv": {
+   "Article": "Livermorium",
+   "Revision": 1389646880,
+   "Sentences": [
+    "It is an extremely radioactive element that has only been created in laboratories and has not been observed in nature; about 35 livermorium atoms had been made as of 2020."
+   ]
+  },
+  "Ts": {
+   "Article": "Tennessine",
+   "Revision": 1389729853,
+   "Sentences": [
+    "It is named after the U.S. state or region of Tennessee where key research institutions involved in its discovery are located."
+   ]
+  },
+  "Og": {
+   "Article": "Oganesson",
+   "Revision": 1388904516,
+   "Sentences": [
+    "It was formally named on 28 November 2016.",
+    "The name honors the nuclear physicist Yuri Oganessian, who played a leading role in the discovery of the heaviest elements in the periodic table."
+   ]
+  }
+ },
+ "Nuclides": {
+  "Actinium-225": {
+   "Article": "Actinium-225",
+   "Revision": 1385164927,
+   "Sentences": [
+    "Actinium-225 (²²⁵Ac, Ac-225) is an isotope of actinium."
+   ]
+  },
+  "Aluminium-26": {
+   "Article": "Aluminium-26",
+   "Revision": 1392398860,
+   "Sentences": [
+    "Aluminium-26 (²⁶Al, Al-26) is a radioactive isotope of the chemical element aluminium, decaying by either positron emission or electron capture to stable magnesium-26."
+   ]
+  },
+  "Americium-241": {
+   "Article": "Americium-241",
+   "Revision": 1390445977,
+   "Sentences": [
+    "It is used in ionization-type smoke detectors and is a potential fuel for long-lifetime radioisotope thermoelectric generators (RTGs)."
+   ]
+  },
+  "Beryllium-8": {
+   "Article": "Beryllium-8",
+   "Revision": 1388925829,
+   "Sentences": [
+    "Beryllium-8 (⁸Be, Be-8) is a radionuclide with 4 neutrons and 4 protons.",
+    "It is an unbound resonance of two alpha particles and nominally an isotope of beryllium."
+   ]
+  },
+  "Bismuth-209": {
+   "Article": "Bismuth-209",
+   "Revision": 1384636262,
+   "Sentences": [
+    "It has 83 protons and a magic number of 126 neutrons, and naturally occurring bismuth consists entirely of this isotope."
+   ]
+  },
+  "Caesium-137": {
+   "Article": "Caesium-137",
+   "Revision": 1389455011,
+   "Sentences": [
+    "It is among the most problematic of the short-to-medium-lifetime fission products."
+   ]
+  },
+  "Calcium-48": {
+   "Article": "Calcium-48",
+   "Revision": 1379836744,
+   "Sentences": [
+    "Calcium-48 is a scarce isotope of calcium containing 20 protons and 28 neutrons.",
+    "It makes up 0.187% of natural calcium by mole fraction."
+   ]
+  },
+  "Carbon-12": {
+   "Article": "Carbon-12",
+   "Revision": 1392892158,
+   "Sentences": [
+    "Carbon-12 is composed of 6 protons, 6 neutrons, and 6 electrons."
+   ]
+  },
+  "Carbon-13": {
+   "Article": "Carbon-13",
+   "Revision": 1390976099,
+   "Sentences": [
+    "It constitutes about 1.07% of natural carbon and is one of the so-called environmental isotopes."
+   ]
+  },
+  "Carbon-14": {
+   "Article": "Carbon-14",
+   "Revision": 1390410929,
+   "Sentences": [
+    "Carbon-14, C-14, ¹⁴C or radiocarbon, is a radioactive isotope of carbon with an atomic nucleus containing 6 protons and 8 neutrons."
+   ]
+  },
+  "Chlorine-36": {
+   "Article": "Chlorine-36",
+   "Revision": 1317045181,
+   "Sentences": [
+    "This cosmogenic isotope occurs in natural chlorine alongside the two stable isotopes."
+   ]
+  },
+  "Chlorine-37": {
+   "Article": "Chlorine-37",
+   "Revision": 1343756468,
+   "Sentences": [
+    "Remarkably, solar neutrinos were discovered by an experiment (Homestake Experiment) using a radiochemical method based on chlorine-37 transmutation."
+   ]
+  },
+  "Cobalt-60": {
+   "Article": "Cobalt-60",
+   "Revision": 1385314925,
+   "Sentences": [
+    "Cobalt-60 (⁶⁰Co) is a synthetic radioactive isotope of cobalt with a half-life of 5.2714 years."
+   ]
+  },
+  "Copper-64": {
+   "Article": "Copper-64",
+   "Revision": 1376031013,
+   "Sentences": [
+    "Its unusually long half-life (12.7 hours) for a positron-emitting isotope makes it increasingly useful when attached to various ligands for PET and PET-CT scanning."
+   ]
+  },
+  "Fluorine-18": {
+   "Article": "Fluorine-18",
+   "Revision": 1390859476,
+   "Sentences": [
+    "Fluorine-18 (¹⁸F, also called radiofluorine) is a fluorine radioisotope which is an important source of positrons."
+   ]
+  },
+  "Helium-3": {
+   "Article": "Helium-3",
+   "Revision": 1392880185,
+   "Sentences": [
+    "Helium-3 (³He) is a light, stable isotope of helium with two protons and one neutron in a nucleus called a helion."
+   ]
+  },
+  "Helium-4": {
+   "Article": "Helium-4",
+   "Revision": 1385495546,
+   "Sentences": [
+    "Its nucleus consists of two protons and two neutrons and is identical to an alpha particle."
+   ]
+  },
+  "Indium-111": {
+   "Article": "Indium-111",
+   "Revision": 1344284443,
+   "Sentences": [
+    "Indium-111 is commonly used in nuclear medicine diagnostic imaging by radiolabeling targeted molecules or cells."
+   ]
+  },
+  "Iodine-123": {
+   "Article": "Iodine-123",
+   "Revision": 1392466996,
+   "Sentences": [
+    "In medical applications, the radiation is detected by a gamma camera.",
+    "The isotope is typically applied as iodide-123, the anionic form."
+   ]
+  },
+  "Iodine-125": {
+   "Article": "Iodine-125",
+   "Revision": 1387531202,
+   "Sentences": [
+    "It is the second longest-lived radioisotope of iodine, after iodine-129."
+   ]
+  },
+  "Iodine-131": {
+   "Article": "Iodine-131",
+   "Revision": 1392588766,
+   "Sentences": [
+    "Iodine-131 (¹³¹I, I-131) is a radioisotope of iodine discovered by Glenn Seaborg and John Livingood in 1938 at the University of California, Berkeley."
+   ]
+  },
+  "Iridium-192": {
+   "Article": "Iridium-192",
+   "Revision": 1338459651,
+   "Sentences": [
+    "It is commonly used as a gamma ray source in industrial radiography to locate flaws in metal components."
+   ]
+  },
+  "Iron-55": {
+   "Article": "Iron-55",
+   "Revision": 1307172220,
+   "Sentences": [
+    "It is sometimes used as an X-ray source for various scientific analysis methods, such as X-ray diffraction and X-ray fluorescence."
+   ]
+  },
+  "Iron-56": {
+   "Article": "Iron-56",
+   "Revision": 1308712957,
+   "Sentences": [
+    "Of all nuclides, iron-56 has the lowest mass per nucleon.",
+    "With a binding energy of 8.79 MeV per nucleon, iron-56 is one of the most tightly bound nuclei."
+   ]
+  },
+  "Krypton-85": {
+   "Article": "Krypton-85",
+   "Revision": 1383147051,
+   "Sentences": [
+    "Krypton-85 (⁸⁵Kr) is a radioisotope of krypton, distributed throughout the atmosphere and presently forming about 15 ppt of atmospheric krypton on average."
+   ]
+  },
+  "Nickel-62": {
+   "Article": "Nickel-62",
+   "Revision": 1388165101,
+   "Sentences": [
+    "It has the highest binding energy per nucleon of any known nuclide (8.7945 MeV)."
+   ]
+  },
+  "Phosphorus-32": {
+   "Article": "Phosphorus-32",
+   "Revision": 1389273238,
+   "Sentences": [
+    "Phosphorus-32 (³²P) is a radioactive isotope of phosphorus, containing one more neutron than the common and stable isotope of phosphorus, phosphorus-31."
+   ]
+  },
+  "Plutonium-238": {
+   "Article": "Plutonium-238",
+   "Revision": 1391570353,
+   "Sentences": [
+    "The material will generate about 0.57 watts per gram of ²³⁸Pu."
+   ]
+  },
+  "Plutonium-239": {
+   "Article": "Plutonium-239",
+   "Revision": 1383754153,
+   "Sentences": [
+    "Plutonium-239 is the primary fissile isotope used for the production of nuclear weapons, although uranium-235 is also used for that purpose."
+   ]
+  },
+  "Plutonium-240": {
+   "Article": "Plutonium-240",
+   "Revision": 1347332253,
+   "Sentences": [
+    "The detection of its spontaneous fission led to its discovery in 1944 at Los Alamos and had important consequences for the Manhattan Project."
+   ]
+  },
+  "Plutonium-241": {
+   "Article": "Plutonium-241",
+   "Revision": 1347332254,
+   "Sentences": [
+    "Plutonium-241 (²⁴¹ Pu, Pu-241) is an isotope of plutonium formed when plutonium-240 captures a neutron."
+   ]
+  },
+  "Plutonium-242": {
+   "Article": "Plutonium-242",
+   "Revision": 1389376332,
+   "Sentences": [
+    "As the direct parent of uranium-238 it is part of the uranium series decay chain."
+   ]
+  },
+  "Plutonium-244": {
+   "Article": "Plutonium-244",
+   "Revision": 1381855538,
+   "Sentences": [
+    "Plutonium-244 (²⁴⁴Pu) is an isotope of plutonium that has a half-life of 81.3 million years."
+   ]
+  },
+  "Polonium-210": {
+   "Article": "Polonium-210",
+   "Revision": 1367028731,
+   "Sentences": [
+    "Its extreme toxicity is attributed to intense radioactivity, mostly due to alpha particles, which easily cause radiation damage, including cancer in surrounding tissue."
+   ]
+  },
+  "Potassium-40": {
+   "Article": "Potassium-40",
+   "Revision": 1364104970,
+   "Sentences": [
+    "It makes up about 117 ppm of natural potassium, making that mixture very weakly radioactive."
+   ]
+  },
+  "Radium-223": {
+   "Article": "Radium-223",
+   "Revision": 1320645701,
+   "Sentences": [
+    "It was discovered in 1905 by T.",
+    "Godlewski, a Polish chemist from Kraków, and was historically known as actinium X (AcX)."
+   ]
+  },
+  "Radium-226": {
+   "Article": "Radium-226",
+   "Revision": 1355644300,
+   "Sentences": [
+    "It is an intermediate product in the decay chain of uranium-238; as such, it can be found naturally in uranium-containing minerals."
+   ]
+  },
+  "Radon-222": {
+   "Article": "Radon-222",
+   "Revision": 1388560960,
+   "Sentences": [
+    "Owing to its gaseous nature and high radioactivity, radon-222 is one of the leading causes of lung cancer."
+   ]
+  },
+  "Rubidium-82": {
+   "Article": "Rubidium-82",
+   "Revision": 1320851425,
+   "Sentences": [
+    "Rubidium-82 (⁸²Rb) is a radioactive isotope of rubidium. ⁸²Rb is widely used in myocardial perfusion imaging."
+   ]
+  },
+  "Samarium-147": {
+   "Article": "Samarium-147",
+   "Revision": 1307489742,
+   "Sentences": [
+    "Samarium-147 (¹⁴⁷Sm or Sm-147) is an isotope of samarium, making up 15% of natural samarium."
+   ]
+  },
+  "Scandium-44": {
+   "Article": "Scandium-44",
+   "Revision": 1360538660,
+   "Sentences": [
+    "Scandium-44 (⁴⁴Sc) is a radioactive isotope of scandium that decays by positron emission to stable ⁴⁴Ca with a half-life of 4.042 hours."
+   ]
+  },
+  "Selenium-79": {
+   "Article": "Selenium-79",
+   "Revision": 1333414425,
+   "Sentences": [
+    "Selenium-79 is a radioisotope of selenium present in spent nuclear fuel and the wastes resulting from reprocessing this fuel.",
+    "It is one of only seven long-lived fission products."
+   ]
+  },
+  "Strontium-89": {
+   "Article": "Strontium-89",
+   "Revision": 1307499040,
+   "Sentences": [
+    "Strontium-89 has application in medicine.",
+    "It is also a fission product, but is produced technically by neutron capture on ordinary strontium."
+   ]
+  },
+  "Strontium-90": {
+   "Article": "Strontium-90",
+   "Revision": 1389729667,
+   "Sentences": [
+    "Strontium-90 (⁹⁰Sr) is a radioactive isotope of strontium produced by nuclear fission, with a half-life of 28.91 years."
+   ]
+  },
+  "Technetium-99": {
+   "Article": "Technetium-99",
+   "Revision": 1387278619,
+   "Sentences": [
+    "It is the most significant long-lived fission product of uranium fission, and the largest single contributor to the long-lived radioactivity of nuclear waste."
+   ]
+  },
+  "Thorium-232": {
+   "Article": "Thorium-232",
+   "Revision": 1375950348,
+   "Sentences": [
+    "It has a half-life of 14.0 billion years, which makes it the longest-lived isotope of thorium."
+   ]
+  },
+  "Thulium-170": {
+   "Article": "Thulium-170",
+   "Revision": 1314977334,
+   "Sentences": [
+    "Thulium-170 (¹⁷⁰Tm or Tm-170) is a radioactive isotope of thulium proposed for use in radiotherapy and in radioisotope thermoelectric generators."
+   ]
+  },
+  "Uranium-232": {
+   "Article": "Uranium-232",
+   "Revision": 1375707955,
+   "Sentences": [
+    "It has a half-life of 68.9 years and is a side product in the thorium cycle."
+   ]
+  },
+  "Uranium-233": {
+   "Article": "Uranium-233",
+   "Revision": 1391911274,
+   "Sentences": [
+    "It has been used successfully in experimental nuclear reactors and has been proposed for much wider use as a nuclear fuel."
+   ]
+  },
+  "Uranium-234": {
+   "Article": "Uranium-234",
+   "Revision": 1388719641,
+   "Sentences": [
+    "Uranium-234 (²³⁴ U or U-234) is an isotope of uranium."
+   ]
+  },
+  "Uranium-235": {
+   "Article": "Uranium-235",
+   "Revision": 1393226281,
+   "Sentences": [
+    "It is the only fissile isotope that exists in nature as a primordial nuclide and was discovered in 1935 by Arthur Jeffrey Dempster."
+   ]
+  },
+  "Uranium-236": {
+   "Article": "Uranium-236",
+   "Revision": 1347609701,
+   "Sentences": [
+    "It is found in spent nuclear fuel and in the reprocessed uranium made from spent nuclear fuel."
+   ]
+  },
+  "Uranium-238": {
+   "Article": "Uranium-238",
+   "Revision": 1392548580,
+   "Sentences": [
+    "Unlike uranium-235, it is non-fissile, which means it cannot sustain a chain reaction in a thermal-neutron reactor."
+   ]
+  },
+  "Xenon-135": {
+   "Article": "Xenon-135",
+   "Revision": 1382172649,
+   "Sentences": [
+    "Xenon-135 (¹³⁵Xe) is an unstable isotope of xenon with a half-life of 9.14 hours, decaying to long-lived caesium-135."
+   ]
+  },
+  "Yttrium-90": {
+   "Article": "Yttrium-90",
+   "Revision": 1377206292,
+   "Sentences": [
+    "Yttrium-90 has found a wide range of uses in radiation therapy to treat some forms of cancer."
+   ]
+  },
+  "Hydrogen-2": {
+   "Article": "Deuterium",
+   "Revision": 1393159220,
+   "Sentences": [
+    "The deuterium nucleus (deuteron) contains one proton and one neutron, whereas the far more common ¹H has no neutrons."
+   ]
+  },
+  "Hydrogen-3": {
+   "Article": "Tritium",
+   "Revision": 1388556210,
+   "Sentences": [
+    "Tritium is the heaviest particle-bound isotope of hydrogen.",
+    "Naturally occurring tritium is extremely rare on Earth."
+   ]
+  }
+ }
+}

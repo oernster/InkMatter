@@ -1,0 +1,8 @@
+{
+  "id": "inkmatter",
+  "name": "InkMatter",
+  "description": "An atlas of matter: the 118 elements and more than three thousand nuclides, with every figure built in and no network needed for them.",
+  "application": "inkmatter",
+  "qtfb": true,
+  "supportsRotation": true
+}

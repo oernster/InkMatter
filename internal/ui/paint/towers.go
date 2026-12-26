@@ -1,0 +1,127 @@
+package paint
+
+import (
+	"image"
+
+	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/screens"
+
+	"inkmatter/internal/application"
+	"inkmatter/internal/domain/nuclides"
+	"inkmatter/internal/ui/layout"
+	"inkmatter/internal/ui/theme"
+)
+
+// standing is where the towers stand with how tall each is.
+func standing(i layout.Isometric, of []application.Tower) ([]layout.Standing, func(int) float64) {
+	z := make([]int, len(of))
+	for n, t := range of {
+		z[n] = t.Z
+	}
+	return i.Stand(z), func(place int) float64 {
+		slabs := 0
+		for _, r := range of[place].Runs {
+			slabs += r.Many
+		}
+		return float64(slabs) * i.Slab
+	}
+}
+
+// TowerAt is the element whose tower is at a pixel; false for none.
+func (p *Painter) TowerAt(of application.TowersPage, at image.Point) (z int, ok bool) {
+	all, high := standing(p.g.Towers.Stand, of.Towers)
+	place, ok := layout.Tapped(all, high, at)
+	if !ok {
+		return 0, false
+	}
+	return of.Towers[place].Z, true
+}
+
+// Towers draws the periodic table with a tower of slabs on each element, one for
+// each of its nuclides (FR-039).
+func (p *Painter) Towers(h application.Head, of application.TowersPage) Drawn {
+	s, at := p.head(h), p.g.Towers
+	const under = 58
+	s.StyledText(application.Count(of.Total)+" nuclides", at.Count.X, at.Count.TitleY, layout.CountPx, canvas.SansBold, theme.Black, canvas.Start)
+	s.StyledText(byLife, at.Count.X, at.Count.TitleY+under, layout.LabelPx, canvas.Sans, theme.Black, canvas.Start)
+	s.towers(at.Stand, of.Towers)
+	const first = 5 // of the key are in its first part
+	s.lives(at.Keys[0], 0, first, at.Steps[0], of.Counts)
+	s.lives(at.Keys[1], first, nuclides.BandCount, at.Steps[1], of.Counts)
+	s.passage(application.TowersNote, at.Note, at.NoteRoom, at.Lines)
+	s.press(at.Whole, Whole, 0, "Whole chart")
+	s.press(at.Pick, Pick, 0, "Go to an element")
+	s.Spot(layout.Area(standing(at.Stand, of.Towers)), Tower, 0) // last: the buttons come first
+	return s.foot(h)
+}
+
+const byLife = "coloured by half-life"
+
+// lives draws a part of the key of half-lives with how many have each.
+func (s *sheet) lives(c layout.Column, from, to, step int, counts [nuclides.BandCount]int) {
+	const figures = 110
+	y := c.TitleY
+	for band := from; band < to; band++ {
+		x := s.swatch(c.X, y, theme.Life(band), "")
+		s.label(application.BandWords[band].Long, image.Pt(x, y), c.X+c.Room-x-figures, layout.KeyPx, canvas.Sans, canvas.Start)
+		s.StyledText(application.Count(counts[band]), c.X+c.Room, y, layout.KeyPx, canvas.SansBold, theme.Black, canvas.End)
+		y += step
+	}
+}
+
+// towers draws the towers, the furthest back first, then the symbols on them.
+func (s *sheet) towers(i layout.Isometric, of []application.Tower) {
+	all, high := standing(i, of)
+	edged := func(shape []layout.Point) { screens.Strokes(s.Canvas, theme.Black, i.Line, append(shape, shape[0])) }
+	for _, t := range all {
+		low := 0.0
+		for _, r := range of[t.Place].Runs {
+			to := low + float64(r.Many)*i.Slab
+			s.Polygon(t.Left(low, to), theme.Life(r.Band))
+			s.Polygon(t.Right(low, to), theme.Life(r.Band))
+			low = to
+		}
+		s.Polygon(t.Top(low), theme.White)
+		edged(t.Left(0, low))
+		edged(t.Right(0, low))
+		edged(t.Top(low))
+	}
+	if i.Symbol == 0 {
+		return
+	}
+	for n, t := range all {
+		symbol := of[t.Place].Symbol
+		at, clear := s.crown(all[n+1:], t, high, symbol, i.Symbol)
+		if !clear {
+			s.Cut = append(s.Cut, "the tower that hides "+symbol)
+		}
+		s.StyledText(symbol, at.X, at.Y, i.Symbol, canvas.SansBold, theme.Black, canvas.Middle)
+	}
+}
+
+// crown is where a symbol goes on its tower: its middle, else to the side that no
+// tower in front covers.
+func (s *sheet) crown(front []layout.Standing, t layout.Standing, high func(int) float64, symbol string, px int) (image.Point, bool) {
+	const moves = 6
+	half, tall := float64(s.StyledWidth(symbol, px, canvas.SansBold))/2, float64(screens.LabelDrop(px))
+	covered := func(c layout.Point) bool {
+		for _, f := range front {
+			for _, dx := range []float64{-half, 0, half} {
+				for _, dy := range []float64{-tall, 0, tall} {
+					if f.Holds(layout.Point{c[0] + dx, c[1] + dy}, high(f.Place)) {
+						return true
+					}
+				}
+			}
+		}
+		return false
+	}
+	var c layout.Point
+	for move := range moves {
+		c = t.Crown(high(t.Place), move)
+		if !covered(c) {
+			return image.Pt(int(c[0]), int(c[1]+tall)), true
+		}
+	}
+	return image.Pt(int(c[0]), int(c[1]+tall)), false
+}

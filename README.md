@@ -1,2 +1,143 @@
 # InkMatter
-Matter at the small scale (Chemistry and Physics) interfaced via a reMarkable Paper Pro eInk device
+
+![The periodic table in landscape, each element coloured by its family with the family's letter, iron ringed with its figures below](cmd/screenshot/testdata/inkmatter-table-landscape.png)
+
+*The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
+tablet shows the [portrait page](cmd/screenshot/testdata/inkmatter-table-portrait.png).
+The others are [one element](cmd/screenshot/testdata/inkmatter-element-landscape.png),
+[two compared](cmd/screenshot/testdata/inkmatter-compare-landscape.png),
+[the towers of nuclides](cmd/screenshot/testdata/inkmatter-towers-landscape.png),
+[the whole chart](cmd/screenshot/testdata/inkmatter-chart-landscape.png),
+[a closer look](cmd/screenshot/testdata/inkmatter-region-landscape.png) and
+[one nuclide](cmd/screenshot/testdata/inkmatter-nuclide-landscape.png).*
+
+Explore the fundamental properties of matter: an atlas for the reMarkable Paper
+Pro. Its figures are built in, so it needs no network.
+
+> **Commercial licences available.** InkMatter is free and open source under
+> GPL-3.0. If those terms do not suit what you are building, such as a
+> closed-source product, a commercial licence can be bought from me separately.
+> It covers my own code; third-party libraries, the figures and Wikipedia's words
+> keep their own licences. See
+> [commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+## Who it is for
+
+Anyone with a reMarkable Paper Pro in developer mode, with xovi and AppLoad, who
+likes to wander through chemistry and physics.
+
+## Who it is not for
+
+- An unmodified tablet.
+- Anyone who needs a figure for engineering, laboratory safety or medical use.
+
+## What it does
+
+- **Elements:** the periodic table of all 118. Colour it by family, block or any of 11
+  more properties, from atomic weight to the year of discovery. Tap an element for its
+  figures, the electrons in its shells and the nuclides found in nature.
+- **Compare** puts two elements side by side.
+- **Nuclides:** 3,383 nuclides standing as towers on the periodic table, coloured by
+  half-life. Tap a tower for a closer look. The flat chart of all 3,386 is a button away; three
+  of them have no proton, so they belong to no element.
+- **One nuclide:** its half-life, how it decays and what that leaves, with a curve of how
+  much is left as time passes.
+- **Find** an element or a nuclide by name, symbol or number: "iron", "Fe", "26",
+  "carbon-14" or "14C".
+- **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
+  the first time; after that it is kept on the tablet.
+- **Bookmarks** keep a page to come back to.
+- **Turns with the tablet** between a landscape and a portrait layout.
+
+Every page says what kind of figure it shows, such as measured or evaluated. A figure
+the source does not have is written "not known"; a cell of the table shows "?". About these figures, in the
+corner menu, gives the sources and what they leave out.
+
+It asks for no account and uses no AI. Nothing leaves the tablet but the
+requests for an article you ask to read. Each names the app, its version and
+this page, as Wikipedia asks.
+
+More subjects are planned: phases, materials and handwritten notes next, then six more.
+[REQUIREMENTS.md](REQUIREMENTS.md) lists them.
+
+## Built with
+
+| Part | With |
+|---|---|
+| Language | Go 1.26, one binary with no C code |
+| Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
+| Elements | the data boxes of [Wikipedia](https://en.wikipedia.org), each at a recorded revision |
+| Nuclides | the International Atomic Energy Agency's [LiveChart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) |
+| Words and articles | Wikipedia's own sentences; its MediaWiki API and Wikimedia Commons |
+| Fonts | DejaVu Sans and DejaVu Serif, embedded |
+
+## Install
+
+1. Back up your documents first: turning on developer mode erases the tablet.
+   [Keep your documents](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#before-you-start-keep-your-documents)
+   shows how to back them up and restore them afterwards.
+2. Prepare the tablet with
+   [SETUP.md](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md):
+   developer mode, SSH, then xovi and AppLoad.
+3. Clone this repository and run its build and deploy scripts. The shared module
+   is fetched beside it automatically the first time.
+
+With Go 1.26 installed and the tablet prepared:
+
+```powershell
+git clone https://github.com/oernster/InkMatter.git
+```
+
+```powershell
+Set-Location InkMatter
+```
+
+```powershell
+.\build.ps1
+```
+
+```powershell
+.\deploy.ps1 -Tablet <tablet address>
+```
+
+On macOS and Linux:
+
+```sh
+git clone https://github.com/oernster/InkMatter.git
+cd InkMatter
+./build.sh
+./deploy.sh <tablet address>
+```
+
+Then start InkMatter from AppLoad. After a reMarkable software update, AppLoad
+does not come back until xovi is set up again:
+[After a reMarkable software update](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#after-a-remarkable-software-update)
+gives the steps.
+
+## Test
+
+```powershell
+.\test.ps1
+```
+
+```sh
+./test.sh
+```
+
+## Documents
+
+- [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
+- [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [TESTING.md](TESTING.md): the gate and what each suite proves
+- [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
+
+## Licence
+
+© Oliver Ernster. InkMatter's own code is free software under the GNU General
+Public License, version 3 (GPL-3.0); see [LICENSE](LICENSE). A commercial licence
+for my own code is also available, separately from the open-source licence: see
+[commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+The figures and the words built in are other people's work and keep their own terms.
+So do the `golang.org/x` libraries (BSD 3-Clause) and the DejaVu fonts.
+[NOTICE.md](NOTICE.md) says what each licence covers.
