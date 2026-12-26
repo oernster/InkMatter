@@ -2,6 +2,7 @@ package paint
 
 import (
 	"image"
+	"math"
 
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
@@ -75,23 +76,17 @@ func (s *sheet) life(c layout.Column, band, many int) {
 	s.StyledText(count, c.X+c.Room, y, layout.KeyPx, canvas.SansBold, theme.Black, canvas.End)
 }
 
-// towers draws the towers, the furthest back first, then the symbols on them.
+// towers draws the towers, the furthest back first, then the symbols on them. The
+// towers are drawn on every core at once: one after another they took over two
+// seconds on the tablet.
 func (s *sheet) towers(i layout.Isometric, of []application.Tower) {
 	all, high := standing(i, of)
-	edged := func(shape []layout.Point) { screens.Strokes(s.Canvas, theme.Black, i.Line, append(shape, shape[0])) }
-	for _, t := range all {
-		low := 0.0
-		for _, r := range of[t.Place].Runs {
-			to := low + float64(r.Many)*i.Slab
-			s.Polygon(t.Left(low, to), theme.Life(r.Band))
-			s.Polygon(t.Right(low, to), theme.Life(r.Band))
-			low = to
+	edge := int(math.Ceil(i.Line))
+	s.Shared(layout.Area(all, high).Inset(-edge), func(c canvas.Canvas) {
+		for _, t := range all {
+			tower(c, i, t, of[t.Place])
 		}
-		s.Polygon(t.Top(low), theme.White)
-		edged(t.Left(0, low))
-		edged(t.Right(0, low))
-		edged(t.Top(low))
-	}
+	})
 	if i.Symbol == 0 {
 		return
 	}
@@ -103,6 +98,22 @@ func (s *sheet) towers(i layout.Isometric, of []application.Tower) {
 		}
 		s.StyledText(symbol, at.X, at.Y, i.Symbol, canvas.SansBold, theme.Black, canvas.Middle)
 	}
+}
+
+// tower draws one tower: its slabs from the bottom up, its top, then its edges.
+func tower(c canvas.Canvas, i layout.Isometric, t layout.Standing, of application.Tower) {
+	edged := func(shape []layout.Point) { screens.Strokes(c, theme.Black, i.Line, append(shape, shape[0])) }
+	low := 0.0
+	for _, r := range of.Runs {
+		to := low + float64(r.Many)*i.Slab
+		c.Polygon(t.Left(low, to), theme.Life(r.Band))
+		c.Polygon(t.Right(low, to), theme.Life(r.Band))
+		low = to
+	}
+	c.Polygon(t.Top(low), theme.White)
+	edged(t.Left(0, low))
+	edged(t.Right(0, low))
+	edged(t.Top(low))
 }
 
 // crown is where a symbol goes on its tower: its middle, else to the side that no

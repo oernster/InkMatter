@@ -145,6 +145,7 @@ cannot be read are moved aside and kept.
 | Nuclides open on | towers standing on the periodic table | the flat chart, a button away | an element's nuclides are found where the element is |
 | A tower tapped | the same tower drawn large, cut into pieces side by side when it is tall | the flat chart round the element | the page inside looks like the one that led to it; no element needs a second page |
 | A half-life known only to be over some time under a second | the colour of one not known, the limit written beside it | the colour of the shortest | the source does not say that it is short |
+| The towers together | drawn in strips on every core at once, through the shared canvas's `Shared` | one tower after another | one after another took up to 2.42 seconds on the tablet, over the limit |
 | A tile on the front page | the page its subject opens on | the page where the subject was left | the way in is always the same |
 | A figure's digits | kept as text and as whole numbers with a power of ten | floating point alone | 12.0 and 12 are not the same measurement |
 | Very short half-lives | worked out from the width, with the width told | left out | the source gives the width alone |

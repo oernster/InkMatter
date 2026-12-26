@@ -750,7 +750,7 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-206, FR-207 | `domain/nuclides`: `TestAChain`; `application`: `TestWhatANuclideBecomes`, `TestWhyAChainStops`, `TestEveryNuclideHasItsPages` |
 | FR-208 | `infrastructure/packed`: `TestHowManyAreBuiltIn`; `domain/fluids`: `TestEverySubstanceAgreesWithItsReferenceValues`, `TestEveryBoilingLineRises`; `application`: `TestTheSubstancesAreListed`, `TestABorderThatIsNotHeld` |
 | FR-209 | `domain/fluids`: `TestWaterAtARoomsTemperature`, `TestEverySubstanceAgreesWithItsReferenceValues`; `application`: `TestEveryFigureOfASubstance`; `infrastructure/sources`: `TestAnEquationOfFlow` |
-| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.05 to 1.23 seconds on every page but the towers together. **Not yet met there:** 0.68 seconds with the processor at full speed, up to 2.42 when it runs slowly to save power |
+| NFR-SPEED-001 | `tests/speed`: `BenchmarkPages`, run on the tablet: 0.05 to 1.61 seconds. The slowest is the towers together: 0.35 seconds with the processor at full speed, up to 1.61 when it runs slowly to save power |
 | NFR-START-001 | `tests/speed`: `BenchmarkLoad`, run on the tablet: 0.05 seconds to read the data, 1.06 to draw the first page |
 | NFR-ACCURATE-001 | making the data again; `infrastructure/sources`: `TestAFigureAsItIsWritten` |
 | NFR-ACCURATE-002 | `domain/fluids`: `TestEverySubstanceAgreesWithItsReferenceValues`, `TestWaterAgreesWithItsCheckValues`, `TestBoilingAgreesWithThePapers` |
