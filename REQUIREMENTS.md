@@ -7,7 +7,7 @@ requirement as each is built.
 
 ### 1.1 Purpose
 
-An atlas of matter for the reMarkable Paper Pro. It lets the reader go from an
+A handbook of matter for the reMarkable Paper Pro. It lets the reader go from an
 element to its nuclides, from a substance to its phases and from a material to its
 structure; it always says what kind of figure it shows, under which conditions it
 holds and where it came from. The figures are built in, so they need no network.
@@ -50,7 +50,7 @@ Out of scope (decided, not deferred):
 |---|---|
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
-| Subject | One part of the atlas, with a tile of its own on the front page |
+| Subject | One part of the app, with a tile of its own on the front page |
 | Kind | What stands behind a figure: Measured, Evaluated (experts' choice among measurements), Worked out (from a published equation), Estimated (from trends) or Schematic (a drawing that explains, not to scale) |
 | Element | All atoms with one number of protons, Z |
 | Nuclide | One sort of nucleus: Z protons and N neutrons in the ground state; A is Z + N |

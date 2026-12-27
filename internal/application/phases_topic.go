@@ -108,7 +108,7 @@ func (t phasesTopic) Behind() (heading string, words []string) {
 	}
 	return "Phases: worked out by each substance's published equation of state", []string{
 		"Every figure is worked out on the tablet from an equation of state: one formula fitted by its authors to a great many measurements. " + strings.Join(papers, "; ") + ".",
-		"The coefficients are those CoolProp holds, version 8.1.0, under the MIT licence. Its file for water has two figures of a melting pressure the wrong way round; the atlas uses the one IAPWS printed.",
+		"The coefficients are those CoolProp holds, version 8.1.0, under the MIT licence. Its file for water has two figures of a melting pressure the wrong way round; InkMatter uses the one IAPWS printed.",
 		"The border of ice comes from equations of their own. " + iapwsRights,
 		"Each equation holds within limits: " + strings.Join(ranges, "; ") + ". Outside them no figure is given.",
 		"The equations are of the liquid and the gas. A solid has no figures. Where no line is held between it and the liquid or the vapour, the diagram is grey there and says so. Hydrogen's melting line is left out: the one in its file misses the triple point.",

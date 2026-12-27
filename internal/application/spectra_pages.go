@@ -213,7 +213,7 @@ var spectraUnits = [spectra.Sources]string{spectra.ByArc: "brightness in a coppe
 // spectraNone says why there are none of an element.
 func spectraNone(z int, name string) string {
 	const nitrogen, oxygen = 7, 8
-	why := "the tables the atlas is made from do not have it."
+	why := "the tables InkMatter is made from do not have it."
 	if z == nitrogen || z == oxygen {
 		why = "the tables found for it may not be passed on."
 	}

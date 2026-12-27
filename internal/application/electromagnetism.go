@@ -113,7 +113,7 @@ func (t electromagnetismTopic) Behind() (heading string, words []string) {
 	return "Electromagnetism: measured", []string{
 		"Resistivities: Wikipedia's Electrical resistivity and conductivity with its data boxes of the elements and materials, under CC BY-SA 4.0, each at a recorded revision. Where a material's own page here has a figure, the list has the same one.",
 		"A resistivity is for 20 °C or about that. Those of most rare earths are for room temperature; a figure for another temperature says so beside its bar, as does one worked out rather than measured.",
-		"No source gives the border between a metal, an insulator and what lies between. The atlas draws its own: a metal resists less than 10⁻⁵ Ω·m, an insulator 10⁸ Ω·m or more. A range goes by its lower end.",
+		"No source gives the border between a metal, an insulator and what lies between. InkMatter draws its own: a metal resists less than 10⁻⁵ Ω·m, an insulator 10⁸ Ω·m or more. A range goes by its lower end.",
 		"Magnetic order: Wikipedia's Ferromagnetism, Ferrimagnetism and Curie temperature with the data boxes, under CC BY-SA 4.0, each at a recorded revision. The temperature is the Curie temperature of a ferromagnet or ferrimagnet and the Néel temperature of an antiferromagnet. Those given in degrees Celsius are turned to whole kelvins.",
 		"Where no source says what kind of order a material has, its kind is not known. Sources differ on some: iron(III) oxide is a ferrimagnet in the table its temperature is from, while hematite, of the same formula, is called an antiferromagnet elsewhere.",
 	}

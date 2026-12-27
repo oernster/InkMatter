@@ -1,7 +1,7 @@
 {
   "id": "inkmatter",
   "name": "InkMatter",
-  "description": "An atlas of matter: the elements, more than three thousand nuclides, the phases of six substances and sixteen materials, with notes by hand. Every figure is built in, so none needs a network.",
+  "description": "A handbook of matter: the elements, more than three thousand nuclides, the phases of six substances and sixteen materials, with notes by hand. Every figure is built in, so none needs a network.",
   "application": "inkmatter",
   "qtfb": true,
   "supportsRotation": true
