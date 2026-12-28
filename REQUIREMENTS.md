@@ -92,8 +92,8 @@ Out of scope (decided, not deferred):
 
 ### 2.1 Product perspective
 
-A seventh AppLoad application beside InkBoard, Inkquirer, CurioVault, InkEpoch,
-WildFolio and InkCosmos, sharing their code through the `reMarkablePro-common`
+A seventh AppLoad application beside CurioVault, InkBoard, InkCosmos, InkEpoch,
+Inkquirer and WildFolio, sharing their code through the `reMarkablePro-common`
 module.
 
 ### 2.2 User classes
