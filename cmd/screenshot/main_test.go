@@ -1,7 +1,6 @@
 package main
 
 import (
-	"strings"
 	"testing"
 
 	commonkit "remarkablepro-common/testkit"
@@ -23,10 +22,5 @@ func TestTheScreensMatchTheirGoldens(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, s := range shots {
-		t.Run(s.Name, func(t *testing.T) {
-			t.Parallel()
-			commonkit.Golden(t, strings.TrimSuffix(s.Name, ".png"), s.Image)
-		})
-	}
+	commonkit.Goldens(t, shots)
 }

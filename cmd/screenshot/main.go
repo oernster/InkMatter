@@ -7,13 +7,11 @@
 package main
 
 import (
-	"flag"
 	"fmt"
 	"log"
-	"os"
-	"path/filepath"
 
 	"remarkablepro-common/infrastructure/pngfile"
+	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/screens"
 
 	"inkmatter"
@@ -21,34 +19,17 @@ import (
 	"inkmatter/internal/ui/shot"
 )
 
-func main() {
-	out := flag.String("out", ".", "the folder the pictures are written to")
-	flag.Parse()
-	if err := run(*out); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
-}
+func main() { pngfile.Command(draw) }
 
-func run(out string) error {
+// draw draws every screen over what is built in.
+func draw() ([]shots.Shot, error) {
 	about, err := screens.NewAbout(inkmatter.Manifest, inkmatter.Logo)
 	if err != nil {
-		return fmt.Errorf("about: %w", err)
+		return nil, fmt.Errorf("about: %w", err)
 	}
 	data, err := packed.Load()
 	if err != nil {
-		return err
+		return nil, err
 	}
-	shots, err := shot.Draw(data.Sources(), about, log.Default())
-	if err != nil {
-		return err
-	}
-	for _, sh := range shots {
-		path := filepath.Join(out, sh.Name)
-		if err := pngfile.Save(path, sh.Image); err != nil {
-			return err
-		}
-		fmt.Println("wrote", path)
-	}
-	return nil
+	return shot.Draw(data.Sources(), about, log.Default())
 }

@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/text"
 
 	"inkmatter/internal/domain/elements"
 )
@@ -102,7 +103,7 @@ func (t *TablePage) sort(of *elements.Table) {
 	default:
 		t.Title, t.Note = properties[t.Property].title, markedNote
 		for i, s := range elements.Phases {
-			t.Keys = append(t.Keys, Key{i, strings.ToUpper(s[:1]), strings.ToUpper(s[:1]) + s[1:]})
+			t.Keys = append(t.Keys, Key{i, strings.ToUpper(s[:1]), text.Capital(s)})
 		}
 	}
 	for _, e := range of.All {

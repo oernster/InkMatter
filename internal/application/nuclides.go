@@ -8,6 +8,7 @@ import (
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/figures"
+	"remarkablepro-common/domain/text"
 
 	"inkmatter/internal/domain/nuclides"
 )
@@ -283,7 +284,7 @@ func (d *Desk) facts(n nuclides.Nuclide) []atlas.Row {
 	} else {
 		for _, way := range n.Decays {
 			name := way.Name()
-			r := atlas.Plain(capital(name)+share(way), "splits in many ways")
+			r := atlas.Plain(text.Capital(name)+share(way), "splits in many ways")
 			if z, of, ok := n.Leaves(way); ok {
 				r = atlas.Plain(r.Label, "leaves "+d.lower(z, of))
 			}

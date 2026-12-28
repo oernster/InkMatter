@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/text"
 
 	"inkmatter/internal/domain/nuclides"
 )
@@ -73,9 +74,6 @@ func more(n nuclides.Nuclide, f nuclides.Figure, label, note, unit string) []atl
 	r.Note = note
 	return []atlas.Row{r}
 }
-
-// capital is words with a capital at their start.
-func capital(words string) string { return strings.ToUpper(words[:1]) + words[1:] }
 
 // TheNucleus is that page.
 func (d *Desk) TheNucleus() NucleusPage {
@@ -261,7 +259,7 @@ func inLines(l nuclides.Life) (whole string, lines [2]string) {
 	case nuclides.Unknown:
 		return whole, [2]string{"not", "known"}
 	case nuclides.Stable:
-		return capital(whole), [2]string{capital(whole)}
+		return text.Capital(whole), [2]string{text.Capital(whole)}
 	}
 	short := strings.NewReplacer(" billion", " bn", " million", " mn", before[l.Mark].long, before[l.Mark].short).Replace(whole)
 	cut := strings.LastIndex(short, " ")

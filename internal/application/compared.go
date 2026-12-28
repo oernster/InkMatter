@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"regexp"
 	"slices"
-	"strings"
 
+	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/solid"
 
 	"inkmatter/internal/domain/facts"
@@ -133,9 +133,5 @@ func (d *Desk) elementsIn(m *materials.Material) string {
 	if len(made) > mostNamed {
 		return fmt.Sprintf("%d elements", len(made))
 	}
-	last := len(made) - 1
-	if last == 0 {
-		return made[0]
-	}
-	return strings.Join(made[:last], ", ") + " and " + made[last]
+	return atlas.InARow(made)
 }
