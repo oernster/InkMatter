@@ -86,15 +86,7 @@ Out of scope (decided, not deferred):
 - InkCosmos: REQUIREMENTS.md, the nearest app in shape
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
 - WildFolio: REQUIREMENTS.md, its handwriting notebook
-- The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): `-FRONT`,
-  `-TABLE`, `-PROPERTY`, `-ELEMENT`, `-COMPARE`, `-TOWERS`, `-TOWER-CARBON`,
-  `-TOWER-IRON`, `-TOWER-MERCURY`, `-CHART`, `-REGION`, `-NUCLIDE`; those of section 3.7:
-  `-MATERIALS-FAMILIES`, `-MATERIALS-FAMILY`, `-MATERIALS-RANKED`, `-MATERIAL-FIGURES`,
-  `-ELEMENT-FIGURES`, `-NUCLIDE-FIGURES`, `-NUCLIDE-CHAIN`, `-PHASES-MANY`,
-  `-SUBSTANCE-FIGURES`; those of section 3.8: `-FRONT-TEN`, `-SUPER-LIST`, `-SUPER-YEARS`,
-  `-SUPER-ONE`, `-SPECTRA`, `-SPECTRUM`, `-FORMS-LIST`, `-FORMS`, `-CONDUCT`, `-MAGNETS`,
-  `-ICE`, `-HELIUM`, `-CARBON`, `-MOLECULES`, `-MOLECULE`. The rest of phase 2 was approved
-  from the app's own drawings, which are its golden images
+- The approved screens, one per layout: the golden images in `cmd/screenshot/testdata`
 
 ## 2. Overall description
 
