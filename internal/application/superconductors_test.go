@@ -231,7 +231,7 @@ func TestReportsThatSayLittle(t *testing.T) {
 
 func kelvins(k int64) figures.Decimal { return figures.Decimal{Digits: k} }
 
-// FR-008: the arrows go down the list from the warmest and stop at its ends.
+// FR-120: the arrows go down the list from the warmest and stop at its ends.
 func TestMovingAmongTheSuperconductors(t *testing.T) {
 	t.Parallel()
 	d := opened()

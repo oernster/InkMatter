@@ -217,7 +217,7 @@ func TestMatchingALine(t *testing.T) {
 	same(t, "only what a wavelength has", d.Page().Spectra.Typed, "5.8912345")
 }
 
-// FR-011, FR-013 to FR-015: pages of spectra are kept, found and written about.
+// FR-006, FR-014, FR-100: pages of spectra are kept, found and written about.
 func TestSpectraAreKeptAndFound(t *testing.T) {
 	t.Parallel()
 	bad := opened(Page{Subject: Spectra, Spectra: SpectraAt{View: 9, Of: 200, Typed: "12a"}}, Page{Subject: Spectra, Spectra: SpectraAt{View: -1, Of: -4, Typed: "1234567890"}})

@@ -24,7 +24,7 @@ const hydrogen = "H"
 // look is how the atlas has its solids drawn.
 var look = solids.Look{Colour: theme.Atom, Edges: theme.Line}
 
-// solid draws a structure inside r (FR-081).
+// solid draws a structure inside r (FR-083).
 func (s *sheet) solid(r image.Rectangle, of application.Solid, v view) {
 	for _, element := range look.Draw(s.Canvas, r, of.Shape, of.Model, v) {
 		s.Cut = append(s.Cut, "the colour of "+element)

@@ -207,7 +207,7 @@ func TestAllThePhasesOfAnExtreme(t *testing.T) {
 	same(t, "the drawing again", d.Page().Extremes.View, ExtremeDiagram)
 }
 
-// FR-002, FR-006, FR-015 and FR-100: an extreme can be kept, found and written about.
+// FR-006, FR-015 and FR-100: an extreme can be kept, found and written about.
 func TestAnExtremeIsKeptAndFound(t *testing.T) {
 	t.Parallel()
 	d := opened(Page{Subject: Extremes, Extremes: ExtremesAt{Of: 2}}, Page{Subject: Extremes, Extremes: ExtremesAt{View: ExtremePhases, Of: 99}})
