@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	rankLabel   = "Rank them by a figure"
+	rankLabel   = "Sort them by a figure"
 	allFamilies = "All the families"
 	oneFamily   = "One family alone"
 )

@@ -12,9 +12,9 @@ are the golden images in `cmd/screenshot/testdata`, one for each layout.
 | I-3 | One home for colours, `internal/ui/theme`; pure hues, black, white and greys only | the same guard; `internal/ui/theme/theme_test.go` |
 | I-4 | No user-specific data in source, tests or docs | the same guard |
 | I-5 | No Go file over 400 lines; none in the 381 to 399 band | the same guard |
-| I-6 | The data is made only from files whose SHA-256 is written in `cmd/packmatter` and from the page revisions written beside it | the shared `pinned` tests; `sources_test.go` (`TestPagesAtTheirRevisions`) |
-| I-7 | A figure is written with the digits its source gives and no more | `figures_test.go` (`TestANumberKeepsItsDigits`) |
-| I-8 | Every built-in sentence is in its article's recorded revision word for word | `cmd/packmatter` refuses any other; `sources_test.go` (`TestSentencesAreHeldToTheirArticles`) |
+| I-6 | The data is made only from files whose SHA-256 is written in `cmd/packmatter` and from the page revisions written beside it | the shared `pinned` tests; `internal/infrastructure/sources/sources_test.go` (`TestPagesAtTheirRevisions`) |
+| I-7 | A figure is written with the digits its source gives and no more | the shared `domain/figures` (`TestANumberKeepsItsDigits`) |
+| I-8 | Every built-in sentence is in its article's recorded revision word for word | `cmd/packmatter` refuses any other; the shared `infrastructure/wikibox` (`TestSentencesAreHeldToTheirArticles`) |
 | I-9 | A figure its source does not have is "not known" or "?", never 0 | `internal/application/elements_test.go` (`TestAnElement`), `nuclides_test.go` (`TestEveryHalfLifeSaysWhatItsSourceDoes`) |
 | I-10 | Nothing is fetched until the reader asks for an article | `internal/ui/app/reading_test.go` (`TestReading`) |
 | I-11 | An article that comes once the reader has moved on never takes the screen | `reading_test.go` (`TestAnArticleThatComesLate`) |
@@ -47,7 +47,7 @@ internal/domain/
   electromagnetism          how much each resists, how warm a magnetic order lasts
   extremes                  the edges and points between phases at high pressure and deep cold
   molecules                 a shape turned, its joins and lengths, its structural formula
-  words                     the passages of what the atlas tells of, by what each is about
+  words                     the passages of what the app tells of, by what each is about
 internal/application        what the app does: Desk (the page of each subject, the lists
                             and every word a page shows) over the shared atlas's desk,
                             which each subject's topic is handed to
@@ -57,7 +57,7 @@ internal/infrastructure/
 internal/ui/
   theme                     what each pure hue is used for, beside the shared hues
   layout                    where everything sits in each layout; the type sizes
-  paint                     the atlas's own pages, on the shared atlas's painter
+  paint                     the app's own pages, on the shared atlas's painter
   app                       those pages in the shared run loop: what each tap does
   shot                      one of each screen in both layouts
 cmd/inkmatter               the composition root
@@ -146,16 +146,21 @@ cannot be read are moved aside and kept.
 | `domain/article`, `application/reading`, `infrastructure/shelf`, `ui/reader` | fetching, keeping and showing a Wikipedia article |
 | `domain/letters`, `ui/keys` | finding by letters, the keys |
 | `infrastructure/packing`, `pinned`, `answers`, `wikipedia` | the data's format, its table by SHA-256, the pages' answers kept, checking the sentences |
+| `infrastructure/wikibox`, `cif`, `pace` | while the data is made: Wikipedia's boxes of figures and its sentences, the files of crystals, one request at a time to a host |
 | `infrastructure/launch`, `statefile`, `awake`, `genicon` | the start, the state file, staying awake while fetching, the launcher icon |
 | `domain/ink`, `application/notebook`, `infrastructure/notebooks`, `ui/writing` | the notes: strokes, tools, undo, saving, the page written on and its loop |
 | `infrastructure/marker` | the pen's pressure and tilt |
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `ui/canvas`, `ui/theme`, `ui/spots` | drawing, the pure hues, the places that answer a tap |
 | `ui/screens` | the menu, About, Licence, messages, the controls along the foot, the paged story that an article is |
-| `testkit`, `archtest` | golden images, the fake screen, the stand-in Wikipedia, the guards |
+| `ui/solids` | atoms drawn as balls with their joins |
+| `testkit`, `testkit/atlaskit`, `ui/scrawl`, `archtest` | golden images, the fake screen, the stand-in Wikipedia, the checks that a page holds its words, sample handwriting for the pictures, the guards |
 | `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
 
 ## 5. Design decisions
+
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md) says in plain words what was chosen and what each
+choice costs.
 
 | Decision | Chosen | Rejected | Why |
 |---|---|---|---|

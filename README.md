@@ -31,7 +31,7 @@ The others are [one element](cmd/screenshot/testdata/inkmatter-element-landscape
 [a page of notes](cmd/screenshot/testdata/inkmatter-notes-landscape.png).*
 
 Explore the fundamental properties of matter on the reMarkable Paper
-Pro. Its figures are built in, so it needs no network.
+Pro. Its figures are built in, so they need no network.
 
 > **Commercial licences available.** InkMatter is free and open source under
 > GPL-3.0. If those terms do not suit what you are building, such as a
@@ -73,7 +73,7 @@ likes to wander through chemistry and physics.
   surface tension too.
 - **Materials:** 250 solids in eight families, from diamond and copper to quartz and ice,
   with their figures and the conditions they hold under. The atoms of 101 are drawn from two
-  sides; the others say that their structure was not checked. Rank a family by a figure such
+  sides; the others say that their structure was not checked. Sort a family by a figure such
   as density or band gap; put two side by side.
 - **Superconductors:** 111 by the temperature below which their resistance is gone, whole or by
   family, with 26,171 reports drawn by year. A claim that was retracted says so.
@@ -137,7 +137,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/InkMatter.git
@@ -170,6 +170,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 

@@ -536,7 +536,7 @@ Rationale: a source names several forms of some materials, so a structure read b
 can be that of the wrong one.
 Acceptance: a test finds each drawn cell to hold its material's atoms in the right numbers.
 
-**FR-204 Materials ranked** (Must)
+**FR-204 Materials sorted** (Must)
 InkMatter shall draw one family (else all the materials) as bars in order of a figure the reader
 chooses. FR-082 holds.
 Acceptance: indium antimonide's band gap stands before silicon's; a material without the
@@ -860,7 +860,7 @@ start with `cmd` or `tests`; the golden images are those of `cmd/screenshot`:
 | FR-008 | `ui/app`: `TestTurning`, `TestReading` |
 | FR-009 | `application`: `TestOpensOnTheFrontPage`, `TestAStateThatCannotBeUsed`; `ui/app`: `TestBookmarks` |
 | FR-010 | `ui/app`: `TestTheMenu`, `TestBookmarks` |
-| FR-011 | `infrastructure/packed`: `TestTheWordsBuiltIn`; `infrastructure/sources`: `TestSentencesAreHeldToTheirArticles` |
+| FR-011 | `infrastructure/packed`: `TestTheWordsBuiltIn`; the shared `infrastructure/wikibox`: `TestSentencesAreHeldToTheirArticles` |
 | FR-012 | `ui/app`: `TestReading`, `TestAnArticleThatComesLate` |
 | FR-013 | `ui/app`: `TestAnArticleThatCannotBeHad` |
 | FR-014, FR-015 | `application`: `TestFind`; `ui/app`: `TestFinding` |

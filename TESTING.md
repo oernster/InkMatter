@@ -41,7 +41,7 @@ passed.
 |---|---|---|
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through a hand-written store |
-| `internal/infrastructure` | none | measured at 97% and 98%; the lines left are failures that files built into the binary do not give |
+| `internal/infrastructure` | none | `packed` measures 98%, `sources` 89%; the lines left in `packed` are failures that files built into the binary do not give |
 | `internal/ui` | none | `internal/ui/app` measures 99%; the drawing is proved by the golden images and `tests/fit`, which other packages hold |
 
 ## What each suite proves
