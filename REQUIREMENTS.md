@@ -214,8 +214,8 @@ Acceptance: close on uranium, open on the front page; leave Nuclides on carbon-1
 tile and the towers show.
 
 **FR-010 Corner menu** (Must, phase 1)
-InkMatter shall offer in the shared corner menu: About these figures, About, Licence,
-Close InkMatter and Back.
+InkMatter shall offer in the shared corner menu, which opens over the page showing: Back, About
+these figures, About, Licence and Close InkMatter.
 Acceptance: Close returns to the tablet's interface.
 
 **FR-011 Words shown** (Must, phase 1)
